@@ -16,9 +16,9 @@ Legende: ⬜ offen · 🔄 in Arbeit · ✅ erledigt
 - **Fix:** Prüfung auf Gruppierung (jede Zone in sich einheitlich, Zonen verschiedene Gruppen); Zonen-Titel bei Auflösung zeigt die tatsächlich enthaltene Gruppe; Teilscore über Mehrheits-Gruppe je Zone.
 - **Zusatz:** Hinweis „je 4 Bilder pro Gruppe" in Runde + Intro ergänzt; Katalog `Spiele-Texte.md` aktualisiert.
 
-### E1.3 Game 5 „Sushi-Bento": Solo-Boxen gleichwertig ⬜
-- **Bug:** Der Ingwer passt nur in eine bestimmte Solo-Box; er soll in **jede** Solo-Box passen, ohne Fehlermeldung.
-- **Fix:** „Äquivalente Boxen" definieren — die Prüfung akzeptiert jede davon; alle Level auf ähnliche Fälle prüfen.
+### E1.3 Game 5 „Sushi-Bento": Solo-Boxen gleichwertig ✅
+- **Ursache:** `checkPacking()` prüfte jede Box einzeln gegen die Lösung — gleichbeschriftete Mini-/Solo-Boxen waren untauschbar (Ingwer musste in die eine bestimmte Box).
+- **Fix:** Boxen mit gleicher Größe + gleichem Etikett werden zu Äquivalenz-Gruppen zusammengefasst und der Gesamtinhalt je Gruppe verglichen. Betrifft Level 3 (Kleine Box ×2), Level 4 (Mini-Box ×2) und Level 6 (Solo-Box ×2); Level 2 bleibt streng (unterschiedliche, bedeutsame Etiketten).
 
 ## E2 — Layout & Spielrahmen
 

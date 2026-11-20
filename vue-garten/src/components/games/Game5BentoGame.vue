@@ -282,13 +282,31 @@ function checkPacking() {
         }
         return
     }
+    // Gleichwertige Boxen (gleiche Größe + gleiches Etikett) dürfen ihren
+    // Inhalt gegenseitig tauschen — z. B. Wasabi und Ingwer beliebig auf die
+    // zwei Solo-/Mini-Boxen verteilen. Deshalb wird pro Äquivalenz-Gruppe der
+    // Gesamtinhalt verglichen, nicht jede Box einzeln.
+    const expectedByGroup = new Map()
+    const actualByGroup = new Map()
     let wrongBoxes = 0
     level.value.boxes.forEach((box) => {
+        const key = `${box.size}|${box.label}`
+        if (!expectedByGroup.has(key)) {
+            expectedByGroup.set(key, [])
+            actualByGroup.set(key, [])
+        }
+        expectedByGroup.get(key).push(...level.value.solution[box.id])
+        actualByGroup.get(key).push(...boxContents.value[box.id])
         const expected = [...level.value.solution[box.id]].sort().join("|")
         const actual = [...boxContents.value[box.id]].sort().join("|")
         if (expected !== actual) wrongBoxes += 1
     })
-    if (wrongBoxes === 0) {
+    let wrongGroups = 0
+    expectedByGroup.forEach((expected, key) => {
+        const actual = [...actualByGroup.get(key)].sort().join("|")
+        if ([...expected].sort().join("|") !== actual) wrongGroups += 1
+    })
+    if (wrongGroups === 0) {
         feedback.value = { kind: "ok", text: "✅ Perfekt gepackt!" }
         completeLevel()
         return
