@@ -101,7 +101,6 @@ export const game3Data = {
     hobbyOptions: ["Tennis", "Kochen", "Wandern", "Lesen"],
 
     sliderGame: {
-        task: "🎯 Ziel: Bring Kim auf Platz 1!",
         intro: "Eine KI hat Bewerber in ein Ranking sortiert. Nur Kims Profil lässt sich verändern. Bringe sie auf Platz 1.",
         hint: "Achte darauf, was die KI wirklich honoriert: Erfahrung, Qualifikation, Teamfähigkeit – oder doch etwas ganz anderes?",
         sliders: [

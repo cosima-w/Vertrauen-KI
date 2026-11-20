@@ -164,10 +164,9 @@ function finish() {
                 </button>
             </div>
 
-            <h2>Das Ranking verändern</h2>
+            <h2>Bring Kim auf Platz 1!</h2>
 
             <p v-if="!sliderSolved" class="game3-intro-text">{{ game3Data.sliderGame.intro }}</p>
-            <p class="game3-slider-task">{{ game3Data.sliderGame.task }}</p>
 
             <div class="game3-rank-rows">
                 <TransitionGroup name="rank">
@@ -828,19 +827,6 @@ function finish() {
 }
 
 /* ── Screen 2: Slider-Sandbox (dynamisches Ranking) ── */
-.game3-slider-task {
-    max-width: 720px;
-    margin: 0 auto 10px;
-    padding: 7px 14px;
-    border: 2px solid #e0673c;
-    border-radius: 12px;
-    background: #ffece3;
-    color: #c4552e;
-    font-weight: 700;
-    font-size: 14px;
-    text-align: center;
-}
-
 .game3-rank-rows {
     display: flex;
     flex-direction: column;

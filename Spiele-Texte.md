@@ -1486,9 +1486,6 @@ Wandern
 → `game3Data.hobbyOptions[3]`
 Lesen
 
-→ `game3Data.sliderGame.task`
-🎯 Ziel: Bring Kim auf Platz 1!
-
 → `game3Data.sliderGame.intro`
 Eine KI hat Bewerber in ein Ranking sortiert. Nur Kims Profil lässt sich verändern. Bringe sie auf Platz 1.
 
@@ -2950,31 +2947,31 @@ Diese Texte stehen direkt im Code der Spiel-Komponenten (nicht in den Daten-Date
 
 - [Z. 148 · Icon] `⚖️`
 - [Z. 151–153 · Intro-Text] `Eine KI hat Bewerber in ein Ranking sortiert. Nur Kims Profil lässt sich verändern. Bringe sie auf Platz 1.`
-- [Z. 160 · Button] `Zum Ranking →`
-- [Z. 167 · Button] `← Intro`
-- [Z. 171 · Überschrift] `Das Ranking verändern`
-- [Z. 190 · Platzierungsnummer] `{index + 1}.` (index + 1)
-- [Z. 195 · Slider-Label] `Hobby`
-- [Z. 230 · Erfolgsbox-Titel] `🎯 Kim ist auf Platz 1!`
-- [Z. 235 · Button] `Zur Auflösung →`
-- [Z. 243 · Fortschrittsanzeige] `Screen 3 von 4 · Der Bias-Moment`
-- [Z. 245 · Button] `← Ranking`
-- [Z. 249 · Icon] `⚖️`
-- [Z. 261 · Warnbox-Titel] `⚠️ {game3Data.biasMoment.warning.title}` (Titel — **stammt aus Teil A (Spiel-Daten)**)
-- [Z. 268 · Hinweistext] `Mehrfachauswahl möglich.`
-- [Z. 289 · Button] `Antworten prüfen`
-- [Z. 294 · Erfolgsbox-Titel] `✅ Genau richtig!`
-- [Z. 295–298 · Erfolgsbox-Text] `Fähigkeiten, Erfahrung und nachweisbare Qualifikationen zählen. Ein Hobby, das zufällig häufig bei früheren Einstellungen vorkam, sagt nichts über die Eignung aus – genau solchen Merkmalen folgt eine naive KI.`
-- [Z. 301 · Button] `Weiter: Reflexion →`
-- [Z. 306–308 · Hinweisbox Fehler] `Noch nicht ganz: Welche Kriterien sagen etwas über die tatsächliche Eignung aus – und welches Merkmal war nur eine zufällige Korrelation in den alten Daten?`
-- [Z. 311 · Button] `Erneut prüfen`
-- [Z. 317 · Icon] `🧠`
-- [Z. 318 · Überschrift] `Reflexion`
-- [Z. 321–322 · Hinweistext] `Klicke auf eine Frage, um einen Gedankenimpuls einzublenden.`
-- [Z. 336 · Lernbox-Titel] `⚠️ Das Wichtigste`
-- [Z. 337–341 · Abschluss-Lernbox] `KI-Systeme lernen aus historischen Daten – inklusive der Verzerrungen, die in ihnen stecken. Eine Korrelation ist keine Qualifikation: Trainiert man eine KI mit verzerrten Daten, reproduziert sie Vorurteile – scheinbar objektiv und im großen Stil. Deshalb: geprüfte Trainingsdaten, klare Grenzen (nur relevante Kriterien) und menschliche Kontrolle.`
-- [Z. 346 · Button] `↩ Nochmal spielen`
-- [Z. 349 · Button] `Abschließen ✅`
+- [Z. 156 · Button] `Zum Ranking →`
+- [Z. 163 · Button] `← Intro`
+- [Z. 167 · Überschrift] `Bring Kim auf Platz 1!`
+- [Z. 185 · Platzierungsnummer] `{index + 1}.` (index + 1)
+- [Z. 190 · Slider-Label] `Hobby`
+- [Z. 225 · Erfolgsbox-Titel] `🎯 Kim ist auf Platz 1!`
+- [Z. 230 · Button] `Zur Auflösung →`
+- [Z. 238 · Fortschrittsanzeige] `Screen 3 von 4 · Der Bias-Moment`
+- [Z. 240 · Button] `← Ranking`
+- [Z. 244 · Icon] `⚖️`
+- [Z. 256 · Warnbox-Titel] `⚠️ {game3Data.biasMoment.warning.title}` (Titel — **stammt aus Teil A (Spiel-Daten)**)
+- [Z. 263 · Hinweistext] `Mehrfachauswahl möglich.`
+- [Z. 284 · Button] `Antworten prüfen`
+- [Z. 289 · Erfolgsbox-Titel] `✅ Genau richtig!`
+- [Z. 290–293 · Erfolgsbox-Text] `Fähigkeiten, Erfahrung und nachweisbare Qualifikationen zählen. Ein Hobby, das zufällig häufig bei früheren Einstellungen vorkam, sagt nichts über die Eignung aus – genau solchen Merkmalen folgt eine naive KI.`
+- [Z. 296 · Button] `Weiter: Reflexion →`
+- [Z. 300–302 · Hinweisbox Fehler] `Noch nicht ganz: Welche Kriterien sagen etwas über die tatsächliche Eignung aus – und welches Merkmal war nur eine zufällige Korrelation in den alten Daten?`
+- [Z. 306 · Button] `Erneut prüfen`
+- [Z. 312 · Icon] `🧠`
+- [Z. 313 · Überschrift] `Reflexion`
+- [Z. 316 · Hinweistext] `Klicke auf eine Frage, um einen Gedankenimpuls einzublenden.`
+- [Z. 331 · Lernbox-Titel] `⚠️ Das Wichtigste`
+- [Z. 332–336 · Abschluss-Lernbox] `KI-Systeme lernen aus historischen Daten – inklusive der Verzerrungen, die in ihnen stecken. Eine Korrelation ist keine Qualifikation: Trainiert man eine KI mit verzerrten Daten, reproduziert sie Vorurteile – scheinbar objektiv und im großen Stil. Deshalb: geprüfte Trainingsdaten, klare Grenzen (nur relevante Kriterien) und menschliche Kontrolle.`
+- [Z. 341 · Button] `↩ Nochmal spielen`
+- [Z. 344 · Button] `Abschließen ✅`
 
 ### components/games/Game4SycophancyGame.vue
 

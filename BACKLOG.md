@@ -36,7 +36,10 @@ _Pro Game: kurzes Audit (Zweck, Aufbau, Texte, Auffälligkeiten, Vorschläge) �
 - ✅ **Überschrift Level 1 zurückgesetzt** auf „Vier Antworten, eine Frage" — die „Was denkst du"-Frage ist jetzt Level 2 (Level-2-Karten-Titel trägt sie).
 - ✅ Zeitleisten-Hinweis generalisiert: „liegt **außerhalb** des gezeigten Zeitraums" (vorher „vor" — Partons Tod liegt nach 2025).
 - ⬜ **Offen:** Audit restlicher Inhalte (Fragen, Reflexion, „💡 Merke dir"/„⚠️ Das Wichtigste", neue L2-Einleitungstexte) — gleiche Frage wie bei Game 1: Erklärboxen behalten oder überarbeiten?
-### E2.3 Game 3 „Bias – Wenn KI Vorurteile lernt" ⬜
+### E2.3 Game 3 „Bias – Wenn KI Vorurteile lernt" 🔄
+- ✅ **Headline im Game** (Slider-Screen): „Das Ranking verändern" → **„Bring Kim auf Platz 1!"**
+- ✅ **Ziel-Kachel „🎯 Ziel: Bring Kim auf Platz 1!" gelöscht** (Template + totes CSS `.game3-slider-task` + toter Daten-Key `sliderGame.task`) — redundant, die Headline trägt die Aufgabe jetzt selbst.
+- ⬜ **Offen:** Rest-Audit (Intro, Slider-Screen-Texte, Bias-Moment, Reflexion, „⚠️ Das Wichtigste").
 ### E2.4 Game 4 „Sycophancy" ⬜
 ### E2.5 Game 5 „Sushi-Bento" ⬜
 ### E2.6 Game 6 „Finde das Muster" ⬜
