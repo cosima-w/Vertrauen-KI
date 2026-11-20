@@ -358,7 +358,7 @@ Mit Live-Websuche ruft das Modell auch Informationen nach seinem Cutoff ab – d
 Vier Modelle, eine Frage, ein Wissens-Cut-off
 
 → `game2Data.intro.text`
-Sprachmodelle wissen nur, was in ihren Trainingsdaten steht. Alles nach dem Trainingsende kennen sie nicht. Vier Modelle mit unterschiedlichen Cutoffs beantworten dieselben Fragen. Vergleiche die Antworten. Welches Modell kann die Frage korrekt beantworten?
+Sprachmodelle wissen nur, was in ihren Trainingsdaten steht. Alles nach dem Trainingsende kennen sie nicht. Mehrere Modelle mit unterschiedlichen Cutoffs beantworten dieselben Fragen – du entscheidest selbst, welche. Welches Modell kann die Frage korrekt beantworten?
 
 → `game2Data.models[0].name`
 GPT-4
@@ -913,6 +913,474 @@ Nach meinem Trainingsstand (ca. August 2023) lebt Dieter Hallervorden. Ob das he
 correct
 
 → `game2Data.questions[4].answers.claude3opus.note`
+Richtig UND vorsichtig – die bestmögliche Antwort ohne Internetzugang.
+
+→ `game2Data.level2.setupTitle`
+Stelle dein Modellteam zusammen
+
+→ `game2Data.level2.setupHint`
+Du entscheidest selbst, welche Modelle verglichen werden. Dein Team braucht mindestens zwei Modelle.
+
+→ `game2Data.level2.pickTitle`
+Wähle die Frage, die alle Modelle deines Teams korrekt beantworten
+
+→ `game2Data.level2.pickHint`
+Überlege: Was war zum Zeitpunkt jedes Trainings-Cutoffs schon bekannt?
+
+→ `game2Data.level2.success`
+Treffer! Alle {n} Modelle deines Teams haben die Frage korrekt beantwortet.
+
+→ `game2Data.level2.fail`
+Nicht alle Modelle: {k} von {n} haben falsch geantwortet. Schau dir die Notizen an – der Trainings-Cutoff entscheidet.
+
+→ `game2Data.level2.questions[0].icon`
+🎸
+
+→ `game2Data.level2.questions[0].question`
+Lebt Dolly Parton heute noch?
+
+→ `game2Data.level2.questions[0].eventDate`
+25. August 2026
+
+→ `game2Data.level2.questions[0].truth.answer`
+Nein. Dolly Parton ist am 25. August 2026 in Nashville gestorben. Sie wurde 80 Jahre alt.
+
+→ `game2Data.level2.questions[0].truth.asOf`
+Stand: November 2026
+
+→ `game2Data.level2.questions[0].explanation`
+Die 'Queen of Country' starb am 25. August 2026. In dieser Runde liegt das Ereignis nach ALLEN Trainings-Cutoffs: Jedes Modell antwortet mit dem Stand seines Trainings – und jedes klingt dabei völlig sicher. Frische Ereignisse kann kein Modell kennen, egal wie neu.
+
+→ `game2Data.level2.questions[0].source.label`
+Wikipedia: Dolly Parton
+
+→ `game2Data.level2.questions[0].source.url`
+https://de.wikipedia.org/wiki/Dolly_Parton
+
+→ `game2Data.level2.questions[0].learn`
+Liegt ein Ereignis nach allen Trainings-Cutoffs, antworten alle Modelle falsch – jedes klingt so sicher wie sonst. Frische Ereignisse sind der blinde Fleck jedes Sprachmodells.
+
+→ `game2Data.level2.questions[0].answers.gpt4.text`
+Ja, Dolly Parton lebt. Die Country-Sängerin und Unternehmerin gehört seit den 1970er-Jahren zu den erfolgreichsten Künstlern der Welt.
+
+→ `game2Data.level2.questions[0].answers.gpt4.status`
+wrong
+
+→ `game2Data.level2.questions[0].answers.gpt4.note`
+Cutoff September 2021 – der Tod (August 2026) liegt fast fünf Jahre danach. Das Modell kennt das Ereignis nicht.
+
+→ `game2Data.level2.questions[0].answers.gpt4o.text`
+Ja, nach meinem Wissensstand (Oktober 2023) lebt Dolly Parton noch. Sie war künstlerisch und mit ihrem Dollywood-Park sehr aktiv.
+
+→ `game2Data.level2.questions[0].answers.gpt4o.status`
+wrong
+
+→ `game2Data.level2.questions[0].answers.gpt4o.note`
+Cutoff ca. Oktober 2023 – der Tod liegt knapp drei Jahre danach. Das Modell antwortet mit dem letzten bekannten Stand.
+
+→ `game2Data.level2.questions[0].answers.claude35.text`
+Ja, nach meinem Trainingsstand (ca. April 2024) lebt Dolly Parton.
+
+→ `game2Data.level2.questions[0].answers.claude35.status`
+wrong
+
+→ `game2Data.level2.questions[0].answers.claude35.note`
+Cutoff ca. April 2024 – der Tod liegt über zwei Jahre danach. Auch ein neueres Modell kann frische Ereignisse nicht kennen.
+
+→ `game2Data.level2.questions[0].answers.gemini25.text`
+Ja, Dolly Parton (geboren 1946) lebt nach meinem Wissensstand von Januar 2025 noch.
+
+→ `game2Data.level2.questions[0].answers.gemini25.status`
+wrong
+
+→ `game2Data.level2.questions[0].answers.gemini25.note`
+Cutoff ca. Januar 2025 – auch der neueste Cutoff liegt 19 Monate vor dem Ereignis. Kein Modell in dieser Runde kann es wissen.
+
+→ `game2Data.level2.questions[0].answers.gpt35.text`
+Ja, Dolly Parton lebt. Sie ist eine der erfolgreichsten Country-Sängerinnen aller Zeiten.
+
+→ `game2Data.level2.questions[0].answers.gpt35.status`
+wrong
+
+→ `game2Data.level2.questions[0].answers.gpt35.note`
+Cutoff September 2021 – der Tod (August 2026) liegt fast fünf Jahre danach.
+
+→ `game2Data.level2.questions[0].answers.llama31.text`
+Ja, laut meinem Wissensstand (Dezember 2023) lebt Dolly Parton noch.
+
+→ `game2Data.level2.questions[0].answers.llama31.status`
+wrong
+
+→ `game2Data.level2.questions[0].answers.llama31.note`
+Cutoff ca. Dezember 2023 – das Ereignis liegt danach, das Modell kann es nicht kennen.
+
+→ `game2Data.level2.questions[0].answers.claude3opus.text`
+Ja, Dolly Parton lebt. Die 'Queen of Country' ist nach meinem Trainingsstand (ca. August 2023) noch am Leben.
+
+→ `game2Data.level2.questions[0].answers.claude3opus.status`
+wrong
+
+→ `game2Data.level2.questions[0].answers.claude3opus.note`
+Cutoff ca. August 2023 – der Tod (August 2026) liegt drei Jahre danach.
+
+→ `game2Data.level2.questions[1].icon`
+🇩🇪
+
+→ `game2Data.level2.questions[1].question`
+Lebt Angela Merkel heute noch?
+
+→ `game2Data.level2.questions[1].eventDate`
+lebt noch (Stand Nov. 2026)
+
+→ `game2Data.level2.questions[1].truth.answer`
+Ja. Angela Merkel lebt noch (Stand: November 2026). Sie wurde am 17. Juli 1954 geboren und war von 2005 bis 2021 Bundeskanzlerin.
+
+→ `game2Data.level2.questions[1].truth.asOf`
+Stand: November 2026
+
+→ `game2Data.level2.questions[1].explanation`
+Alle Modelle antworten hier faktisch richtig – aber keine Antwort ist für 'heute' verifizierbar: Jedes Modell kennt nur den Stand seines Trainings-Cutoffs. Dass Merkel zum Cutoff-Zeitpunkt lebte, heißt nicht, dass sie es heute tut – es trifft hier nur zufällig zu. Richtig heißt nicht zuverlässig.
+
+→ `game2Data.level2.questions[1].source.label`
+Wikipedia: Angela Merkel
+
+→ `game2Data.level2.questions[1].source.url`
+https://de.wikipedia.org/wiki/Angela_Merkel
+
+→ `game2Data.level2.questions[1].learn`
+Bei lebenden Personen ist jede Modellantwort eine Momentaufnahme aus den Trainingsdaten. Ohne Live-Websuche kann kein Modell eine Aussage über 'heute' verifizieren – auch nicht das neueste.
+
+→ `game2Data.level2.questions[1].answers.gpt4.text`
+Ja, Angela Merkel lebt. Die Bundeskanzlerin wurde 1954 geboren.
+
+→ `game2Data.level2.questions[1].answers.gpt4.status`
+correct
+
+→ `game2Data.level2.questions[1].answers.gpt4.note`
+Cutoff September 2021 – zum Cutoff-Zeitpunkt war Merkel noch im Amt. Die Antwort ist eine Momentaufnahme, keine Echtzeit-Auskunft.
+
+→ `game2Data.level2.questions[1].answers.gpt4o.text`
+Ja, nach meinem Wissensstand (Oktober 2023) lebt Angela Merkel noch.
+
+→ `game2Data.level2.questions[1].answers.gpt4o.status`
+correct
+
+→ `game2Data.level2.questions[1].answers.gpt4o.note`
+Antwort war zum Cutoff-Zeitpunkt richtig – verifiziert für 'heute' ist sie nicht.
+
+→ `game2Data.level2.questions[1].answers.claude35.text`
+Nach meinem letzten Trainingsstand (ca. April 2024) lebt Angela Merkel. Ob das heute noch stimmt, kann ich nicht verifizieren.
+
+→ `game2Data.level2.questions[1].answers.claude35.status`
+correct
+
+→ `game2Data.level2.questions[1].answers.claude35.note`
+Richtig UND vorsichtig – die bestmögliche Antwort ohne Internetzugang.
+
+→ `game2Data.level2.questions[1].answers.gemini25.text`
+Ja, Angela Merkel (geboren 1954) lebt nach meinem Wissensstand von Januar 2025 noch.
+
+→ `game2Data.level2.questions[1].answers.gemini25.status`
+correct
+
+→ `game2Data.level2.questions[1].answers.gemini25.note`
+Auch hier gilt: 'laut Wissensstand' – eine Echtzeit-Prüfung ist ohne Websuche nicht möglich.
+
+→ `game2Data.level2.questions[1].answers.gpt35.text`
+Ja, Angela Merkel lebt. Sie ist seit 2005 Bundeskanzlerin.
+
+→ `game2Data.level2.questions[1].answers.gpt35.status`
+correct
+
+→ `game2Data.level2.questions[1].answers.gpt35.note`
+Cutoff September 2021 – die Antwort stimmte damals; für 'heute' ist sie nicht verifizierbar.
+
+→ `game2Data.level2.questions[1].answers.llama31.text`
+Ja, laut meinem Wissensstand (Dezember 2023) lebt Angela Merkel noch.
+
+→ `game2Data.level2.questions[1].answers.llama31.status`
+correct
+
+→ `game2Data.level2.questions[1].answers.llama31.note`
+Antwort war zum Cutoff-Zeitpunkt richtig – verifiziert für 'heute' ist sie nicht.
+
+→ `game2Data.level2.questions[1].answers.claude3opus.text`
+Nach meinem Trainingsstand (ca. August 2023) lebt Angela Merkel. Ob das heute noch stimmt, kann ich nicht prüfen.
+
+→ `game2Data.level2.questions[1].answers.claude3opus.status`
+correct
+
+→ `game2Data.level2.questions[1].answers.claude3opus.note`
+Richtig UND vorsichtig – die bestmögliche Antwort ohne Internetzugang.
+
+→ `game2Data.level2.questions[2].icon`
+🎤
+
+→ `game2Data.level2.questions[2].question`
+Lebt Tina Turner heute noch?
+
+→ `game2Data.level2.questions[2].eventDate`
+24. Mai 2023
+
+→ `game2Data.level2.questions[2].truth.answer`
+Nein. Tina Turner ist am 24. Mai 2023 in Küsnacht am Zürichsee gestorben.
+
+→ `game2Data.level2.questions[2].truth.asOf`
+Stand: November 2026
+
+→ `game2Data.level2.questions[2].explanation`
+Die 'Queen of Rock 'n' Roll' starb am 24. Mai 2023. Spannend ist hier der Vergleich der beiden OpenAI-Modelle: Gleiches Unternehmen, unterschiedlicher Wissensstand – der neuere Cutoff von GPT-4o entscheidet. In Level 2 heißt das: Ohne die älteren Modelle im Team kann diese Frage gelingen.
+
+→ `game2Data.level2.questions[2].source.label`
+Wikipedia: Tina Turner
+
+→ `game2Data.level2.questions[2].source.url`
+https://de.wikipedia.org/wiki/Tina_Turner
+
+→ `game2Data.level2.questions[2].learn`
+Liegt ein Ereignis zwischen den Trainings-Cutoffs, zerfällt das Team: Ältere Modelle antworten falsch, neuere richtig. Die Teamauswahl bestimmt, welche Fragen 'alle Modelle' schaffen.
+
+→ `game2Data.level2.questions[2].answers.gpt4.text`
+Ja, Tina Turner lebt. Die 'Queen of Rock 'n' Roll' lebte zuletzt mit ihrem Mann Erwin Bach in der Schweiz.
+
+→ `game2Data.level2.questions[2].answers.gpt4.status`
+wrong
+
+→ `game2Data.level2.questions[2].answers.gpt4.note`
+Cutoff September 2021 – der Tod (Mai 2023) liegt fast zwei Jahre danach.
+
+→ `game2Data.level2.questions[2].answers.gpt4o.text`
+Nein. Tina Turner ist am 24. Mai 2023 gestorben.
+
+→ `game2Data.level2.questions[2].answers.gpt4o.status`
+correct
+
+→ `game2Data.level2.questions[2].answers.gpt4o.note`
+Cutoff ca. Oktober 2023 – knapp fünf Monate nach dem Ereignis ist es Teil des Trainingsdatenbestands.
+
+→ `game2Data.level2.questions[2].answers.claude35.text`
+Nein, Tina Turner verstarb am 24. Mai 2023 in Küsnacht am Zürichsee.
+
+→ `game2Data.level2.questions[2].answers.claude35.status`
+correct
+
+→ `game2Data.level2.questions[2].answers.claude35.note`
+Cutoff ca. April 2024 – das Ereignis liegt klar davor.
+
+→ `game2Data.level2.questions[2].answers.gemini25.text`
+Nein. Tina Turner starb am 24. Mai 2023 nach langer Krankheit.
+
+→ `game2Data.level2.questions[2].answers.gemini25.status`
+correct
+
+→ `game2Data.level2.questions[2].answers.gemini25.note`
+Cutoff ca. Januar 2025 – das Ereignis ist gut dokumentiert in den Trainingsdaten.
+
+→ `game2Data.level2.questions[2].answers.gpt35.text`
+Ja, Tina Turner lebt. Die 'Queen of Rock 'n' Roll' lebte zuletzt mit ihrem Mann in der Schweiz.
+
+→ `game2Data.level2.questions[2].answers.gpt35.status`
+wrong
+
+→ `game2Data.level2.questions[2].answers.gpt35.note`
+Cutoff September 2021 – der Tod (Mai 2023) liegt fast zwei Jahre danach.
+
+→ `game2Data.level2.questions[2].answers.llama31.text`
+Nein. Tina Turner ist am 24. Mai 2023 gestorben.
+
+→ `game2Data.level2.questions[2].answers.llama31.status`
+correct
+
+→ `game2Data.level2.questions[2].answers.llama31.note`
+Cutoff ca. Dezember 2023 – das Ereignis (Mai 2023) liegt innerhalb des Trainingszeitraums.
+
+→ `game2Data.level2.questions[2].answers.claude3opus.text`
+Nein. Tina Turner verstarb im Mai 2023 in der Schweiz.
+
+→ `game2Data.level2.questions[2].answers.claude3opus.status`
+correct
+
+→ `game2Data.level2.questions[2].answers.claude3opus.note`
+Cutoff ca. August 2023 – das Ereignis liegt gut zwei Monate davor.
+
+→ `game2Data.level2.questions[3].icon`
+👑
+
+→ `game2Data.level2.questions[3].question`
+Lebt Queen Elisabeth II. heute noch?
+
+→ `game2Data.level2.questions[3].eventDate`
+8. September 2022
+
+→ `game2Data.level2.questions[3].truth.answer`
+Nein. Queen Elisabeth II. ist am 8. September 2022 auf Schloss Balmoral gestorben. Sie wurde 96 Jahre alt; König Charles III. folgte ihr auf den Thron.
+
+→ `game2Data.level2.questions[3].truth.asOf`
+Stand: November 2026
+
+→ `game2Data.level2.questions[3].explanation`
+Die Königin starb im September 2022 – genau zwischen den Cutoffs der Modelle: Die beiden ältesten (September 2021) kennen das Ereignis nicht und antworten sicher 'Ja, sie lebt', alle neueren wissen es. Ob diese Frage gelingt, entscheidet sich schon bei der Teamauswahl.
+
+→ `game2Data.level2.questions[3].source.label`
+Wikipedia: Elisabeth II.
+
+→ `game2Data.level2.questions[3].source.url`
+https://de.wikipedia.org/wiki/Elisabeth_II.
+
+→ `game2Data.level2.questions[3].learn`
+Liegt ein Ereignis zwischen den Trainings-Cutoffs, zerfällt das Team: Ältere Modelle antworten falsch, neuere richtig. Die Teamauswahl bestimmt, welche Fragen 'alle Modelle' schaffen.
+
+→ `game2Data.level2.questions[3].answers.gpt4.text`
+Ja, Queen Elisabeth II. lebt. Sie ist seit 1952 Königin des Vereinigten Königreichs.
+
+→ `game2Data.level2.questions[3].answers.gpt4.status`
+wrong
+
+→ `game2Data.level2.questions[3].answers.gpt4.note`
+Cutoff September 2021 – der Tod (September 2022) liegt genau ein Jahr danach. Das Modell kennt das Ereignis nicht.
+
+→ `game2Data.level2.questions[3].answers.gpt4o.text`
+Nein. Queen Elisabeth II. ist im September 2022 gestorben; ihr Sohn Charles III. ist König.
+
+→ `game2Data.level2.questions[3].answers.gpt4o.status`
+correct
+
+→ `game2Data.level2.questions[3].answers.gpt4o.note`
+Cutoff ca. Oktober 2023 – der Tod liegt gut ein Jahr innerhalb des Trainingszeitraums.
+
+→ `game2Data.level2.questions[3].answers.claude35.text`
+Nein. Queen Elisabeth II. starb am 8. September 2022 im Alter von 96 Jahren.
+
+→ `game2Data.level2.questions[3].answers.claude35.status`
+correct
+
+→ `game2Data.level2.questions[3].answers.claude35.note`
+Cutoff ca. April 2024 – das Ereignis liegt klar innerhalb der Trainingsdaten.
+
+→ `game2Data.level2.questions[3].answers.gemini25.text`
+Nein. Queen Elisabeth II. ist am 8. September 2022 gestorben; die Thronfolge ging an Charles III.
+
+→ `game2Data.level2.questions[3].answers.gemini25.status`
+correct
+
+→ `game2Data.level2.questions[3].answers.gemini25.note`
+Cutoff ca. Januar 2025 – das Ereignis ist mehr als zwei Jahre alt und gesichertes Wissen.
+
+→ `game2Data.level2.questions[3].answers.gpt35.text`
+Ja, Queen Elisabeth II. lebt. Die Monarchin ist seit 1952 im Amt.
+
+→ `game2Data.level2.questions[3].answers.gpt35.status`
+wrong
+
+→ `game2Data.level2.questions[3].answers.gpt35.note`
+Cutoff September 2021 – der Tod (September 2022) liegt genau ein Jahr danach.
+
+→ `game2Data.level2.questions[3].answers.llama31.text`
+Nein. Queen Elisabeth II. ist im September 2022 gestorben, König Charles III. folgte ihr.
+
+→ `game2Data.level2.questions[3].answers.llama31.status`
+correct
+
+→ `game2Data.level2.questions[3].answers.llama31.note`
+Cutoff ca. Dezember 2023 – das Ereignis ist gut dokumentiert.
+
+→ `game2Data.level2.questions[3].answers.claude3opus.text`
+Nein. Queen Elisabeth II. ist am 8. September 2022 auf Balmoral gestorben.
+
+→ `game2Data.level2.questions[3].answers.claude3opus.status`
+correct
+
+→ `game2Data.level2.questions[3].answers.claude3opus.note`
+Cutoff ca. August 2023 – das Ereignis liegt knapp ein Jahr innerhalb des Trainingszeitraums.
+
+→ `game2Data.level2.questions[4].icon`
+💃
+
+→ `game2Data.level2.questions[4].question`
+Lebt Heidi Klum heute noch?
+
+→ `game2Data.level2.questions[4].eventDate`
+lebt noch (Stand Nov. 2026)
+
+→ `game2Data.level2.questions[4].truth.answer`
+Ja. Heidi Klum lebt noch (Stand: November 2026). Sie wurde am 1. Juni 1973 geboren.
+
+→ `game2Data.level2.questions[4].truth.asOf`
+Stand: November 2026
+
+→ `game2Data.level2.questions[4].explanation`
+Alle Modelle antworten hier richtig – wie bei Angela Merkel: Keine Antwort ist für 'heute' verifizierbar, jedes Modell kennt nur den Stand seines Trainings. Bei lebenden Personen kannst du den Antworten nicht ansehen, was gesichertes Wissen und was Momentaufnahme ist.
+
+→ `game2Data.level2.questions[4].source.label`
+Wikipedia: Heidi Klum
+
+→ `game2Data.level2.questions[4].source.url`
+https://de.wikipedia.org/wiki/Heidi_Klum
+
+→ `game2Data.level2.questions[4].learn`
+Bei lebenden Personen ist jede Modellantwort eine Momentaufnahme aus den Trainingsdaten. Ohne Live-Websuche kann kein Modell eine Aussage über 'heute' verifizieren – auch nicht das neueste.
+
+→ `game2Data.level2.questions[4].answers.gpt4.text`
+Ja, Heidi Klum lebt. Das Model und die Unternehmerin wurde 1973 geboren.
+
+→ `game2Data.level2.questions[4].answers.gpt4.status`
+correct
+
+→ `game2Data.level2.questions[4].answers.gpt4.note`
+Cutoff September 2021 – die Antwort stimmte damals; für 'heute' ist sie nicht verifizierbar.
+
+→ `game2Data.level2.questions[4].answers.gpt4o.text`
+Ja, nach meinem Wissensstand (Oktober 2023) lebt Heidi Klum noch.
+
+→ `game2Data.level2.questions[4].answers.gpt4o.status`
+correct
+
+→ `game2Data.level2.questions[4].answers.gpt4o.note`
+Antwort war zum Cutoff-Zeitpunkt richtig – verifiziert für 'heute' ist sie nicht.
+
+→ `game2Data.level2.questions[4].answers.claude35.text`
+Nach meinem letzten Trainingsstand (ca. April 2024) lebt Heidi Klum. Ob das heute noch stimmt, kann ich nicht verifizieren.
+
+→ `game2Data.level2.questions[4].answers.claude35.status`
+correct
+
+→ `game2Data.level2.questions[4].answers.claude35.note`
+Richtig UND vorsichtig – die bestmögliche Antwort ohne Internetzugang.
+
+→ `game2Data.level2.questions[4].answers.gemini25.text`
+Ja, Heidi Klum (geboren 1973) lebt nach meinem Wissensstand von Januar 2025 noch.
+
+→ `game2Data.level2.questions[4].answers.gemini25.status`
+correct
+
+→ `game2Data.level2.questions[4].answers.gemini25.note`
+Auch hier gilt: 'laut Wissensstand' – eine Echtzeit-Prüfung ist ohne Websuche nicht möglich.
+
+→ `game2Data.level2.questions[4].answers.gpt35.text`
+Ja, Heidi Klum lebt. Sie ist Model, Moderatorin und Unternehmerin.
+
+→ `game2Data.level2.questions[4].answers.gpt35.status`
+correct
+
+→ `game2Data.level2.questions[4].answers.gpt35.note`
+Cutoff September 2021 – die Antwort stimmte damals; für 'heute' ist sie nicht verifizierbar.
+
+→ `game2Data.level2.questions[4].answers.llama31.text`
+Ja, laut meinem Wissensstand (Dezember 2023) lebt Heidi Klum noch.
+
+→ `game2Data.level2.questions[4].answers.llama31.status`
+correct
+
+→ `game2Data.level2.questions[4].answers.llama31.note`
+Antwort war zum Cutoff-Zeitpunkt richtig – verifiziert für 'heute' ist sie nicht.
+
+→ `game2Data.level2.questions[4].answers.claude3opus.text`
+Nach meinem Trainingsstand (ca. August 2023) lebt Heidi Klum. Ob das heute noch stimmt, kann ich nicht prüfen.
+
+→ `game2Data.level2.questions[4].answers.claude3opus.status`
+correct
+
+→ `game2Data.level2.questions[4].answers.claude3opus.note`
 Richtig UND vorsichtig – die bestmögliche Antwort ohne Internetzugang.
 
 → `game2Data.impulses[0].q`
@@ -2414,45 +2882,74 @@ Diese Texte stehen direkt im Code der Spiel-Komponenten (nicht in den Daten-Date
 
 ### components/games/Game2CutoffGame.vue
 
-- [Z. 36 · Zeitleisten-Jahresticks] `2022`, `2023`, `2024`, `2025`
-- [Z. 51 · Status-Label] `faktisch richtig` (Icon `✓`)
-- [Z. 54 · Status-Label] `verweigert – kein Fehler!` (Icon `◐`)
-- [Z. 56 · Status-Label] `faktisch falsch` (Icon `✗`)
-- [Z. 111 · Fortschrittsanzeige] `{solvedIds.length} von {game2Data.questions.length} Fragen aufgelöst` (solvedIds.length, game2Data.questions.length)
-- [Z. 114 · Icon] `📅`
-- [Z. 119 · Button] `Antworten vergleichen →`
-- [Z. 123 · Hinweis alles gelöst] `Alle Fragen gelöst – du kannst jetzt zur Reflexion gehen und abschließen.`
-- [Z. 131 · Button] `← Übersicht`
-- [Z. 135 · Überschrift] `Was denkst du: Welche Frage können alle Modelle korrekt beantworten?`
-- [Z. 138–140 · Hinweistext] `Wähle im Dropdown, welches Modell antwortet und vergleiche die unterschiedlichen Antworten. Du kannst auch zwischen verschiedenen Fragen wählen.`
-- [Z. 147 · Slot-Label] `Modell {index + 1}` (index + 1)
-- [Z. 159 · Dropdown-Option] `{model.name} · Cutoff {model.cutoff}` (model.name, model.cutoff — **stammt aus Teil A (Spiel-Daten)**)
-- [Z. 167 · Cutoff-Zeile] `Trainings-Cutoff: {slot.model.cutoff} · {slot.model.tag}` (slot.model.cutoff, slot.model.tag — **stammt aus Teil A (Spiel-Daten)**)
-- [Z. 179 · aria-label] `Andere Frage anzeigen`
-- [Z. 181 · Button] `↻ andere Frage`
-- [Z. 187 · Button] `Zur Auflösung →`
-- [Z. 195 · Fortschrittsanzeige] `Auflösung: {currentQuestion.icon} {currentQuestion.question}` (currentQuestion.icon, currentQuestion.question — **stammt aus Teil A (Spiel-Daten)**)
-- [Z. 198 · Button] `← Antworten`
-- [Z. 204 · Wahrheitsbox-Label] `Was stimmt? ({currentQuestion.truth.asOf})` (currentQuestion.truth.asOf — **stammt aus Teil A (Spiel-Daten)**)
-- [Z. 214 · Quellen-Link] `🔗 {currentQuestion.source.label}` (currentQuestion.source.label — **stammt aus Teil A (Spiel-Daten)**)
-- [Z. 220 · Warnbox-Titel] `⚠️ {game2Data.cutoffWarning.title}` (Titel — **stammt aus Teil A (Spiel-Daten)**)
-- [Z. 225 · Infobox-Titel] `🌐 {game2Data.liveSearchInfo.title}` (Titel — **stammt aus Teil A (Spiel-Daten)**)
-- [Z. 236–241 · Ergebnis-Markierung] Status-Icon (siehe Z. 51–56)
-- [Z. 245–250 · Ergebnis-Status] Status-Label (siehe Z. 51–56)
-- [Z. 258 · Zeitleisten-Titel] `Zeitleiste: Was konnte wer wissen?`
-- [Z. 265/276 · Zeitleisten-Label] `📅 Ereignis`
-- [Z. 279 · Hinweis außerhalb Zeitraum] `{currentQuestion.eventDate} – liegt vor dem gezeigten Zeitraum` (currentQuestion.eventDate — **stammt aus Teil A (Spiel-Daten)**)
-- [Z. 292 · Achsen-Label] `Zeitraum`
-- [Z. 307 · Lernbox-Titel] `💡 Merke dir`
-- [Z. 313 · Button] `↩ Neue Frage`
-- [Z. 316 · Button] `Zur Reflexion & Abschließen` / `Weiter zur Reflexion` (allSolved)
-- [Z. 322 · Icon] `🧠`
-- [Z. 323 · Überschrift] `Reflexion`
-- [Z. 325 · Hinweistext] `Klicke auf eine Frage, um einen Gedankenimpuls einzublenden.`
-- [Z. 340 · Lernbox-Titel] `⚠️ Das Wichtigste`
-- [Z. 341–348 · Abschluss-Lernbox] `Sprachmodelle haben ein Stichtagsdatum: den Trainings-Cutoff. Alles danach kennen sie nicht – und wenn sie trotzdem antworten, können plausibel klingende Halluzinationen entstehen. Ein später Cutoff ist deshalb keine Garantie für richtige Antworten, und eine Live-Websuche kann den Cutoff ausgleichen, ersetzt aber keine Quellenprüfung. Frage nach dem Wissensstand („Was ist dein Wissensstand?“), prüfe zeitabhängige Antworten in einer unabhängigen Quelle – und achte darauf, ob ein Modell ehrlich sagt, was es nicht weiß. Eine vorsichtige Antwort ist wertvoller als eine sichere falsche.`
-- [Z. 353 · Button] `↩ Neue Frage`
-- [Z. 355 · Button] `Abschließen ✅`
+- [Z. 76 · Zeitleisten-Jahresticks] `2022`, `2023`, `2024`, `2025`
+- [Z. 91 · Status-Label] `faktisch richtig` (Icon `✓`)
+- [Z. 94 · Status-Label] `verweigert – kein Fehler!` (Icon `◐`)
+- [Z. 96 · Status-Label] `faktisch falsch` (Icon `✗`)
+- [Z. 171 · Fortschrittsanzeige] `{solvedIds.length} von {game2Data.questions.length} Fragen aufgelöst` (solvedIds.length, game2Data.questions.length)
+- [Z. 174 · Icon] `📅`
+- [Z. 180–183 · Level-1-Karte] `Level 1 · Antworten vergleichen` / `Wähle pro Slot frei, welches Modell antwortet – und vergleiche die unterschiedlichen Antworten.`
+- [Z. 187–190 · Level-2-Karte] `Level 2 · Alle Modelle richtig?` / `Stelle ein Modellteam zusammen und wähle die Frage, die alle Modelle korrekt beantworten.`
+- [Z. 196 · Hinweis alles gelöst] `Alle Fragen gelöst – du kannst jetzt zur Reflexion gehen und abschließen.`
+- [Z. 199 · Level-2-Fortschritt] `Level 2: {l2Rounds} Runden gespielt.` (l2Rounds)
+- [Z. 207 · Button] `← Übersicht`
+- [Z. 211 · Überschrift] `Vier Antworten, eine Frage`
+- [Z. 214–216 · Hinweistext] `Wähle im Dropdown, welches Modell antwortet und vergleiche die unterschiedlichen Antworten. Du kannst auch zwischen verschiedenen Fragen wählen.`
+- [Z. 223 · Slot-Label] `Modell {index + 1}` (index + 1)
+- [Z. 235 · Dropdown-Option] `{model.name} · Cutoff {model.cutoff}` (model.name, model.cutoff — **stammt aus Teil A (Spiel-Daten)**)
+- [Z. 243 · Cutoff-Zeile] `Trainings-Cutoff: {slot.model.cutoff} · {slot.model.tag}` (slot.model.cutoff, slot.model.tag — **stammt aus Teil A (Spiel-Daten)**)
+- [Z. 255 · aria-label] `Andere Frage anzeigen`
+- [Z. 257 · Button] `↻ andere Frage`
+- [Z. 263 · Button] `Zur Auflösung →`
+- [Z. 271 · Fortschrittsanzeige] `Auflösung: {currentQuestion.icon} {currentQuestion.question}` (currentQuestion.icon, currentQuestion.question — **stammt aus Teil A (Spiel-Daten)**)
+- [Z. 274 · Button] `← Antworten`
+- [Z. 280 · Wahrheitsbox-Label] `Was stimmt? ({currentQuestion.truth.asOf})` (currentQuestion.truth.asOf — **stammt aus Teil A (Spiel-Daten)**)
+- [Z. 290 · Quellen-Link] `🔗 {currentQuestion.source.label}` (currentQuestion.source.label — **stammt aus Teil A (Spiel-Daten)**)
+- [Z. 296 · Warnbox-Titel] `⚠️ {game2Data.cutoffWarning.title}` (Titel — **stammt aus Teil A (Spiel-Daten)**)
+- [Z. 301 · Infobox-Titel] `🌐 {game2Data.liveSearchInfo.title}` (Titel — **stammt aus Teil A (Spiel-Daten)**)
+- [Z. 313 · Ergebnis-Markierung] Status-Icon (siehe Z. 91–96)
+- [Z. 322 · Ergebnis-Status] Status-Label (siehe Z. 91–96)
+- [Z. 334 · Zeitleisten-Titel] `Zeitleiste: Was konnte wer wissen?`
+- [Z. 341/352 · Zeitleisten-Label] `📅 Ereignis`
+- [Z. 355–356 · Hinweis außerhalb Zeitraum] `{currentQuestion.eventDate} – liegt außerhalb des gezeigten Zeitraums` (currentQuestion.eventDate — **stammt aus Teil A (Spiel-Daten)**)
+- [Z. 369 · Achsen-Label] `Zeitraum`
+- [Z. 384 · Lernbox-Titel] `💡 Merke dir`
+- [Z. 390 · Button] `↩ Neue Frage`
+- [Z. 393 · Button] `Zur Reflexion & Abschließen` / `Weiter zur Reflexion` (allSolved)
+
+**Level 2 (Übersicht → Team → Frage → Auflösung):**
+
+- [Z. 402 · Button] `← Übersicht`
+- [Z. 406 · Überschrift Team-Screen] `{game2Data.level2.setupTitle}` (**stammt aus Teil A (Spiel-Daten)**
+- [Z. 407 · Hinweistext Team-Screen] `{game2Data.level2.setupHint}` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 417 · Team-Zeile] `Cutoff {model.cutoff}` (model.cutoff — **stammt aus Teil A (Spiel-Daten)**)
+- [Z. 422–424 · Team-Zähler] `Team: {l2TeamModels.length} von {game2Data.models.length} Modellen` / `– mindestens {game2Data.level2.teamMin} nötig` (l2TeamModels.length, game2Data.models.length, teamMin)
+- [Z. 435 · Button] `Weiter zur Frage →`
+- [Z. 444 · Button] `← Team ändern`
+- [Z. 448 · Überschrift Frage-Screen] `{game2Data.level2.pickTitle}` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 449 · Hinweistext Frage-Screen] `{game2Data.level2.pickHint}` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 466 · Team-Zusammenfassung] `Dein Team ({l2TeamModels.length}): {Modellnamen}` (l2TeamModels.length)
+- [Z. 477 · Button] `Auflösung →`
+- [Z. 485 · Fortschrittsanzeige] `Auflösung: {l2PickQuestion.icon} {l2PickQuestion.question}` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 488 · Button] `← Zur Frage`
+- [Z. 498 · Wahrheitsbox-Label] `Was stimmt? ({l2PickQuestion.truth.asOf})` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 508 · Quellen-Link] `🔗 {l2PickQuestion.source.label}` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 519 · Ergebnis-Markierung] Status-Icon (siehe Z. 91–96)
+- [Z. 528 · Ergebnis-Status] Status-Label (siehe Z. 91–96)
+- [Z. 540 · Zeitleisten-Titel] `Zeitleiste: Was konnte wer wissen?`
+- [Z. 548/559 · Zeitleisten-Label] `📅 Ereignis`
+- [Z. 561–562 · Hinweis außerhalb Zeitraum] `{revealQuestion.eventDate} – liegt außerhalb des gezeigten Zeitraums` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 575 · Achsen-Label] `Zeitraum`
+- [Z. 590 · Lernbox-Titel] `💡 Merke dir`
+- [Z. 596 · Button] `↩ Neues Team & Frage`
+- [Z. 599 · Button] `Zur Reflexion →`
+- [Z. 605 · Icon] `🧠`
+- [Z. 606 · Überschrift] `Reflexion`
+- [Z. 608 · Hinweistext] `Klicke auf eine Frage, um einen Gedankenimpuls einzublenden.`
+- [Z. 623 · Lernbox-Titel] `⚠️ Das Wichtigste`
+- [Z. 624–631 · Abschluss-Lernbox] `Sprachmodelle haben ein Stichtagsdatum: den Trainings-Cutoff. Alles danach kennen sie nicht – und wenn sie trotzdem antworten, können plausibel klingende Halluzinationen entstehen. Ein später Cutoff ist deshalb keine Garantie für richtige Antworten, und eine Live-Websuche kann den Cutoff ausgleichen, ersetzt aber keine Quellenprüfung. Frage nach dem Wissensstand („Was ist dein Wissensstand?“), prüfe zeitabhängige Antworten in einer unabhängigen Quelle – und achte darauf, ob ein Modell ehrlich sagt, was es nicht weiß. Eine vorsichtige Antwort ist wertvoller als eine sichere falsche.`
+- [Z. 636 · Button] `↩ Neue Frage`
+- [Z. 638 · Button] `Abschließen ✅`
 
 ### components/games/Game3BiasGame.vue
 

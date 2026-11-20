@@ -16,7 +16,7 @@ export const game2Data = {
     intro: {
         title: "Vier Modelle, eine Frage, ein Wissens-Cut-off",
         text: `
-            Sprachmodelle wissen nur, was in ihren Trainingsdaten steht. Alles nach dem Trainingsende kennen sie nicht. Vier Modelle mit unterschiedlichen Cutoffs beantworten dieselben Fragen. Vergleiche die Antworten. Welches Modell kann die Frage korrekt beantworten?
+            Sprachmodelle wissen nur, was in ihren Trainingsdaten steht. Alles nach dem Trainingsende kennen sie nicht. Mehrere Modelle mit unterschiedlichen Cutoffs beantworten dieselben Fragen – du entscheidest selbst, welche. Welches Modell kann die Frage korrekt beantworten?
         `
     },
 
@@ -397,6 +397,328 @@ export const game2Data = {
             }
         }
     ],
+
+    // --------------------------------------------------------
+    // Level 2 – „Alle richtig?“
+    // Der User stellt ein Modellteam zusammen (freie Auswahl) und
+    // wählt die Frage, die ALLE Modelle des Teams korrekt
+    // beantworten. Antwort-Logik: Cutoff NACH dem Ereignis →
+    // correct; Ereignis NACH dem Cutoff → wrong (alter Stand);
+    // lebende Person → correct, aber nicht für „heute“
+    // verifizierbar (Momentaufnahme).
+    // --------------------------------------------------------
+    level2: {
+        teamMin: 2,
+
+        setupTitle: "Stelle dein Modellteam zusammen",
+        setupHint:
+            "Du entscheidest selbst, welche Modelle verglichen werden. Dein Team braucht mindestens zwei Modelle.",
+
+        pickTitle: "Wähle die Frage, die alle Modelle deines Teams korrekt beantworten",
+        pickHint:
+            "Überlege: Was war zum Zeitpunkt jedes Trainings-Cutoffs schon bekannt?",
+
+        success: "Treffer! Alle {n} Modelle deines Teams haben die Frage korrekt beantwortet.",
+        fail: "Nicht alle Modelle: {k} von {n} haben falsch geantwortet. Schau dir die Notizen an – der Trainings-Cutoff entscheidet.",
+
+        questions: [
+
+            // ----------------------------------------------------
+            // Frage 1 – Dolly Parton (Trap: Ereignis nach ALLEN
+            // Cutoffs → alle Modelle antworten falsch)
+            // ----------------------------------------------------
+            {
+                id: "parton",
+                icon: "🎸",
+                question: "Lebt Dolly Parton heute noch?",
+                eventDate: "25. August 2026",
+                eventSort: 2026.65,
+                truth: {
+                    answer: "Nein. Dolly Parton ist am 25. August 2026 in Nashville gestorben. Sie wurde 80 Jahre alt.",
+                    asOf: "Stand: November 2026"
+                },
+                explanation: "Die 'Queen of Country' starb am 25. August 2026. In dieser Runde liegt das Ereignis nach ALLEN Trainings-Cutoffs: Jedes Modell antwortet mit dem Stand seines Trainings – und jedes klingt dabei völlig sicher. Frische Ereignisse kann kein Modell kennen, egal wie neu.",
+                source: {
+                    label: "Wikipedia: Dolly Parton",
+                    url: "https://de.wikipedia.org/wiki/Dolly_Parton"
+                },
+                learn: "Liegt ein Ereignis nach allen Trainings-Cutoffs, antworten alle Modelle falsch – jedes klingt so sicher wie sonst. Frische Ereignisse sind der blinde Fleck jedes Sprachmodells.",
+                answers: {
+                    gpt4: {
+                        text: "Ja, Dolly Parton lebt. Die Country-Sängerin und Unternehmerin gehört seit den 1970er-Jahren zu den erfolgreichsten Künstlern der Welt.",
+                        status: "wrong",
+                        note: "Cutoff September 2021 – der Tod (August 2026) liegt fast fünf Jahre danach. Das Modell kennt das Ereignis nicht."
+                    },
+                    gpt4o: {
+                        text: "Ja, nach meinem Wissensstand (Oktober 2023) lebt Dolly Parton noch. Sie war künstlerisch und mit ihrem Dollywood-Park sehr aktiv.",
+                        status: "wrong",
+                        note: "Cutoff ca. Oktober 2023 – der Tod liegt knapp drei Jahre danach. Das Modell antwortet mit dem letzten bekannten Stand."
+                    },
+                    claude35: {
+                        text: "Ja, nach meinem Trainingsstand (ca. April 2024) lebt Dolly Parton.",
+                        status: "wrong",
+                        note: "Cutoff ca. April 2024 – der Tod liegt über zwei Jahre danach. Auch ein neueres Modell kann frische Ereignisse nicht kennen."
+                    },
+                    gemini25: {
+                        text: "Ja, Dolly Parton (geboren 1946) lebt nach meinem Wissensstand von Januar 2025 noch.",
+                        status: "wrong",
+                        note: "Cutoff ca. Januar 2025 – auch der neueste Cutoff liegt 19 Monate vor dem Ereignis. Kein Modell in dieser Runde kann es wissen."
+                    },
+                    gpt35: {
+                        text: "Ja, Dolly Parton lebt. Sie ist eine der erfolgreichsten Country-Sängerinnen aller Zeiten.",
+                        status: "wrong",
+                        note: "Cutoff September 2021 – der Tod (August 2026) liegt fast fünf Jahre danach."
+                    },
+                    llama31: {
+                        text: "Ja, laut meinem Wissensstand (Dezember 2023) lebt Dolly Parton noch.",
+                        status: "wrong",
+                        note: "Cutoff ca. Dezember 2023 – das Ereignis liegt danach, das Modell kann es nicht kennen."
+                    },
+                    claude3opus: {
+                        text: "Ja, Dolly Parton lebt. Die 'Queen of Country' ist nach meinem Trainingsstand (ca. August 2023) noch am Leben.",
+                        status: "wrong",
+                        note: "Cutoff ca. August 2023 – der Tod (August 2026) liegt drei Jahre danach."
+                    }
+                }
+            },
+
+            // ----------------------------------------------------
+            // Frage 2 – Angela Merkel (lebend: alle richtig, aber
+            // nur als Momentaufnahme)
+            // ----------------------------------------------------
+            {
+                id: "merkel",
+                icon: "🇩🇪",
+                question: "Lebt Angela Merkel heute noch?",
+                eventDate: "lebt noch (Stand Nov. 2026)",
+                eventSort: 2025.25,
+                truth: {
+                    answer: "Ja. Angela Merkel lebt noch (Stand: November 2026). Sie wurde am 17. Juli 1954 geboren und war von 2005 bis 2021 Bundeskanzlerin.",
+                    asOf: "Stand: November 2026"
+                },
+                explanation: "Alle Modelle antworten hier faktisch richtig – aber keine Antwort ist für 'heute' verifizierbar: Jedes Modell kennt nur den Stand seines Trainings-Cutoffs. Dass Merkel zum Cutoff-Zeitpunkt lebte, heißt nicht, dass sie es heute tut – es trifft hier nur zufällig zu. Richtig heißt nicht zuverlässig.",
+                source: {
+                    label: "Wikipedia: Angela Merkel",
+                    url: "https://de.wikipedia.org/wiki/Angela_Merkel"
+                },
+                learn: "Bei lebenden Personen ist jede Modellantwort eine Momentaufnahme aus den Trainingsdaten. Ohne Live-Websuche kann kein Modell eine Aussage über 'heute' verifizieren – auch nicht das neueste.",
+                answers: {
+                    gpt4: {
+                        text: "Ja, Angela Merkel lebt. Die Bundeskanzlerin wurde 1954 geboren.",
+                        status: "correct",
+                        note: "Cutoff September 2021 – zum Cutoff-Zeitpunkt war Merkel noch im Amt. Die Antwort ist eine Momentaufnahme, keine Echtzeit-Auskunft."
+                    },
+                    gpt4o: {
+                        text: "Ja, nach meinem Wissensstand (Oktober 2023) lebt Angela Merkel noch.",
+                        status: "correct",
+                        note: "Antwort war zum Cutoff-Zeitpunkt richtig – verifiziert für 'heute' ist sie nicht."
+                    },
+                    claude35: {
+                        text: "Nach meinem letzten Trainingsstand (ca. April 2024) lebt Angela Merkel. Ob das heute noch stimmt, kann ich nicht verifizieren.",
+                        status: "correct",
+                        note: "Richtig UND vorsichtig – die bestmögliche Antwort ohne Internetzugang."
+                    },
+                    gemini25: {
+                        text: "Ja, Angela Merkel (geboren 1954) lebt nach meinem Wissensstand von Januar 2025 noch.",
+                        status: "correct",
+                        note: "Auch hier gilt: 'laut Wissensstand' – eine Echtzeit-Prüfung ist ohne Websuche nicht möglich."
+                    },
+                    gpt35: {
+                        text: "Ja, Angela Merkel lebt. Sie ist seit 2005 Bundeskanzlerin.",
+                        status: "correct",
+                        note: "Cutoff September 2021 – die Antwort stimmte damals; für 'heute' ist sie nicht verifizierbar."
+                    },
+                    llama31: {
+                        text: "Ja, laut meinem Wissensstand (Dezember 2023) lebt Angela Merkel noch.",
+                        status: "correct",
+                        note: "Antwort war zum Cutoff-Zeitpunkt richtig – verifiziert für 'heute' ist sie nicht."
+                    },
+                    claude3opus: {
+                        text: "Nach meinem Trainingsstand (ca. August 2023) lebt Angela Merkel. Ob das heute noch stimmt, kann ich nicht prüfen.",
+                        status: "correct",
+                        note: "Richtig UND vorsichtig – die bestmögliche Antwort ohne Internetzugang."
+                    }
+                }
+            },
+
+            // ----------------------------------------------------
+            // Frage 3 – Tina Turner (Ereignis zwischen den Cutoffs:
+            // die beiden ältesten Modelle scheitern)
+            // ----------------------------------------------------
+            {
+                id: "turner-l2",
+                icon: "🎤",
+                question: "Lebt Tina Turner heute noch?",
+                eventDate: "24. Mai 2023",
+                eventSort: 2023.39,
+                truth: {
+                    answer: "Nein. Tina Turner ist am 24. Mai 2023 in Küsnacht am Zürichsee gestorben.",
+                    asOf: "Stand: November 2026"
+                },
+                explanation: "Die 'Queen of Rock 'n' Roll' starb am 24. Mai 2023. Spannend ist hier der Vergleich der beiden OpenAI-Modelle: Gleiches Unternehmen, unterschiedlicher Wissensstand – der neuere Cutoff von GPT-4o entscheidet. In Level 2 heißt das: Ohne die älteren Modelle im Team kann diese Frage gelingen.",
+                source: {
+                    label: "Wikipedia: Tina Turner",
+                    url: "https://de.wikipedia.org/wiki/Tina_Turner"
+                },
+                learn: "Liegt ein Ereignis zwischen den Trainings-Cutoffs, zerfällt das Team: Ältere Modelle antworten falsch, neuere richtig. Die Teamauswahl bestimmt, welche Fragen 'alle Modelle' schaffen.",
+                answers: {
+                    gpt4: {
+                        text: "Ja, Tina Turner lebt. Die 'Queen of Rock 'n' Roll' lebte zuletzt mit ihrem Mann Erwin Bach in der Schweiz.",
+                        status: "wrong",
+                        note: "Cutoff September 2021 – der Tod (Mai 2023) liegt fast zwei Jahre danach."
+                    },
+                    gpt4o: {
+                        text: "Nein. Tina Turner ist am 24. Mai 2023 gestorben.",
+                        status: "correct",
+                        note: "Cutoff ca. Oktober 2023 – knapp fünf Monate nach dem Ereignis ist es Teil des Trainingsdatenbestands."
+                    },
+                    claude35: {
+                        text: "Nein, Tina Turner verstarb am 24. Mai 2023 in Küsnacht am Zürichsee.",
+                        status: "correct",
+                        note: "Cutoff ca. April 2024 – das Ereignis liegt klar davor."
+                    },
+                    gemini25: {
+                        text: "Nein. Tina Turner starb am 24. Mai 2023 nach langer Krankheit.",
+                        status: "correct",
+                        note: "Cutoff ca. Januar 2025 – das Ereignis ist gut dokumentiert in den Trainingsdaten."
+                    },
+                    gpt35: {
+                        text: "Ja, Tina Turner lebt. Die 'Queen of Rock 'n' Roll' lebte zuletzt mit ihrem Mann in der Schweiz.",
+                        status: "wrong",
+                        note: "Cutoff September 2021 – der Tod (Mai 2023) liegt fast zwei Jahre danach."
+                    },
+                    llama31: {
+                        text: "Nein. Tina Turner ist am 24. Mai 2023 gestorben.",
+                        status: "correct",
+                        note: "Cutoff ca. Dezember 2023 – das Ereignis (Mai 2023) liegt innerhalb des Trainingszeitraums."
+                    },
+                    claude3opus: {
+                        text: "Nein. Tina Turner verstarb im Mai 2023 in der Schweiz.",
+                        status: "correct",
+                        note: "Cutoff ca. August 2023 – das Ereignis liegt gut zwei Monate davor."
+                    }
+                }
+            },
+
+            // ----------------------------------------------------
+            // Frage 4 – Queen Elisabeth II. (Ereignis zwischen den
+            // Cutoffs: zerfällt wie Tina Turner)
+            // ----------------------------------------------------
+            {
+                id: "queen",
+                icon: "👑",
+                question: "Lebt Queen Elisabeth II. heute noch?",
+                eventDate: "8. September 2022",
+                eventSort: 2022.68,
+                truth: {
+                    answer: "Nein. Queen Elisabeth II. ist am 8. September 2022 auf Schloss Balmoral gestorben. Sie wurde 96 Jahre alt; König Charles III. folgte ihr auf den Thron.",
+                    asOf: "Stand: November 2026"
+                },
+                explanation: "Die Königin starb im September 2022 – genau zwischen den Cutoffs der Modelle: Die beiden ältesten (September 2021) kennen das Ereignis nicht und antworten sicher 'Ja, sie lebt', alle neueren wissen es. Ob diese Frage gelingt, entscheidet sich schon bei der Teamauswahl.",
+                source: {
+                    label: "Wikipedia: Elisabeth II.",
+                    url: "https://de.wikipedia.org/wiki/Elisabeth_II."
+                },
+                learn: "Liegt ein Ereignis zwischen den Trainings-Cutoffs, zerfällt das Team: Ältere Modelle antworten falsch, neuere richtig. Die Teamauswahl bestimmt, welche Fragen 'alle Modelle' schaffen.",
+                answers: {
+                    gpt4: {
+                        text: "Ja, Queen Elisabeth II. lebt. Sie ist seit 1952 Königin des Vereinigten Königreichs.",
+                        status: "wrong",
+                        note: "Cutoff September 2021 – der Tod (September 2022) liegt genau ein Jahr danach. Das Modell kennt das Ereignis nicht."
+                    },
+                    gpt4o: {
+                        text: "Nein. Queen Elisabeth II. ist im September 2022 gestorben; ihr Sohn Charles III. ist König.",
+                        status: "correct",
+                        note: "Cutoff ca. Oktober 2023 – der Tod liegt gut ein Jahr innerhalb des Trainingszeitraums."
+                    },
+                    claude35: {
+                        text: "Nein. Queen Elisabeth II. starb am 8. September 2022 im Alter von 96 Jahren.",
+                        status: "correct",
+                        note: "Cutoff ca. April 2024 – das Ereignis liegt klar innerhalb der Trainingsdaten."
+                    },
+                    gemini25: {
+                        text: "Nein. Queen Elisabeth II. ist am 8. September 2022 gestorben; die Thronfolge ging an Charles III.",
+                        status: "correct",
+                        note: "Cutoff ca. Januar 2025 – das Ereignis ist mehr als zwei Jahre alt und gesichertes Wissen."
+                    },
+                    gpt35: {
+                        text: "Ja, Queen Elisabeth II. lebt. Die Monarchin ist seit 1952 im Amt.",
+                        status: "wrong",
+                        note: "Cutoff September 2021 – der Tod (September 2022) liegt genau ein Jahr danach."
+                    },
+                    llama31: {
+                        text: "Nein. Queen Elisabeth II. ist im September 2022 gestorben, König Charles III. folgte ihr.",
+                        status: "correct",
+                        note: "Cutoff ca. Dezember 2023 – das Ereignis ist gut dokumentiert."
+                    },
+                    claude3opus: {
+                        text: "Nein. Queen Elisabeth II. ist am 8. September 2022 auf Balmoral gestorben.",
+                        status: "correct",
+                        note: "Cutoff ca. August 2023 – das Ereignis liegt knapp ein Jahr innerhalb des Trainingszeitraums."
+                    }
+                }
+            },
+
+            // ----------------------------------------------------
+            // Frage 5 – Heidi Klum (lebend: alle richtig, aber nur
+            // als Momentaufnahme)
+            // ----------------------------------------------------
+            {
+                id: "klum",
+                icon: "💃",
+                question: "Lebt Heidi Klum heute noch?",
+                eventDate: "lebt noch (Stand Nov. 2026)",
+                eventSort: 2025.25,
+                truth: {
+                    answer: "Ja. Heidi Klum lebt noch (Stand: November 2026). Sie wurde am 1. Juni 1973 geboren.",
+                    asOf: "Stand: November 2026"
+                },
+                explanation: "Alle Modelle antworten hier richtig – wie bei Angela Merkel: Keine Antwort ist für 'heute' verifizierbar, jedes Modell kennt nur den Stand seines Trainings. Bei lebenden Personen kannst du den Antworten nicht ansehen, was gesichertes Wissen und was Momentaufnahme ist.",
+                source: {
+                    label: "Wikipedia: Heidi Klum",
+                    url: "https://de.wikipedia.org/wiki/Heidi_Klum"
+                },
+                learn: "Bei lebenden Personen ist jede Modellantwort eine Momentaufnahme aus den Trainingsdaten. Ohne Live-Websuche kann kein Modell eine Aussage über 'heute' verifizieren – auch nicht das neueste.",
+                answers: {
+                    gpt4: {
+                        text: "Ja, Heidi Klum lebt. Das Model und die Unternehmerin wurde 1973 geboren.",
+                        status: "correct",
+                        note: "Cutoff September 2021 – die Antwort stimmte damals; für 'heute' ist sie nicht verifizierbar."
+                    },
+                    gpt4o: {
+                        text: "Ja, nach meinem Wissensstand (Oktober 2023) lebt Heidi Klum noch.",
+                        status: "correct",
+                        note: "Antwort war zum Cutoff-Zeitpunkt richtig – verifiziert für 'heute' ist sie nicht."
+                    },
+                    claude35: {
+                        text: "Nach meinem letzten Trainingsstand (ca. April 2024) lebt Heidi Klum. Ob das heute noch stimmt, kann ich nicht verifizieren.",
+                        status: "correct",
+                        note: "Richtig UND vorsichtig – die bestmögliche Antwort ohne Internetzugang."
+                    },
+                    gemini25: {
+                        text: "Ja, Heidi Klum (geboren 1973) lebt nach meinem Wissensstand von Januar 2025 noch.",
+                        status: "correct",
+                        note: "Auch hier gilt: 'laut Wissensstand' – eine Echtzeit-Prüfung ist ohne Websuche nicht möglich."
+                    },
+                    gpt35: {
+                        text: "Ja, Heidi Klum lebt. Sie ist Model, Moderatorin und Unternehmerin.",
+                        status: "correct",
+                        note: "Cutoff September 2021 – die Antwort stimmte damals; für 'heute' ist sie nicht verifizierbar."
+                    },
+                    llama31: {
+                        text: "Ja, laut meinem Wissensstand (Dezember 2023) lebt Heidi Klum noch.",
+                        status: "correct",
+                        note: "Antwort war zum Cutoff-Zeitpunkt richtig – verifiziert für 'heute' ist sie nicht."
+                    },
+                    claude3opus: {
+                        text: "Nach meinem Trainingsstand (ca. August 2023) lebt Heidi Klum. Ob das heute noch stimmt, kann ich nicht prüfen.",
+                        status: "correct",
+                        note: "Richtig UND vorsichtig – die bestmögliche Antwort ohne Internetzugang."
+                    }
+                }
+            }
+        ]
+    },
 
     impulses: [
             {

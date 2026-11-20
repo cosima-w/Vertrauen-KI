@@ -19,6 +19,46 @@ const selectedModelIds = ref(["gpt4", "gpt4o", "claude35", "gemini25"])
 const currentQuestion = computed(() =>
     game2Data.questions.find((question) => question.id === currentQuestionId.value) ?? null,
 )
+
+// ------------------------------------------------------------
+// Level 2 – Modellteam (freie Auswahl) + Frage, die alle
+// Modelle des Teams korrekt beantworten.
+// ------------------------------------------------------------
+const l2Team = ref(game2Data.models.map((model) => model.id))
+const l2Pick = ref(null)
+const l2Rounds = ref(0)
+
+const l2TeamModels = computed(() =>
+    game2Data.models.filter((model) => l2Team.value.includes(model.id)),
+)
+const l2PickQuestion = computed(() =>
+    game2Data.level2.questions.find((question) => question.id === l2Pick.value) ?? null,
+)
+const l2WrongCount = computed(() => {
+    const question = l2PickQuestion.value
+    if (!question) return 0
+    return l2TeamModels.value.filter(
+        (model) => question.answers[model.id].status !== "correct",
+    ).length
+})
+const l2AllCorrect = computed(() =>
+    l2TeamModels.value.length > 0 && l2WrongCount.value === 0,
+)
+const l2VerdictText = computed(() => {
+    if (!l2PickQuestion.value) return ""
+    if (l2AllCorrect.value) {
+        return game2Data.level2.success.replace("{n}", l2TeamModels.value.length)
+    }
+    return game2Data.level2.fail
+        .replace("{k}", l2WrongCount.value)
+        .replace("{n}", l2TeamModels.value.length)
+})
+
+// Die Frage, deren Auflösung gerade gezeigt wird (Level 1 oder 2).
+const revealQuestion = computed(() =>
+    view.value === "l2-reveal" ? l2PickQuestion.value : currentQuestion.value,
+)
+
 const answerSlots = computed(() =>
     selectedModelIds.value.map((modelId) => ({
         modelId,
@@ -39,7 +79,7 @@ const timelineModelRows = computed(() =>
     game2Data.models.map((model) => ({ model, pct: toPct(model.cutoffSort) })),
 )
 const timelineEventPct = computed(() =>
-    currentQuestion.value ? toPct(currentQuestion.value.eventSort) : null,
+    revealQuestion.value ? toPct(revealQuestion.value.eventSort) : null,
 )
 const timelineEventInRange = computed(() => {
     const pct = timelineEventPct.value
@@ -97,6 +137,26 @@ function showReflection() {
     view.value = "reflection"
 }
 
+// ------------------------------------------------------------
+// Level 2 – Ablauf: Team zusammenstellen → Frage wählen →
+// Auflösung (mit Treffer-Prüfung).
+// ------------------------------------------------------------
+function showL2Setup() {
+    l2Pick.value = null
+    view.value = "l2-setup"
+}
+
+function showL2Pick() {
+    if (l2TeamModels.value.length < game2Data.level2.teamMin) return
+    view.value = "l2-pick"
+}
+
+function showL2Reveal() {
+    if (!l2PickQuestion.value) return
+    l2Rounds.value++
+    view.value = "l2-reveal"
+}
+
 function finish() {
     emit("completed")
 }
@@ -115,12 +175,28 @@ defineExpose({ start })
             <h2>{{ game2Data.intro.title }}</h2>
             <p class="game2-intro-text">{{ game2Data.intro.text }}</p>
 
-            <button class="game-button" type="button" @click="showAnswers">
-                Antworten vergleichen →
-            </button>
+            <div class="kc-level-row">
+                <button class="kc-level-card" type="button" @click="showAnswers">
+                    <strong>Level 1 · Antworten vergleichen</strong>
+                    <span>
+                        Wähle pro Slot frei, welches Modell antwortet – und vergleiche die
+                        unterschiedlichen Antworten.
+                    </span>
+                </button>
+                <button class="kc-level-card" type="button" @click="showL2Setup">
+                    <strong>Level 2 · Alle Modelle richtig?</strong>
+                    <span>
+                        Stelle ein Modellteam zusammen und wähle die Frage, die alle Modelle
+                        korrekt beantworten.
+                    </span>
+                </button>
+            </div>
 
             <div v-if="allSolved" class="kc-all-done">
                 Alle Fragen gelöst – du kannst jetzt zur Reflexion gehen und abschließen.
+            </div>
+            <div v-if="l2Rounds > 0" class="kc-all-done kc-l2-progress">
+                Level 2: {{ l2Rounds }} Runden gespielt.
             </div>
         </div>
 
@@ -132,7 +208,7 @@ defineExpose({ start })
                 </button>
             </div>
 
-            <h2>Was denkst du: Welche Frage können alle Modelle korrekt beantworten?</h2>
+            <h2>Vier Antworten, eine Frage</h2>
 
             <p class="kc-slot-hint">
                 Wähle im Dropdown, welches Modell antwortet und vergleiche die
@@ -276,7 +352,8 @@ defineExpose({ start })
                     <span class="kc-timeline-name">📅 Ereignis</span>
                     <div class="kc-timeline-track">
                         <span class="kc-timeline-outside-note">
-                            {{ currentQuestion.eventDate }} – liegt vor dem gezeigten Zeitraum
+                            {{ currentQuestion.eventDate }} – liegt außerhalb des gezeigten
+                            Zeitraums
                         </span>
                     </div>
                 </div>
@@ -314,6 +391,212 @@ defineExpose({ start })
                 </button>
                 <button class="game-button" type="button" @click="showReflection">
                     {{ allSolved ? "Zur Reflexion & Abschließen" : "Weiter zur Reflexion" }}
+                </button>
+            </div>
+        </div>
+
+        <div v-else-if="view === 'l2-setup'" class="game-screen game2-l2setup">
+            <div class="game2-header-row">
+                <span></span>
+                <button class="game2-back-button" type="button" @click="showOverview">
+                    ← Übersicht
+                </button>
+            </div>
+
+            <h2>{{ game2Data.level2.setupTitle }}</h2>
+            <p class="kc-slot-hint">{{ game2Data.level2.setupHint }}</p>
+
+            <div class="kc-team-list">
+                <label
+                    v-for="model in game2Data.models"
+                    :key="model.id"
+                    class="kc-team-row"
+                >
+                    <input type="checkbox" :value="model.id" v-model="l2Team">
+                    <span class="kc-team-name">{{ model.icon }} {{ model.name }}</span>
+                    <span class="kc-team-cutoff">Cutoff {{ model.cutoff }}</span>
+                </label>
+            </div>
+
+            <p class="kc-team-count">
+                Team: {{ l2TeamModels.length }} von {{ game2Data.models.length }} Modellen
+                <template v-if="l2TeamModels.length < game2Data.level2.teamMin">
+                    – mindestens {{ game2Data.level2.teamMin }} nötig
+                </template>
+            </p>
+
+            <div class="game2-actions">
+                <button
+                    class="game-button"
+                    type="button"
+                    :disabled="l2TeamModels.length < game2Data.level2.teamMin"
+                    @click="showL2Pick"
+                >
+                    Weiter zur Frage →
+                </button>
+            </div>
+        </div>
+
+        <div v-else-if="view === 'l2-pick'" class="game-screen game2-l2pick">
+            <div class="game2-header-row">
+                <span></span>
+                <button class="game2-back-button" type="button" @click="showL2Setup">
+                    ← Team ändern
+                </button>
+            </div>
+
+            <h2>{{ game2Data.level2.pickTitle }}</h2>
+            <p class="kc-slot-hint">{{ game2Data.level2.pickHint }}</p>
+
+            <div class="kc-pick-list">
+                <button
+                    v-for="question in game2Data.level2.questions"
+                    :key="question.id"
+                    class="kc-pick-card"
+                    :class="{ selected: l2Pick === question.id }"
+                    type="button"
+                    @click="l2Pick = question.id"
+                >
+                    <span class="kc-pick-icon">{{ question.icon }}</span>
+                    <span class="kc-pick-name">{{ question.question }}</span>
+                </button>
+            </div>
+
+            <p class="kc-team-summary">
+                Dein Team ({{ l2TeamModels.length }}):
+                {{ l2TeamModels.map((model) => model.name).join(", ") }}
+            </p>
+
+            <div class="game2-actions">
+                <button
+                    class="game-button"
+                    type="button"
+                    :disabled="!l2Pick"
+                    @click="showL2Reveal"
+                >
+                    Auflösung →
+                </button>
+            </div>
+        </div>
+
+        <div v-else-if="view === 'l2-reveal' && l2PickQuestion" class="game-screen game2-l2reveal">
+            <div class="game2-header-row">
+                <div class="game-progress">
+                    Auflösung: {{ l2PickQuestion.icon }} {{ l2PickQuestion.question }}
+                </div>
+                <button class="game2-back-button" type="button" @click="showL2Pick">
+                    ← Zur Frage
+                </button>
+            </div>
+
+            <div class="kc-verdict" :class="l2AllCorrect ? 'ok' : 'fail'">
+                <strong>{{ l2VerdictText }}</strong>
+            </div>
+
+            <div class="kc-truth-box">
+                <div class="kc-truth-label">
+                    Was stimmt? ({{ l2PickQuestion.truth.asOf }})
+                </div>
+                <p class="kc-truth-answer">{{ l2PickQuestion.truth.answer }}</p>
+                <p class="kc-truth-explanation">{{ l2PickQuestion.explanation }}</p>
+                <a
+                    class="kc-source-link"
+                    :href="l2PickQuestion.source.url"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    🔗 {{ l2PickQuestion.source.label }}
+                </a>
+            </div>
+
+            <div class="kc-result-list">
+                <div
+                    v-for="model in l2TeamModels"
+                    :key="model.id"
+                    class="kc-result-row"
+                >
+                    <span
+                        class="kc-result-mark"
+                        :class="getStatusMeta(l2PickQuestion.answers[model.id].status).className"
+                    >
+                        {{ getStatusMeta(l2PickQuestion.answers[model.id].status).icon }}
+                    </span>
+                    <div class="kc-result-body">
+                        <div class="kc-result-head">
+                            <strong>{{ model.name }}</strong>
+                            <span
+                                class="kc-result-status"
+                                :class="getStatusMeta(l2PickQuestion.answers[model.id].status).className"
+                            >
+                                {{ getStatusMeta(l2PickQuestion.answers[model.id].status).label }}
+                            </span>
+                        </div>
+                        <p class="kc-result-note">{{ l2PickQuestion.answers[model.id].note }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="kc-timeline">
+                <div class="kc-timeline-title">Zeitleiste: Was konnte wer wissen?</div>
+
+                <div
+                    v-if="timelineEventInRange"
+                    class="kc-timeline-row"
+                    :class="{ event: true }"
+                >
+                    <span class="kc-timeline-name">📅 Ereignis</span>
+                    <div class="kc-timeline-track">
+                        <span
+                            class="kc-timeline-dot event"
+                            :style="{ left: timelineEventPct + '%' }"
+                        ></span>
+                    </div>
+                    <span class="kc-timeline-event-date">{{ revealQuestion.eventDate }}</span>
+                </div>
+
+                <div v-else class="kc-timeline-row event outside">
+                    <span class="kc-timeline-name">📅 Ereignis</span>
+                    <div class="kc-timeline-track">
+                        <span class="kc-timeline-outside-note">
+                            {{ revealQuestion.eventDate }} – liegt außerhalb des gezeigten
+                            Zeitraums
+                        </span>
+                    </div>
+                </div>
+
+                <div v-for="row in timelineModelRows" :key="row.model.id" class="kc-timeline-row">
+                    <span class="kc-timeline-name">{{ row.model.name }}</span>
+                    <div class="kc-timeline-track">
+                        <span class="kc-timeline-dot" :style="{ left: row.pct + '%' }"></span>
+                    </div>
+                </div>
+
+                <div class="kc-timeline-row axis-row">
+                    <span class="kc-timeline-name">Zeitraum</span>
+                    <div class="kc-timeline-track axis">
+                        <span
+                            v-for="tick in timelineTicks"
+                            :key="tick.year"
+                            class="kc-timeline-tick"
+                            :style="{ left: tick.pct + '%' }"
+                        >
+                            {{ tick.year }}
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="token-learn-box">
+                <strong>💡 Merke dir</strong>
+                {{ l2PickQuestion.learn }}
+            </div>
+
+            <div class="game2-actions">
+                <button class="game-button secondary" type="button" @click="showL2Setup">
+                    ↩ Neues Team &amp; Frage
+                </button>
+                <button class="game-button" type="button" @click="showReflection">
+                    Zur Reflexion →
                 </button>
             </div>
         </div>
@@ -927,8 +1210,175 @@ defineExpose({ start })
     border-color: #4f7f45;
 }
 
+.game2-root .game-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Level-Auswahl auf der Übersicht */
+.kc-level-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    max-width: 820px;
+    margin: 10px auto 0;
+}
+
+.kc-level-card {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 10px 14px;
+    border: 1px solid #dbe6d6;
+    border-radius: 14px;
+    background: #ffffff;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.kc-level-card:hover {
+    border-color: #4f7f45;
+}
+
+.kc-level-card strong {
+    font-size: 14.5px;
+    color: #2f3a2c;
+}
+
+.kc-level-card span {
+    font-size: 13px;
+    line-height: 1.45;
+    color: #555;
+}
+
+.kc-l2-progress {
+    background: #eef4fb;
+    border-color: #bcd3e8;
+    color: #2c4a6b;
+}
+
+/* Level 2 – Teamauswahl */
+.kc-team-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 6px;
+    max-width: 560px;
+    margin: 10px auto 0;
+    text-align: left;
+}
+
+.kc-team-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 12px;
+    border: 1px solid #dbe6d6;
+    border-radius: 12px;
+    background: #ffffff;
+    cursor: pointer;
+}
+
+.kc-team-row:hover {
+    border-color: #4f7f45;
+}
+
+.kc-team-name {
+    flex: 1;
+    font-weight: 600;
+    font-size: 14px;
+    color: #2f3a2c;
+}
+
+.kc-team-cutoff {
+    flex: 0 0 auto;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #4f7f45;
+}
+
+.kc-team-count {
+    max-width: 560px;
+    margin: 8px auto 0;
+    font-size: 13px;
+    color: #666;
+}
+
+/* Level 2 – Frage wählen */
+.kc-pick-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-width: 640px;
+    margin: 10px auto 0;
+    text-align: left;
+}
+
+.kc-pick-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 14px;
+    border: 1px solid #dbe6d6;
+    border-radius: 12px;
+    background: #ffffff;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.kc-pick-card.selected {
+    border-color: #4f7f45;
+    background: #f4f7ef;
+    box-shadow: inset 0 0 0 1px #4f7f45;
+}
+
+.kc-pick-icon {
+    flex: 0 0 auto;
+    font-size: 20px;
+}
+
+.kc-pick-name {
+    font-weight: 600;
+    font-size: 14.5px;
+    color: #2f3a2c;
+}
+
+.kc-team-summary {
+    max-width: 640px;
+    margin: 8px auto 0;
+    font-size: 13px;
+    color: #666;
+}
+
+/* Level 2 – Treffer-Prüfung */
+.kc-verdict {
+    max-width: 900px;
+    margin: 6px auto 0;
+    padding: 9px 14px;
+    border-radius: 14px;
+    font-size: 14.5px;
+    text-align: left;
+}
+
+.kc-verdict.ok {
+    border: 2px solid #4f7f45;
+    background: #f4f7ef;
+    color: #2f3a2c;
+}
+
+.kc-verdict.fail {
+    border: 2px solid #c0392b;
+    background: #fdf0ee;
+    color: #7c2d20;
+}
+
 @media (max-width: 700px) {
     .kc-answer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .kc-level-row {
         grid-template-columns: 1fr;
     }
 
