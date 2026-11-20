@@ -21,18 +21,35 @@ const currentQuestion = computed(() =>
 )
 
 // ------------------------------------------------------------
-// Level 2 – Modellteam (freie Auswahl) + Frage, die alle
-// Modelle des Teams korrekt beantworten.
+// Level 2 – Vier Modell-Slots (freie Auswahl per Dropdown) und
+// die Frage, die alle gewählten Modelle korrekt beantworten.
 // ------------------------------------------------------------
-const l2Team = ref(game2Data.models.map((model) => model.id))
+const l2SelectedModelIds = ref(["gpt4", "gpt4o", "claude35", "gemini25"])
 const l2Pick = ref(null)
 const l2Rounds = ref(0)
 
-const l2TeamModels = computed(() =>
-    game2Data.models.filter((model) => l2Team.value.includes(model.id)),
+const l2Slots = computed(() =>
+    l2SelectedModelIds.value.map((modelId) => ({
+        modelId,
+        model: game2Data.models.find((model) => model.id === modelId),
+    })),
 )
+// Eindeutige Modelle des Teams (Doppel-Wahl zählt einmal).
+const l2TeamModels = computed(() => {
+    const models = l2SelectedModelIds.value
+        .map((id) => game2Data.models.find((model) => model.id === id))
+        .filter(Boolean)
+    return models.filter(
+        (model, index) => models.findIndex((m) => m.id === model.id) === index,
+    )
+})
 const l2PickQuestion = computed(() =>
     game2Data.level2.questions.find((question) => question.id === l2Pick.value) ?? null,
+)
+// Eine Frage ist gleichzeitig sichtbar; per Button blättert man weiter (wie in Level 1).
+const l2ActiveIndex = ref(0)
+const l2ActiveQuestion = computed(
+    () => game2Data.level2.questions[l2ActiveIndex.value] ?? null,
 )
 const l2WrongCount = computed(() => {
     const question = l2PickQuestion.value
@@ -138,21 +155,22 @@ function showReflection() {
 }
 
 // ------------------------------------------------------------
-// Level 2 – Ablauf: Team zusammenstellen → Frage wählen →
-// Auflösung (mit Treffer-Prüfung).
+// Level 2 – Ablauf: Vier Slots einstellen → Frage (Person)
+// durchblättern und wählen → Auflösung (mit Treffer-Prüfung).
 // ------------------------------------------------------------
-function showL2Setup() {
+function showL2() {
     l2Pick.value = null
-    view.value = "l2-setup"
+    view.value = "l2"
 }
 
-function showL2Pick() {
-    if (l2TeamModels.value.length < game2Data.level2.teamMin) return
-    view.value = "l2-pick"
+function cycleL2Question() {
+    const count = game2Data.level2.questions.length
+    l2ActiveIndex.value = (l2ActiveIndex.value + 1) % count
 }
 
 function showL2Reveal() {
-    if (!l2PickQuestion.value) return
+    if (!l2ActiveQuestion.value) return
+    l2Pick.value = l2ActiveQuestion.value.id
     l2Rounds.value++
     view.value = "l2-reveal"
 }
@@ -183,11 +201,11 @@ defineExpose({ start })
                         unterschiedlichen Antworten.
                     </span>
                 </button>
-                <button class="kc-level-card" type="button" @click="showL2Setup">
+                <button class="kc-level-card" type="button" @click="showL2">
                     <strong>Level 2 · Alle Modelle richtig?</strong>
                     <span>
-                        Stelle ein Modellteam zusammen und wähle die Frage, die alle Modelle
-                        korrekt beantworten.
+                        Stelle vier Modelle per Dropdown zusammen und wähle die Person, die
+                        alle korrekt beantworten.
                     </span>
                 </button>
             </div>
@@ -395,7 +413,7 @@ defineExpose({ start })
             </div>
         </div>
 
-        <div v-else-if="view === 'l2-setup'" class="game-screen game2-l2setup">
+        <div v-else-if="view === 'l2' && l2ActiveQuestion" class="game-screen game2-l2">
             <div class="game2-header-row">
                 <span></span>
                 <button class="game2-back-button" type="button" @click="showOverview">
@@ -403,78 +421,55 @@ defineExpose({ start })
                 </button>
             </div>
 
-            <h2>{{ game2Data.level2.setupTitle }}</h2>
-            <p class="kc-slot-hint">{{ game2Data.level2.setupHint }}</p>
+            <h2>{{ game2Data.level2.title }}</h2>
 
-            <div class="kc-team-list">
-                <label
-                    v-for="model in game2Data.models"
-                    :key="model.id"
-                    class="kc-team-row"
-                >
-                    <input type="checkbox" :value="model.id" v-model="l2Team">
-                    <span class="kc-team-name">{{ model.icon }} {{ model.name }}</span>
-                    <span class="kc-team-cutoff">Cutoff {{ model.cutoff }}</span>
-                </label>
+            <p class="kc-slot-hint">{{ game2Data.level2.hint }}</p>
+
+            <div class="kc-answer-grid">
+                <div v-for="(slot, index) in l2Slots" :key="index" class="kc-answer-card">
+                    <div class="kc-slot-row">
+                        <label :for="'kc-l2-select-' + index" class="kc-slot-label">
+                            Modell {{ index + 1 }}
+                        </label>
+                        <select
+                            :id="'kc-l2-select-' + index"
+                            v-model="l2SelectedModelIds[index]"
+                            class="kc-slot-select"
+                        >
+                            <option
+                                v-for="model in game2Data.models"
+                                :key="model.id"
+                                :value="model.id"
+                            >
+                                {{ model.name }} · Cutoff {{ model.cutoff }}
+                            </option>
+                        </select>
+                    </div>
+                    <div class="kc-answer-head">
+                        <span class="kc-answer-name">{{ slot.model.icon }} {{ slot.model.name }}</span>
+                        <span class="kc-answer-provider">{{ slot.model.provider }}</span>
+                    </div>
+                    <div class="kc-answer-cutoff">Trainings-Cutoff: {{ slot.model.cutoff }} · {{ slot.model.tag }}</div>
+                    <p class="kc-answer-text">„{{ l2ActiveQuestion.answers[slot.modelId].text }}“</p>
+                </div>
             </div>
 
-            <p class="kc-team-count">
-                Team: {{ l2TeamModels.length }} von {{ game2Data.models.length }} Modellen
-                <template v-if="l2TeamModels.length < game2Data.level2.teamMin">
-                    – mindestens {{ game2Data.level2.teamMin }} nötig
-                </template>
-            </p>
+            <div class="kc-question-bar">
+                <span class="kc-question-icon">{{ l2ActiveQuestion.icon }}</span>
+                <strong class="kc-question-name">{{ l2ActiveQuestion.question }}</strong>
+                <button
+                    type="button"
+                    class="kc-question-cycle"
+                    @click="cycleL2Question"
+                    aria-label="Andere Frage anzeigen"
+                >
+                    ↻ andere Frage
+                </button>
+            </div>
 
             <div class="game2-actions">
-                <button
-                    class="game-button"
-                    type="button"
-                    :disabled="l2TeamModels.length < game2Data.level2.teamMin"
-                    @click="showL2Pick"
-                >
-                    Weiter zur Frage →
-                </button>
-            </div>
-        </div>
-
-        <div v-else-if="view === 'l2-pick'" class="game-screen game2-l2pick">
-            <div class="game2-header-row">
-                <span></span>
-                <button class="game2-back-button" type="button" @click="showL2Setup">
-                    ← Team ändern
-                </button>
-            </div>
-
-            <h2>{{ game2Data.level2.pickTitle }}</h2>
-            <p class="kc-slot-hint">{{ game2Data.level2.pickHint }}</p>
-
-            <div class="kc-pick-list">
-                <button
-                    v-for="question in game2Data.level2.questions"
-                    :key="question.id"
-                    class="kc-pick-card"
-                    :class="{ selected: l2Pick === question.id }"
-                    type="button"
-                    @click="l2Pick = question.id"
-                >
-                    <span class="kc-pick-icon">{{ question.icon }}</span>
-                    <span class="kc-pick-name">{{ question.question }}</span>
-                </button>
-            </div>
-
-            <p class="kc-team-summary">
-                Dein Team ({{ l2TeamModels.length }}):
-                {{ l2TeamModels.map((model) => model.name).join(", ") }}
-            </p>
-
-            <div class="game2-actions">
-                <button
-                    class="game-button"
-                    type="button"
-                    :disabled="!l2Pick"
-                    @click="showL2Reveal"
-                >
-                    Auflösung →
+                <button class="game-button" type="button" @click="showL2Reveal">
+                    Zur Auflösung →
                 </button>
             </div>
         </div>
@@ -484,7 +479,7 @@ defineExpose({ start })
                 <div class="game-progress">
                     Auflösung: {{ l2PickQuestion.icon }} {{ l2PickQuestion.question }}
                 </div>
-                <button class="game2-back-button" type="button" @click="showL2Pick">
+                <button class="game2-back-button" type="button" @click="showL2">
                     ← Zur Frage
                 </button>
             </div>
@@ -592,8 +587,8 @@ defineExpose({ start })
             </div>
 
             <div class="game2-actions">
-                <button class="game-button secondary" type="button" @click="showL2Setup">
-                    ↩ Neues Team &amp; Frage
+                <button class="game-button secondary" type="button" @click="showL2">
+                    ↩ Neue Runde
                 </button>
                 <button class="game-button" type="button" @click="showReflection">
                     Zur Reflexion →
@@ -1256,99 +1251,6 @@ defineExpose({ start })
     background: #eef4fb;
     border-color: #bcd3e8;
     color: #2c4a6b;
-}
-
-/* Level 2 – Teamauswahl */
-.kc-team-list {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 6px;
-    max-width: 560px;
-    margin: 10px auto 0;
-    text-align: left;
-}
-
-.kc-team-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 7px 12px;
-    border: 1px solid #dbe6d6;
-    border-radius: 12px;
-    background: #ffffff;
-    cursor: pointer;
-}
-
-.kc-team-row:hover {
-    border-color: #4f7f45;
-}
-
-.kc-team-name {
-    flex: 1;
-    font-weight: 600;
-    font-size: 14px;
-    color: #2f3a2c;
-}
-
-.kc-team-cutoff {
-    flex: 0 0 auto;
-    font-size: 12.5px;
-    font-weight: 600;
-    color: #4f7f45;
-}
-
-.kc-team-count {
-    max-width: 560px;
-    margin: 8px auto 0;
-    font-size: 13px;
-    color: #666;
-}
-
-/* Level 2 – Frage wählen */
-.kc-pick-list {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    max-width: 640px;
-    margin: 10px auto 0;
-    text-align: left;
-}
-
-.kc-pick-card {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 9px 14px;
-    border: 1px solid #dbe6d6;
-    border-radius: 12px;
-    background: #ffffff;
-    font-family: inherit;
-    text-align: left;
-    cursor: pointer;
-}
-
-.kc-pick-card.selected {
-    border-color: #4f7f45;
-    background: #f4f7ef;
-    box-shadow: inset 0 0 0 1px #4f7f45;
-}
-
-.kc-pick-icon {
-    flex: 0 0 auto;
-    font-size: 20px;
-}
-
-.kc-pick-name {
-    font-weight: 600;
-    font-size: 14.5px;
-    color: #2f3a2c;
-}
-
-.kc-team-summary {
-    max-width: 640px;
-    margin: 8px auto 0;
-    font-size: 13px;
-    color: #666;
 }
 
 /* Level 2 – Treffer-Prüfung */

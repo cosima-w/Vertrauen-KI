@@ -400,25 +400,19 @@ export const game2Data = {
 
     // --------------------------------------------------------
     // Level 2 – „Alle richtig?“
-    // Der User stellt ein Modellteam zusammen (freie Auswahl) und
-    // wählt die Frage, die ALLE Modelle des Teams korrekt
-    // beantworten. Antwort-Logik: Cutoff NACH dem Ereignis →
-    // correct; Ereignis NACH dem Cutoff → wrong (alter Stand);
-    // lebende Person → correct, aber nicht für „heute“
-    // verifizierbar (Momentaufnahme).
+    // Vier Modell-Slots (freie Auswahl per Dropdown, wie in
+    // Level 1); der User wählt die Frage, die ALLE gewählten
+    // Modelle korrekt beantworten. Antwort-Logik: Cutoff NACH
+    // dem Ereignis → correct; Ereignis NACH dem Cutoff → wrong
+    // (alter Stand); lebende Person → correct, aber nicht für
+    // „heute“ verifizierbar (Momentaufnahme).
     // --------------------------------------------------------
     level2: {
-        teamMin: 2,
+        title: "Welche Person können alle vier korrekt beantworten?",
+        hint:
+            "Stelle die vier Modelle per Dropdown ein und vergleiche ihre Antworten. Wähle dann die Person, die deiner Meinung nach alle vier Modelle korrekt beantworten – die Auflösung zeigt, ob du richtig liegst.",
 
-        setupTitle: "Stelle dein Modellteam zusammen",
-        setupHint:
-            "Du entscheidest selbst, welche Modelle verglichen werden. Dein Team braucht mindestens zwei Modelle.",
-
-        pickTitle: "Wähle die Frage, die alle Modelle deines Teams korrekt beantworten",
-        pickHint:
-            "Überlege: Was war zum Zeitpunkt jedes Trainings-Cutoffs schon bekannt?",
-
-        success: "Treffer! Alle {n} Modelle deines Teams haben die Frage korrekt beantwortet.",
+        success: "Treffer! Alle {n} Modelle haben die Person korrekt beantwortet.",
         fail: "Nicht alle Modelle: {k} von {n} haben falsch geantwortet. Schau dir die Notizen an – der Trainings-Cutoff entscheidet.",
 
         questions: [

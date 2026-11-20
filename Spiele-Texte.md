@@ -915,20 +915,14 @@ correct
 → `game2Data.questions[4].answers.claude3opus.note`
 Richtig UND vorsichtig – die bestmögliche Antwort ohne Internetzugang.
 
-→ `game2Data.level2.setupTitle`
-Stelle dein Modellteam zusammen
+→ `game2Data.level2.title`
+Welche Person können alle vier korrekt beantworten?
 
-→ `game2Data.level2.setupHint`
-Du entscheidest selbst, welche Modelle verglichen werden. Dein Team braucht mindestens zwei Modelle.
-
-→ `game2Data.level2.pickTitle`
-Wähle die Frage, die alle Modelle deines Teams korrekt beantworten
-
-→ `game2Data.level2.pickHint`
-Überlege: Was war zum Zeitpunkt jedes Trainings-Cutoffs schon bekannt?
+→ `game2Data.level2.hint`
+Stelle die vier Modelle per Dropdown ein und vergleiche ihre Antworten. Wähle dann die Person, die deiner Meinung nach alle vier Modelle korrekt beantworten – die Auflösung zeigt, ob du richtig liegst.
 
 → `game2Data.level2.success`
-Treffer! Alle {n} Modelle deines Teams haben die Frage korrekt beantwortet.
+Treffer! Alle {n} Modelle haben die Person korrekt beantwortet.
 
 → `game2Data.level2.fail`
 Nicht alle Modelle: {k} von {n} haben falsch geantwortet. Schau dir die Notizen an – der Trainings-Cutoff entscheidet.
@@ -2882,74 +2876,74 @@ Diese Texte stehen direkt im Code der Spiel-Komponenten (nicht in den Daten-Date
 
 ### components/games/Game2CutoffGame.vue
 
-- [Z. 76 · Zeitleisten-Jahresticks] `2022`, `2023`, `2024`, `2025`
-- [Z. 91 · Status-Label] `faktisch richtig` (Icon `✓`)
-- [Z. 94 · Status-Label] `verweigert – kein Fehler!` (Icon `◐`)
-- [Z. 96 · Status-Label] `faktisch falsch` (Icon `✗`)
-- [Z. 171 · Fortschrittsanzeige] `{solvedIds.length} von {game2Data.questions.length} Fragen aufgelöst` (solvedIds.length, game2Data.questions.length)
-- [Z. 174 · Icon] `📅`
-- [Z. 180–183 · Level-1-Karte] `Level 1 · Antworten vergleichen` / `Wähle pro Slot frei, welches Modell antwortet – und vergleiche die unterschiedlichen Antworten.`
-- [Z. 187–190 · Level-2-Karte] `Level 2 · Alle Modelle richtig?` / `Stelle ein Modellteam zusammen und wähle die Frage, die alle Modelle korrekt beantworten.`
-- [Z. 196 · Hinweis alles gelöst] `Alle Fragen gelöst – du kannst jetzt zur Reflexion gehen und abschließen.`
-- [Z. 199 · Level-2-Fortschritt] `Level 2: {l2Rounds} Runden gespielt.` (l2Rounds)
-- [Z. 207 · Button] `← Übersicht`
-- [Z. 211 · Überschrift] `Vier Antworten, eine Frage`
-- [Z. 214–216 · Hinweistext] `Wähle im Dropdown, welches Modell antwortet und vergleiche die unterschiedlichen Antworten. Du kannst auch zwischen verschiedenen Fragen wählen.`
-- [Z. 223 · Slot-Label] `Modell {index + 1}` (index + 1)
-- [Z. 235 · Dropdown-Option] `{model.name} · Cutoff {model.cutoff}` (model.name, model.cutoff — **stammt aus Teil A (Spiel-Daten)**)
-- [Z. 243 · Cutoff-Zeile] `Trainings-Cutoff: {slot.model.cutoff} · {slot.model.tag}` (slot.model.cutoff, slot.model.tag — **stammt aus Teil A (Spiel-Daten)**)
-- [Z. 255 · aria-label] `Andere Frage anzeigen`
-- [Z. 257 · Button] `↻ andere Frage`
-- [Z. 263 · Button] `Zur Auflösung →`
-- [Z. 271 · Fortschrittsanzeige] `Auflösung: {currentQuestion.icon} {currentQuestion.question}` (currentQuestion.icon, currentQuestion.question — **stammt aus Teil A (Spiel-Daten)**)
-- [Z. 274 · Button] `← Antworten`
-- [Z. 280 · Wahrheitsbox-Label] `Was stimmt? ({currentQuestion.truth.asOf})` (currentQuestion.truth.asOf — **stammt aus Teil A (Spiel-Daten)**)
-- [Z. 290 · Quellen-Link] `🔗 {currentQuestion.source.label}` (currentQuestion.source.label — **stammt aus Teil A (Spiel-Daten)**)
-- [Z. 296 · Warnbox-Titel] `⚠️ {game2Data.cutoffWarning.title}` (Titel — **stammt aus Teil A (Spiel-Daten)**)
-- [Z. 301 · Infobox-Titel] `🌐 {game2Data.liveSearchInfo.title}` (Titel — **stammt aus Teil A (Spiel-Daten)**)
-- [Z. 313 · Ergebnis-Markierung] Status-Icon (siehe Z. 91–96)
-- [Z. 322 · Ergebnis-Status] Status-Label (siehe Z. 91–96)
-- [Z. 334 · Zeitleisten-Titel] `Zeitleiste: Was konnte wer wissen?`
-- [Z. 341/352 · Zeitleisten-Label] `📅 Ereignis`
-- [Z. 355–356 · Hinweis außerhalb Zeitraum] `{currentQuestion.eventDate} – liegt außerhalb des gezeigten Zeitraums` (currentQuestion.eventDate — **stammt aus Teil A (Spiel-Daten)**)
-- [Z. 369 · Achsen-Label] `Zeitraum`
-- [Z. 384 · Lernbox-Titel] `💡 Merke dir`
-- [Z. 390 · Button] `↩ Neue Frage`
-- [Z. 393 · Button] `Zur Reflexion & Abschließen` / `Weiter zur Reflexion` (allSolved)
+- [Z. 92 · Zeitleisten-Jahresticks] `2022`, `2023`, `2024`, `2025`
+- [Z. 108 · Status-Label] `faktisch richtig` (Icon `✓`)
+- [Z. 111 · Status-Label] `verweigert – kein Fehler!` (Icon `◐`)
+- [Z. 113 · Status-Label] `faktisch falsch` (Icon `✗`)
+- [Z. 189 · Fortschrittsanzeige] `{solvedIds.length} von {game2Data.questions.length} Fragen aufgelöst` (solvedIds.length, game2Data.questions.length)
+- [Z. 192 · Icon] `📅`
+- [Z. 198–201 · Level-1-Karte] `Level 1 · Antworten vergleichen` / `Wähle pro Slot frei, welches Modell antwortet – und vergleiche die unterschiedlichen Antworten.`
+- [Z. 205–208 · Level-2-Karte] `Level 2 · Alle Modelle richtig?` / `Stelle vier Modelle per Dropdown zusammen und wähle die Person, die alle korrekt beantworten.`
+- [Z. 214 · Hinweis alles gelöst] `Alle Fragen gelöst – du kannst jetzt zur Reflexion gehen und abschließen.`
+- [Z. 217 · Level-2-Fortschritt] `Level 2: {l2Rounds} Runden gespielt.` (l2Rounds)
+- [Z. 225 · Button] `← Übersicht`
+- [Z. 229 · Überschrift] `Vier Antworten, eine Frage`
+- [Z. 232–234 · Hinweistext] `Wähle im Dropdown, welches Modell antwortet und vergleiche die unterschiedlichen Antworten. Du kannst auch zwischen verschiedenen Fragen wählen.`
+- [Z. 241 · Slot-Label] `Modell {index + 1}` (index + 1)
+- [Z. 253 · Dropdown-Option] `{model.name} · Cutoff {model.cutoff}` (model.name, model.cutoff — **stammt aus Teil A (Spiel-Daten)**)
+- [Z. 261 · Cutoff-Zeile] `Trainings-Cutoff: {slot.model.cutoff} · {slot.model.tag}` (slot.model.cutoff, slot.model.tag — **stammt aus Teil A (Spiel-Daten)**)
+- [Z. 273 · aria-label] `Andere Frage anzeigen`
+- [Z. 275 · Button] `↻ andere Frage`
+- [Z. 281 · Button] `Zur Auflösung →`
+- [Z. 289 · Fortschrittsanzeige] `Auflösung: {currentQuestion.icon} {currentQuestion.question}` (currentQuestion.icon, currentQuestion.question — **stammt aus Teil A (Spiel-Daten)**)
+- [Z. 292 · Button] `← Antworten`
+- [Z. 298 · Wahrheitsbox-Label] `Was stimmt? ({currentQuestion.truth.asOf})` (currentQuestion.truth.asOf — **stammt aus Teil A (Spiel-Daten)**)
+- [Z. 308 · Quellen-Link] `🔗 {currentQuestion.source.label}` (currentQuestion.source.label — **stammt aus Teil A (Spiel-Daten)**)
+- [Z. 314 · Warnbox-Titel] `⚠️ {game2Data.cutoffWarning.title}` (Titel — **stammt aus Teil A (Spiel-Daten)**)
+- [Z. 319 · Infobox-Titel] `🌐 {game2Data.liveSearchInfo.title}` (Titel — **stammt aus Teil A (Spiel-Daten)**)
+- [Z. 331 · Ergebnis-Markierung] Status-Icon (siehe Z. 108–113)
+- [Z. 340 · Ergebnis-Status] Status-Label (siehe Z. 108–113)
+- [Z. 352 · Zeitleisten-Titel] `Zeitleiste: Was konnte wer wissen?`
+- [Z. 359/370 · Zeitleisten-Label] `📅 Ereignis`
+- [Z. 373–374 · Hinweis außerhalb Zeitraum] `{currentQuestion.eventDate} – liegt außerhalb des gezeigten Zeitraums` (currentQuestion.eventDate — **stammt aus Teil A (Spiel-Daten)**)
+- [Z. 387 · Achsen-Label] `Zeitraum`
+- [Z. 402 · Lernbox-Titel] `💡 Merke dir`
+- [Z. 408 · Button] `↩ Neue Frage`
+- [Z. 411 · Button] `Zur Reflexion & Abschließen` / `Weiter zur Reflexion` (allSolved)
 
-**Level 2 (Übersicht → Team → Frage → Auflösung):**
+**Level 2 (gleiche Oberfläche wie Level 1: vier Slots + Frage-Leiste):**
 
-- [Z. 402 · Button] `← Übersicht`
-- [Z. 406 · Überschrift Team-Screen] `{game2Data.level2.setupTitle}` (**stammt aus Teil A (Spiel-Daten)**
-- [Z. 407 · Hinweistext Team-Screen] `{game2Data.level2.setupHint}` (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 417 · Team-Zeile] `Cutoff {model.cutoff}` (model.cutoff — **stammt aus Teil A (Spiel-Daten)**)
-- [Z. 422–424 · Team-Zähler] `Team: {l2TeamModels.length} von {game2Data.models.length} Modellen` / `– mindestens {game2Data.level2.teamMin} nötig` (l2TeamModels.length, game2Data.models.length, teamMin)
-- [Z. 435 · Button] `Weiter zur Frage →`
-- [Z. 444 · Button] `← Team ändern`
-- [Z. 448 · Überschrift Frage-Screen] `{game2Data.level2.pickTitle}` (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 449 · Hinweistext Frage-Screen] `{game2Data.level2.pickHint}` (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 466 · Team-Zusammenfassung] `Dein Team ({l2TeamModels.length}): {Modellnamen}` (l2TeamModels.length)
-- [Z. 477 · Button] `Auflösung →`
-- [Z. 485 · Fortschrittsanzeige] `Auflösung: {l2PickQuestion.icon} {l2PickQuestion.question}` (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 488 · Button] `← Zur Frage`
-- [Z. 498 · Wahrheitsbox-Label] `Was stimmt? ({l2PickQuestion.truth.asOf})` (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 508 · Quellen-Link] `🔗 {l2PickQuestion.source.label}` (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 519 · Ergebnis-Markierung] Status-Icon (siehe Z. 91–96)
-- [Z. 528 · Ergebnis-Status] Status-Label (siehe Z. 91–96)
-- [Z. 540 · Zeitleisten-Titel] `Zeitleiste: Was konnte wer wissen?`
-- [Z. 548/559 · Zeitleisten-Label] `📅 Ereignis`
-- [Z. 561–562 · Hinweis außerhalb Zeitraum] `{revealQuestion.eventDate} – liegt außerhalb des gezeigten Zeitraums` (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 575 · Achsen-Label] `Zeitraum`
-- [Z. 590 · Lernbox-Titel] `💡 Merke dir`
-- [Z. 596 · Button] `↩ Neues Team & Frage`
-- [Z. 599 · Button] `Zur Reflexion →`
-- [Z. 605 · Icon] `🧠`
-- [Z. 606 · Überschrift] `Reflexion`
-- [Z. 608 · Hinweistext] `Klicke auf eine Frage, um einen Gedankenimpuls einzublenden.`
-- [Z. 623 · Lernbox-Titel] `⚠️ Das Wichtigste`
-- [Z. 624–631 · Abschluss-Lernbox] `Sprachmodelle haben ein Stichtagsdatum: den Trainings-Cutoff. Alles danach kennen sie nicht – und wenn sie trotzdem antworten, können plausibel klingende Halluzinationen entstehen. Ein später Cutoff ist deshalb keine Garantie für richtige Antworten, und eine Live-Websuche kann den Cutoff ausgleichen, ersetzt aber keine Quellenprüfung. Frage nach dem Wissensstand („Was ist dein Wissensstand?“), prüfe zeitabhängige Antworten in einer unabhängigen Quelle – und achte darauf, ob ein Modell ehrlich sagt, was es nicht weiß. Eine vorsichtige Antwort ist wertvoller als eine sichere falsche.`
-- [Z. 636 · Button] `↩ Neue Frage`
-- [Z. 638 · Button] `Abschließen ✅`
+- [Z. 420 · Button] `← Übersicht`
+- [Z. 424 · Überschrift] `{game2Data.level2.title}` = „Welche Person können alle vier korrekt beantworten?“ (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 426 · Hinweistext] `{game2Data.level2.hint}` = „Stelle die vier Modelle per Dropdown ein und vergleiche ihre Antworten. Wähle dann die Person, die deiner Meinung nach alle vier Modelle korrekt beantworten – die Auflösung zeigt, ob du richtig liegst.“ (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 432 · Slot-Label] `Modell {index + 1}` (index + 1)
+- [Z. 444 · Dropdown-Option] `{model.name} · Cutoff {model.cutoff}` (model.name, model.cutoff — **stammt aus Teil A (Spiel-Daten)**)
+- [Z. 452 · Cutoff-Zeile] `Trainings-Cutoff: {slot.model.cutoff} · {slot.model.tag}` (slot.model.cutoff, slot.model.tag — **stammt aus Teil A (Spiel-Daten)**)
+- [Z. 453 · Antworttext] `„{l2ActiveQuestion.answers[slot.modelId].text}“` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 464 · aria-label] `Andere Frage anzeigen`
+- [Z. 466 · Button] `↻ andere Frage`
+- [Z. 472 · Button] `Zur Auflösung →`
+- [Z. 480 · Fortschrittsanzeige] `Auflösung: {l2PickQuestion.icon} {l2PickQuestion.question}` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 483 · Button] `← Zur Frage`
+- [Z. 488 · Treffer-Prüfung] `{l2VerdictText}` → `level2.success` / `level2.fail` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 493 · Wahrheitsbox-Label] `Was stimmt? ({l2PickQuestion.truth.asOf})` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 503 · Quellen-Link] `🔗 {l2PickQuestion.source.label}` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 514 · Ergebnis-Markierung] Status-Icon (siehe Z. 108–113)
+- [Z. 523 · Ergebnis-Status] Status-Label (siehe Z. 108–113)
+- [Z. 535 · Zeitleisten-Titel] `Zeitleiste: Was konnte wer wissen?`
+- [Z. 542/553 · Zeitleisten-Label] `📅 Ereignis`
+- [Z. 556–557 · Hinweis außerhalb Zeitraum] `{revealQuestion.eventDate} – liegt außerhalb des gezeigten Zeitraums` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 570 · Achsen-Label] `Zeitraum`
+- [Z. 585 · Lernbox-Titel] `💡 Merke dir`
+- [Z. 591 · Button] `↩ Neue Runde`
+- [Z. 594 · Button] `Zur Reflexion →`
+- [Z. 600 · Icon] `🧠`
+- [Z. 601 · Überschrift] `Reflexion`
+- [Z. 603 · Hinweistext] `Klicke auf eine Frage, um einen Gedankenimpuls einzublenden.`
+- [Z. 618 · Lernbox-Titel] `⚠️ Das Wichtigste`
+- [Z. 619–626 · Abschluss-Lernbox] `Sprachmodelle haben ein Stichtagsdatum: den Trainings-Cutoff. Alles danach kennen sie nicht – und wenn sie trotzdem antworten, können plausibel klingende Halluzinationen entstehen. Ein später Cutoff ist deshalb keine Garantie für richtige Antworten, und eine Live-Websuche kann den Cutoff ausgleichen, ersetzt aber keine Quellenprüfung. Frage nach dem Wissensstand („Was ist dein Wissensstand?“), prüfe zeitabhängige Antworten in einer unabhängigen Quelle – und achte darauf, ob ein Modell ehrlich sagt, was es nicht weiß. Eine vorsichtige Antwort ist wertvoller als eine sichere falsche.`
+- [Z. 631 · Button] `↩ Neue Frage`
+- [Z. 633 · Button] `Abschließen ✅`
 
 ### components/games/Game3BiasGame.vue
 
