@@ -1,0 +1,754 @@
+<script setup>
+import { ref, computed } from "vue"
+import "@/assets/game-shared.css"
+import { game6Data } from "@/data/games/game6"
+
+const emit = defineEmits(["completed"])
+
+const view = ref("intro")
+const roundIndex = ref(0)
+const placements = ref([])
+const poolOrder = ref([])
+const selectedTile = ref(null)
+const dragIndex = ref(null)
+const dragOverZone = ref(null)
+const checked = ref(false)
+const lastScore = ref(0)
+const solved = ref(game6Data.rounds.map(() => false))
+const startedRounds = ref(game6Data.rounds.map(() => false))
+
+const currentRound = computed(() => game6Data.rounds[roundIndex.value])
+const totalImages = computed(() => currentRound.value.images.length)
+const isSolved = computed(() => solved.value[roundIndex.value])
+const isLastRound = computed(() => roundIndex.value === game6Data.rounds.length - 1)
+const remaining = computed(
+    () => placements.value.filter((placement) => placement === "pool").length,
+)
+const allAssigned = computed(() => remaining.value === 0)
+
+const poolTiles = computed(() =>
+    poolOrder.value.filter((index) => placements.value[index] === "pool"),
+)
+
+function zoneTiles(which) {
+    return poolOrder.value.filter((index) => placements.value[index] === which)
+}
+
+function zoneTitle(which) {
+    const round = currentRound.value
+    if (isSolved.value) {
+        return `✅ ${which === "A" ? round.groupA : round.groupB}`
+    }
+    return which === "A" ? round.groupALabel : round.groupBLabel
+}
+
+function shuffledIndices(count) {
+    const indices = Array.from({ length: count }, (_, i) => i)
+    for (let i = indices.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1))
+        ;[indices[i], indices[j]] = [indices[j], indices[i]]
+    }
+    return indices
+}
+
+function firstUnsolvedRound() {
+    const index = solved.value.findIndex((done) => !done)
+    return index === -1 ? game6Data.rounds.length - 1 : index
+}
+
+function resumeOrEnterRound() {
+    const index = firstUnsolvedRound()
+    roundIndex.value = index
+    if (startedRounds.value[index]) {
+        view.value = "round"
+    } else {
+        enterRound(index)
+    }
+}
+
+function enterRound(index) {
+    roundIndex.value = index
+    placements.value = currentRound.value.images.map(() => "pool")
+    poolOrder.value = shuffledIndices(currentRound.value.images.length)
+    selectedTile.value = null
+    dragIndex.value = null
+    checked.value = false
+    lastScore.value = 0
+    startedRounds.value[index] = true
+    view.value = "round"
+}
+
+function onTileClick(index) {
+    if (isSolved.value) return
+    selectedTile.value = selectedTile.value === index ? null : index
+}
+
+function onZoneClick(target) {
+    if (isSolved.value) return
+    if (selectedTile.value === null) return
+    moveTile(selectedTile.value, target)
+}
+
+function onDragStart(event, index) {
+    if (isSolved.value) {
+        event.preventDefault()
+        return
+    }
+    dragIndex.value = index
+    if (event.dataTransfer) {
+        event.dataTransfer.setData("text/plain", String(index))
+        event.dataTransfer.effectAllowed = "move"
+    }
+}
+
+function onDragOver(event) {
+    event.preventDefault()
+    if (event.dataTransfer) {
+        event.dataTransfer.dropEffect = "move"
+    }
+    dragOverZone.value = event.currentTarget.dataset.zone
+}
+
+function onDragLeave() {
+    dragOverZone.value = null
+}
+
+function onDragEnd() {
+    dragIndex.value = null
+    dragOverZone.value = null
+}
+
+function onDrop(event, target) {
+    event.preventDefault()
+    dragOverZone.value = null
+    if (isSolved.value) return
+    let index = dragIndex.value
+    if (event.dataTransfer) {
+        const raw = event.dataTransfer.getData("text/plain")
+        if (raw !== "") {
+            const parsed = parseInt(raw, 10)
+            if (!Number.isNaN(parsed)) index = parsed
+        }
+    }
+    dragIndex.value = null
+    if (index === null || index === undefined) return
+    moveTile(index, target)
+}
+
+function moveTile(index, target) {
+    if (isSolved.value) return
+    if (placements.value[index] === target) return
+    placements.value = placements.value.map((placement, i) =>
+        i === index ? target : placement,
+    )
+    selectedTile.value = null
+    checked.value = false
+}
+
+function resetRound() {
+    if (isSolved.value) return
+    placements.value = currentRound.value.images.map(() => "pool")
+    selectedTile.value = null
+    checked.value = false
+}
+
+function checkSolution() {
+    const round = currentRound.value
+    if (placements.value.some((placement) => placement === "pool")) return
+    let correct = 0
+    round.images.forEach((image, index) => {
+        if (placements.value[index] === image.group) correct += 1
+    })
+    if (correct === round.images.length) {
+        solved.value = solved.value.map((done, i) => (i === roundIndex.value ? true : done))
+        checked.value = false
+    } else {
+        lastScore.value = correct
+        checked.value = true
+    }
+}
+
+function nextRound() {
+    if (roundIndex.value < game6Data.rounds.length - 1) {
+        enterRound(roundIndex.value + 1)
+    } else {
+        view.value = "reflection"
+    }
+}
+
+function backToLastRound() {
+    roundIndex.value = game6Data.rounds.length - 1
+    view.value = "round"
+}
+
+function restart() {
+    roundIndex.value = 0
+    placements.value = []
+    poolOrder.value = []
+    selectedTile.value = null
+    dragIndex.value = null
+    checked.value = false
+    lastScore.value = 0
+    solved.value = game6Data.rounds.map(() => false)
+    startedRounds.value = game6Data.rounds.map(() => false)
+    view.value = "intro"
+}
+
+function finish() {
+    emit("completed")
+}
+</script>
+
+<template>
+    <div class="game6-root mini-game-box">
+        <div v-if="view === 'intro'" class="game-screen game6-intro">
+            <div class="game-icon">🔍</div>
+            <h2>Finde das Muster</h2>
+
+            <p class="game6-intro-text">
+                KI-Modelle werden nicht programmiert, sondern trainiert: Sie bekommen
+                Beispiele – Trainingsdaten – und finden selbst heraus, welches Muster die
+                Beispiele verbindet. Genau das spielst du jetzt durch: In jeder Runde
+                siehst du 8 Bilder und sortierst sie in zwei Gruppen. Welche Regel
+                dahintersteckt, verrät dir niemand –
+                <strong>du findest sie selbst heraus</strong>.
+            </p>
+
+            <p class="game6-intro-hint">{{ game6Data.intro.hint }}</p>
+
+            <div class="ptn-howto">
+                <span>🖱️ <strong>Ziehen:</strong> Bild mit der Maus in eine Gruppe ziehen</span>
+                <span>👆 <strong>Tippen:</strong> Bild antippen, dann Gruppe antippen (Touch)</span>
+                <span>🔁 <strong>Ändern:</strong> geht jederzeit – Bild einfach neu verschieben</span>
+            </div>
+
+            <button
+                v-if="solved.length > 0 && solved.every((done) => done)"
+                class="game-button"
+                type="button"
+                @click="view = 'reflection'"
+            >
+                Zur Reflexion
+            </button>
+            <button v-else class="game-button" type="button" @click="resumeOrEnterRound">
+                Runde {{ firstUnsolvedRound() + 1 }} starten
+            </button>
+        </div>
+
+        <div v-else-if="view === 'round'" class="game-screen game6-round">
+            <div class="ptn-header-row">
+                <span class="game-progress">
+                    Screen {{ roundIndex + 2 }} von {{ game6Data.rounds.length + 2 }} ·
+                    {{ currentRound.headline }}
+                </span>
+                <button class="ptn-back-button" type="button" @click="view = 'intro'">
+                    ← Intro
+                </button>
+            </div>
+
+            <div class="game-icon">🗂️</div>
+            <h2>{{ currentRound.headline }}: Finde das Muster</h2>
+
+            <p class="game6-intro-hint">
+                Runde {{ roundIndex + 1 }} von {{ game6Data.rounds.length }}: Sortiere die
+                {{ totalImages }} Bilder in die zwei Gruppen – du weißt noch nicht, wonach.
+            </p>
+
+            <div class="ptn-board">
+                <span class="ptn-pool-label">📌 Tisch – hier liegen die Bilder:</span>
+                <div
+                    class="ptn-pool"
+                    :class="{ 'drag-over': dragOverZone === 'pool' }"
+                    data-zone="pool"
+                    @click="onZoneClick('pool')"
+                    @dragover="onDragOver"
+                    @dragleave="onDragLeave"
+                    @drop="onDrop($event, 'pool')"
+                >
+                    <div
+                        v-for="index in poolTiles"
+                        :key="index"
+                        class="ptn-tile"
+                        :class="{ selected: selectedTile === index, dragging: dragIndex === index }"
+                        :draggable="!isSolved"
+                        @click.stop="onTileClick(index)"
+                        @dragstart="onDragStart($event, index)"
+                        @dragend="onDragEnd($event)"
+                    >
+                        <img
+                            :src="currentRound.images[index].src"
+                            :alt="'Bild ' + (index + 1) + ' (Runde ' + currentRound.id + ')'"
+                            draggable="false"
+                        >
+                    </div>
+                    <div v-if="poolTiles.length === 0" class="ptn-pool-empty-hint">
+                        Alle Bilder haben eine Gruppe ✔
+                    </div>
+                </div>
+
+                <div class="ptn-groups">
+                    <div
+                        v-for="which in ['A', 'B']"
+                        :key="which"
+                        class="ptn-zone"
+                        :class="{
+                            armed: selectedTile !== null && !isSolved,
+                            revealed: isSolved,
+                            'drag-over': dragOverZone === which,
+                        }"
+                        :data-zone="which"
+                        @click="onZoneClick(which)"
+                        @dragover="onDragOver"
+                        @dragleave="onDragLeave"
+                        @drop="onDrop($event, which)"
+                    >
+                        <div class="ptn-zone-title">{{ zoneTitle(which) }}</div>
+                        <div class="ptn-zone-cards">
+                            <div
+                                v-for="index in zoneTiles(which)"
+                                :key="index"
+                                class="ptn-tile"
+                                :class="{ selected: selectedTile === index }"
+                                :draggable="!isSolved"
+                                @click.stop="onTileClick(index)"
+                                @dragstart="onDragStart($event, index)"
+                                @dragend="onDragEnd($event)"
+                            >
+                                <img
+                                    :src="currentRound.images[index].src"
+                                    :alt="'Bild ' + (index + 1) + ' (Runde ' + currentRound.id + ')'"
+                                    draggable="false"
+                                >
+                            </div>
+                            <div v-if="zoneTiles(which).length === 0" class="ptn-empty-hint">
+                                Bilder hierher ziehen
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <template v-if="isSolved">
+                <div class="ptn-reveal">
+                    <strong>✅ Gelöst – {{ totalImages }} von {{ totalImages }} Bildern richtig!</strong>
+                    <div class="ptn-reveal-rule">🔑 Geheime Regel: {{ currentRound.rule }}</div>
+                    <div class="ptn-legend">
+                        <span class="ptn-legend-chip">Gruppe A = {{ currentRound.groupA }}</span>
+                        <span class="ptn-legend-chip">Gruppe B = {{ currentRound.groupB }}</span>
+                    </div>
+                    <p class="ptn-lesson">{{ currentRound.lesson }}</p>
+                </div>
+                <div class="ptn-check-row">
+                    <button class="game-button" type="button" @click="nextRound">
+                        {{ isLastRound ? "Zur Reflexion" : "Zur nächsten Runde" }}
+                    </button>
+                </div>
+            </template>
+            <template v-else>
+                <div class="ptn-check-row">
+                    <button
+                        class="game-button"
+                        type="button"
+                        :disabled="!allAssigned"
+                        @click="checkSolution"
+                    >
+                        Lösung überprüfen
+                    </button>
+                    <button class="ptn-mini-button" type="button" @click="resetRound">
+                        ↩︎ Alles zurücklegen
+                    </button>
+                </div>
+                <div class="ptn-feedback">
+                    <p v-if="!allAssigned" class="ptn-hint-line">
+                        Noch {{ remaining === 1 ? "1 Bild hat" : remaining + " Bilder haben" }} keine
+                        Gruppe – ordne zuerst alle {{ totalImages }} Bilder zu.
+                    </p>
+                    <div
+                        v-else-if="checked"
+                        class="ptn-score-line"
+                    >
+                        <strong>⚠️ {{ lastScore }} von {{ totalImages }} Bildern richtig zugeordnet.</strong>
+                        Nicht aufgeben: Tausche Bilder zwischen den Gruppen und prüfe erneut.
+                        Tipp: Welche Gemeinsamkeit teilen die Bilder innerhalb einer Gruppe –
+                        und was unterscheidet die andere Gruppe?
+                    </div>
+                </div>
+            </template>
+        </div>
+
+        <div v-else-if="view === 'reflection'" class="game-screen game6-reflection">
+            <div class="ptn-header-row">
+                <span class="game-progress">Screen 5 von 5 · Reflexion</span>
+                <button class="ptn-back-button" type="button" @click="backToLastRound">
+                    ← Runde 3
+                </button>
+            </div>
+
+            <div class="game-icon">🧩</div>
+            <h2>Reflexion</h2>
+
+            <div class="token-learn-box warn">
+                <strong>⚠️ Das Wichtigste</strong>
+                KI-Modelle lernen Muster aus Trainingsdaten – nicht aus Regeln, die jemand
+                eintippt. Du hast es gerade selbst durchgespielt: Beispiele anschauen,
+                Hypothese bilden, prüfen, bei Fehlern umsortieren, erneut prüfen. Genau so
+                entsteht Vorhersage aus Daten: Das Muster steckt in den Beispielen – und
+                das Modell findet es nur, wenn es in den Daten deutlich genug enthalten
+                ist.
+            </div>
+
+            <div class="ptn-impulses">
+                <details
+                    v-for="(impulse, index) in game6Data.impulses"
+                    :key="index"
+                    class="ptn-impulse"
+                >
+                    <summary>{{ impulse.title }}</summary>
+                    <p>{{ impulse.text }}</p>
+                </details>
+            </div>
+
+            <div class="ptn-actions">
+                <button class="game-button" type="button" @click="restart">Nochmal spielen</button>
+                <button class="game-button" type="button" @click="finish">Abschließen ✅</button>
+            </div>
+        </div>
+    </div>
+</template>
+
+<style scoped>
+.game6-root {
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+    background: transparent;
+    box-shadow: none;
+    border-radius: 0;
+    padding: 0;
+    padding-right: 6px;
+    zoom: 1.12;
+    max-height: calc(calc(100vh - 28px) / 1.12);
+    overflow-y: auto;
+    touch-action: pan-y;
+}
+
+.ptn-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.ptn-back-button {
+    border: 1px solid #c9c9c9;
+    background: #f4f4f4;
+    color: #444;
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 12.5px;
+    cursor: pointer;
+}
+
+.ptn-back-button:hover {
+    background: #eaeaea;
+}
+
+.game6-intro-text {
+    max-width: 640px;
+    margin: 0 auto;
+}
+
+.game6-intro-hint {
+    color: #555;
+    font-size: 14px;
+    margin: 8px auto 10px;
+}
+
+.ptn-howto {
+    max-width: 560px;
+    margin: 0 auto 10px;
+    padding: 8px 12px;
+    background: #f4f8f4;
+    border: 1px solid #d7e6d7;
+    border-radius: 12px;
+    text-align: left;
+    font-size: 13px;
+    color: #333;
+    display: grid;
+    gap: 4px;
+}
+
+.ptn-board {
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+.ptn-pool-label {
+    display: block;
+    color: #777;
+    font-size: 12.5px;
+    font-style: italic;
+    margin: 0 0 6px;
+    text-align: left;
+}
+
+.ptn-pool {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 6px;
+    max-width: 620px;
+    margin: 0 auto 10px;
+    padding: 8px;
+    background: #f7f7f7;
+    border: 2px dashed #d0d0d0;
+    border-radius: 12px;
+    min-height: 72px;
+    align-content: start;
+    transition: border-color 0.12s, background 0.12s;
+}
+
+.ptn-pool-empty-hint {
+    grid-column: 1 / -1;
+    color: #9a9a9a;
+    font-size: 12.5px;
+    text-align: center;
+    padding: 10px 0;
+    font-style: italic;
+}
+
+.ptn-tile {
+    border: 2px solid transparent;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.ptn-tile:active {
+    cursor: grabbing;
+}
+
+.ptn-tile img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    pointer-events: none;
+}
+
+.ptn-tile.selected {
+    border-color: #4f7f45;
+    box-shadow: 0 0 0 3px rgba(79, 127, 69, 0.25);
+}
+
+.ptn-tile.dragging {
+    opacity: 0.45;
+}
+
+.ptn-groups {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    max-width: 620px;
+    margin: 0 auto;
+}
+
+.ptn-zone {
+    border: 2px dashed #b5b5b5;
+    border-radius: 12px;
+    background: #fbfbfb;
+    padding: 8px;
+    min-height: 110px;
+    text-align: center;
+    transition: border-color 0.12s, background 0.12s;
+}
+
+.ptn-zone.armed {
+    border-color: #4f7f45;
+    background: #f3f8f3;
+}
+
+.ptn-zone.drag-over {
+    border-color: #4f7f45;
+    background: #eaf4ea;
+}
+
+.ptn-zone.revealed {
+    border-style: solid;
+    border-color: #4f7f45;
+    background: #f0f7f0;
+}
+
+.ptn-zone-title {
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.ptn-zone.revealed .ptn-zone-title {
+    color: #2f5b28;
+}
+
+.ptn-zone-cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    align-content: start;
+}
+
+.ptn-empty-hint {
+    grid-column: 1 / -1;
+    color: #a5a5a5;
+    font-size: 12.5px;
+    padding: 16px 0;
+    font-style: italic;
+}
+
+.ptn-check-row {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+}
+
+.ptn-check-row .game-button:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
+.ptn-mini-button {
+    padding: 8px 14px;
+    background: #f4f4f4;
+    border: 1px solid #c9c9c9;
+    border-radius: 999px;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.ptn-mini-button:hover {
+    background: #eaeaea;
+}
+
+.ptn-feedback {
+    min-height: 24px;
+    margin-top: 10px;
+}
+
+.ptn-score-line {
+    max-width: 620px;
+    margin: 0 auto 8px;
+    padding: 10px 14px;
+    background: #fff7e0;
+    border: 1px solid #f0e2b0;
+    border-radius: 12px;
+    text-align: left;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.ptn-hint-line {
+    color: #8a6d1a;
+    font-size: 13.5px;
+    margin: 0 0 6px;
+}
+
+.ptn-reveal {
+    max-width: 620px;
+    margin: 0 auto;
+    padding: 12px 16px;
+    background: #eef6ee;
+    border: 1px solid #cfe6cf;
+    border-radius: 12px;
+    text-align: left;
+    font-size: 14px;
+    line-height: 1.55;
+}
+
+.ptn-reveal strong {
+    display: block;
+    margin-bottom: 4px;
+}
+
+.ptn-reveal-rule {
+    font-size: 15px;
+    font-weight: 600;
+    margin: 4px 0 8px;
+}
+
+.ptn-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.ptn-legend-chip {
+    background: #fff;
+    border: 1px solid #cfe6cf;
+    border-radius: 999px;
+    padding: 3px 12px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.ptn-lesson {
+    color: #555;
+    font-style: italic;
+    margin: 0;
+    font-size: 13.5px;
+}
+
+.ptn-impulses {
+    max-width: 640px;
+    margin: 12px auto 0;
+    text-align: left;
+}
+
+.ptn-impulse {
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    background: #fff;
+    padding: 8px 12px;
+    margin-bottom: 6px;
+    font-size: 14px;
+}
+
+.ptn-impulse summary {
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.ptn-impulse p {
+    margin: 6px 0 2px;
+    color: #555;
+    line-height: 1.5;
+}
+
+.ptn-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+@media (max-width: 700px) {
+    .ptn-pool {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ptn-groups {
+        grid-template-columns: 1fr;
+    }
+
+    .ptn-actions {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+</style>

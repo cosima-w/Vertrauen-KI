@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mein Digitaler Garten</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="progress-panel">
+    <div class="progress-top">
+        <span>Mein Fortschritt</span>
+        <strong id="progress-count">0 / 20</strong>
+    </div>
+    <div class="progress-bar"><div id="progress-fill"></div></div>
+    <button id="badges-button" type="button">🏆 Abzeichen <span id="badge-count">0</span></button>
+</div>
+<!-- =====================================================
+     GARTEN
+===================================================== -->
+
+<div id="garden-container">
+
+    <div
+        class="garden-canvas"
+        id="canvas"
+    >
+
+        <svg
+            id="connections-svg"
+            viewBox="0 0 1800 1000"
+            preserveAspectRatio="none"
+        ></svg>
+
+    </div>
+
+</div>
+
+
+<div id="ui-hint">
+    🖱️ Scrollen = Zoom &nbsp;|&nbsp;
+    Ziehen = Bewegen &nbsp;|&nbsp;
+    Klick = Details
+</div>
+
+
+<!-- =====================================================
+     OVERLAY
+===================================================== -->
+
+<div id="modal-overlay">
+
+    <div id="modal-content">
+
+        <span
+            class="close-btn"
+            id="closeBtn"
+        >
+            ×
+        </span>
+
+
+        <div
+            class="modal-inner"
+            id="normalModal"
+        ></div>
+
+
+        <div
+            class="horizontal-view"
+            id="horizontalView"
+        >
+
+            <div
+                class="horizontal-scroll-area"
+                id="horizontalScroll"
+            >
+
+                <div
+                    class="horizontal-track"
+                    id="horizontalTrack"
+                ></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<div id="badges-overlay">
+    <section id="badges-modal">
+        <button id="badges-close" class="close-btn" type="button" aria-label="Abzeichen schließen">×</button>
+        <div class="badges-header">
+            <div class="badge-big-icon">🏆</div>
+            <h2>Meine Abzeichen</h2>
+            <p><span id="badges-earned">0</span> von <span id="badges-total">20</span> Abzeichen gesammelt</p>
+        </div>
+        <div id="badges-grid"></div>
+    </section>
+</div>
+
+<div id="completion-overlay">
+    <div id="completion-card">
+        <div class="completion-stars">✦ ✨ ✦</div>
+        <div class="completion-icon">🏆</div>
+        <h2>Geschafft!</h2>
+        <p id="completion-text">Du hast das Thema abgeschlossen.</p>
+        <div class="earned-badge">
+            <img id="completion-badge-image" src="" alt="">
+            <div><small>NEUES ABZEICHEN</small><strong id="completion-badge-name"></strong></div>
+        </div>
+        <button id="completion-close" type="button">Weiter</button>
+    </div>
+</div>
+
+
+
+
+
+
+<script src="topics.js"></script>
+<script src="progress.js"></script>
+<script src="badges.js"></script>
+<script src="games/game1.js"></script>
+<script src="games/game2.js"></script>
+<script src="games/game3.js"></script>
+<script src="games/game4.js"></script>
+<script src="games/game5.js"></script>
+<script src="games/game6.js"></script>
+<script src="games/game7.js"></script>
+<script src="gameManager.js"></script>
+</body>
+</html>

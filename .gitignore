@@ -1,0 +1,15 @@
+# Betriebssystem
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Logs & temporäre Dateien
+*.log
+*.tmp
+*.bak
+*.backup
+
+# Abhängigkeiten & Builds (gilt für den ganzen Baum)
+node_modules/
+dist/
+.vite/

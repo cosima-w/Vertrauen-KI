@@ -1,0 +1,4042 @@
+
+================================================================================
+DATEI: index.html
+================================================================================
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mein Digitaler Garten</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="progress-panel">
+    <div class="progress-top">
+        <span>Mein Fortschritt</span>
+        <strong id="progress-count">0 / 20</strong>
+    </div>
+    <div class="progress-bar"><div id="progress-fill"></div></div>
+    <button id="badges-button" type="button">🏆 Abzeichen <span id="badge-count">0</span></button>
+</div>
+<!-- =====================================================
+     GARTEN
+===================================================== -->
+
+<div id="garden-container">
+
+    <div
+        class="garden-canvas"
+        id="canvas"
+    >
+
+        <svg
+            id="connections-svg"
+            viewBox="0 0 1800 1000"
+            preserveAspectRatio="none"
+        ></svg>
+
+    </div>
+
+</div>
+
+
+<div id="ui-hint">
+    🖱️ Scrollen = Zoom &nbsp;|&nbsp;
+    Ziehen = Bewegen &nbsp;|&nbsp;
+    Klick = Details
+</div>
+
+
+<!-- =====================================================
+     OVERLAY
+===================================================== -->
+
+<div id="modal-overlay">
+
+    <div id="modal-content">
+
+        <span
+            class="close-btn"
+            id="closeBtn"
+        >
+            ×
+        </span>
+
+
+        <div
+            class="modal-inner"
+            id="normalModal"
+        ></div>
+
+
+        <div
+            class="horizontal-view"
+            id="horizontalView"
+        >
+
+            <div
+                class="horizontal-scroll-area"
+                id="horizontalScroll"
+            >
+
+                <div
+                    class="horizontal-track"
+                    id="horizontalTrack"
+                ></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<div id="badges-overlay">
+    <section id="badges-modal">
+        <button id="badges-close" class="close-btn" type="button" aria-label="Abzeichen schließen">×</button>
+        <div class="badges-header">
+            <div class="badge-big-icon">🏆</div>
+            <h2>Meine Abzeichen</h2>
+            <p><span id="badges-earned">0</span> von <span id="badges-total">20</span> Abzeichen gesammelt</p>
+        </div>
+        <div id="badges-grid"></div>
+    </section>
+</div>
+
+<div id="completion-overlay">
+    <div id="completion-card">
+        <div class="completion-stars">✦ ✨ ✦</div>
+        <div class="completion-icon">🏆</div>
+        <h2>Geschafft!</h2>
+        <p id="completion-text">Du hast das Thema abgeschlossen.</p>
+        <div class="earned-badge">
+            <img id="completion-badge-image" src="" alt="">
+            <div><small>NEUES ABZEICHEN</small><strong id="completion-badge-name"></strong></div>
+        </div>
+        <button id="completion-close" type="button">Weiter</button>
+    </div>
+</div>
+
+<script src="topics.js"></script>
+<script src="progress.js"></script>
+<script src="badges.js"></script>
+<script src="gameManager.js"></script>
+</body>
+</html>
+
+================================================================================
+DATEI: style.css
+================================================================================
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #e7e7e7;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+
+/* =========================================================
+   VIEWPORT
+========================================================= */
+
+#garden-container {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background: #e7e7e7;
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+}
+
+#garden-container.dragging {
+    cursor: grabbing;
+}
+
+
+/*
+   WICHTIG:
+
+   Der Canvas wird NICHT mit CSS transformiert.
+   Stattdessen steuern wir seine Position und
+   Größe über unsere eigene Kamera-Logik.
+
+   Dadurch haben wir vollständige Kontrolle über:
+   - Zoom
+   - Maus-Fokus
+   - Zentrierung
+   - Einpassen aller Bilder
+*/
+
+.garden-canvas {
+    position: absolute;
+
+    left: 0;
+    top: 0;
+
+    width: 1800px;
+    height: 1000px;
+
+    background: #e7e7e7;
+
+    transform-origin: 0 0;
+
+    will-change: transform;
+}
+
+
+/* =========================================================
+   BILDER
+========================================================= */
+
+.topic-node {
+    position: absolute;
+
+    width: 110px;
+    height: 115px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    cursor: pointer;
+
+    z-index: 5;
+
+    transition:
+        transform 0.15s cubic-bezier(.2,.8,.2,1);
+
+    will-change: transform;
+}
+
+.topic-node:hover {
+    transform: scale(1.08);
+    z-index: 20;
+}
+
+
+.topic-image {
+    display: block;
+
+    width: 72px;
+    height: 72px;
+
+    object-fit: cover;
+
+    border: none !important;
+    outline: none !important;
+
+    border-radius: 50%;
+
+    background: #ccc;
+
+    box-shadow:
+        0 4px 12px rgba(0,0,0,.14);
+
+    user-select: none;
+    -webkit-user-drag: none;
+
+    pointer-events: none;
+}
+
+
+.topic-label {
+    width: 125px;
+
+    margin-top: 8px;
+
+    color: #222;
+
+    font-size: 11px;
+    line-height: 1.2;
+
+    text-align: center;
+
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   VERBINDUNGSLINIEN
+========================================================= */
+
+#connections-svg {
+    position: absolute;
+
+    left: 0;
+    top: 0;
+
+    width: 1800px;
+    height: 1000px;
+
+    pointer-events: none;
+
+    z-index: 1;
+}
+
+
+.connection-line {
+    stroke: #222;
+    stroke-width: 0.8;
+    fill: none;
+}
+
+
+/* =========================================================
+   HINWEIS
+========================================================= */
+
+#ui-hint {
+    position: fixed;
+
+    left: 15px;
+    bottom: 15px;
+
+    z-index: 5000;
+
+    padding: 8px 12px;
+
+    background: rgba(255,255,255,.92);
+
+    color: #333;
+
+    border-radius: 7px;
+
+    font-size: 11px;
+
+    box-shadow:
+        0 2px 8px rgba(0,0,0,.12);
+
+    pointer-events: none;
+
+    transition: opacity .5s ease;
+}
+
+
+/* =========================================================
+   OVERLAY
+========================================================= */
+
+#modal-overlay {
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 4000;
+
+    display: none;
+
+    justify-content: flex-end;
+
+    background:
+        rgba(0,0,0,.20);
+
+    backdrop-filter:
+        blur(3px);
+}
+
+
+#modal-content {
+    position: relative;
+
+    width: 430px;
+    height: 100vh;
+
+    background: white;
+
+    overflow: visible;
+
+    box-shadow:
+        -8px 0 30px rgba(0,0,0,.15);
+
+    animation:
+        panelIn .35s cubic-bezier(.22,1,.36,1);
+
+    transition:
+        width .55s cubic-bezier(.22,1,.36,1);
+}
+
+
+#modal-content.expanded {
+    width: 100vw;
+    overflow: hidden;
+}
+
+
+@keyframes panelIn {
+    from {
+        transform: translateX(100%);
+    }
+
+    to {
+        transform: translateX(0);
+    }
+}
+
+
+/* =========================================================
+   SCHLIESSEN
+========================================================= */
+
+.close-btn {
+    position: absolute;
+
+    top: 12px;
+    right: 15px;
+
+    width: 35px;
+    height: 35px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #888;
+
+    font-size: 28px;
+
+    cursor: pointer;
+
+    z-index: 10000;
+}
+
+.close-btn:hover {
+    color: #111;
+}
+
+
+/* =========================================================
+   EXPAND / SHRINK PFEIL
+========================================================= */
+
+.expand-btn {
+    position: absolute;
+
+    left: 16px;
+    top: 18px;
+
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(255,255,255,.96);
+
+    color: #222;
+
+    border: 1px solid #ddd;
+
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    font-size: 22px;
+
+    box-shadow:
+        0 3px 12px rgba(0,0,0,.10);
+
+    z-index: 10000;
+
+    transition:
+        background .2s ease,
+        transform .2s ease;
+}
+
+
+.expand-btn:hover {
+    background: #f1f1f1;
+    transform: scale(1.05);
+}
+
+
+#modal-content.expanded .expand-btn {
+    position: fixed;
+
+    left: 20px;
+    top: 20px;
+
+    width: 46px;
+    height: 46px;
+
+    font-size: 23px;
+
+    z-index: 100000;
+}
+
+
+/* =========================================================
+   NORMALES MODAL
+========================================================= */
+
+.modal-inner {
+    width: 100%;
+    height: 100%;
+
+    overflow-y: auto;
+
+    padding:
+        80px 28px 50px;
+}
+
+
+.detail-header {
+    text-align: center;
+    padding-bottom: 20px;
+}
+
+
+.detail-main-image {
+    display: block;
+
+    width: 170px;
+    height: 170px;
+
+    margin:
+        0 auto 20px;
+
+    object-fit: cover;
+
+    border: none !important;
+    outline: none !important;
+
+    border-radius: 50%;
+
+    background: #ddd;
+
+    box-shadow:
+        0 6px 22px rgba(0,0,0,.15);
+}
+
+
+.detail-header h2 {
+    margin: 0 0 10px;
+
+    color: #222;
+
+    font-size: 28px;
+    font-weight: 600;
+}
+
+
+.detail-description {
+    margin: 0 auto;
+
+    color: #555;
+
+    font-size: 15px;
+    line-height: 1.65;
+}
+
+
+.related-wrapper {
+    margin-top: 30px;
+
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 10px;
+}
+
+
+.related-btn {
+    padding:
+        9px 16px;
+
+    background: #222;
+
+    color: white;
+
+    border: none;
+
+    border-radius: 30px;
+
+    cursor: pointer;
+
+    font-size: 12px;
+
+    transition:
+        background .2s ease,
+        transform .2s ease;
+}
+
+
+.related-btn:hover {
+    background: #555;
+    transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   GROSSE HORIZONTALE ANSICHT
+========================================================= */
+
+.horizontal-view {
+    position: absolute;
+
+    inset: 0;
+
+    display: none;
+
+    background: white;
+
+    overflow: hidden;
+}
+
+
+#modal-content.expanded .horizontal-view {
+    display: block;
+}
+
+
+.horizontal-scroll-area {
+    position: absolute;
+
+    inset: 0;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    cursor: grab;
+
+    scroll-behavior: smooth;
+
+    overscroll-behavior-x: contain;
+
+    scrollbar-width: thin;
+
+    scrollbar-color:
+        #777 transparent;
+}
+
+
+.horizontal-scroll-area:active {
+    cursor: grabbing;
+}
+
+
+.horizontal-scroll-area::-webkit-scrollbar {
+    height: 7px;
+}
+
+
+.horizontal-scroll-area::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+
+.horizontal-scroll-area::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 20px;
+}
+
+
+.horizontal-track {
+    display: flex;
+
+    width: max-content;
+    min-width: max-content;
+
+    height: 100%;
+}
+
+
+/* =========================================================
+   HORIZONTALE SEITEN
+========================================================= */
+
+.horizontal-section {
+    position: relative;
+
+    flex: 0 0 85vw;
+
+    width: 85vw;
+    height: 100vh;
+
+    padding:
+        90px 8vw;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    border-right:
+        1px solid #ddd;
+
+    overflow: hidden;
+}
+
+
+.horizontal-section.intro {
+    background: #fff;
+}
+
+
+.horizontal-section.info {
+    background: #f5f5f5;
+}
+
+
+.horizontal-section.game {
+    background: #e8e8e8;
+}
+
+
+.horizontal-section.related {
+    background: #f5f5f5;
+}
+
+
+.horizontal-number {
+    position: absolute;
+
+    top: 30px;
+    left: 8vw;
+
+    color: #999;
+
+    font-size: 12px;
+
+    letter-spacing: .12em;
+}
+
+
+.horizontal-section h1 {
+    margin: 0 0 20px;
+
+    color: #171717;
+
+    font-size:
+        clamp(40px,6vw,90px);
+
+    font-weight: 500;
+
+    line-height: .95;
+}
+
+
+.horizontal-section h2 {
+    margin: 0 0 20px;
+
+    color: #222;
+
+    font-size:
+        clamp(28px,4vw,55px);
+
+    font-weight: 500;
+}
+
+
+.horizontal-section p {
+    max-width: 700px;
+
+    color: #555;
+
+    font-size:
+        clamp(15px,1.4vw,20px);
+
+    line-height: 1.65;
+}
+
+
+.horizontal-intro-image {
+    width:
+        clamp(140px,18vw,260px);
+
+    height:
+        clamp(140px,18vw,260px);
+
+    object-fit: cover;
+
+    border-radius: 50%;
+
+    margin-bottom: 30px;
+
+    border: none;
+
+    box-shadow:
+        0 8px 30px rgba(0,0,0,.15);
+}
+
+
+.scroll-indicator {
+    position: absolute;
+
+    right: 40px;
+    bottom: 30px;
+
+    color: #777;
+
+    font-size: 12px;
+
+    letter-spacing: .1em;
+
+    text-transform: uppercase;
+
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   INFOS
+========================================================= */
+
+.info-grid {
+    display: flex;
+    gap: 25px;
+}
+
+
+.info-card {
+    flex: 0 0 320px;
+
+    min-height: 270px;
+
+    padding: 25px;
+
+    background: white;
+
+    border-radius: 14px;
+
+    box-shadow:
+        0 5px 18px rgba(0,0,0,.08);
+}
+
+
+.info-card h3 {
+    margin-top: 0;
+
+    color: #222;
+
+    font-size: 20px;
+}
+
+
+.info-card p {
+    color: #666;
+
+    font-size: 14px;
+
+    line-height: 1.65;
+}
+
+
+/* =========================================================
+   MINI GAME
+========================================================= */
+
+.game-box {
+    width:
+        min(720px,90%);
+
+    padding: 35px;
+
+    background: white;
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 8px 25px rgba(0,0,0,.10);
+}
+
+
+.game-box h2 {
+    margin-top: 0;
+
+    font-size: 32px;
+}
+
+
+.game-question {
+    color: #555;
+
+    line-height: 1.6;
+}
+
+
+.quiz-options {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2,minmax(0,1fr));
+
+    gap: 12px;
+
+    margin-top: 25px;
+}
+
+
+.quiz-option {
+    padding: 15px;
+
+    background: #f3f3f3;
+
+    border:
+        1px solid #ddd;
+
+    border-radius: 9px;
+
+    cursor: pointer;
+
+    transition:
+        background .2s ease,
+        transform .2s ease;
+}
+
+
+.quiz-option:hover {
+    background: #e9e9e9;
+    transform: translateY(-2px);
+}
+
+
+.quiz-option.correct {
+    background: #d9f1df;
+    border-color: #68a77a;
+}
+
+
+.quiz-option.wrong {
+    background: #ffe0e0;
+    border-color: #d66a6a;
+}
+
+
+.quiz-result {
+    margin-top: 18px;
+
+    min-height: 25px;
+
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width:700px) {
+
+    #modal-content {
+        width: 88vw;
+    }
+
+    #modal-content.expanded {
+        width: 100vw;
+    }
+
+    .horizontal-section {
+        flex-basis: 100vw;
+        width: 100vw;
+
+        padding:
+            70px 30px;
+    }
+
+    .quiz-options {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* Fortschritt */
+#progress-panel {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 6000;
+    width: 230px;
+    padding: 14px 16px;
+    background: rgba(255,255,255,.96);
+    border-radius: 14px;
+    box-shadow: 0 5px 20px rgba(0,0,0,.12);
+}
+.progress-top { display:flex; justify-content:space-between; margin-bottom:9px; font-size:12px; }
+.progress-bar { height:8px; overflow:hidden; background:#e5e5e5; border-radius:10px; }
+#progress-fill { width:0%; height:100%; background:#222; border-radius:10px; transition:width .4s ease; }
+#badges-button { width:100%; margin-top:11px; padding:8px 10px; border:1px solid #ddd; border-radius:9px; background:#f7f7f7; cursor:pointer; }
+
+/* Abgeschlossene Themen */
+.topic-node.completed .topic-image { box-shadow:0 0 0 4px #6ca477, 0 4px 12px rgba(0,0,0,.14); }
+.topic-node.completed::after {
+    content:"✓"; position:absolute; top:-3px; right:5px; width:22px; height:22px;
+    display:flex; align-items:center; justify-content:center; border-radius:50%;
+    background:#6ca477; color:white; font-size:13px; font-weight:700;
+}
+
+/* Abzeichen und Abschluss */
+#badges-overlay, #completion-overlay {
+    position:fixed; inset:0; z-index:10000; display:none; align-items:center; justify-content:center;
+    padding:20px; background:rgba(0,0,0,.28); backdrop-filter:blur(4px);
+}
+#badges-overlay.visible, #completion-overlay.visible { display:flex; }
+#badges-modal { position:relative; width:min(760px,94vw); max-height:88vh; overflow-y:auto; padding:35px; background:white; border-radius:20px; box-shadow:0 15px 50px rgba(0,0,0,.2); }
+.badges-header { text-align:center; margin-bottom:25px; }
+.badge-big-icon { font-size:45px; }
+#badges-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
+.badge-card { padding:14px; text-align:center; border:1px solid #ddd; border-radius:14px; background:#fafafa; }
+.badge-card img { width:75px; height:75px; display:block; margin:0 auto 9px; object-fit:cover; border-radius:50%; }
+.badge-card strong, .badge-card small { display:block; }
+.badge-card small { margin-top:5px; color:#777; }
+.badge-card.locked { opacity:.45; filter:grayscale(1); }
+#completion-card { width:min(430px,92vw); padding:35px; text-align:center; background:white; border-radius:22px; box-shadow:0 15px 50px rgba(0,0,0,.22); animation:completionIn .35s cubic-bezier(.22,1,.36,1); }
+@keyframes completionIn { from {opacity:0; transform:scale(.85)} to {opacity:1; transform:scale(1)} }
+.completion-stars { font-size:24px; }
+.completion-icon { font-size:55px; }
+.earned-badge { display:flex; align-items:center; gap:14px; margin:22px 0; padding:12px; background:#f5f5f5; border-radius:14px; text-align:left; }
+.earned-badge img { width:70px; height:70px; object-fit:cover; border-radius:50%; }
+.earned-badge small, .earned-badge strong { display:block; }
+.earned-badge small { color:#888; font-size:10px; letter-spacing:.08em; }
+#completion-close { padding:10px 24px; border:none; border-radius:10px; background:#222; color:white; cursor:pointer; }
+.completed-label { display:inline-block; margin:8px auto 12px; padding:6px 11px; border-radius:20px; background:#e0f0e3; color:#3f8753; font-size:12px; }
+
+@media (max-width:700px) {
+    #progress-panel { top:10px; right:10px; width:190px; }
+    #badges-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    #badges-modal { padding:25px 18px; }
+}
+
+
+/* Fortschrittsanzeige wird während eines Themas ausgeblendet. */
+#progress-panel.hidden-while-modal {
+    display: none;
+}
+
+/* Test-Mini-Spiel */
+.mini-game-box {
+    max-width: 760px;
+    margin: 0 auto;
+}
+.mini-game-steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+}
+.mini-game-step {
+    min-height: 80px;
+    padding: 16px;
+    border: 1px solid #d8d8d8;
+    border-radius: 14px;
+    background: #fff;
+    cursor: pointer;
+    font: inherit;
+}
+.mini-game-step:hover:not(:disabled) {
+    transform: translateY(-2px);
+}
+.mini-game-step.selected {
+    background: #e0f0e3;
+}
+.mini-game-step.wrong-step {
+    background: #f5dddd;
+}
+.mini-game-step:disabled {
+    cursor: default;
+}
+.mini-game-status {
+    min-height: 28px;
+    margin-top: 16px;
+    font-weight: 600;
+}
+.mini-game-reset {
+    margin-top: 8px;
+    padding: 8px 14px;
+    border: 1px solid #ddd;
+    border-radius: 9px;
+    background: #f7f7f7;
+    cursor: pointer;
+}
+
+/* Großes Abzeichenfenster – nur aus der Gartenübersicht geöffnet. */
+#badges-modal {
+    width: min(1050px, 94vw);
+    max-height: 90vh;
+    padding: 42px;
+}
+#badges-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 18px;
+}
+.badge-card {
+    min-height: 170px;
+    padding: 18px 12px;
+}
+.badge-card img {
+    width: 105px;
+    height: 105px;
+}
+.badge-card.locked {
+    display: none;
+}
+.badges-empty {
+    grid-column: 1 / -1;
+    padding: 40px 20px;
+    text-align: center;
+    color: #777;
+}
+
+@media (max-width: 900px) {
+    #badges-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+    #badges-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #badges-modal { padding: 28px 18px; }
+    .mini-game-steps { grid-template-columns: 1fr; }
+}
+
+
+/* =========================================================
+   FINALER TEST: UI-ANPASSUNGEN
+========================================================= */
+
+#progress-panel.hidden-while-modal {
+    display: none !important;
+}
+
+#badges-modal {
+    width: min(980px, 94vw);
+    max-height: 90vh;
+    padding: 38px;
+}
+
+#badges-grid {
+    grid-template-columns: repeat(4, minmax(130px, 1fr));
+    gap: 22px;
+}
+
+.badge-card {
+    min-height: 180px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.badge-card img {
+    width: 110px;
+    height: 110px;
+    margin-bottom: 12px;
+}
+
+@media (max-width: 800px) {
+    #badges-grid {
+        grid-template-columns: repeat(3, minmax(100px, 1fr));
+    }
+}
+
+@media (max-width: 560px) {
+    #badges-grid {
+        grid-template-columns: repeat(2, minmax(100px, 1fr));
+    }
+
+    #badges-modal {
+        padding: 25px 16px;
+    }
+}
+
+================================================================================
+DATEI: topics.js
+================================================================================
+const topics = [
+    {
+        "id": 1,
+        "name": "Kernbereich 1",
+        "x": 120,
+        "y": 120,
+        "img": "images/thema1.jpg",
+        "description": "Dies ist die Hauptinformation zu Kernbereich 1. Hier kannst du später deinen eigenen Beschreibungstext für dieses Thema eintragen.",
+        "details": [
+            {
+                "title": "Grundlagen",
+                "text": "Hier stehen die grundlegenden Informationen zu Kernbereich 1."
+            },
+            {
+                "title": "Zusammenhänge",
+                "text": "Kernbereich 1 steht mit anderen Themen in Verbindung."
+            },
+            {
+                "title": "Praxis",
+                "text": "Hier können Beispiele, Anwendungen und interessante Fakten stehen."
+            },
+            {
+                "title": "Vertiefung",
+                "text": "Hier kannst du weiterführende Informationen und Quellen hinterlegen."
+            }
+        ],
+        "quiz": {
+            "question": "Welche Aussage passt zu Kernbereich 1?",
+            "options": [
+                "Grundwissen zu Kernbereich 1",
+                "Ein zufälliger Begriff ohne Bezug",
+                "Keine der Aussagen",
+                "Eine andere Kategorie"
+            ],
+            "correct": 0
+        },
+        "badge": {
+            "name": "Entdecker 1",
+            "image": "images/thema1.jpg"
+        }
+    },
+    {
+        "id": 2,
+        "name": "Kernbereich 2",
+        "x": 410,
+        "y": 65,
+        "img": "images/thema2.jpg",
+        "description": "Dies ist die Hauptinformation zu Kernbereich 2. Hier kannst du später deinen eigenen Beschreibungstext für dieses Thema eintragen.",
+        "details": [
+            {
+                "title": "Grundlagen",
+                "text": "Hier stehen die grundlegenden Informationen zu Kernbereich 2."
+            },
+            {
+                "title": "Zusammenhänge",
+                "text": "Kernbereich 2 steht mit anderen Themen in Verbindung."
+            },
+            {
+                "title": "Praxis",
+                "text": "Hier können Beispiele, Anwendungen und interessante Fakten stehen."
+            },
+            {
+                "title": "Vertiefung",
+                "text": "Hier kannst du weiterführende Informationen und Quellen hinterlegen."
+            }
+        ],
+        "quiz": {
+            "question": "Was gehört direkt zu Kernbereich 2?",
+            "options": [
+                "Ein anderes Thema",
+                "Ein wichtiger Aspekt von Kernbereich 2",
+                "Nichts davon",
+                "Nur ein Beispiel ohne Zusammenhang"
+            ],
+            "correct": 1
+        },
+        "badge": {
+            "name": "Entdecker 2",
+            "image": "images/thema2.jpg"
+        }
+    },
+    {
+        "id": 3,
+        "name": "Kernbereich 3",
+        "x": 720,
+        "y": 155,
+        "img": "images/thema3.jpg",
+        "description": "Dies ist die Hauptinformation zu Kernbereich 3. Hier kannst du später deinen eigenen Beschreibungstext für dieses Thema eintragen.",
+        "details": [
+            {
+                "title": "Grundlagen",
+                "text": "Hier stehen die grundlegenden Informationen zu Kernbereich 3."
+            },
+            {
+                "title": "Zusammenhänge",
+                "text": "Kernbereich 3 steht mit anderen Themen in Verbindung."
+            },
+            {
+                "title": "Praxis",
+                "text": "Hier können Beispiele, Anwendungen und interessante Fakten stehen."
+            },
+            {
+                "title": "Vertiefung",
+                "text": "Hier kannst du weiterführende Informationen und Quellen hinterlegen."
+            }
+        ],
+        "quiz": {
+            "question": "Was ist bei Kernbereich 3 besonders wichtig?",
+            "options": [
+                "Nur die Darstellung",
+                "Nur das Design",
+                "Die zentralen Inhalte von Kernbereich 3",
+                "Keine Vorbereitung"
+            ],
+            "correct": 2
+        },
+        "badge": {
+            "name": "Entdecker 3",
+            "image": "images/thema3.jpg"
+        }
+    },
+    {
+        "id": 4,
+        "name": "Kernbereich 4",
+        "x": 1060,
+        "y": 80,
+        "img": "images/thema4.jpg",
+        "description": "Dies ist die Hauptinformation zu Kernbereich 4. Hier kannst du später deinen eigenen Beschreibungstext für dieses Thema eintragen.",
+        "details": [
+            {
+                "title": "Grundlagen",
+                "text": "Hier stehen die grundlegenden Informationen zu Kernbereich 4."
+            },
+            {
+                "title": "Zusammenhänge",
+                "text": "Kernbereich 4 steht mit anderen Themen in Verbindung."
+            },
+            {
+                "title": "Praxis",
+                "text": "Hier können Beispiele, Anwendungen und interessante Fakten stehen."
+            },
+            {
+                "title": "Vertiefung",
+                "text": "Hier kannst du weiterführende Informationen und Quellen hinterlegen."
+            }
+        ],
+        "quiz": {
+            "question": "Welche Aussage passt zu Kernbereich 4?",
+            "options": [
+                "Grundwissen zu Kernbereich 4",
+                "Ein zufälliger Begriff ohne Bezug",
+                "Keine der Aussagen",
+                "Eine andere Kategorie"
+            ],
+            "correct": 0
+        },
+        "badge": {
+            "name": "Entdecker 4",
+            "image": "images/thema4.jpg"
+        }
+    },
+    {
+        "id": 5,
+        "name": "Kernbereich 5",
+        "x": 1430,
+        "y": 180,
+        "img": "images/thema5.jpg",
+        "description": "Dies ist die Hauptinformation zu Kernbereich 5. Hier kannst du später deinen eigenen Beschreibungstext für dieses Thema eintragen.",
+        "details": [
+            {
+                "title": "Grundlagen",
+                "text": "Hier stehen die grundlegenden Informationen zu Kernbereich 5."
+            },
+            {
+                "title": "Zusammenhänge",
+                "text": "Kernbereich 5 steht mit anderen Themen in Verbindung."
+            },
+            {
+                "title": "Praxis",
+                "text": "Hier können Beispiele, Anwendungen und interessante Fakten stehen."
+            },
+            {
+                "title": "Vertiefung",
+                "text": "Hier kannst du weiterführende Informationen und Quellen hinterlegen."
+            }
+        ],
+        "quiz": {
+            "question": "Was gehört direkt zu Kernbereich 5?",
+            "options": [
+                "Ein anderes Thema",
+                "Ein wichtiger Aspekt von Kernbereich 5",
+                "Nichts davon",
+                "Nur ein Beispiel ohne Zusammenhang"
+            ],
+            "correct": 1
+        },
+        "badge": {
+            "name": "Entdecker 5",
+            "image": "images/thema5.jpg"
+        }
+    },
+    {
+        "id": 6,
+        "name": "Technik 1",
+        "x": 220,
+        "y": 330,
+        "img": "images/thema6.jpg",
+        "description": "Dies ist die Hauptinformation zu Technik 1. Hier kannst du später deinen eigenen Beschreibungstext für dieses Thema eintragen.",
+        "details": [
+            {
+                "title": "Grundlagen",
+                "text": "Hier stehen die grundlegenden Informationen zu Technik 1."
+            },
+            {
+                "title": "Zusammenhänge",
+                "text": "Technik 1 steht mit anderen Themen in Verbindung."
+            },
+            {
+                "title": "Praxis",
+                "text": "Hier können Beispiele, Anwendungen und interessante Fakten stehen."
+            },
+            {
+                "title": "Vertiefung",
+                "text": "Hier kannst du weiterführende Informationen und Quellen hinterlegen."
+            }
+        ],
+        "quiz": {
+            "question": "Was ist bei Technik 1 besonders wichtig?",
+            "options": [
+                "Nur die Darstellung",
+                "Nur das Design",
+                "Die zentralen Inhalte von Technik 1",
+                "Keine Vorbereitung"
+            ],
+            "correct": 2
+        },
+        "badge": {
+            "name": "Entdecker 6",
+            "image": "images/thema6.jpg"
+        }
+    },
+    {
+        "id": 7,
+        "name": "Technik 2",
+        "x": 540,
+        "y": 270,
+        "img": "images/thema7.jpg",
+        "description": "Dies ist die Hauptinformation zu Technik 2. Hier kannst du später deinen eigenen Beschreibungstext für dieses Thema eintragen.",
+        "details": [
+            {
+                "title": "Grundlagen",
+                "text": "Hier stehen die grundlegenden Informationen zu Technik 2."
+            },
+            {
+                "title": "Zusammenhänge",
+                "text": "Technik 2 steht mit anderen Themen in Verbindung."
+            },
+            {
+                "title": "Praxis",
+                "text": "Hier können Beispiele, Anwendungen und interessante Fakten stehen."
+            },
+            {
+                "title": "Vertiefung",
+                "text": "Hier kannst du weiterführende Informationen und Quellen hinterlegen."
+            }
+        ],
+        "quiz": {
+            "question": "Welche Aussage passt zu Technik 2?",
+            "options": [
+                "Grundwissen zu Technik 2",
+                "Ein zufälliger Begriff ohne Bezug",
+                "Keine der Aussagen",
+                "Eine andere Kategorie"
+            ],
+            "correct": 0
+        },
+        "badge": {
+            "name": "Entdecker 7",
+            "image": "images/thema7.jpg"
+        }
+    },
+    {
+        "id": 8,
+        "name": "Technik 3",
+        "x": 860,
+        "y": 390,
+        "img": "images/thema8.jpg",
+        "description": "Dies ist die Hauptinformation zu Technik 3. Hier kannst du später deinen eigenen Beschreibungstext für dieses Thema eintragen.",
+        "details": [
+            {
+                "title": "Grundlagen",
+                "text": "Hier stehen die grundlegenden Informationen zu Technik 3."
+            },
+            {
+                "title": "Zusammenhänge",
+                "text": "Technik 3 steht mit anderen Themen in Verbindung."
+            },
+            {
+                "title": "Praxis",
+                "text": "Hier können Beispiele, Anwendungen und interessante Fakten stehen."
+            },
+            {
+                "title": "Vertiefung",
+                "text": "Hier kannst du weiterführende Informationen und Quellen hinterlegen."
+            }
+        ],
+        "quiz": {
+            "question": "Was gehört direkt zu Technik 3?",
+            "options": [
+                "Ein anderes Thema",
+                "Ein wichtiger Aspekt von Technik 3",
+                "Nichts davon",
+                "Nur ein Beispiel ohne Zusammenhang"
+            ],
+            "correct": 1
+        },
+        "badge": {
+            "name": "Entdecker 8",
+            "image": "images/thema8.jpg"
+        }
+    },
+    {
+        "id": 9,
+        "name": "Technik 4",
+        "x": 1190,
+        "y": 285,
+        "img": "images/thema9.jpg",
+        "description": "Dies ist die Hauptinformation zu Technik 4. Hier kannst du später deinen eigenen Beschreibungstext für dieses Thema eintragen.",
+        "details": [
+            {
+                "title": "Grundlagen",
+                "text": "Hier stehen die grundlegenden Informationen zu Technik 4."
+            },
+            {
+                "title": "Zusammenhänge",
+                "text": "Technik 4 steht mit anderen Themen in Verbindung."
+            },
+            {
+                "title": "Praxis",
+                "text": "Hier können Beispiele, Anwendungen und interessante Fakten stehen."
+            },
+            {
+                "title": "Vertiefung",
+                "text": "Hier kannst du weiterführende Informationen und Quellen hinterlegen."
+            }
+        ],
+        "quiz": {
+            "question": "Was ist bei Technik 4 besonders wichtig?",
+            "options": [
+                "Nur die Darstellung",
+                "Nur das Design",
+                "Die zentralen Inhalte von Technik 4",
+                "Keine Vorbereitung"
+            ],
+            "correct": 2
+        },
+        "badge": {
+            "name": "Entdecker 9",
+            "image": "images/thema9.jpg"
+        }
+    },
+    {
+        "id": 10,
+        "name": "Technik 5",
+        "x": 1500,
+        "y": 410,
+        "img": "images/thema10.jpg",
+        "description": "Dies ist die Hauptinformation zu Technik 5. Hier kannst du später deinen eigenen Beschreibungstext für dieses Thema eintragen.",
+        "details": [
+            {
+                "title": "Grundlagen",
+                "text": "Hier stehen die grundlegenden Informationen zu Technik 5."
+            },
+            {
+                "title": "Zusammenhänge",
+                "text": "Technik 5 steht mit anderen Themen in Verbindung."
+            },
+            {
+                "title": "Praxis",
+                "text": "Hier können Beispiele, Anwendungen und interessante Fakten stehen."
+            },
+            {
+                "title": "Vertiefung",
+                "text": "Hier kannst du weiterführende Informationen und Quellen hinterlegen."
+            }
+        ],
+        "quiz": {
+            "question": "Welche Aussage passt zu Technik 5?",
+            "options": [
+                "Grundwissen zu Technik 5",
+                "Ein zufälliger Begriff ohne Bezug",
+                "Keine der Aussagen",
+                "Eine andere Kategorie"
+            ],
+            "correct": 0
+        },
+        "badge": {
+            "name": "Entdecker 10",
+            "image": "images/thema10.jpg"
+        }
+    },
+    {
+        "id": 11,
+        "name": "Theorie 1",
+        "x": 100,
+        "y": 565,
+        "img": "images/thema11.jpg",
+        "description": "Dies ist die Hauptinformation zu Theorie 1. Hier kannst du später deinen eigenen Beschreibungstext für dieses Thema eintragen.",
+        "details": [
+            {
+                "title": "Grundlagen",
+                "text": "Hier stehen die grundlegenden Informationen zu Theorie 1."
+            },
+            {
+                "title": "Zusammenhänge",
+                "text": "Theorie 1 steht mit anderen Themen in Verbindung."
+            },
+            {
+                "title": "Praxis",
+                "text": "Hier können Beispiele, Anwendungen und interessante Fakten stehen."
+            },
+            {
+                "title": "Vertiefung",
+                "text": "Hier kannst du weiterführende Informationen und Quellen hinterlegen."
+            }
+        ],
+        "quiz": {
+            "question": "Was gehört direkt zu Theorie 1?",
+            "options": [
+                "Ein anderes Thema",
+                "Ein wichtiger Aspekt von Theorie 1",
+                "Nichts davon",
+                "Nur ein Beispiel ohne Zusammenhang"
+            ],
+            "correct": 1
+        },
+        "badge": {
+            "name": "Entdecker 11",
+            "image": "images/thema11.jpg"
+        }
+    },
+    {
+        "id": 12,
+        "name": "Theorie 2",
+        "x": 410,
+        "y": 500,
+        "img": "images/thema12.jpg",
+        "description": "Dies ist die Hauptinformation zu Theorie 2. Hier kannst du später deinen eigenen Beschreibungstext für dieses Thema eintragen.",
+        "details": [
+            {
+                "title": "Grundlagen",
+                "text": "Hier stehen die grundlegenden Informationen zu Theorie 2."
+            },
+            {
+                "title": "Zusammenhänge",
+                "text": "Theorie 2 steht mit anderen Themen in Verbindung."
+            },
+            {
+                "title": "Praxis",
+                "text": "Hier können Beispiele, Anwendungen und interessante Fakten stehen."
+            },
+            {
+                "title": "Vertiefung",
+                "text": "Hier kannst du weiterführende Informationen und Quellen hinterlegen."
+            }
+        ],
+        "quiz": {
+            "question": "Was ist bei Theorie 2 besonders wichtig?",
+            "options": [
+                "Nur die Darstellung",
+                "Nur das Design",
+                "Die zentralen Inhalte von Theorie 2",
+                "Keine Vorbereitung"
+            ],
+            "correct": 2
+        },
+        "badge": {
+            "name": "Entdecker 12",
+            "image": "images/thema12.jpg"
+        }
+    },
+    {
+        "id": 13,
+        "name": "Theorie 3",
+        "x": 700,
+        "y": 650,
+        "img": "images/thema13.jpg",
+        "description": "Dies ist die Hauptinformation zu Theorie 3. Hier kannst du später deinen eigenen Beschreibungstext für dieses Thema eintragen.",
+        "details": [
+            {
+                "title": "Grundlagen",
+                "text": "Hier stehen die grundlegenden Informationen zu Theorie 3."
+            },
+            {
+                "title": "Zusammenhänge",
+                "text": "Theorie 3 steht mit anderen Themen in Verbindung."
+            },
+            {
+                "title": "Praxis",
+                "text": "Hier können Beispiele, Anwendungen und interessante Fakten stehen."
+            },
+            {
+                "title": "Vertiefung",
+                "text": "Hier kannst du weiterführende Informationen und Quellen hinterlegen."
+            }
+        ],
+        "quiz": {
+            "question": "Welche Aussage passt zu Theorie 3?",
+            "options": [
+                "Grundwissen zu Theorie 3",
+                "Ein zufälliger Begriff ohne Bezug",
+                "Keine der Aussagen",
+                "Eine andere Kategorie"
+            ],
+            "correct": 0
+        },
+        "badge": {
+            "name": "Entdecker 13",
+            "image": "images/thema13.jpg"
+        }
+    },
+    {
+        "id": 14,
+        "name": "Theorie 4",
+        "x": 1030,
+        "y": 535,
+        "img": "images/thema14.jpg",
+        "description": "Dies ist die Hauptinformation zu Theorie 4. Hier kannst du später deinen eigenen Beschreibungstext für dieses Thema eintragen.",
+        "details": [
+            {
+                "title": "Grundlagen",
+                "text": "Hier stehen die grundlegenden Informationen zu Theorie 4."
+            },
+            {
+                "title": "Zusammenhänge",
+                "text": "Theorie 4 steht mit anderen Themen in Verbindung."
+            },
+            {
+                "title": "Praxis",
+                "text": "Hier können Beispiele, Anwendungen und interessante Fakten stehen."
+            },
+            {
+                "title": "Vertiefung",
+                "text": "Hier kannst du weiterführende Informationen und Quellen hinterlegen."
+            }
+        ],
+        "quiz": {
+            "question": "Was gehört direkt zu Theorie 4?",
+            "options": [
+                "Ein anderes Thema",
+                "Ein wichtiger Aspekt von Theorie 4",
+                "Nichts davon",
+                "Nur ein Beispiel ohne Zusammenhang"
+            ],
+            "correct": 1
+        },
+        "badge": {
+            "name": "Entdecker 14",
+            "image": "images/thema14.jpg"
+        }
+    },
+    {
+        "id": 15,
+        "name": "Theorie 5",
+        "x": 1390,
+        "y": 675,
+        "img": "images/thema15.jpg",
+        "description": "Dies ist die Hauptinformation zu Theorie 5. Hier kannst du später deinen eigenen Beschreibungstext für dieses Thema eintragen.",
+        "details": [
+            {
+                "title": "Grundlagen",
+                "text": "Hier stehen die grundlegenden Informationen zu Theorie 5."
+            },
+            {
+                "title": "Zusammenhänge",
+                "text": "Theorie 5 steht mit anderen Themen in Verbindung."
+            },
+            {
+                "title": "Praxis",
+                "text": "Hier können Beispiele, Anwendungen und interessante Fakten stehen."
+            },
+            {
+                "title": "Vertiefung",
+                "text": "Hier kannst du weiterführende Informationen und Quellen hinterlegen."
+            }
+        ],
+        "quiz": {
+            "question": "Was ist bei Theorie 5 besonders wichtig?",
+            "options": [
+                "Nur die Darstellung",
+                "Nur das Design",
+                "Die zentralen Inhalte von Theorie 5",
+                "Keine Vorbereitung"
+            ],
+            "correct": 2
+        },
+        "badge": {
+            "name": "Entdecker 15",
+            "image": "images/thema15.jpg"
+        }
+    },
+    {
+        "id": 16,
+        "name": "Zukunft 1",
+        "x": 210,
+        "y": 820,
+        "img": "images/thema16.jpg",
+        "description": "Dies ist die Hauptinformation zu Zukunft 1. Hier kannst du später deinen eigenen Beschreibungstext für dieses Thema eintragen.",
+        "details": [
+            {
+                "title": "Grundlagen",
+                "text": "Hier stehen die grundlegenden Informationen zu Zukunft 1."
+            },
+            {
+                "title": "Zusammenhänge",
+                "text": "Zukunft 1 steht mit anderen Themen in Verbindung."
+            },
+            {
+                "title": "Praxis",
+                "text": "Hier können Beispiele, Anwendungen und interessante Fakten stehen."
+            },
+            {
+                "title": "Vertiefung",
+                "text": "Hier kannst du weiterführende Informationen und Quellen hinterlegen."
+            }
+        ],
+        "quiz": {
+            "question": "Welche Aussage passt zu Zukunft 1?",
+            "options": [
+                "Grundwissen zu Zukunft 1",
+                "Ein zufälliger Begriff ohne Bezug",
+                "Keine der Aussagen",
+                "Eine andere Kategorie"
+            ],
+            "correct": 0
+        },
+        "badge": {
+            "name": "Entdecker 16",
+            "image": "images/thema16.jpg"
+        }
+    },
+    {
+        "id": 17,
+        "name": "Zukunft 2",
+        "x": 530,
+        "y": 755,
+        "img": "images/thema17.jpg",
+        "description": "Dies ist die Hauptinformation zu Zukunft 2. Hier kannst du später deinen eigenen Beschreibungstext für dieses Thema eintragen.",
+        "details": [
+            {
+                "title": "Grundlagen",
+                "text": "Hier stehen die grundlegenden Informationen zu Zukunft 2."
+            },
+            {
+                "title": "Zusammenhänge",
+                "text": "Zukunft 2 steht mit anderen Themen in Verbindung."
+            },
+            {
+                "title": "Praxis",
+                "text": "Hier können Beispiele, Anwendungen und interessante Fakten stehen."
+            },
+            {
+                "title": "Vertiefung",
+                "text": "Hier kannst du weiterführende Informationen und Quellen hinterlegen."
+            }
+        ],
+        "quiz": {
+            "question": "Was gehört direkt zu Zukunft 2?",
+            "options": [
+                "Ein anderes Thema",
+                "Ein wichtiger Aspekt von Zukunft 2",
+                "Nichts davon",
+                "Nur ein Beispiel ohne Zusammenhang"
+            ],
+            "correct": 1
+        },
+        "badge": {
+            "name": "Entdecker 17",
+            "image": "images/thema17.jpg"
+        }
+    },
+    {
+        "id": 18,
+        "name": "Zukunft 3",
+        "x": 840,
+        "y": 885,
+        "img": "images/thema18.jpg",
+        "description": "Dies ist die Hauptinformation zu Zukunft 3. Hier kannst du später deinen eigenen Beschreibungstext für dieses Thema eintragen.",
+        "details": [
+            {
+                "title": "Grundlagen",
+                "text": "Hier stehen die grundlegenden Informationen zu Zukunft 3."
+            },
+            {
+                "title": "Zusammenhänge",
+                "text": "Zukunft 3 steht mit anderen Themen in Verbindung."
+            },
+            {
+                "title": "Praxis",
+                "text": "Hier können Beispiele, Anwendungen und interessante Fakten stehen."
+            },
+            {
+                "title": "Vertiefung",
+                "text": "Hier kannst du weiterführende Informationen und Quellen hinterlegen."
+            }
+        ],
+        "quiz": {
+            "question": "Was ist bei Zukunft 3 besonders wichtig?",
+            "options": [
+                "Nur die Darstellung",
+                "Nur das Design",
+                "Die zentralen Inhalte von Zukunft 3",
+                "Keine Vorbereitung"
+            ],
+            "correct": 2
+        },
+        "badge": {
+            "name": "Entdecker 18",
+            "image": "images/thema18.jpg"
+        }
+    },
+    {
+        "id": 19,
+        "name": "Zukunft 4",
+        "x": 1170,
+        "y": 790,
+        "img": "images/thema19.jpg",
+        "description": "Dies ist die Hauptinformation zu Zukunft 4. Hier kannst du später deinen eigenen Beschreibungstext für dieses Thema eintragen.",
+        "details": [
+            {
+                "title": "Grundlagen",
+                "text": "Hier stehen die grundlegenden Informationen zu Zukunft 4."
+            },
+            {
+                "title": "Zusammenhänge",
+                "text": "Zukunft 4 steht mit anderen Themen in Verbindung."
+            },
+            {
+                "title": "Praxis",
+                "text": "Hier können Beispiele, Anwendungen und interessante Fakten stehen."
+            },
+            {
+                "title": "Vertiefung",
+                "text": "Hier kannst du weiterführende Informationen und Quellen hinterlegen."
+            }
+        ],
+        "quiz": {
+            "question": "Welche Aussage passt zu Zukunft 4?",
+            "options": [
+                "Grundwissen zu Zukunft 4",
+                "Ein zufälliger Begriff ohne Bezug",
+                "Keine der Aussagen",
+                "Eine andere Kategorie"
+            ],
+            "correct": 0
+        },
+        "badge": {
+            "name": "Entdecker 19",
+            "image": "images/thema19.jpg"
+        }
+    },
+    {
+        "id": 20,
+        "name": "Zukunft 5",
+        "x": 1490,
+        "y": 865,
+        "img": "images/thema20.jpg",
+        "description": "Dies ist die Hauptinformation zu Zukunft 5. Hier kannst du später deinen eigenen Beschreibungstext für dieses Thema eintragen.",
+        "details": [
+            {
+                "title": "Grundlagen",
+                "text": "Hier stehen die grundlegenden Informationen zu Zukunft 5."
+            },
+            {
+                "title": "Zusammenhänge",
+                "text": "Zukunft 5 steht mit anderen Themen in Verbindung."
+            },
+            {
+                "title": "Praxis",
+                "text": "Hier können Beispiele, Anwendungen und interessante Fakten stehen."
+            },
+            {
+                "title": "Vertiefung",
+                "text": "Hier kannst du weiterführende Informationen und Quellen hinterlegen."
+            }
+        ],
+        "quiz": {
+            "question": "Was gehört direkt zu Zukunft 5?",
+            "options": [
+                "Ein anderes Thema",
+                "Ein wichtiger Aspekt von Zukunft 5",
+                "Nichts davon",
+                "Nur ein Beispiel ohne Zusammenhang"
+            ],
+            "correct": 1
+        },
+        "badge": {
+            "name": "Entdecker 20",
+            "image": "images/thema20.jpg"
+        }
+    }
+];
+
+================================================================================
+DATEI: progress.js
+================================================================================
+// Testmodus: Fortschritt und Abzeichen gelten nur während dieses Seitenaufrufs.
+// Beim Neuladen oder erneuten Öffnen startet alles wieder bei 0 / 20.
+
+let progress = {
+    completedTopics: [],
+    badges: []
+};
+
+function initializeProgress() {
+    // Frühere gespeicherte Teststände entfernen.
+    try {
+        localStorage.removeItem("digitaler-garten-progress-v2");
+        localStorage.removeItem("digitaler-garten-progress-v3");
+    } catch (error) {
+        console.warn("Alte Testdaten konnten nicht entfernt werden:", error);
+    }
+
+    progress = {
+        completedTopics: [],
+        badges: []
+    };
+
+    updateProgressUI();
+}
+
+function isTopicCompleted(topicId) {
+    return progress.completedTopics.includes(topicId);
+}
+
+function completeTopic(topicId) {
+    if (!progress.completedTopics.includes(topicId)) {
+        progress.completedTopics.push(topicId);
+    }
+
+    if (!progress.badges.includes(topicId)) {
+        progress.badges.push(topicId);
+    }
+
+    updateProgressUI();
+}
+
+function getProgress() {
+    return {
+        completedTopics: [...progress.completedTopics],
+        badges: [...progress.badges]
+    };
+}
+
+function updateProgressUI() {
+    const completed = progress.completedTopics.length;
+    const percentage = Math.round((completed / 20) * 100);
+
+    const count = document.getElementById("progress-count");
+    const fill = document.getElementById("progress-fill");
+    const badges = document.getElementById("badge-count");
+
+    if (count) count.textContent = `${completed} / 20`;
+    if (fill) fill.style.width = `${percentage}%`;
+    if (badges) badges.textContent = progress.badges.length;
+}
+
+================================================================================
+DATEI: badges.js
+================================================================================
+let topicsReference = [];
+
+function initializeBadges(topics) {
+    topicsReference = topics;
+    renderBadges();
+}
+
+function openBadges() {
+    renderBadges();
+    document.getElementById("badges-overlay")?.classList.add("visible");
+}
+
+function closeBadges() {
+    document.getElementById("badges-overlay")?.classList.remove("visible");
+}
+
+function renderBadges() {
+    const grid = document.getElementById("badges-grid");
+    if (!grid) return;
+
+    const { badges } = getProgress();
+    document.getElementById("badges-earned").textContent = badges.length;
+    document.getElementById("badges-total").textContent = topicsReference.length;
+    grid.innerHTML = "";
+
+    const earnedTopics = topicsReference.filter(topic => badges.includes(topic.id));
+
+    if (!earnedTopics.length) {
+        grid.innerHTML = `<div class="badges-empty">Noch kein Abzeichen gesammelt.<br>Schließe ein Thema mit dem Quiz oder Mini-Spiel ab.</div>`;
+        return;
+    }
+
+    earnedTopics.forEach(topic => {
+        const card = document.createElement("div");
+        card.className = "badge-card earned";
+        card.innerHTML = `
+            <img src="${topic.badge.image}" alt="${topic.badge.name}">
+            <strong>${topic.badge.name}</strong>
+            <small>✓ Erhalten</small>
+        `;
+        grid.appendChild(card);
+    });
+}
+
+================================================================================
+DATEI: gameManager.js
+================================================================================
+/* Die Dateien topics.js, progress.js und badges.js werden
+   vorher direkt von index.html geladen. */
+
+function getTopicImage(topic) {
+    return `./images/thema${topic.id}.jpg`;
+}
+
+/* =========================================================
+   ELEMENTE
+========================================================= */
+
+const garden =
+    document.getElementById(
+        "garden-container"
+    );
+
+const canvas =
+    document.getElementById(
+        "canvas"
+    );
+
+const modalOverlay =
+    document.getElementById(
+        "modal-overlay"
+    );
+
+const modalContent =
+    document.getElementById(
+        "modal-content"
+    );
+
+const normalModal =
+    document.getElementById(
+        "normalModal"
+    );
+
+const horizontalTrack =
+    document.getElementById(
+        "horizontalTrack"
+    );
+
+const horizontalScroll =
+    document.getElementById(
+        "horizontalScroll"
+    );
+
+const closeBtn =
+    document.getElementById(
+        "closeBtn"
+    );
+
+
+let currentTopic = null;
+
+
+/* =========================================================
+   KAMERA
+========================================================= */
+
+/*
+   Die Kamera besteht aus:
+
+   scale = Zoom
+
+   offsetX = horizontale Position
+
+   offsetY = vertikale Position
+
+   Der Canvas wird über transform()
+   bewegt.
+
+   Vorteil:
+   Wir können den Zoom exakt auf
+   den Mauszeiger ausrichten.
+*/
+
+let camera = {
+
+    scale: 1,
+
+    x: 0,
+
+    y: 0
+
+};
+
+
+let targetScale =
+    1;
+
+let targetX =
+    0;
+
+let targetY =
+    0;
+
+
+let animationFrame =
+    null;
+
+
+/* =========================================================
+   GARTEN ERSTELLEN
+========================================================= */
+
+function initGarden() {
+
+    topics.forEach(topic => {
+
+        const node =
+            document.createElement(
+                "div"
+            );
+
+
+        node.className =
+            "topic-node";
+        node.dataset.topicId = topic.id;
+
+        if (isTopicCompleted(topic.id)) {
+            node.classList.add("completed");
+        }
+
+
+        node.style.left =
+            topic.x + "px";
+
+
+        node.style.top =
+            topic.y + "px";
+
+
+        const image =
+            document.createElement(
+                "img"
+            );
+
+
+        image.className =
+            "topic-image";
+
+
+        image.src =
+            getTopicImage(topic);
+
+
+        image.alt =
+            topic.name;
+
+
+        image.draggable =
+            false;
+
+
+        image.onerror =
+            function() {
+
+                this.removeAttribute(
+                    "src"
+                );
+
+                this.style.background =
+                    "#ccc";
+
+            };
+
+
+        const label =
+            document.createElement(
+                "div"
+            );
+
+
+        label.className =
+            "topic-label";
+
+
+        label.textContent =
+            topic.name;
+
+
+        node.appendChild(
+            image
+        );
+
+
+        node.appendChild(
+            label
+        );
+
+
+        node.addEventListener(
+            "click",
+            event => {
+
+                event.stopPropagation();
+
+                openModal(topic);
+
+            }
+        );
+
+
+        canvas.appendChild(
+            node
+        );
+
+    });
+
+
+    const connections = [
+
+        [1,2],[2,3],[3,4],[4,5],
+
+        [1,6],[2,7],[3,8],[4,9],[5,10],
+
+        [6,7],[7,8],[8,9],[9,10],
+
+        [6,11],[7,12],[8,13],[9,14],[10,15],
+
+        [11,12],[12,13],[13,14],[14,15],
+
+        [11,16],[12,17],[13,18],[14,19],[15,20],
+
+        [16,17],[17,18],[18,19],[19,20]
+
+    ];
+
+
+    connections.forEach(
+        pair => {
+
+            drawConnection(
+                pair[0],
+                pair[1]
+            );
+
+        }
+    );
+
+}
+
+
+/* =========================================================
+   VERBINDUNGSLINIEN
+========================================================= */
+
+function drawConnection(id1,id2) {
+
+    const a =
+        topics.find(
+            topic =>
+                topic.id === id1
+        );
+
+
+    const b =
+        topics.find(
+            topic =>
+                topic.id === id2
+        );
+
+
+    if (!a || !b) {
+        return;
+    }
+
+
+    const svg =
+        document.getElementById(
+            "connections-svg"
+        );
+
+
+    const line =
+        document.createElementNS(
+            "http://www.w3.org/2000/svg",
+            "line"
+        );
+
+
+    line.setAttribute(
+        "x1",
+        a.x + 55
+    );
+
+
+    line.setAttribute(
+        "y1",
+        a.y + 36
+    );
+
+
+    line.setAttribute(
+        "x2",
+        b.x + 55
+    );
+
+
+    line.setAttribute(
+        "y2",
+        b.y + 36
+    );
+
+
+    line.setAttribute(
+        "class",
+        "connection-line"
+    );
+
+
+    svg.appendChild(
+        line
+    );
+
+}
+
+
+/* =========================================================
+   KAMERA ANWENDEN
+========================================================= */
+
+function applyCamera() {
+
+    canvas.style.transform =
+        `translate3d(
+            ${camera.x}px,
+            ${camera.y}px,
+            0
+        ) scale(
+            ${camera.scale}
+        )`;
+
+}
+
+
+/* =========================================================
+   SMOOTH KAMERA ANIMATION
+========================================================= */
+
+function animateCamera() {
+
+    const scaleDifference =
+        targetScale -
+        camera.scale;
+
+
+    const xDifference =
+        targetX -
+        camera.x;
+
+
+    const yDifference =
+        targetY -
+        camera.y;
+
+
+    camera.scale +=
+        scaleDifference * 0.13;
+
+
+    camera.x +=
+        xDifference * 0.13;
+
+
+    camera.y +=
+        yDifference * 0.13;
+
+
+    applyCamera();
+
+
+    if (
+
+        Math.abs(scaleDifference) > 0.001 ||
+
+        Math.abs(xDifference) > 0.1 ||
+
+        Math.abs(yDifference) > 0.1
+
+    ) {
+
+        animationFrame =
+            requestAnimationFrame(
+                animateCamera
+            );
+
+    } else {
+
+        camera.scale =
+            targetScale;
+
+        camera.x =
+            targetX;
+
+        camera.y =
+            targetY;
+
+        applyCamera();
+
+        animationFrame =
+            null;
+
+    }
+
+}
+
+
+/* =========================================================
+   KAMERA STARTEN
+========================================================= */
+
+function startCameraAnimation() {
+
+    if (!animationFrame) {
+
+        animationFrame =
+            requestAnimationFrame(
+                animateCamera
+            );
+
+    }
+
+}
+
+
+/* =========================================================
+   ALLE 20 BILDER EINPASSEN
+========================================================= */
+
+function fitAllImages() {
+
+    /*
+       Wir nehmen die tatsächlichen
+       Positionen aller Nodes.
+
+       Wichtig:
+       Es wird nicht nur der Canvas
+       eingepasst, sondern die tatsächliche
+       Bounding Box der 20 Bilder.
+    */
+
+
+    const padding =
+        60;
+
+
+    const minX =
+        Math.min(
+            ...topics.map(
+                topic => topic.x
+            )
+        );
+
+
+    const minY =
+        Math.min(
+            ...topics.map(
+                topic => topic.y
+            )
+        );
+
+
+    const maxX =
+        Math.max(
+            ...topics.map(
+                topic =>
+                    topic.x + 110
+            )
+        );
+
+
+    const maxY =
+        Math.max(
+            ...topics.map(
+                topic =>
+                    topic.y + 115
+            )
+        );
+
+
+    const contentWidth =
+        maxX -
+        minX;
+
+
+    const contentHeight =
+        maxY -
+        minY;
+
+
+    const viewportWidth =
+        window.innerWidth;
+
+
+    const viewportHeight =
+        window.innerHeight;
+
+
+    /*
+       Der verfügbare Bereich wird bewusst
+       etwas kleiner gerechnet.
+
+       Dadurch bleiben auch die äußersten
+       Bilder vollständig sichtbar.
+    */
+
+    const availableWidth =
+        viewportWidth -
+        padding * 2;
+
+
+    const availableHeight =
+        viewportHeight -
+        padding * 2;
+
+
+    let scale =
+        Math.min(
+
+            availableWidth /
+            contentWidth,
+
+            availableHeight /
+            contentHeight
+
+        );
+
+
+    /*
+       Noch etwas Sicherheitsabstand.
+    */
+
+    scale *=
+        0.92;
+
+
+    /*
+       Niemals größer als 1 starten.
+    */
+
+    scale =
+        Math.min(
+            scale,
+            1
+        );
+
+
+    /*
+       Mittelpunkt des gesamten Inhalts.
+    */
+
+    const centerX =
+        minX +
+        contentWidth / 2;
+
+
+    const centerY =
+        minY +
+        contentHeight / 2;
+
+
+    /*
+       Mittelpunkt des Bildschirms.
+    */
+
+    const screenCenterX =
+        viewportWidth / 2;
+
+
+    const screenCenterY =
+        viewportHeight / 2;
+
+
+    /*
+       Position berechnen.
+    */
+
+    targetScale =
+        scale;
+
+
+    targetX =
+        screenCenterX -
+        centerX * scale;
+
+
+    targetY =
+        screenCenterY -
+        centerY * scale;
+
+
+    /*
+       Beim Laden NICHT animieren.
+
+       Dadurch ist sofort alles sichtbar.
+    */
+
+    camera.scale =
+        targetScale;
+
+
+    camera.x =
+        targetX;
+
+
+    camera.y =
+        targetY;
+
+
+    applyCamera();
+
+}
+
+
+/* =========================================================
+   MOUSE ZOOM
+========================================================= */
+
+garden.addEventListener(
+    "wheel",
+    event => {
+
+        event.preventDefault();
+
+
+        /*
+           Mausposition relativ zum
+           Browserfenster.
+        */
+
+        const mouseX =
+            event.clientX;
+
+
+        const mouseY =
+            event.clientY;
+
+
+        const oldScale =
+            targetScale;
+
+
+        /*
+           Sehr weicher Zoom.
+
+           deltaY wird begrenzt,
+           damit Trackpads und
+           Mausräder angenehm reagieren.
+        */
+
+        let delta =
+            event.deltaY;
+
+
+        delta =
+            Math.max(
+                -100,
+                Math.min(
+                    100,
+                    delta
+                )
+            );
+
+
+        const zoomFactor =
+            Math.exp(
+                -delta * 0.001
+            );
+
+
+        let newScale =
+            oldScale *
+            zoomFactor;
+
+
+        /*
+           Sehr weit herauszoomen können.
+        */
+
+        newScale =
+            Math.max(
+                0.03,
+                Math.min(
+                    5,
+                    newScale
+                )
+            );
+
+
+        /*
+           Punkt im Canvas,
+           der gerade unter dem Mauszeiger liegt.
+
+           Das ist der entscheidende Teil:
+           Der Punkt bleibt beim Zoom
+           unter der Maus.
+        */
+
+        const worldX =
+            (
+                mouseX -
+                targetX
+            ) /
+            oldScale;
+
+
+        const worldY =
+            (
+                mouseY -
+                targetY
+            ) /
+            oldScale;
+
+
+        /*
+           Neue Kameraposition so berechnen,
+           dass worldX/worldY weiterhin
+           unter mouseX/mouseY liegen.
+        */
+
+        targetX =
+            mouseX -
+            worldX * newScale;
+
+
+        targetY =
+            mouseY -
+            worldY * newScale;
+
+
+        targetScale =
+            newScale;
+
+
+        startCameraAnimation();
+
+    },
+    {
+        passive:false
+    }
+);
+
+
+/* =========================================================
+   DRAG / PAN
+========================================================= */
+
+let dragging =
+    false;
+
+
+let dragStartX =
+    0;
+
+
+let dragStartY =
+    0;
+
+
+let cameraStartX =
+    0;
+
+
+let cameraStartY =
+    0;
+
+
+garden.addEventListener(
+    "pointerdown",
+    event => {
+
+        /*
+           Nicht starten, wenn ein Bild
+           angeklickt wird.
+        */
+
+        if (
+            event.target.closest(
+                ".topic-node"
+            )
+        ) {
+
+            return;
+
+        }
+
+
+        dragging =
+            true;
+
+
+        garden.classList.add(
+            "dragging"
+        );
+
+
+        dragStartX =
+            event.clientX;
+
+
+        dragStartY =
+            event.clientY;
+
+
+        cameraStartX =
+            targetX;
+
+
+        cameraStartY =
+            targetY;
+
+
+        garden.setPointerCapture(
+            event.pointerId
+        );
+
+    }
+);
+
+
+garden.addEventListener(
+    "pointermove",
+    event => {
+
+        if (!dragging) {
+            return;
+        }
+
+
+        targetX =
+            cameraStartX +
+            (
+                event.clientX -
+                dragStartX
+            );
+
+
+        targetY =
+            cameraStartY +
+            (
+                event.clientY -
+                dragStartY
+            );
+
+
+        camera.x =
+            targetX;
+
+
+        camera.y =
+            targetY;
+
+
+        applyCamera();
+
+    }
+);
+
+
+garden.addEventListener(
+    "pointerup",
+    event => {
+
+        dragging =
+            false;
+
+
+        garden.classList.remove(
+            "dragging"
+        );
+
+
+        try {
+
+            garden.releasePointerCapture(
+                event.pointerId
+            );
+
+        } catch(e) {}
+
+    }
+);
+
+
+garden.addEventListener(
+    "pointercancel",
+    () => {
+
+        dragging =
+            false;
+
+
+        garden.classList.remove(
+            "dragging"
+        );
+
+    }
+);
+
+
+/* =========================================================
+   VERWANDTE THEMEN
+========================================================= */
+
+function getRelated(topic) {
+
+    return topics
+
+        .filter(
+            t =>
+                t.id !== topic.id
+        )
+
+        .sort(
+            (a,b) => {
+
+                const da =
+                    Math.hypot(
+                        a.x-topic.x,
+                        a.y-topic.y
+                    );
+
+
+                const db =
+                    Math.hypot(
+                        b.x-topic.x,
+                        b.y-topic.y
+                    );
+
+
+                return da-db;
+
+            }
+        )
+
+        .slice(0,3);
+
+}
+
+
+/* =========================================================
+   MODAL ÖFFNEN
+========================================================= */
+
+function openModal(topic) {
+
+    document.getElementById("progress-panel")?.classList.add("hidden-while-modal");
+
+    currentTopic =
+        topic;
+
+    const completedNow = isTopicCompleted(topic.id);
+
+
+    /*
+       Immer erstmal klein öffnen.
+    */
+
+    modalContent.classList.remove(
+        "expanded"
+    );
+
+
+    const related =
+        getRelated(topic);
+
+
+    let relatedHTML =
+        "";
+
+
+    related.forEach(
+        relatedTopic => {
+
+            relatedHTML += `
+
+                <button
+                    class="related-btn"
+                    data-related-id="${relatedTopic.id}"
+                    type="button"
+                >
+                    ${relatedTopic.name}
+                </button>
+
+            `;
+
+        }
+    );
+
+
+    normalModal.innerHTML = `
+
+        <button
+            class="expand-btn"
+            id="expandButton"
+            type="button"
+            title="Große Ansicht öffnen"
+            aria-label="Große Ansicht öffnen"
+        >
+            ↗
+        </button>
+
+
+        <div class="detail-header">
+
+            <img
+                class="detail-main-image"
+                src="${getTopicImage(topic)}"
+                alt="${topic.name}"
+                onerror="
+                    this.removeAttribute('src');
+                    this.style.background='#ccc';
+                "
+            >
+
+
+            <h2>
+                ${topic.name}
+            </h2>
+
+
+            <p class="detail-description">
+                ${topic.description}
+            </p>
+
+            ${
+                completedNow
+                    ? '<div class="completed-label">✓ Thema abgeschlossen</div>'
+                    : ''
+            }
+
+        </div>
+
+
+        <h3>
+            Informationen
+        </h3>
+
+
+        <p>
+            Klicke oben links auf den Pfeil,
+            um die ausführliche Ansicht zu öffnen.
+        </p>
+
+
+        <div class="related-wrapper">
+
+            ${relatedHTML}
+
+        </div>
+
+    `;
+
+
+    buildHorizontalView(
+        topic
+    );
+
+
+    modalOverlay.style.display =
+        "flex";
+
+
+    /*
+       EINZIGER Handler für den Pfeil.
+
+       Kein zweiter Handler am
+       modal-content mehr.
+    */
+
+    const expandButton =
+        document.getElementById(
+            "expandButton"
+        );
+
+
+    expandButton.addEventListener(
+        "click",
+        event => {
+
+            event.preventDefault();
+
+            event.stopPropagation();
+
+
+            if (
+                modalContent.classList.contains(
+                    "expanded"
+                )
+            ) {
+
+                shrinkModal();
+
+            } else {
+
+                expandModal();
+
+            }
+
+        }
+    );
+
+
+    /*
+       Verwandte Themen.
+    */
+
+    normalModal
+        .querySelectorAll(
+            ".related-btn"
+        )
+        .forEach(
+            button => {
+
+                button.addEventListener(
+                    "click",
+                    event => {
+
+                        event.stopPropagation();
+
+
+                        const id =
+                            Number(
+                                button.dataset.relatedId
+                            );
+
+
+                        const next =
+                            topics.find(
+                                t =>
+                                    t.id === id
+                            );
+
+
+                        if (next) {
+
+                            openModal(
+                                next
+                            );
+
+                        }
+
+                    }
+                );
+
+            }
+        );
+
+}
+
+
+/* =========================================================
+   HORIZONTALE ANSICHT AUFBAUEN
+========================================================= */
+
+function buildHorizontalView(topic) {
+
+    let html = `
+
+        <section class="horizontal-section intro">
+
+            <span class="horizontal-number">
+                01 / THEMA
+            </span>
+
+
+            <img
+                class="horizontal-intro-image"
+                src="${getTopicImage(topic)}"
+                alt="${topic.name}"
+            >
+
+
+            <h1>
+                ${topic.name}
+            </h1>
+
+
+            <p>
+                ${topic.description}
+            </p>
+
+
+            <span class="scroll-indicator">
+                Weiter →
+            </span>
+
+        </section>
+
+
+        <section class="horizontal-section info">
+
+            <span class="horizontal-number">
+                02 / INFORMATION
+            </span>
+
+
+            <h2>
+                Entdecke das Thema
+            </h2>
+
+
+            <div class="info-grid">
+
+    `;
+
+
+    topic.details.forEach(
+        detail => {
+
+            html += `
+
+                <article class="info-card">
+
+                    <h3>
+                        ${detail.title}
+                    </h3>
+
+                    <p>
+                        ${detail.text}
+                    </p>
+
+                </article>
+
+            `;
+
+        }
+    );
+
+
+    html += `
+
+            </div>
+
+
+            <span class="scroll-indicator">
+                Weiter →
+            </span>
+
+        </section>
+
+
+        <section class="horizontal-section game">
+
+            <span class="horizontal-number">
+                03 / MINI GAME
+            </span>
+
+
+            <div class="game-box">
+
+                <h2>
+                    🧠 Mini-Game
+                </h2>
+
+
+                <p class="game-question">
+                    ${topic.quiz.question}
+                </p>
+
+
+                <div class="quiz-options">
+
+    `;
+
+
+    topic.quiz.options.forEach(
+        (option,index) => {
+
+            html += `
+
+                <div
+                    class="quiz-option"
+                    data-answer="${index}"
+                    data-correct="${topic.quiz.correct}"
+                >
+                    ${option}
+                </div>
+
+            `;
+
+        }
+    );
+
+
+    html += `
+
+                </div>
+
+
+                <div
+                    class="quiz-result"
+                    id="quizResult"
+                ></div>
+
+            </div>
+
+
+            <span class="scroll-indicator">
+                Weiter →
+            </span>
+
+        </section>
+
+
+        ${topic.id === 1 ? `
+        <section class="horizontal-section test-mini-game">
+            <span class="horizontal-number">
+                04 / TEST MINI-SPIEL
+            </span>
+
+            <div class="game-box mini-game-box" id="miniGameBox">
+                <h2>🎮 Mini-Spiel: Reihenfolge</h2>
+                <p>Bringe die drei Schritte in die richtige Reihenfolge. Klicke sie nacheinander an.</p>
+                <div class="mini-game-steps" id="miniGameSteps">
+                    <button type="button" class="mini-game-step" data-order="0">Grundlage verstehen</button>
+                    <button type="button" class="mini-game-step" data-order="1">Zusammenhang erkennen</button>
+                    <button type="button" class="mini-game-step" data-order="2">Wissen anwenden</button>
+                </div>
+                <div class="mini-game-status" id="miniGameStatus"></div>
+                <button type="button" class="mini-game-reset" id="miniGameReset">Nochmal spielen</button>
+            </div>
+
+            <span class="scroll-indicator">Weiter →</span>
+        </section>
+        ` : ''}
+
+        <section class="horizontal-section related">
+
+            <span class="horizontal-number">
+                ${topic.id === 1 ? '05' : '04'} / VERWANDTE THEMEN
+            </span>
+
+
+            <h2>
+                Verwandte Themen
+            </h2>
+
+
+            <p>
+                Entdecke weitere Themen aus
+                deinem digitalen Garten.
+            </p>
+
+
+            <div class="related-wrapper">
+
+    `;
+
+
+    getRelated(topic).forEach(
+        relatedTopic => {
+
+            html += `
+
+                <button
+                    class="related-btn"
+                    data-horizontal-id="${relatedTopic.id}"
+                    type="button"
+                >
+                    ${relatedTopic.name}
+                </button>
+
+            `;
+
+        }
+    );
+
+
+    html += `
+
+            </div>
+
+        </section>
+
+    `;
+
+
+    horizontalTrack.innerHTML =
+        html;
+
+
+    /*
+       Buttons in der horizontalen Ansicht.
+    */
+
+    horizontalTrack
+        .querySelectorAll(
+            "[data-horizontal-id]"
+        )
+        .forEach(
+            button => {
+
+                button.addEventListener(
+                    "click",
+                    event => {
+
+                        event.stopPropagation();
+
+
+                        const id =
+                            Number(
+                                button.dataset.horizontalId
+                            );
+
+
+                        const next =
+                            topics.find(
+                                t =>
+                                    t.id === id
+                            );
+
+
+                        if (next) {
+
+                            openModal(
+                                next
+                            );
+
+
+                            requestAnimationFrame(
+                                () => {
+
+                                    expandModal();
+
+                                }
+                            );
+
+                        }
+
+                    }
+                );
+
+            }
+        );
+
+
+    /*
+       Quiz.
+    */
+
+    horizontalTrack
+        .querySelectorAll(
+            ".quiz-option"
+        )
+        .forEach(
+            option => {
+
+                option.addEventListener(
+                    "click",
+                    () => {
+
+                        checkAnswer(
+                            option
+                        );
+
+                    }
+                );
+
+            }
+        );
+
+    setupMiniGame(topic);
+
+}
+
+
+function setupMiniGame(topic) {
+    if (topic.id !== 1) return;
+
+    const steps = Array.from(document.querySelectorAll("#miniGameSteps .mini-game-step"));
+    const status = document.getElementById("miniGameStatus");
+    const reset = document.getElementById("miniGameReset");
+    let nextOrder = 0;
+
+    function resetGame() {
+        nextOrder = 0;
+        steps.forEach(step => {
+            step.disabled = false;
+            step.classList.remove("selected", "correct-step", "wrong-step");
+        });
+        if (status) status.textContent = "";
+    }
+
+    steps.forEach(step => {
+        step.addEventListener("click", () => {
+            const order = Number(step.dataset.order);
+            if (order !== nextOrder) {
+                step.classList.add("wrong-step");
+                if (status) status.textContent = "Noch nicht – versuche eine andere Karte.";
+                setTimeout(() => step.classList.remove("wrong-step"), 500);
+                return;
+            }
+
+            step.classList.add("selected", "correct-step");
+            step.disabled = true;
+            nextOrder += 1;
+
+            if (nextOrder === steps.length) {
+                if (status) status.textContent = "🎉 Geschafft! Du hast das Mini-Spiel gelöst.";
+                if (!isTopicCompleted(topic.id)) {
+                    completeTopic(topic.id);
+                    updateCompletedTopicVisual(topic.id);
+                    showCompletion(topic);
+                }
+            } else if (status) {
+                status.textContent = `Richtig! Noch ${steps.length - nextOrder} Schritt${steps.length - nextOrder === 1 ? "" : "e"}.`;
+            }
+        });
+    });
+
+    reset?.addEventListener("click", resetGame);
+}
+
+
+/* =========================================================
+   OVERLAY VERGRÖSSERN
+========================================================= */
+
+function expandModal() {
+
+    modalContent.classList.add(
+        "expanded"
+    );
+
+
+    const button =
+        document.getElementById(
+            "expandButton"
+        );
+
+
+    if (button) {
+
+        button.textContent =
+            "↙";
+
+        button.title =
+            "Overlay verkleinern";
+
+        button.setAttribute(
+            "aria-label",
+            "Overlay verkleinern"
+        );
+
+    }
+
+
+    horizontalScroll.scrollLeft =
+        0;
+
+}
+
+
+/* =========================================================
+   OVERLAY WIEDER VERKLEINERN
+========================================================= */
+
+function shrinkModal() {
+
+    /*
+       Genau hier lag vorher der Fehler.
+
+       Der expanded-Klassenzustand wird
+       tatsächlich entfernt.
+    */
+
+    modalContent.classList.remove(
+        "expanded"
+    );
+
+
+    const button =
+        document.getElementById(
+            "expandButton"
+        );
+
+
+    if (button) {
+
+        button.textContent =
+            "↗";
+
+        button.title =
+            "Große Ansicht öffnen";
+
+        button.setAttribute(
+            "aria-label",
+            "Große Ansicht öffnen"
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   HORIZONTALES SCROLLEN
+========================================================= */
+
+horizontalScroll.addEventListener(
+    "wheel",
+    event => {
+
+        /*
+           Vertikales Mausrad wird in
+           horizontales Scrollen übersetzt.
+        */
+
+        const movement =
+            Math.abs(event.deltaX) >
+            Math.abs(event.deltaY)
+
+                ? event.deltaX
+                : event.deltaY;
+
+
+        if (movement !== 0) {
+
+            event.preventDefault();
+
+
+            horizontalScroll.scrollLeft +=
+                movement;
+
+        }
+
+    },
+    {
+        passive:false
+    }
+);
+
+
+/* =========================================================
+   HORIZONTALES DRAGGING
+========================================================= */
+
+let horizontalDragging =
+    false;
+
+
+let horizontalStartX =
+    0;
+
+
+let horizontalStartScroll =
+    0;
+
+
+horizontalScroll.addEventListener(
+    "mousedown",
+    event => {
+
+        if (
+            event.target.closest(
+                "button"
+            )
+        ) {
+
+            return;
+
+        }
+
+
+        horizontalDragging =
+            true;
+
+
+        horizontalStartX =
+            event.pageX;
+
+
+        horizontalStartScroll =
+            horizontalScroll.scrollLeft;
+
+    }
+);
+
+
+window.addEventListener(
+    "mousemove",
+    event => {
+
+        if (!horizontalDragging) {
+            return;
+        }
+
+
+        horizontalScroll.scrollLeft =
+            horizontalStartScroll -
+            (
+                event.pageX -
+                horizontalStartX
+            );
+
+    }
+);
+
+
+window.addEventListener(
+    "mouseup",
+    () => {
+
+        horizontalDragging =
+            false;
+
+    }
+);
+
+
+/* =========================================================
+   QUIZ
+========================================================= */
+
+function checkAnswer(option) {
+
+    const selected =
+        Number(
+            option.dataset.answer
+        );
+
+
+    const correct =
+        Number(
+            option.dataset.correct
+        );
+
+
+    const options =
+        option.parentElement
+            .querySelectorAll(
+                ".quiz-option"
+            );
+
+
+    options.forEach(
+        item => {
+
+            item.classList.remove(
+                "correct",
+                "wrong"
+            );
+
+        }
+    );
+
+
+    const result =
+        document.getElementById(
+            "quizResult"
+        );
+
+
+    if (
+        selected === correct
+    ) {
+
+        option.classList.add(
+            "correct"
+        );
+
+
+        result.textContent =
+            "🎉 Richtig! Das Thema ist abgeschlossen.";
+
+        result.style.color =
+            "#3f8753";
+
+        if (!isTopicCompleted(currentTopic.id)) {
+            completeTopic(currentTopic.id);
+            updateCompletedTopicVisual(currentTopic.id);
+            showCompletion(currentTopic);
+        }
+
+    } else {
+
+        option.classList.add(
+            "wrong"
+        );
+
+
+        options[
+            correct
+        ].classList.add(
+            "correct"
+        );
+
+
+        result.textContent =
+            "Die richtige Antwort ist markiert.";
+
+        result.style.color =
+            "#a24f4f";
+
+    }
+
+}
+
+
+function updateCompletedTopicVisual(topicId) {
+    const node = canvas.querySelector(`[data-topic-id="${topicId}"]`);
+    if (node) node.classList.add("completed");
+    updateProgressUI();
+}
+
+function showCompletion(topic) {
+    const overlay = document.getElementById("completion-overlay");
+    const text = document.getElementById("completion-text");
+    const badgeName = document.getElementById("completion-badge-name");
+    const badgeImage = document.getElementById("completion-badge-image");
+
+    if (!overlay) return;
+
+    if (text) text.textContent = `Du hast ${topic.name} abgeschlossen.`;
+    if (badgeName) badgeName.textContent = topic.badge.name;
+    if (badgeImage) {
+        badgeImage.src = topic.badge.image;
+        badgeImage.alt = topic.badge.name;
+    }
+
+    overlay.classList.add("visible");
+}
+
+function closeCompletion() {
+    document.getElementById("completion-overlay")?.classList.remove("visible");
+}
+
+/* =========================================================
+   MODAL SCHLIESSEN
+========================================================= */
+
+function closeModal() {
+
+    document.getElementById("progress-panel")?.classList.remove("hidden-while-modal");
+    closeCompletion();
+
+    modalOverlay.style.display =
+        "none";
+
+
+    modalContent.classList.remove(
+        "expanded"
+    );
+
+}
+
+
+closeBtn.addEventListener(
+    "click",
+    closeModal
+);
+
+
+modalOverlay.addEventListener(
+    "click",
+    event => {
+
+        if (
+            event.target ===
+            modalOverlay
+        ) {
+
+            closeModal();
+
+        }
+
+    }
+);
+
+
+document.addEventListener(
+    "keydown",
+    event => {
+
+        if (
+            event.key ===
+            "Escape"
+        ) {
+
+            closeModal();
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   START
+========================================================= */
+
+initGarden();
+initializeProgress();
+initializeBadges(topics);
+
+document.getElementById("badges-button")?.addEventListener("click", openBadges);
+document.getElementById("badges-close")?.addEventListener("click", closeBadges);
+document.getElementById("badges-overlay")?.addEventListener("click", event => {
+    if (event.target === document.getElementById("badges-overlay")) closeBadges();
+});
+
+document.getElementById("completion-close")?.addEventListener("click", closeCompletion);
+document.getElementById("completion-overlay")?.addEventListener("click", event => {
+    if (event.target === document.getElementById("completion-overlay")) closeCompletion();
+});
+
+
+
+
+/*
+   Warten, bis der Browser die
+   Bildschirmgröße kennt.
+*/
+
+requestAnimationFrame(
+    () => {
+
+        fitAllImages();
+
+    }
+);
+
+
+/* =========================================================
+   RESIZE
+========================================================= */
+
+window.addEventListener(
+    "resize",
+    () => {
+
+        /*
+           Beim Resize sofort wieder
+           alle 20 Bilder einpassen.
+        */
+
+        fitAllImages();
+
+    }
+);
+
+
+/* =========================================================
+   HINWEIS AUSBLENDEN
+========================================================= */
+
+setTimeout(
+    () => {
+
+        const hint =
+            document.getElementById(
+                "ui-hint"
+            );
+
+
+        if (hint) {
+
+            hint.style.opacity =
+                "0";
+
+        }
+
+    },
+    5000
+);

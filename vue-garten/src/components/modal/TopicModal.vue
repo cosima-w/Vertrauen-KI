@@ -1,0 +1,548 @@
+<script setup>
+import { ref, computed, watch, nextTick, onMounted, onBeforeUnmount } from "vue"
+import { topics } from "@/data/topics"
+import { useProgressStore } from "@/stores/progress"
+import { getRelatedTopics } from "@/utils/related"
+import { gameRegistry } from "@/games/registry"
+import TopicDetails from "./TopicDetails.vue"
+import QuizView from "./QuizView.vue"
+import CompletionOverlay from "./CompletionOverlay.vue"
+
+const props = defineProps({
+    topic: {
+        type: Object,
+        default: null,
+    },
+})
+
+const emit = defineEmits(["close", "navigate"])
+
+const progress = useProgressStore()
+
+const expanded = ref(false)
+const scrollArea = ref(null)
+const completionTopic = ref(null)
+
+const related = computed(() => (props.topic ? getRelatedTopics(props.topic, topics) : []))
+const activeGame = computed(() => (props.topic ? gameRegistry[props.topic.id] ?? null : null))
+const panoMode = computed(() => Boolean(expanded.value && activeGame.value?.panorama))
+
+function scrollToStartInstant() {
+    const element = scrollArea.value
+    if (!element) return
+    element.style.scrollBehavior = "auto"
+    element.scrollLeft = 0
+    requestAnimationFrame(() => {
+        element.scrollLeft = 0
+        element.style.scrollBehavior = ""
+    })
+}
+
+function toggleExpand() {
+    expanded.value = !expanded.value
+    if (expanded.value) {
+        nextTick(() => scrollToStartInstant())
+    }
+}
+
+watch(
+    () => props.topic,
+    () => {
+        nextTick(() => scrollToStartInstant())
+    },
+)
+
+function onTrackWheel(event) {
+    if (event.target.closest(".mini-game-box")) return
+    const movement =
+        Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY
+    if (movement !== 0) {
+        event.preventDefault()
+        scrollArea.value.scrollLeft += movement
+    }
+}
+
+function onTrackDragEnd() {
+    window.removeEventListener("mousemove", onTrackDragMove)
+    window.removeEventListener("mouseup", onTrackDragEnd)
+    windowMouseDrag = null
+}
+
+let windowMouseDrag = null
+
+function onTrackDragMove(event) {
+    if (!scrollArea.value || !windowMouseDrag) return
+    scrollArea.value.scrollLeft =
+        windowMouseDrag.startScroll - (event.pageX - windowMouseDrag.startX)
+}
+
+function onTrackMouseDown(event) {
+    if (event.target.closest(".mini-game-box")) return
+    if (event.target.closest("button")) return
+
+    windowMouseDrag = {
+        startX: event.pageX,
+        startScroll: scrollArea.value ? scrollArea.value.scrollLeft : 0,
+    }
+
+    window.addEventListener("mousemove", onTrackDragMove)
+    window.addEventListener("mouseup", onTrackDragEnd)
+}
+
+function close() {
+    completionTopic.value = null
+    emit("close")
+}
+
+function handleSolved() {
+    const topic = props.topic
+    if (!topic || progress.isTopicCompleted(topic.id)) return
+    progress.completeTopic(topic.id)
+    completionTopic.value = topic
+}
+
+function handlePanoNavigate(label) {
+    const needle = String(label).toLowerCase()
+    const match =
+        topics.find((topic) => topic.name.toLowerCase() === needle) ||
+        topics.find((topic) => topic.name.toLowerCase().includes(needle)) ||
+        topics.find((topic) =>
+            topic.details.some(
+                (detail) =>
+                    detail.title.toLowerCase().includes(needle) ||
+                    detail.text.toLowerCase().includes(needle),
+            ),
+        ) ||
+        related.value[0]
+    if (match) emit("navigate", match)
+}
+
+function onKeydown(event) {
+    if (event.key === "Escape" && props.topic) {
+        close()
+    }
+}
+
+onMounted(() => {
+    document.addEventListener("keydown", onKeydown)
+})
+
+onBeforeUnmount(() => {
+    document.removeEventListener("keydown", onKeydown)
+    window.removeEventListener("mousemove", onTrackDragMove)
+    window.removeEventListener("mouseup", onTrackDragEnd)
+})
+</script>
+
+<template>
+    <div v-if="props.topic" class="modal-overlay" @click.self="close">
+        <div class="modal-content" :class="{ expanded: expanded }">
+            <button class="close-btn" type="button" aria-label="Schließen" @click="close">×</button>
+
+            <button
+                class="expand-btn"
+                type="button"
+                :title="expanded ? 'Overlay verkleinern' : 'Große Ansicht öffnen'"
+                :aria-label="expanded ? 'Overlay verkleinern' : 'Große Ansicht öffnen'"
+                @click.stop.prevent="toggleExpand"
+            >
+                {{ expanded ? "↙" : "↗" }}
+            </button>
+
+            <div class="modal-inner">
+                <TopicDetails
+                    :topic="props.topic"
+                    :icon-src="activeGame?.icon || ''"
+                    :completed="progress.isTopicCompleted(props.topic.id)"
+                    :related="related"
+                    @navigate="emit('navigate', $event)"
+                />
+            </div>
+
+            <div class="horizontal-view">
+                <component
+                    v-if="panoMode"
+                    :is="activeGame.panorama"
+                    :key="props.topic.id"
+                    @completed="handleSolved"
+                    @link="handlePanoNavigate"
+                />
+                <div
+                    v-else
+                    ref="scrollArea"
+                    class="horizontal-scroll-area"
+                    @wheel="onTrackWheel"
+                    @mousedown="onTrackMouseDown"
+                >
+                    <div class="horizontal-track">
+                        <section class="horizontal-section intro">
+                            <span class="horizontal-number">01 / THEMA</span>
+
+                            <img
+                                class="horizontal-intro-image"
+                                :src="props.topic.img"
+                                :alt="props.topic.name"
+                            />
+
+                            <h1>{{ props.topic.name }}</h1>
+
+                            <p>{{ props.topic.description }}</p>
+                        </section>
+
+                        <section class="horizontal-section info">
+                            <span class="horizontal-number">02 / INFORMATION</span>
+
+                            <h2>Entdecke das Thema</h2>
+
+                            <div class="info-grid">
+                                <article
+                                    v-for="detail in props.topic.details"
+                                    :key="detail.title"
+                                    class="info-card"
+                                >
+                                    <h3>{{ detail.title }}</h3>
+                                    <p>{{ detail.text }}</p>
+                                </article>
+                            </div>
+                        </section>
+
+                        <section class="horizontal-section game">
+                            <span class="horizontal-number">03 / MINI GAME</span>
+
+                            <component
+                                v-if="activeGame"
+                                :is="activeGame.component"
+                                :key="props.topic.id"
+                                @completed="handleSolved"
+                            />
+                            <QuizView v-else :quiz="props.topic.quiz" @solved="handleSolved" />
+                        </section>
+
+                        <section class="horizontal-section related">
+                            <span class="horizontal-number">04 / VERWANDTE THEMEN</span>
+
+                            <h2>Verwandte Themen</h2>
+
+                            <p>Entdecke weitere Themen aus deinem digitalen Garten.</p>
+
+                            <div class="related-wrapper">
+                                <button
+                                    v-for="relatedTopic in related"
+                                    :key="relatedTopic.id"
+                                    class="related-btn"
+                                    type="button"
+                                    @click="emit('navigate', relatedTopic)"
+                                >
+                                    {{ relatedTopic.name }}
+                                </button>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </div>
+
+            <CompletionOverlay
+                v-if="completionTopic"
+                :topic="completionTopic"
+                @close="completionTopic = null"
+            />
+        </div>
+    </div>
+</template>
+
+<style scoped>
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 4000;
+    display: flex;
+    justify-content: flex-end;
+    background: rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(3px);
+}
+
+.modal-content {
+    position: relative;
+    width: 430px;
+    height: 100vh;
+    background: #f2efe4;
+    overflow: visible;
+    box-shadow: -8px 0 30px rgba(0, 0, 0, 0.15);
+    animation: panel-in 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.modal-content.expanded {
+    width: 100vw;
+    overflow: hidden;
+}
+
+@keyframes panel-in {
+    from {
+        transform: translateX(100%);
+    }
+    to {
+        transform: translateX(0);
+    }
+}
+
+.close-btn {
+    position: absolute;
+    top: 12px;
+    right: 15px;
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #e0673c;
+    font-size: 28px;
+    cursor: pointer;
+    z-index: 10000;
+}
+
+.close-btn:hover {
+    color: #c9552e;
+}
+
+.expand-btn {
+    position: absolute;
+    left: 16px;
+    top: 18px;
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    color: #e0673c;
+    border: 1px solid #ffd8c9;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 22px;
+    box-shadow: 0 3px 12px rgba(224, 103, 60, 0.16);
+    z-index: 10000;
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+.expand-btn:hover {
+    background: #ffece3;
+    transform: scale(1.05);
+}
+
+.modal-content.expanded .expand-btn {
+    position: fixed;
+    left: 20px;
+    top: 20px;
+    width: 46px;
+    height: 46px;
+    font-size: 23px;
+    z-index: 100000;
+}
+
+.modal-inner {
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    padding: 80px 28px 50px;
+}
+
+.related-wrapper {
+    margin-top: 30px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.related-btn {
+    padding: 9px 16px;
+    background: #222;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 12px;
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+.related-btn:hover {
+    background: #555;
+    transform: translateY(-2px);
+}
+
+.horizontal-view {
+    position: absolute;
+    inset: 0;
+    display: none;
+    background: white;
+    overflow: hidden;
+}
+
+.modal-content.expanded .horizontal-view {
+    display: block;
+}
+
+.horizontal-scroll-area {
+    position: absolute;
+    inset: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    cursor: grab;
+    scroll-behavior: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #777 transparent;
+}
+
+.horizontal-scroll-area:active {
+    cursor: grabbing;
+}
+
+.mini-game-box {
+    touch-action: pan-y;
+}
+
+.horizontal-scroll-area::-webkit-scrollbar {
+    height: 7px;
+}
+
+.horizontal-scroll-area::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.horizontal-scroll-area::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 20px;
+}
+
+.horizontal-track {
+    display: flex;
+    width: max-content;
+    min-width: max-content;
+    height: 100%;
+}
+
+.horizontal-section {
+    position: relative;
+    flex: 0 0 85vw;
+    width: 85vw;
+    height: 100vh;
+    padding: 14px 7vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-right: 1px solid #ddd;
+    overflow: hidden;
+}
+
+.horizontal-section.intro {
+    background: #fff;
+}
+
+.horizontal-section.info {
+    background: #f5f5f5;
+}
+
+.horizontal-section.game {
+    background: #e8e8e8;
+    justify-content: flex-start;
+}
+
+.horizontal-section.related {
+    background: #f5f5f5;
+}
+
+.horizontal-number {
+    position: absolute;
+    top: 30px;
+    left: 8vw;
+    color: #999;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+}
+
+.horizontal-section h1 {
+    margin: 0 0 20px;
+    color: #171717;
+    font-size: clamp(40px, 6vw, 90px);
+    font-weight: 500;
+    line-height: 0.95;
+}
+
+.horizontal-section h2 {
+    margin: 0 0 20px;
+    color: #222;
+    font-size: clamp(28px, 4vw, 55px);
+    font-weight: 500;
+}
+
+.horizontal-section p {
+    max-width: 700px;
+    color: #555;
+    font-size: clamp(15px, 1.4vw, 20px);
+    line-height: 1.65;
+}
+
+.horizontal-intro-image {
+    width: clamp(140px, 18vw, 260px);
+    height: clamp(140px, 18vw, 260px);
+    object-fit: cover;
+    border-radius: 50%;
+    margin-bottom: 30px;
+    border: none;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+}
+
+.info-grid {
+    display: flex;
+    gap: 25px;
+}
+
+.info-card {
+    flex: 0 0 320px;
+    min-height: 270px;
+    padding: 25px;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.08);
+}
+
+.info-card h3 {
+    margin-top: 0;
+    color: #222;
+    font-size: 20px;
+}
+
+.info-card p {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.65;
+}
+
+.horizontal-section.game .game-box {
+    margin-top: 40px;
+}
+
+@media (max-width: 700px) {
+    .modal-content {
+        width: 88vw;
+    }
+
+    .modal-content.expanded {
+        width: 100vw;
+    }
+
+    .horizontal-section {
+        flex-basis: 100vw;
+        width: 100vw;
+        padding: 70px 30px;
+    }
+}
+
+/* Panorama-Modus (großes scrollbares Overlay, Design: Figma Desktop - 54)
+   Das Spiel läuft jetzt within der Panorama-Komponente — kein separater Layer mehr. */
+</style>
