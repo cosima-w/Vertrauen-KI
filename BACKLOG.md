@@ -29,7 +29,11 @@ _Pro Game: kurzes Audit (Zweck, Aufbau, Texte, Auffälligkeiten, Vorschläge) �
 - ✅ **Einzelwort-Token:** Alle Schritte raten jetzt genau **ein Wort** (inkl. Satzzeichen am Schlusswort) — Mehrwort-Token wie „ihre wenigen" oder „in einen abgenutzten" wurden in Einzelschritte aufgeteilt. Runde 1: 8 Schritte, Runde 2: 7, Runde 3: 7 (zuvor 14 gesamt, jetzt 22).
 - ✅ **„💡 Lernmoment" entfernt:** Lernmodus-Knopf, Lernbox nach jeder Wahl, Hinweistext im Intro und die `learn`-Texte in den Daten sind komplett raus (inkl. totem CSS).
 - ⬜ **Offen:** Audit restlicher Inhalte (Intro, `takeaway`-Box „💡 Merke dir", Abschluss-Box „⚠️ Das Wichtigste", Abschluss-Texte) — sollen die ebenfalls weg/umgebaut?
-### E2.2 Game 2 „Knowledge Cutoff" ⬜
+### E2.2 Game 2 „Knowledge Cutoff" 🔄
+- ✅ **Tipp gelöscht:** „Tipp: Stelle bewusst Modelle mit älterem und neuerem Cutoff gegenüber …" (Answers-Screen, inkl. toter CSS-Klasse `kc-prompt`).
+- ✅ **Hinweistext neu:** „Wähle im Dropdown, welches Modell antwortet und vergleiche die unterschiedlichen Antworten. Du kannst auch zwischen verschiedenen Fragen wählen."
+- ✅ **Überschrift neu:** „Vier Antworten, eine Frage" → „Was denkst du: Welche Frage können alle Modelle korrekt beantworten?"
+- ⬜ **Offen:** Audit restlicher Inhalte (Intro, Fragen, Reflexion, „💡 Merke dir"/„⚠️ Das Wichtigste") — gleiche Frage wie bei Game 1: Erklärboxen behalten oder überarbeiten?
 ### E2.3 Game 3 „Bias – Wenn KI Vorurteile lernt" ⬜
 ### E2.4 Game 4 „Sycophancy" ⬜
 ### E2.5 Game 5 „Sushi-Bento" ⬜
@@ -89,4 +93,5 @@ _Pro Game: kurzes Audit (Zweck, Aufbau, Texte, Auffälligkeiten, Vorschläge) �
 - Quellen stammen aus E2.11; Anzeigeort klären (z. B. Fußnote auf Themen-Seite / am Ende der Aufklärung).
 
 ## Ideen-Parkplatz
+- Es müssen noch Inhalte zum Thema Vertrauen in KI untergebracht werden, vielleicht als zweite Ebene und nicht als Games selbst.
 - (Alles, was dir noch einfällt — einfach hier ergänzen, ich räume es dann in die Epics ein.)

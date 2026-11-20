@@ -2420,40 +2420,39 @@ Diese Texte stehen direkt im Code der Spiel-Komponenten (nicht in den Daten-Date
 - [Z. 56 · Status-Label] `faktisch falsch` (Icon `✗`)
 - [Z. 111 · Fortschrittsanzeige] `{solvedIds.length} von {game2Data.questions.length} Fragen aufgelöst` (solvedIds.length, game2Data.questions.length)
 - [Z. 114 · Icon] `📅`
-- [Z. 120 · Button] `Antworten vergleichen →`
-- [Z. 124 · Hinweis alles gelöst] `Alle Fragen gelöst – du kannst jetzt zur Reflexion gehen und abschließen.`
-- [Z. 132 · Button] `← Übersicht`
-- [Z. 138 · Überschrift] `Vier Antworten, eine Frage`
-- [Z. 141–143 · Hinweistext] `Wähle pro Slot per Dropdown, welches Modell antwortet – vergleiche unterschiedliche Wissensstände.`
-- [Z. 149 · Slot-Label] `Modell {index + 1}` (index + 1)
-- [Z. 161 · Dropdown-Option] `{model.name} · Cutoff {model.cutoff}` (model.name, model.cutoff — **stammt aus Teil A (Spiel-Daten)**)
-- [Z. 169 · Cutoff-Zeile] `Trainings-Cutoff: {slot.model.cutoff} · {slot.model.tag}` (slot.model.cutoff, slot.model.tag — **stammt aus Teil A (Spiel-Daten)**)
-- [Z. 181 · aria-label] `Andere Frage anzeigen`
-- [Z. 183 · Button] `↻ andere Frage`
-- [Z. 188–191 · Tipp] `Tipp: Stelle bewusst Modelle mit älterem und neuerem Cutoff gegenüber – welche Ereignisse kann das ältere Modell zum Zeitpunkt seines Trainings überhaupt kennen?`
-- [Z. 195 · Button] `Zur Auflösung →`
-- [Z. 203 · Fortschrittsanzeige] `Auflösung: {currentQuestion.icon} {currentQuestion.question}` (currentQuestion.icon, currentQuestion.question — **stammt aus Teil A (Spiel-Daten)**)
-- [Z. 207 · Button] `← Antworten`
-- [Z. 214 · Wahrheitsbox-Label] `Was stimmt? ({currentQuestion.truth.asOf})` (currentQuestion.truth.asOf — **stammt aus Teil A (Spiel-Daten)**)
-- [Z. 224 · Quellen-Link] `🔗 {currentQuestion.source.label}` (currentQuestion.source.label — **stammt aus Teil A (Spiel-Daten)**)
-- [Z. 230 · Warnbox-Titel] `⚠️ {game2Data.cutoffWarning.title}` (Titel — **stammt aus Teil A (Spiel-Daten)**)
-- [Z. 235 · Infobox-Titel] `🌐 {game2Data.liveSearchInfo.title}` (Titel — **stammt aus Teil A (Spiel-Daten)**)
-- [Z. 268 · Ergebnis-Status] Status-Label (siehe Z. 51–56)
-- [Z. 268 · Ergebnis-Markierung] Status-Icon (siehe Z. 51–56)
-- [Z. 268 · Zeitleisten-Titel] `Zeitleiste: Was konnte wer wissen?`
-- [Z. 275/286 · Zeitleisten-Label] `📅 Ereignis`
-- [Z. 289 · Hinweis außerhalb Zeitraum] `{currentQuestion.eventDate} – liegt vor dem gezeigten Zeitraum` (currentQuestion.eventDate — **stammt aus Teil A (Spiel-Daten)**)
-- [Z. 302 · Achsen-Label] `Zeitraum`
-- [Z. 317 · Lernbox-Titel] `💡 Merke dir`
-- [Z. 323 · Button] `↩ Neue Frage`
-- [Z. 326 · Button] `Zur Reflexion & Abschließen` / `Weiter zur Reflexion` (allSolved)
-- [Z. 332 · Icon] `🧠`
-- [Z. 333 · Überschrift] `Reflexion`
-- [Z. 335 · Hinweistext] `Klicke auf eine Frage, um einen Gedankenimpuls einzublenden.`
-- [Z. 350 · Lernbox-Titel] `⚠️ Das Wichtigste`
-- [Z. 351–358 · Abschluss-Lernbox] `Sprachmodelle haben ein Stichtagsdatum: den Trainings-Cutoff. Alles danach kennen sie nicht – und wenn sie trotzdem antworten, können plausibel klingende Halluzinationen entstehen. Ein später Cutoff ist deshalb keine Garantie für richtige Antworten, und eine Live-Websuche kann den Cutoff ausgleichen, ersetzt aber keine Quellenprüfung. Frage nach dem Wissensstand („Was ist dein Wissensstand?“), prüfe zeitabhängige Antworten in einer unabhängigen Quelle – und achte darauf, ob ein Modell ehrlich sagt, was es nicht weiß. Eine vorsichtige Antwort ist wertvoller als eine sichere falsche.`
-- [Z. 363 · Button] `↩ Neue Frage`
-- [Z. 365 · Button] `Abschließen ✅`
+- [Z. 119 · Button] `Antworten vergleichen →`
+- [Z. 123 · Hinweis alles gelöst] `Alle Fragen gelöst – du kannst jetzt zur Reflexion gehen und abschließen.`
+- [Z. 131 · Button] `← Übersicht`
+- [Z. 135 · Überschrift] `Was denkst du: Welche Frage können alle Modelle korrekt beantworten?`
+- [Z. 138–140 · Hinweistext] `Wähle im Dropdown, welches Modell antwortet und vergleiche die unterschiedlichen Antworten. Du kannst auch zwischen verschiedenen Fragen wählen.`
+- [Z. 147 · Slot-Label] `Modell {index + 1}` (index + 1)
+- [Z. 159 · Dropdown-Option] `{model.name} · Cutoff {model.cutoff}` (model.name, model.cutoff — **stammt aus Teil A (Spiel-Daten)**)
+- [Z. 167 · Cutoff-Zeile] `Trainings-Cutoff: {slot.model.cutoff} · {slot.model.tag}` (slot.model.cutoff, slot.model.tag — **stammt aus Teil A (Spiel-Daten)**)
+- [Z. 179 · aria-label] `Andere Frage anzeigen`
+- [Z. 181 · Button] `↻ andere Frage`
+- [Z. 187 · Button] `Zur Auflösung →`
+- [Z. 195 · Fortschrittsanzeige] `Auflösung: {currentQuestion.icon} {currentQuestion.question}` (currentQuestion.icon, currentQuestion.question — **stammt aus Teil A (Spiel-Daten)**)
+- [Z. 198 · Button] `← Antworten`
+- [Z. 204 · Wahrheitsbox-Label] `Was stimmt? ({currentQuestion.truth.asOf})` (currentQuestion.truth.asOf — **stammt aus Teil A (Spiel-Daten)**)
+- [Z. 214 · Quellen-Link] `🔗 {currentQuestion.source.label}` (currentQuestion.source.label — **stammt aus Teil A (Spiel-Daten)**)
+- [Z. 220 · Warnbox-Titel] `⚠️ {game2Data.cutoffWarning.title}` (Titel — **stammt aus Teil A (Spiel-Daten)**)
+- [Z. 225 · Infobox-Titel] `🌐 {game2Data.liveSearchInfo.title}` (Titel — **stammt aus Teil A (Spiel-Daten)**)
+- [Z. 236–241 · Ergebnis-Markierung] Status-Icon (siehe Z. 51–56)
+- [Z. 245–250 · Ergebnis-Status] Status-Label (siehe Z. 51–56)
+- [Z. 258 · Zeitleisten-Titel] `Zeitleiste: Was konnte wer wissen?`
+- [Z. 265/276 · Zeitleisten-Label] `📅 Ereignis`
+- [Z. 279 · Hinweis außerhalb Zeitraum] `{currentQuestion.eventDate} – liegt vor dem gezeigten Zeitraum` (currentQuestion.eventDate — **stammt aus Teil A (Spiel-Daten)**)
+- [Z. 292 · Achsen-Label] `Zeitraum`
+- [Z. 307 · Lernbox-Titel] `💡 Merke dir`
+- [Z. 313 · Button] `↩ Neue Frage`
+- [Z. 316 · Button] `Zur Reflexion & Abschließen` / `Weiter zur Reflexion` (allSolved)
+- [Z. 322 · Icon] `🧠`
+- [Z. 323 · Überschrift] `Reflexion`
+- [Z. 325 · Hinweistext] `Klicke auf eine Frage, um einen Gedankenimpuls einzublenden.`
+- [Z. 340 · Lernbox-Titel] `⚠️ Das Wichtigste`
+- [Z. 341–348 · Abschluss-Lernbox] `Sprachmodelle haben ein Stichtagsdatum: den Trainings-Cutoff. Alles danach kennen sie nicht – und wenn sie trotzdem antworten, können plausibel klingende Halluzinationen entstehen. Ein später Cutoff ist deshalb keine Garantie für richtige Antworten, und eine Live-Websuche kann den Cutoff ausgleichen, ersetzt aber keine Quellenprüfung. Frage nach dem Wissensstand („Was ist dein Wissensstand?“), prüfe zeitabhängige Antworten in einer unabhängigen Quelle – und achte darauf, ob ein Modell ehrlich sagt, was es nicht weiß. Eine vorsichtige Antwort ist wertvoller als eine sichere falsche.`
+- [Z. 353 · Button] `↩ Neue Frage`
+- [Z. 355 · Button] `Abschließen ✅`
 
 ### components/games/Game3BiasGame.vue
 

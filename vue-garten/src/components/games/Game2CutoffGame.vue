@@ -132,11 +132,12 @@ defineExpose({ start })
                 </button>
             </div>
 
-            <h2>Vier Antworten, eine Frage</h2>
+            <h2>Was denkst du: Welche Frage können alle Modelle korrekt beantworten?</h2>
 
             <p class="kc-slot-hint">
-                Wähle pro Slot per Dropdown, welches Modell antwortet – vergleiche
-                unterschiedliche Wissensstände.
+                Wähle im Dropdown, welches Modell antwortet und vergleiche die
+                unterschiedlichen Antworten. Du kannst auch zwischen verschiedenen
+                Fragen wählen.
             </p>
 
             <div class="kc-answer-grid">
@@ -180,12 +181,6 @@ defineExpose({ start })
                     ↻ andere Frage
                 </button>
             </div>
-
-            <p class="kc-prompt">
-                <strong>Tipp:</strong> Stelle bewusst Modelle mit älterem und neuerem
-                Cutoff gegenüber – welche Ereignisse kann das ältere Modell zum Zeitpunkt
-                seines Trainings überhaupt kennen?
-            </p>
 
             <div class="game2-actions">
                 <button class="game-button" type="button" @click="showReveal">
@@ -547,13 +542,6 @@ defineExpose({ start })
     font-size: 13.5px;
     line-height: 1.5;
     color: #333;
-}
-
-.kc-prompt {
-    max-width: 760px;
-    margin: 6px auto 0;
-    color: #444;
-    font-size: 13.5px;
 }
 
 .kc-truth-box {
