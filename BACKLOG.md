@@ -1,0 +1,72 @@
+# Backlog — KI-Garten Website & Spiele
+
+_Stand: 20.11.2026 · Arbeitsweise pro Aufgabe: Umsetzung → Build-Check → Git-Commit → Freigabe im Browser (localhost:5173)._
+
+Legende: ⬜ offen · 🔄 in Arbeit · ✅ erledigt
+
+## E1 — Bugfixes: Spiele korrekt spielbar (zuerst)
+
+### E1.1 Game 9 „Menschliche Arbeit": Level werden nicht angezeigt ⬜
+- **Symptom:** Level erscheinen nicht (beim Fix genauer eingrenzen: alle 3 Level? nach Intro? nach Reload?).
+- **Verdächtig:** Level-Logik/`unlocked`-Zustand, localStorage `game9-humanwork-progress`, Rückkehr aus Aufklärung.
+- **Akzeptanz:** Alle 3 Level sichtbar, spielbar und als „geschafft" markierbar — auch nach Reload.
+
+### E1.2 Game 6 „Finde das Muster": vertauschte Seiten dürfen nicht als Fehler zählen ⬜
+- **Bug:** Bilder richtig gruppiert, aber Gruppe A rechts statt links → wird als Fehler gewertet.
+- **Fix:** Validierung prüft die **Gruppierung** (alles in Zone 1 gleich, Zone 2 die andere Gruppe) — nicht, welche Seite welche Gruppe hat.
+- **Zusatz:** Hinweis ergänzen, dass es **4 Bilder pro Gruppe** sind; Auflösungs-Anzeige an die tatsächliche Anordnung anpassen; gilt für alle 3 Runden.
+
+### E1.3 Game 5 „Sushi-Bento": Solo-Boxen gleichwertig ⬜
+- **Bug:** Der Ingwer passt nur in eine bestimmte Solo-Box; er soll in **jede** Solo-Box passen, ohne Fehlermeldung.
+- **Fix:** „Äquivalente Boxen" definieren — die Prüfung akzeptiert jede davon; alle Level auf ähnliche Fälle prüfen.
+
+## E2 — Layout & Spielrahmen
+
+### E2.1 Games ohne Scrollen; Größen & Textgrößen einheitlich ⬜
+- Feste Spielfläche passend zum Viewport, innen nur gezielt scrollen; einheitliche Typo-Skala über alle 10 Spiele.
+
+### E2.2 Raster/Layout-System anlegen ⬜
+- CSS-Grid/Flex-Grundlage für alle Spiel-Screens (und ggf. zuerst in Figma durchspielen).
+
+### E2.3 Intro-Screen vor jedem Game überarbeiten ⬜
+- Einheitlicher Aufbau, Platz für Animationen/Illus, klarer Start-CTA.
+
+### E2.4 Abschluss-Animation mit Maskottchen nach jedem Game ⬜
+- Maskottchen-Charakter definieren; Illus kann ich auch im einheitlichen Stil generieren (Vorschläge zur Freigabe).
+
+### E2.5 Endziel / Endbelohnung gestalten ⬜
+- Was passiert, wenn alle 20 Themen geschafft sind? (Überraschungsmoment, Animation, „Garten voll erblüht" …)
+
+### E2.6 Mauszeiger anpassen ⬜
+- Custom Cursor mit einheitlichem Stil (Normal + Klick-/Zieh-Zustände), app-weit.
+
+## E3 — Visual Design & Illustration (Figma)
+
+### E3.1 Visual Design aus Figma übernehmen (Design + Texte + Illus) ⬜
+- **Benötigt:** Figma-Link(s) zu den relevanten Frames — ich lese Layout, Farben, Maße und Assets direkt aus Figma ein und setze sie um.
+
+### E3.2 Emojis durch Illustrationen ersetzen (einheitlicher Stil) ⬜
+- Bestandsaufnahme aller Emoji-Stellen; Stil-Definition an 2–3 Probe-Illus festmachen, dann alle ersetzen.
+
+### E3.3 Icons selbst zeichnen (Close, Zurück, Neu …) ⬜
+- Ersetzt `×`, `←`, `↻`, `↙/↗`, `✕` etc. durch eigene SVG-Icons.
+
+### E3.4 Komponenten bauen/anpassen ⬜
+- Baukasten aus E3.1–E3.3 (Panels, Buttons, Illus-Slots, Intro-/Abschluss-Screen als wiederverwendbare Komponenten).
+
+## E4 — Inhalt & UX
+
+### E4.1 Haupt-Startscreen überarbeiten + Einleitungstext ⬜
+- Die Seite mit den 20 Themen-Kacheln: neuer Aufbau + kurzer Einstiegstext „Worum geht es auf dieser Website?".
+
+### E4.2 UX Writing überarbeiten ⬜
+- Einheitliche Tonalität über alle Oberflächen; Änderungen laufen wie gehabt über `Website-Texte.md` / `Spiele-Texte.md`.
+
+### E4.3 Begriffserklärungen als Dropdown/Tooltip im Text ⬜
+- Glossar-Komponente: markierte Begriffe klickbar → Erklärung aufklappen; Begriff-Liste zuerst sammeln.
+
+### E4.4 Quellen zu den Texten hinterlegen ⬜
+- Quellen pro Thema/Game sammeln; Anzeigeort klären (z. B. Fußnote auf Themen-Seite / am Ende der Aufklärung).
+
+## Ideen-Parkplatz
+- (Alles, was dir noch einfällt — einfach hier ergänzen, ich räume es dann in die Epics ein.)
