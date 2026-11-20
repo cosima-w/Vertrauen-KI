@@ -2541,7 +2541,7 @@ Diese Texte stehen direkt im Code der Spiel-Komponenten (nicht in den Daten-Date
 
 - [Z. 205 · Icon] `🔍`
 - [Z. 206 · Überschrift] `Finde das Muster`
-- [Z. 209–215 · Intro-Absatz] `KI-Modelle werden nicht programmiert, sondern trainiert: Sie bekommen Beispiele – Trainingsdaten – und finden selbst heraus, welches Muster die Beispiele verbindet. Genau das spielst du jetzt durch: In jeder Runde siehst du 8 Bilder und sortierst sie in zwei Gruppen. Welche Regel dahintersteckt, verrät dir niemand – du findest sie selbst heraus.`
+- [Z. 209–215 · Intro-Absatz] `KI-Modelle werden nicht programmiert, sondern trainiert: Sie bekommen Beispiele – Trainingsdaten – und finden selbst heraus, welches Muster die Beispiele verbindet. Genau das spielst du jetzt durch: In jeder Runde siehst du 8 Bilder und sortierst sie in zwei Gruppen mit je 4 Bildern. Welche Regel dahintersteckt, verrät dir niemand – du findest sie selbst heraus.`
 - [Z. 220 · Howto] `🖱️ Ziehen: Bild mit der Maus in eine Gruppe ziehen`
 - [Z. 221 · Howto] `👆 Tippen: Bild antippen, dann Gruppe antippen (Touch)`
 - [Z. 222 · Howto] `🔁 Ändern: geht jederzeit – Bild einfach neu verschieben`
@@ -2551,7 +2551,7 @@ Diese Texte stehen direkt im Code der Spiel-Komponenten (nicht in den Daten-Date
 - [Z. 245 · Button] `← Intro`
 - [Z. 249 · Icon] `🗂️`
 - [Z. 250 · Überschrift] `{currentRound.headline}: Finde das Muster` (currentRound.headline — **stammt aus Teil A (Spiel-Daten)**)
-- [Z. 253–255 · Runden-Hinweis] `Runde {roundIndex + 1} von {game6Data.rounds.length}: Sortiere die {totalImages} Bilder in die zwei Gruppen – du weißt noch nicht, wonach.` (roundIndex + 1, game6Data.rounds.length, totalImages)
+- [Z. 252–255 · Runden-Hinweis] `Runde {roundIndex + 1} von {game6Data.rounds.length}: Sortiere die {totalImages} Bilder in die zwei Gruppen – {totalImages / 2} Bilder gehören in jede Gruppe. Du weißt noch nicht, wonach sortiert wird.` (roundIndex + 1, game6Data.rounds.length, totalImages)
 - [Z. 258 · Pool-Beschriftung] `📌 Tisch – hier liegen die Bilder:`
 - [Z. 280/319 · alt-Text Bildkachel] `Bild {index + 1} (Runde {currentRound.id})` (index + 1, currentRound.id)
 - [Z. 285 · Hinweis leerer Pool] `Alle Bilder haben eine Gruppe ✔`

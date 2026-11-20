@@ -34,10 +34,19 @@ function zoneTiles(which) {
     return poolOrder.value.filter((index) => placements.value[index] === which)
 }
 
+function zoneGroup(which) {
+    const round = currentRound.value
+    const tiles = zoneTiles(which)
+    if (tiles.length === 0) return null
+    const group = round.images[tiles[0]].group
+    return group === "A" ? round.groupA : round.groupB
+}
+
 function zoneTitle(which) {
     const round = currentRound.value
     if (isSolved.value) {
-        return `✅ ${which === "A" ? round.groupA : round.groupB}`
+        const name = zoneGroup(which)
+        return name ? `✅ ${name}` : "✅ Gruppe"
     }
     return which === "A" ? round.groupALabel : round.groupBLabel
 }
@@ -155,15 +164,42 @@ function resetRound() {
 function checkSolution() {
     const round = currentRound.value
     if (placements.value.some((placement) => placement === "pool")) return
-    let correct = 0
+    // Gruppierung zählt, nicht die Seite: Tauscht man links/rechts, bleibt
+    // die Lösung richtig. Jede Zone muss in sich einheitlich sein, und die
+    // beiden Zonen müssen verschiedene Gruppen enthalten.
+    const zoneGroups = { A: [], B: [] }
     round.images.forEach((image, index) => {
-        if (placements.value[index] === image.group) correct += 1
+        zoneGroups[placements.value[index]].push(image.group)
     })
-    if (correct === round.images.length) {
+    const uniform = (zone) => zone.length > 0 && zone.every((group) => group === zone[0])
+    const separated = zoneGroups.A.length > 0 && zoneGroups.B.length > 0
+        && zoneGroups.A[0] !== zoneGroups.B[0]
+    if (uniform(zoneGroups.A) && uniform(zoneGroups.B) && separated) {
         solved.value = solved.value.map((done, i) => (i === roundIndex.value ? true : done))
         checked.value = false
     } else {
-        lastScore.value = correct
+        // Teilscore: Bilder, die zur Mehrheits-Gruppe ihrer Zone gehören,
+        // zählen als richtig zugeordnet.
+        const majorityGroup = (zone) => {
+            const counts = {}
+            let best = null
+            let bestCount = 0
+            zone.forEach((group) => {
+                counts[group] = (counts[group] ?? 0) + 1
+                if (counts[group] > bestCount) {
+                    best = group
+                    bestCount = counts[group]
+                }
+            })
+            return best
+        }
+        const zoneAGroup = majorityGroup(zoneGroups.A)
+        const zoneBGroup = majorityGroup(zoneGroups.B)
+        lastScore.value = round.images.filter((image, index) =>
+            placements.value[index] === "A"
+                ? image.group === zoneAGroup
+                : image.group === zoneBGroup,
+        ).length
         checked.value = true
     }
 }
@@ -209,7 +245,8 @@ function finish() {
                 KI-Modelle werden nicht programmiert, sondern trainiert: Sie bekommen
                 Beispiele – Trainingsdaten – und finden selbst heraus, welches Muster die
                 Beispiele verbindet. Genau das spielst du jetzt durch: In jeder Runde
-                siehst du 8 Bilder und sortierst sie in zwei Gruppen. Welche Regel
+                siehst du 8 Bilder und sortierst sie in zwei Gruppen mit je
+                4 Bildern. Welche Regel
                 dahintersteckt, verrät dir niemand –
                 <strong>du findest sie selbst heraus</strong>.
             </p>
@@ -251,7 +288,8 @@ function finish() {
 
             <p class="game6-intro-hint">
                 Runde {{ roundIndex + 1 }} von {{ game6Data.rounds.length }}: Sortiere die
-                {{ totalImages }} Bilder in die zwei Gruppen – du weißt noch nicht, wonach.
+                {{ totalImages }} Bilder in die zwei Gruppen – {{ totalImages / 2 }} Bilder
+                gehören in jede Gruppe. Du weißt noch nicht, wonach sortiert wird.
             </p>
 
             <div class="ptn-board">

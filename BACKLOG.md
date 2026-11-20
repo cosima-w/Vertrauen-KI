@@ -11,10 +11,10 @@ Legende: ⬜ offen · 🔄 in Arbeit · ✅ erledigt
 - **Fix:** Guard wie in Z. 75: `(game9Data.captcha && game9Data.captcha.tiles) ? shuffled(game9Data.captcha.tiles) : []`.
 - **Verifikation:** Strg+F5 auf localhost:5173 — „Level 1 starten" muss in das CAPTCHA-Level führen; ggf. localStorage-Key `game9-humanwork-progress` löschen.
 
-### E1.2 Game 6 „Finde das Muster": vertauschte Seiten dürfen nicht als Fehler zählen ⬜
-- **Bug:** Bilder richtig gruppiert, aber Gruppe A rechts statt links → wird als Fehler gewertet.
-- **Fix:** Validierung prüft die **Gruppierung** (alles in Zone 1 gleich, Zone 2 die andere Gruppe) — nicht, welche Seite welche Gruppe hat.
-- **Zusatz:** Hinweis ergänzen, dass es **4 Bilder pro Gruppe** sind; Auflösungs-Anzeige an die tatsächliche Anordnung anpassen; gilt für alle 3 Runden.
+### E1.2 Game 6 „Finde das Muster": vertauschte Seiten dürfen nicht als Fehler zählen ✅
+- **Ursache:** `checkSolution()` verglich jede Platzierung mit der buchstäblichen Gruppe (`placements === image.group`) — korrekte Gruppierung auf vertauschten Seiten zählte als Fehler.
+- **Fix:** Prüfung auf Gruppierung (jede Zone in sich einheitlich, Zonen verschiedene Gruppen); Zonen-Titel bei Auflösung zeigt die tatsächlich enthaltene Gruppe; Teilscore über Mehrheits-Gruppe je Zone.
+- **Zusatz:** Hinweis „je 4 Bilder pro Gruppe" in Runde + Intro ergänzt; Katalog `Spiele-Texte.md` aktualisiert.
 
 ### E1.3 Game 5 „Sushi-Bento": Solo-Boxen gleichwertig ⬜
 - **Bug:** Der Ingwer passt nur in eine bestimmte Solo-Box; er soll in **jede** Solo-Box passen, ohne Fehlermeldung.
