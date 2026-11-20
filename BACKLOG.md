@@ -25,7 +25,10 @@ Legende: ⬜ offen · 🔄 in Arbeit · ✅ erledigt
 
 _Pro Game: kurzes Audit (Zweck, Aufbau, Texte, Auffälligkeiten, Vorschläge) → Absprache → Umsetzung → Commit. Text-Änderungen laufen über `Spiele-Texte.md` / `Website-Texte.md` oder direkt im Chat. UX Writing und Quellen-Sammlung laufen hier mit (siehe E2.11)._
 
-### E2.1 Game 1 „Token für Token" ⬜
+### E2.1 Game 1 „Token für Token" 🔄
+- ✅ **Einzelwort-Token:** Alle Schritte raten jetzt genau **ein Wort** (inkl. Satzzeichen am Schlusswort) — Mehrwort-Token wie „ihre wenigen" oder „in einen abgenutzten" wurden in Einzelschritte aufgeteilt. Runde 1: 8 Schritte, Runde 2: 7, Runde 3: 7 (zuvor 14 gesamt, jetzt 22).
+- ✅ **„💡 Lernmoment" entfernt:** Lernmodus-Knopf, Lernbox nach jeder Wahl, Hinweistext im Intro und die `learn`-Texte in den Daten sind komplett raus (inkl. totem CSS).
+- ⬜ **Offen:** Audit restlicher Inhalte (Intro, `takeaway`-Box „💡 Merke dir", Abschluss-Box „⚠️ Das Wichtigste", Abschluss-Texte) — sollen die ebenfalls weg/umgebaut?
 ### E2.2 Game 2 „Knowledge Cutoff" ⬜
 ### E2.3 Game 3 „Bias – Wenn KI Vorurteile lernt" ⬜
 ### E2.4 Game 4 „Sycophancy" ⬜

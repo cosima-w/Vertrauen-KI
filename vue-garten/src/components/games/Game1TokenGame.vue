@@ -7,7 +7,6 @@ import { game1Data } from "@/data/games/game1"
 const emit = defineEmits(["completed"])
 
 const view = ref("intro")
-const learningMode = ref(false)
 const currentRound = ref(0)
 const currentStep = ref(0)
 const revealed = ref(false)
@@ -59,7 +58,6 @@ function startRounds() {
     targetHits.value = 0
     roundPicks.value = []
     newTokenKey.value = null
-    learningMode.value = false
     startRound()
 }
 
@@ -75,11 +73,6 @@ function startRound() {
 function nextRound() {
     currentRound.value++
     startRound()
-}
-
-function toggleLearning() {
-    learningMode.value = !learningMode.value
-    newTokenKey.value = null
 }
 
 function optionClasses(index) {
@@ -152,10 +145,6 @@ function roundMatches(roundIndex) {
             <div class="game-icon">🤖</div>
             <h2>{{ game1Data.intro.title }}</h2>
             <p class="game1-intro-text">{{ game1Data.intro.text }}</p>
-            <p class="game1-intro-hint">
-                Tipp: Über den Lernmodus-Knopf bekommst du nach jeder Wahl eine kurze
-                Erklärung, was gerade im Modell passiert.
-            </p>
             <BaseButton class="game1-cta" variant="primary" size="md" @click="startRounds">Starten</BaseButton>
         </div>
 
@@ -165,14 +154,6 @@ function roundMatches(roundIndex) {
                     Token {{ stepNumber }} von {{ totalSteps }} · Runde
                     {{ currentRound + 1 }}/{{ game1Data.rounds.length }}
                 </div>
-                <button
-                    class="game1-learn-toggle"
-                    :class="{ on: learningMode }"
-                    type="button"
-                    @click="toggleLearning"
-                >
-                    💡 Lernmodus: {{ learningMode ? "AN" : "AUS" }}
-                </button>
             </div>
 
             <div class="token-prompt-card">
@@ -228,14 +209,6 @@ function roundMatches(roundIndex) {
             </div>
 
             <template v-if="revealed">
-                <div v-if="learningMode" class="token-learn-box" :class="{ warn: currentStepData.warn }">
-                    <strong>💡 Lernmoment</strong>
-                    {{ currentStepData.learn }}
-                </div>
-                <button v-else class="game1-learn-hint" type="button" @click="toggleLearning">
-                    💡 Erklärung anzeigen (Lernmodus aktivieren)
-                </button>
-
                 <div v-if="currentStepData.options[chosen].p <= 10" class="token-rare-hint">
                     ⚡ Sehr unwahrscheinliche Wahl – seltene Tokens lenken die Antwort in
                     unerwartete Richtungen.
@@ -346,36 +319,11 @@ function roundMatches(roundIndex) {
     margin-bottom: 0;
 }
 
-.game1-learn-toggle {
-    padding: 7px 14px;
-    border: 1px solid #cfcfcf;
-    border-radius: 20px;
-    background: #f4f4f4;
-    color: #555;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    white-space: nowrap;
-}
-
-.game1-learn-toggle.on {
-    background: #e0f0e3;
-    border-color: #9fc4a6;
-    color: #3f8753;
-}
-
 .game1-intro-text {
     max-width: 720px;
     margin: 0 auto;
     line-height: 1.5;
     color: #444;
-}
-
-.game1-intro-hint {
-    max-width: 720px;
-    margin: 10px auto 0;
-    font-size: 13px;
-    color: #888;
 }
 
 .token-prompt-card {
@@ -606,17 +554,6 @@ function roundMatches(roundIndex) {
     font-size: 13px;
 }
 
-.game1-learn-hint {
-    margin-top: 10px;
-    padding: 7px 14px;
-    border: 1px dashed #bcbcbc;
-    border-radius: 20px;
-    background: #fafafa;
-    color: #666;
-    font-size: 14px;
-    cursor: pointer;
-}
-
 .token-summary-answer {
     max-width: 720px;
     margin: 0 auto;
@@ -759,24 +696,8 @@ function roundMatches(roundIndex) {
     color: #8a6a5c;
 }
 
-.game1-learn-toggle {
-    border-color: #f0d6c6;
-    background: #fff;
-    color: #8a6a5c;
-}
-
-.game1-learn-toggle.on {
-    border-color: #e6a483;
-    background: #ffece3;
-    color: #c4552e;
-}
-
 .game1-intro-text {
     color: #5c4a40;
-}
-
-.game1-intro-hint {
-    color: #a08b80;
 }
 
 .token-prompt-card {
@@ -862,12 +783,6 @@ function roundMatches(roundIndex) {
 .token-rare-hint {
     background: #fff4e2;
     color: #a5761c;
-}
-
-.game1-learn-hint {
-    border-color: #e9ddd5;
-    background: #fdf9f6;
-    color: #8a7568;
 }
 
 .token-learn-box {

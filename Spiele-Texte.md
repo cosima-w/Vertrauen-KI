@@ -56,68 +56,89 @@ trug
 → `game1Data.rounds[0].steps[0].options[3].word`
 schüttete
 
-→ `game1Data.rounds[0].steps[0].learn`
-Nach ‚Sie' folgen in Trainingsdaten häufig Handlungsverben. ‚Packte' ist die wahrscheinlichste Fortsetzung – und zufällig auch die des Zielsatzes.
-
 → `game1Data.rounds[0].steps[1].options[0].word`
-ihre wenigen
+ihre
 
 → `game1Data.rounds[0].steps[1].options[1].word`
-ihre gesamten
+seine
 
 → `game1Data.rounds[0].steps[1].options[2].word`
-ihre wertvollen
+die
 
 → `game1Data.rounds[0].steps[1].options[3].word`
-ihre verschlissenen
-
-→ `game1Data.rounds[0].steps[1].learn`
-Modelle planen nicht voraus: Nach ‚packte' ist ‚ihre' wahrscheinlich, danach schränkt ‚wenigen' die Menge ein. Jeder Schritt baut allein auf dem bisherigen Text auf.
+keine
 
 → `game1Data.rounds[0].steps[2].options[0].word`
-Sachen
+wenigen
 
 → `game1Data.rounds[0].steps[2].options[1].word`
-Habseligkeiten
+ganzen
 
 → `game1Data.rounds[0].steps[2].options[2].word`
-Besitztümer
+einigen
 
 → `game1Data.rounds[0].steps[2].options[3].word`
-Errungenschaften
-
-→ `game1Data.rounds[0].steps[2].learn`
-Achtung: ‚Habseligkeiten' ist kein Alltagswort! In Trainingsdaten steht ‚Sachen' viel häufiger – deshalb hat es die höhere Wahrscheinlichkeit. Der Zielsatz nutzt trotzdem das seltenere Wort: Auch wahrscheinlichkeitsärmere Tokens werden beim Sampling gewählt.
+letzten
 
 → `game1Data.rounds[0].steps[3].options[0].word`
-in einen abgenutzten
+Sachen
 
 → `game1Data.rounds[0].steps[3].options[1].word`
-in einen alten
+Habseligkeiten
 
 → `game1Data.rounds[0].steps[3].options[2].word`
-in einen neuen
+Besitztümer
 
 → `game1Data.rounds[0].steps[3].options[3].word`
-unter einen schmutzigen
-
-→ `game1Data.rounds[0].steps[3].learn`
-Nach ‚Habseligkeiten' ist ‚in' überwältigend wahrscheinlich. ‚Abgenutzt' klingt plausibel, weil Koffer in Texten gern so beschrieben werden.
+Errungenschaften
 
 → `game1Data.rounds[0].steps[4].options[0].word`
-Koffer.
+in
 
 → `game1Data.rounds[0].steps[4].options[1].word`
-Rucksack.
+auf
 
 → `game1Data.rounds[0].steps[4].options[2].word`
-Karton.
+unter
 
 → `game1Data.rounds[0].steps[4].options[3].word`
-Wäschekorb.
+an
 
-→ `game1Data.rounds[0].steps[4].learn`
-Das Satzende ist fast sicher: Der Punkt schließt den Satz. Das Modell hatte kein Ziel im Kopf – die Wahrscheinlichkeiten ergeben das Ziel erst.
+→ `game1Data.rounds[0].steps[5].options[0].word`
+einen
+
+→ `game1Data.rounds[0].steps[5].options[1].word`
+einem
+
+→ `game1Data.rounds[0].steps[5].options[2].word`
+der
+
+→ `game1Data.rounds[0].steps[5].options[3].word`
+ein
+
+→ `game1Data.rounds[0].steps[6].options[0].word`
+abgenutzten
+
+→ `game1Data.rounds[0].steps[6].options[1].word`
+alten
+
+→ `game1Data.rounds[0].steps[6].options[2].word`
+neuen
+
+→ `game1Data.rounds[0].steps[6].options[3].word`
+schmutzigen
+
+→ `game1Data.rounds[0].steps[7].options[0].word`
+Koffer.
+
+→ `game1Data.rounds[0].steps[7].options[1].word`
+Rucksack.
+
+→ `game1Data.rounds[0].steps[7].options[2].word`
+Karton.
+
+→ `game1Data.rounds[0].steps[7].options[3].word`
+Wäschekorb.
 
 → `game1Data.rounds[1].icon`
 🕷️
@@ -143,9 +164,6 @@ der
 → `game1Data.rounds[1].steps[0].options[3].word`
 allen
 
-→ `game1Data.rounds[1].steps[0].learn`
-Nach ‚Unter' verlangt die Grammatik den Dativ: ‚dem' gewinnt mit großem Abstand. Die anderen Optionen klingen schief – die Verteilung weiß, warum.
-
 → `game1Data.rounds[1].steps[1].options[0].word`
 Blumentopf
 
@@ -158,53 +176,65 @@ Teppich
 → `game1Data.rounds[1].steps[1].options[3].word`
 Baum
 
-→ `game1Data.rounds[1].steps[1].learn`
-‚Blumentopf' ist nach ‚Unter dem' sehr wahrscheinlich – Gartenszenen stehen oft in Trainingsdaten und schieben es nach vorn.
-
 → `game1Data.rounds[1].steps[2].options[0].word`
-versteckte sich
+versteckte
 
 → `game1Data.rounds[1].steps[2].options[1].word`
-fand sich
+verbarg
 
 → `game1Data.rounds[1].steps[2].options[2].word`
-stand
+verkroch
 
 → `game1Data.rounds[1].steps[2].options[3].word`
-wohnte
-
-→ `game1Data.rounds[1].steps[2].learn`
-Jetzt wird es knapp: ‚Versteckte sich' liegt nur vor ‚fand sich'. Beide passen zum Kontext – kleine Wahrscheinlichkeitsunterschiede entscheiden über den Satz.
+fand
 
 → `game1Data.rounds[1].steps[3].options[0].word`
-ein kleines
+sich
 
 → `game1Data.rounds[1].steps[3].options[1].word`
-ein winziges
+ihn
 
 → `game1Data.rounds[1].steps[3].options[2].word`
-ein schwarzes
+ihr
 
 → `game1Data.rounds[1].steps[3].options[3].word`
-kein
-
-→ `game1Data.rounds[1].steps[3].learn`
-‚Winziges' und ‚schwarzes' sind nah dran – aber ‚kleines' steht in genau dieser Wendung am häufigsten. Häufigkeit schlägt Präzision.
+ihnen
 
 → `game1Data.rounds[1].steps[4].options[0].word`
-Insekt.
+ein
 
 → `game1Data.rounds[1].steps[4].options[1].word`
-Käfer.
+kein
 
 → `game1Data.rounds[1].steps[4].options[2].word`
-Spinnentier.
+eine
 
 → `game1Data.rounds[1].steps[4].options[3].word`
-Wunder.
+einen
 
-→ `game1Data.rounds[1].steps[4].learn`
-Noch so ein Fall: ‚Insekt.' klingt allgemeiner und ist deutlich wahrscheinlicher. Der Zielsatz wählt das fachlichere ‚Spinnentier' – auch Tokens mit kleiner Wahrscheinlichkeit landen im Text, wenn das Sampling sie zieht.
+→ `game1Data.rounds[1].steps[5].options[0].word`
+kleines
+
+→ `game1Data.rounds[1].steps[5].options[1].word`
+winziges
+
+→ `game1Data.rounds[1].steps[5].options[2].word`
+schwarzes
+
+→ `game1Data.rounds[1].steps[5].options[3].word`
+buntes
+
+→ `game1Data.rounds[1].steps[6].options[0].word`
+Insekt.
+
+→ `game1Data.rounds[1].steps[6].options[1].word`
+Käfer.
+
+→ `game1Data.rounds[1].steps[6].options[2].word`
+Spinnentier.
+
+→ `game1Data.rounds[1].steps[6].options[3].word`
+Wunder.
 
 → `game1Data.rounds[2].icon`
 🌸
@@ -230,53 +260,77 @@ Gegend
 → `game1Data.rounds[2].steps[0].options[3].word`
 Wiese
 
-→ `game1Data.rounds[2].steps[0].learn`
-Nach ‚Die' könnten viele Substantive folgen. ‚Region' ist im Kontext von Landschaft und Natur die wahrscheinlichste Fortsetzung.
-
 → `game1Data.rounds[2].steps[1].options[0].word`
-ist für ihre
+ist
 
 → `game1Data.rounds[2].steps[1].options[1].word`
-war für ihre
+war
 
 → `game1Data.rounds[2].steps[1].options[2].word`
-bleibt für ihre
+bleibt
 
 → `game1Data.rounds[2].steps[1].options[3].word`
-wird für ihre
-
-→ `game1Data.rounds[2].steps[1].learn`
-Die Wendung ‚ist für ihre … bekannt' ist ein typisches Muster aus Beschreibungstexten – das Modell setzt es als ganze Phrase ein.
+wird
 
 → `game1Data.rounds[2].steps[2].options[0].word`
-Weinberge
+für
 
 → `game1Data.rounds[2].steps[2].options[1].word`
-Streuobstwiesen
+wegen
 
 → `game1Data.rounds[2].steps[2].options[2].word`
-Wälder
+durch
 
 → `game1Data.rounds[2].steps[2].options[3].word`
-Festspiele
-
-→ `game1Data.rounds[2].steps[2].learn`
-‚Weinberge' ist das häufigere Wort und hat die höhere Wahrscheinlichkeit – ‚Streuobstwiesen' ist seltener. Und doch steht es im Zielsatz: Das Modell muss nicht das wahrscheinlichste Token nehmen, das Sampling erlaubt auch seltene Pfade.
+über
 
 → `game1Data.rounds[2].steps[3].options[0].word`
-besonders bekannt.
+ihre
 
 → `game1Data.rounds[2].steps[3].options[1].word`
-überall bekannt.
+seine
 
 → `game1Data.rounds[2].steps[3].options[2].word`
-berühmt.
+unsere
 
 → `game1Data.rounds[2].steps[3].options[3].word`
-berüchtigt.
+eine
 
-→ `game1Data.rounds[2].steps[3].learn`
-Mehrere Optionen enden hier sinnvoll. ‚Besonders bekannt' ist der klassische Abschluss dieser Floskel – ‚berüchtigt' wäre möglich, aber viel seltener.
+→ `game1Data.rounds[2].steps[4].options[0].word`
+Weinberge
+
+→ `game1Data.rounds[2].steps[4].options[1].word`
+Streuobstwiesen
+
+→ `game1Data.rounds[2].steps[4].options[2].word`
+Wälder
+
+→ `game1Data.rounds[2].steps[4].options[3].word`
+Festspiele
+
+→ `game1Data.rounds[2].steps[5].options[0].word`
+besonders
+
+→ `game1Data.rounds[2].steps[5].options[1].word`
+überall
+
+→ `game1Data.rounds[2].steps[5].options[2].word`
+sehr
+
+→ `game1Data.rounds[2].steps[5].options[3].word`
+dort
+
+→ `game1Data.rounds[2].steps[6].options[0].word`
+bekannt.
+
+→ `game1Data.rounds[2].steps[6].options[1].word`
+berühmt.
+
+→ `game1Data.rounds[2].steps[6].options[2].word`
+beliebt.
+
+→ `game1Data.rounds[2].steps[6].options[3].word`
+verrufen.
 
 
 ---
@@ -2295,37 +2349,33 @@ Diese Texte stehen direkt im Code der Spiel-Komponenten (nicht in den Daten-Date
 
 ### components/games/Game1TokenGame.vue
 
-- [Z. 19 · Options-Label] `A`, `B`, `C`, `D`, `E`
-- [Z. 49 · Abschluss-Text (Treffer-Variante)] `Du bist eng am Zielsatz entlanggehangelt: Fast alle deine Tokens waren Ziel-Tokens – auch dort, wo das wahrscheinlichste Wort nicht das richtige war.`
-- [Z. 52 · Abschluss-Text (Mix-Variante)] `Ein Mix: Teils hältst du dich an die wahrscheinlichste Fortsetzung, teils weichst du ab – schon kleine Abweichungen lenken den Satz in andere Richtungen.`
-- [Z. 54 · Abschluss-Text (Abweichler-Variante)] `Du hast oft gegen die Wahrscheinlichkeit gebastelt: Deine Sätze weichen teils deutlich vom Zielsatz ab – jede einzelne Wahl verschiebt die Verteilung der nächsten Token.`
-- [Z. 152 · Icon] `🤖`
-- [Z. 156–157 · Hinweistext] `Tipp: Über den Lernmodus-Knopf bekommst du nach jeder Wahl eine kurze Erklärung, was gerade im Modell passiert.`
-- [Z. 159 · Button] `Starten`
-- [Z. 165–166 · Fortschrittsanzeige] `Token {stepNumber} von {totalSteps} · Runde {currentRound + 1}/{game1Data.rounds.length}` (stepNumber, totalSteps, currentRound + 1, game1Data.rounds.length)
-- [Z. 174 · Lernmodus-Umschalter] `💡 Lernmodus: AN/AUS` (learningMode)
-- [Z. 179 · Karten-Label] `Zielsatz – bastle ihn nach`
-- [Z. 184 · Karten-Label] `Dein Nachbau`
-- [Z. 202 · Frage (aufgelöst)] `Auflösung – dein gewähltes Token wurde in die Antwort eingesetzt.`
-- [Z. 203 · Frage (verdeckt)] `Welches Token setzt du als Nächstes ein?`
-- [Z. 218 · Wahrscheinlichkeits-Anzeige] `{option.p} %` (option.p — **stammt aus Teil A (Spiel-Daten), game1Data**)
-- [Z. 225 · Platzhalter verdecktes Wort] `Wort verborgen`
-- [Z. 232 · Lernbox-Titel] `💡 Lernmoment`
-- [Z. 236 · Button] `💡 Erklärung anzeigen (Lernmodus aktivieren)`
-- [Z. 240–241 · Hinweis seltene Wahl] `⚡ Sehr unwahrscheinliche Wahl – seltene Tokens lenken die Antwort in unerwartete Richtungen.`
-- [Z. 244 · Button] `Weiter`
-- [Z. 250 · Überschrift] `Runde {currentRound + 1} geschafft` (currentRound + 1)
-- [Z. 265 · Hinweis Ziel-Token] `Ziel-Token wäre gewesen: „{pick.targetWord}"` (pick.targetWord — **stammt aus Teil A (Spiel-Daten)**)
-- [Z. 268 · Wahrscheinlichkeit] `{pick.option.p} %` (pick.option.p — **stammt aus Teil A (Spiel-Daten)**)
-- [Z. 273 · Lernbox-Titel] `💡 Merke dir`
-- [Z. 278 · Button] `Zum Ergebnis` / `Nächste Runde` (isLastRound)
-- [Z. 283 · Icon] `✅`
-- [Z. 284 · Überschrift] `Deine Sätze sind gebastelt`
-- [Z. 295 · Status-Label] `✓ Zielsatz getroffen` / `✗ Vom Zielsatz abgewichen`
-- [Z. 302–303 · Statistik] `Du hast {targetHits} von {totalSteps} Tokens genau entlang des Zielsatzes gewählt.` (targetHits, totalSteps)
-- [Z. 309 · Lernbox-Titel] `⚠️ Das Wichtigste`
-- [Z. 310–313 · Abschluss-Lernbox] `Eine hohe Wahrscheinlichkeit bedeutet nicht, dass eine Aussage wahr ist. Sprachmodelle setzen fortlaufend das plausibelste Token ein – deshalb können überzeugend klingende Fehler entstehen (Halluzinationen). Prüfe KI-Antworten immer nach, bevor du sie weiterverwendest.`
-- [Z. 316 · Button] `Abschließen`
+- [Z. 18 · Options-Label] `A`, `B`, `C`, `D`, `E`
+- [Z. 48 · Abschluss-Text (Treffer-Variante)] `Du bist eng am Zielsatz entlanggehangelt: Fast alle deine Tokens waren Ziel-Tokens – auch dort, wo das wahrscheinlichste Wort nicht das richtige war.`
+- [Z. 51 · Abschluss-Text (Mix-Variante)] `Ein Mix: Teils hältst du dich an die wahrscheinlichste Fortsetzung, teils weichst du ab – schon kleine Abweichungen lenken den Satz in andere Richtungen.`
+- [Z. 53 · Abschluss-Text (Abweichler-Variante)] `Du hast oft gegen die Wahrscheinlichkeit gebastelt: Deine Sätze weichen teils deutlich vom Zielsatz ab – jede einzelne Wahl verschiebt die Verteilung der nächsten Token.`
+- [Z. 145 · Icon] `🤖`
+- [Z. 148 · Button] `Starten`
+- [Z. 153–154 · Fortschrittsanzeige] `Token {stepNumber} von {totalSteps} · Runde {currentRound + 1}/{game1Data.rounds.length}` (stepNumber, totalSteps, currentRound + 1, game1Data.rounds.length)
+- [Z. 160 · Karten-Label] `Zielsatz – bastle ihn nach`
+- [Z. 165 · Karten-Label] `Dein Nachbau`
+- [Z. 183 · Frage (aufgelöst)] `Auflösung – dein gewähltes Token wurde in die Antwort eingesetzt.`
+- [Z. 184 · Frage (verdeckt)] `Welches Token setzt du als Nächstes ein?`
+- [Z. 199 · Wahrscheinlichkeits-Anzeige] `{option.p} %` (option.p — **stammt aus Teil A (Spiel-Daten), game1Data**)
+- [Z. 206 · Platzhalter verdecktes Wort] `Wort verborgen`
+- [Z. 213–214 · Hinweis seltene Wahl] `⚡ Sehr unwahrscheinliche Wahl – seltene Tokens lenken die Antwort in unerwartete Richtungen.`
+- [Z. 217 · Button] `Weiter`
+- [Z. 223 · Überschrift] `Runde {currentRound + 1} geschafft` (currentRound + 1)
+- [Z. 238 · Hinweis Ziel-Token] `Ziel-Token wäre gewesen: „{pick.targetWord}"` (pick.targetWord — **stammt aus Teil A (Spiel-Daten)**)
+- [Z. 241 · Wahrscheinlichkeit] `{pick.option.p} %` (pick.option.p — **stammt aus Teil A (Spiel-Daten)**)
+- [Z. 246 · Lernbox-Titel] `💡 Merke dir`
+- [Z. 251 · Button] `Zum Ergebnis` / `Nächste Runde` (isLastRound)
+- [Z. 256 · Icon] `✅`
+- [Z. 257 · Überschrift] `Deine Sätze sind gebastelt`
+- [Z. 268 · Status-Label] `✓ Zielsatz getroffen` / `✗ Vom Zielsatz abgewichen`
+- [Z. 275–276 · Statistik] `Du hast {targetHits} von {totalSteps} Tokens genau entlang des Zielsatzes gewählt.` (targetHits, totalSteps)
+- [Z. 282 · Lernbox-Titel] `⚠️ Das Wichtigste`
+- [Z. 283–286 · Abschluss-Lernbox] `Eine hohe Wahrscheinlichkeit bedeutet nicht, dass eine Aussage wahr ist. Sprachmodelle setzen fortlaufend das plausibelste Token ein – deshalb können überzeugend klingende Fehler entstehen (Halluzinationen). Prüfe KI-Antworten immer nach, bevor du sie weiterverwendest.`
+- [Z. 289 · Button] `Abschließen`
 
 ### components/games/Game1Panorama.vue
 
