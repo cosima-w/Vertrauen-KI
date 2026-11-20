@@ -290,7 +290,11 @@ function checkPacking() {
     const actualByGroup = new Map()
     let wrongBoxes = 0
     level.value.boxes.forEach((box) => {
-        const key = `${box.size}|${box.label}`
+        // anyDistribution (Level 1): Etiketten spielen keine Rolle —
+        // gleich große Boxen sind beliebig vertauschbar.
+        const key = level.value.anyDistribution
+            ? `${box.size}`
+            : `${box.size}|${box.label}`
         if (!expectedByGroup.has(key)) {
             expectedByGroup.set(key, [])
             actualByGroup.set(key, [])

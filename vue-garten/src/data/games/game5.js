@@ -42,6 +42,10 @@ export const game5Data = {
             title: "Das erste Bento",
             task: "Verpacke jedes Sushi-Stück in seine eigene Box!",
             boxNote: "Jede Box fasst genau 1 Stück.",
+            // Verteilung frei: Die Boxen sind reine Austauschbehälter — es
+            // zählt nur, dass jedes Stück in EINER Box landet. Die Prüfung
+            // akzeptiert dadurch jede Verteilung (siehe Game5BentoGame).
+            anyDistribution: true,
             pieces: ["lachs", "onigiri", "maki"],
             boxes: [
                 { id: "b1", size: 1, label: "Bento 1" },
