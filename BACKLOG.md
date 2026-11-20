@@ -6,10 +6,10 @@ Legende: ⬜ offen · 🔄 in Arbeit · ✅ erledigt
 
 ## E1 — Bugfixes: Spiele korrekt spielbar (zuerst)
 
-### E1.1 Game 9 „Menschliche Arbeit": Level werden nicht angezeigt ⬜
-- **Symptom:** Level erscheinen nicht (beim Fix genauer eingrenzen: alle 3 Level? nach Intro? nach Reload?).
-- **Verdächtig:** Level-Logik/`unlocked`-Zustand, localStorage `game9-humanwork-progress`, Rückkehr aus Aufklärung.
-- **Akzeptanz:** Alle 3 Level sichtbar, spielbar und als „geschafft" markierbar — auch nach Reload.
+### E1.1 Game 9 „Menschliche Arbeit": Level werden nicht angezeigt ✅
+- **Ursache:** `ReferenceError` in `enterLevel()` — Z. 302 nutzte nicht existierende Variable `captcha` (statt `game9Data.captcha`), dadurch wurde `view = "play"` nie erreicht und das Spiel blieb im Intro.
+- **Fix:** Guard wie in Z. 75: `(game9Data.captcha && game9Data.captcha.tiles) ? shuffled(game9Data.captcha.tiles) : []`.
+- **Verifikation:** Strg+F5 auf localhost:5173 — „Level 1 starten" muss in das CAPTCHA-Level führen; ggf. localStorage-Key `game9-humanwork-progress` löschen.
 
 ### E1.2 Game 6 „Finde das Muster": vertauschte Seiten dürfen nicht als Fehler zählen ⬜
 - **Bug:** Bilder richtig gruppiert, aber Gruppe A rechts statt links → wird als Fehler gewertet.

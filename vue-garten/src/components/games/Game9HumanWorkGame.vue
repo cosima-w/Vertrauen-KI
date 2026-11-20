@@ -299,7 +299,7 @@ function enterLevel(index) {
     levelDone.value = false
     attempts.value = 0
     // Level-State RETURN: tiles ALLES neu mischen, aber sicher initialisieren
-    tiles.value = captcha.tiles ? shuffled(captcha.tiles) : []
+    tiles.value = (game9Data.captcha && game9Data.captcha.tiles) ? shuffled(game9Data.captcha.tiles) : []
     selectedTiles.value = []
     captchaFeedback.value = null
     flashingWrong.value = []
