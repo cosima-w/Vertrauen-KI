@@ -410,7 +410,7 @@ export const game2Data = {
     level2: {
         title: "Welche Person können alle vier korrekt beantworten?",
         hint:
-            "Stelle die vier Modelle per Dropdown ein und vergleiche ihre Antworten. Wähle dann die Person, die deiner Meinung nach alle vier Modelle korrekt beantworten – die Auflösung zeigt, ob du richtig liegst.",
+            "Stelle die vier Modelle per Dropdown ein und wähle dann die Person, die deiner Meinung nach alle vier Modelle korrekt beantworten. Was die Modelle geantwortet haben, siehst du erst in der Auflösung – zusammen mit der Frage, ob du richtig liegst.",
 
         success: "Treffer! Alle {n} Modelle haben die Person korrekt beantwortet.",
         fail: "Nicht alle Modelle: {k} von {n} haben falsch geantwortet. Schau dir die Notizen an – der Trainings-Cutoff entscheidet.",

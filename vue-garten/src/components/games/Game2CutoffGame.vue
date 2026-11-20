@@ -450,7 +450,7 @@ defineExpose({ start })
                         <span class="kc-answer-provider">{{ slot.model.provider }}</span>
                     </div>
                     <div class="kc-answer-cutoff">Trainings-Cutoff: {{ slot.model.cutoff }} · {{ slot.model.tag }}</div>
-                    <p class="kc-answer-text">„{{ l2ActiveQuestion.answers[slot.modelId].text }}“</p>
+                    <p class="kc-answer-text kc-answer-hidden">Antwort verborgen – zeigt dir die Auflösung.</p>
                 </div>
             </div>
 
@@ -526,6 +526,7 @@ defineExpose({ start })
                                 {{ getStatusMeta(l2PickQuestion.answers[model.id].status).label }}
                             </span>
                         </div>
+                        <p class="kc-result-answer">„{{ l2PickQuestion.answers[model.id].text }}“</p>
                         <p class="kc-result-note">{{ l2PickQuestion.answers[model.id].note }}</p>
                     </div>
                 </div>
@@ -981,6 +982,13 @@ defineExpose({ start })
     color: #c0392b;
 }
 
+.kc-result-answer {
+    margin: 6px 0 0;
+    font-size: 13px;
+    line-height: 1.45;
+    color: #333;
+}
+
 .kc-result-note {
     margin: 4px 0 0;
     font-size: 12.5px;
@@ -1273,6 +1281,11 @@ defineExpose({ start })
     border: 2px solid #c0392b;
     background: #fdf0ee;
     color: #7c2d20;
+}
+
+.kc-answer-text.kc-answer-hidden {
+    font-style: italic;
+    color: #98a294;
 }
 
 @media (max-width: 700px) {

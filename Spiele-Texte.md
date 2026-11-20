@@ -919,7 +919,7 @@ Richtig UND vorsichtig – die bestmögliche Antwort ohne Internetzugang.
 Welche Person können alle vier korrekt beantworten?
 
 → `game2Data.level2.hint`
-Stelle die vier Modelle per Dropdown ein und vergleiche ihre Antworten. Wähle dann die Person, die deiner Meinung nach alle vier Modelle korrekt beantworten – die Auflösung zeigt, ob du richtig liegst.
+Stelle die vier Modelle per Dropdown ein und wähle dann die Person, die deiner Meinung nach alle vier Modelle korrekt beantworten. Was die Modelle geantwortet haben, siehst du erst in der Auflösung – zusammen mit der Frage, ob du richtig liegst.
 
 → `game2Data.level2.success`
 Treffer! Alle {n} Modelle haben die Person korrekt beantwortet.
@@ -2915,11 +2915,11 @@ Diese Texte stehen direkt im Code der Spiel-Komponenten (nicht in den Daten-Date
 
 - [Z. 420 · Button] `← Übersicht`
 - [Z. 424 · Überschrift] `{game2Data.level2.title}` = „Welche Person können alle vier korrekt beantworten?“ (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 426 · Hinweistext] `{game2Data.level2.hint}` = „Stelle die vier Modelle per Dropdown ein und vergleiche ihre Antworten. Wähle dann die Person, die deiner Meinung nach alle vier Modelle korrekt beantworten – die Auflösung zeigt, ob du richtig liegst.“ (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 426 · Hinweistext] `{game2Data.level2.hint}` = „Stelle die vier Modelle per Dropdown ein und wähle dann die Person, die deiner Meinung nach alle vier Modelle korrekt beantworten. Was die Modelle geantwortet haben, siehst du erst in der Auflösung – zusammen mit der Frage, ob du richtig liegst.“ (**stammt aus Teil A (Spiel-Daten)**)
 - [Z. 432 · Slot-Label] `Modell {index + 1}` (index + 1)
 - [Z. 444 · Dropdown-Option] `{model.name} · Cutoff {model.cutoff}` (model.name, model.cutoff — **stammt aus Teil A (Spiel-Daten)**)
 - [Z. 452 · Cutoff-Zeile] `Trainings-Cutoff: {slot.model.cutoff} · {slot.model.tag}` (slot.model.cutoff, slot.model.tag — **stammt aus Teil A (Spiel-Daten)**)
-- [Z. 453 · Antworttext] `„{l2ActiveQuestion.answers[slot.modelId].text}“` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 453 · Antwort-Platzhalter] `Antwort verborgen – zeigt dir die Auflösung.`
 - [Z. 464 · aria-label] `Andere Frage anzeigen`
 - [Z. 466 · Button] `↻ andere Frage`
 - [Z. 472 · Button] `Zur Auflösung →`
@@ -2930,6 +2930,7 @@ Diese Texte stehen direkt im Code der Spiel-Komponenten (nicht in den Daten-Date
 - [Z. 503 · Quellen-Link] `🔗 {l2PickQuestion.source.label}` (**stammt aus Teil A (Spiel-Daten)**)
 - [Z. 514 · Ergebnis-Markierung] Status-Icon (siehe Z. 108–113)
 - [Z. 523 · Ergebnis-Status] Status-Label (siehe Z. 108–113)
+- [Z. 529 · Antworttext in der Auflösung] `„{l2PickQuestion.answers[model.id].text}“` (**stammt aus Teil A (Spiel-Daten)**)
 - [Z. 535 · Zeitleisten-Titel] `Zeitleiste: Was konnte wer wissen?`
 - [Z. 542/553 · Zeitleisten-Label] `📅 Ereignis`
 - [Z. 556–557 · Hinweis außerhalb Zeitraum] `{revealQuestion.eventDate} – liegt außerhalb des gezeigten Zeitraums` (**stammt aus Teil A (Spiel-Daten)**)
