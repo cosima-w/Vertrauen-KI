@@ -2,13 +2,9 @@ export const game1Data = {
     title: "Token für Token",
 
     intro: {
-        title: "Bastel den Zielsatz Token für Token nach",
+        title: "Baue den vorgegebenen Satz Wort für Wort nach",
         text: `
-            Eine KI schreibt Texte, indem sie Token für Token die jeweils
-            wahrscheinlichste Fortsetzung wählt. Heute bist du das Modell:
-            Dein Auftrag ist ein vorgegebener Satz – bastle ihn Wort für Wort
-            nach. Du siehst nur die Wahrscheinlichkeiten der Optionen, nicht
-            die Wörter. Wie genau triffst du den Zielsatz?
+            Du bist ein KI-Modell: Dein Auftrag ist es, einen vorgegebenen Satz nachzubauen. Du siehst nur die Wahrscheinlichkeiten der Optionen, nicht die Wörter selbst. Wie genau triffst du den Zielsatz?
         `
     },
 

@@ -8,7 +8,7 @@
 export const game5Data = {
     intro: {
         title: "Sushi-Bento",
-        text: "Willkommen in der Sushi-Küche! Dein Job: Verpacke die Sushi-Stücke und Zutaten in Bento-Boxen. Jede <strong>Verpackung</strong> steht für ein <strong>Token</strong> — die kleinen Einheiten, in die KI-Modelle Text zerlegen. Was zusammen ein „Bissen\" ist, kommt in eine Box. Womit KI Textpackarbeit macht, übst du hier mit Sushi.",
+        text: "Willkommen in der Sushi-Küche! Dein Job: Verpacke die Sushi-Stücke und Zutaten in Bento-Boxen.",
         hint: "Tipp: Du kannst jedes Stück jederzeit wieder herausnehmen und neu sortieren.",
         howto: [
             "🖱️ Nimm ein Stück mit der Maus auf und zieh es in eine Box",

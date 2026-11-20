@@ -1,11 +1,8 @@
 export const game7Data = {
     title: "Der Schaf-Detektor",
 
-    demoNotice: "⚠️ Demo: Die Erkennung ist simuliert – sie zeigt vereinfacht, wie ein Bildmodell mit einseitigen Trainingsdaten reagiert.",
-
     intro: {
-        title: "Der Schaf-Detektor",
-        hint: "Ablauf: Bild-Labor öffnen → drei verschiedene Bilder bauen → Aufklärung lesen."
+        title: "Der Schaf-Detektor"
     },
 
     // --------------------------------------------------------

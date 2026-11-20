@@ -114,7 +114,6 @@ defineExpose({ start })
             <div class="game-icon">📅</div>
             <h2>{{ game2Data.intro.title }}</h2>
             <p class="game2-intro-text">{{ game2Data.intro.text }}</p>
-            <div class="game2-demo-notice">{{ game2Data.demoNotice }}</div>
 
             <button class="game-button" type="button" @click="showAnswers">
                 Antworten vergleichen →
@@ -132,8 +131,6 @@ defineExpose({ start })
                     ← Übersicht
                 </button>
             </div>
-
-            <div class="game2-demo-notice small">{{ game2Data.demoNotice }}</div>
 
             <h2>Vier Antworten, eine Frage</h2>
 
@@ -206,8 +203,6 @@ defineExpose({ start })
                     ← Antworten
                 </button>
             </div>
-
-            <div class="game2-demo-notice small">{{ game2Data.demoNotice }}</div>
 
             <div class="kc-truth-box">
                 <div class="kc-truth-label">

@@ -149,12 +149,8 @@ function finish() {
             <h2>{{ game3Data.intro.title }}</h2>
 
             <p class="game3-intro-text">
-                Eine Bewerbungs-KI hat Bewerber in ein Ranking sortiert. Nur Kims Profil
-                lässt sich verändern – bringe sie auf Platz 1, indem du die Slider
-                verschiebst.
+                Eine KI hat Bewerber in ein Ranking sortiert. Nur Kims Profil lässt sich verändern. Bringe sie auf Platz 1.
             </p>
-
-            <p class="game3-intro-hint">{{ game3Data.intro.hint }}</p>
 
             <button class="game-button" type="button" @click="view = 'sliders'">
                 Zum Ranking →

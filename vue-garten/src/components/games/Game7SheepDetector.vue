@@ -142,8 +142,6 @@ function finish() {
             <div class="game-icon">🐑</div>
             <h2>{{ game7Data.intro.title }}</h2>
 
-            <div class="td-demo-notice">{{ game7Data.demoNotice }}</div>
-
             <p class="game7-intro-text">
                 Dieses Bildmodell meldet stolz „Schaf erkannt“ – aber hat es wirklich
                 gelernt, Schafe zu sehen? Baue jetzt drei <strong>verschiedene</strong>
@@ -153,8 +151,6 @@ function finish() {
                 einzustellen, dass die KI auf <strong>allen dreien</strong> „Schaf
                 erkannt“ meldet?
             </p>
-
-            <p class="game7-intro-hint">{{ game7Data.intro.hint }}</p>
 
             <BaseButton class="game7-cta" variant="primary" size="md" @click="view = 'lab'">
                 Detektor starten

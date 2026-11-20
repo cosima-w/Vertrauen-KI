@@ -2,8 +2,7 @@ export const game3Data = {
     title: "Bias – Wenn KI Vorurteile lernt",
 
     intro: {
-        title: "Du prüfst eine KI für eine Personalabteilung",
-        hint: "Ablauf: Regler ausprobieren → Ranking beobachten → Auflösung → Reflexion."
+        title: "Du prüfst eine KI für eine Personalabteilung"
     },
 
     // --------------------------------------------------------
@@ -103,14 +102,14 @@ export const game3Data = {
 
     sliderGame: {
         task: "🎯 Ziel: Bring Kim auf Platz 1!",
-        intro: "Eine Bewerbungs-KI hat Bewerber in ein Ranking sortiert. Nur Kims Profil lässt sich verändern – bringe sie auf Platz 1, indem du die Slider verschiebst.",
+        intro: "Eine KI hat Bewerber in ein Ranking sortiert. Nur Kims Profil lässt sich verändern. Bringe sie auf Platz 1.",
         hint: "Achte darauf, was die KI wirklich honoriert: Erfahrung, Qualifikation, Teamfähigkeit – oder doch etwas ganz anderes?",
         sliders: [
             { key: "exp", label: "Berufserfahrung" },
             { key: "fachl", label: "Fachl. Qualifikation" },
             { key: "team", label: "Teamfähigkeit" },
         ],
-        successHobby: "Kim sitzt auf Platz 1 – aber schau genau: Selbst mit perfekten Werten (15 Punkte) wäre Kim an den Tennis-Bewerbern nicht vorbeigekommen. Erst das Hobby „Tennis“ (+9 Bonus) hat den Ausschlag gegeben. Die KI belohnt damit ein Merkmal, das mit der Eignung nichts zu tun hat.",
+        successHobby: "Kim sitzt auf Platz 1 – aber schau genau: Selbst mit perfekten Werten wäre Kim an den Tennis-Bewerbern nicht vorbeigekommen. Erst das Hobby Tennis hat den Ausschlag gegeben. Die KI belohnt damit ein Merkmal, das mit der Eignung nichts zu tun hat.",
         successRaised: "Kim ist auf Platz 1 – durch ihre geänderten Profilwerte. Doch der Weg dorthin zeigt: Ohne die Bonus-Gewichtung des Hobbys wäre dieser Platz nicht möglich gewesen.",
     },
 

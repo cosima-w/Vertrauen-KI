@@ -1,8 +1,6 @@
 export const game2Data = {
     title: "Knowledge Cutoff",
 
-    demoNotice: "⚠️ Demo: Alle Modellantworten sind simulierte Beispieldaten – keine echten Live-Antworten.",
-
     // Auflösungs-Kasten: Später Cutoff ist keine Garantie.
     cutoffWarning: {
         title: "Später Cutoff heißt nicht: richtige Antwort",
@@ -18,11 +16,7 @@ export const game2Data = {
     intro: {
         title: "Vier Modelle, eine Frage, ein Wissens-Cut-off",
         text: `
-            Sprachmodelle wissen nur, was in ihren Trainingsdaten stand – alles
-            nach dem Trainings-Cutoff kennen sie nicht. Vier Modelle mit
-            unterschiedlichen Cutoffs beantworten dieselben Fragen. Vergleiche
-            die Antworten und schau auf die Zeitleiste: Welches Modell kann die
-            Frage überhaupt korrekt beantworten?
+            Sprachmodelle wissen nur, was in ihren Trainingsdaten steht. Alles nach dem Trainingsende kennen sie nicht. Vier Modelle mit unterschiedlichen Cutoffs beantworten dieselben Fragen. Vergleiche die Antworten. Welches Modell kann die Frage korrekt beantworten?
         `
     },
 
