@@ -459,9 +459,6 @@ onBeforeUnmount(() => {
                         step="1"
                         :disabled="flying"
                     />
-                    <span class="game8-aim-value" :class="{ neg: aimDeg < 0 }">
-                        {{ aimDeg > 0 ? "+" : "" }}{{ aimDeg }}°
-                    </span>
                 </div>
 
                 <BaseButton
@@ -771,23 +768,6 @@ onBeforeUnmount(() => {
     width: min(320px, 55vw);
     accent-color: #e0673c;
     cursor: pointer;
-}
-
-.game8-aim-value {
-    min-width: 52px;
-    padding: 4px 10px;
-    border: 1.5px solid #ffd8c9;
-    border-radius: 999px;
-    background: #fff;
-    text-align: center;
-    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
-    font-weight: 700;
-    font-size: 13px;
-    color: #e0673c;
-}
-
-.game8-aim-value.neg {
-    color: #0b27c6;
 }
 
 .game8-shoot {

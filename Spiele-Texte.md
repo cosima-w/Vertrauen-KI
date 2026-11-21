@@ -3148,19 +3148,18 @@ Diese Texte stehen direkt im Code der Spiel-Komponenten (nicht in den Daten-Date
 - [Z. 428 · Button] `Zur Aufklärung →` / `Weiter zu Level {currentLevel.id + 1}` (currentLevel.id + 1)
 - [Z. 435 · aria-label] `Pfeiltyp wählen`
 - [Z. 436–448 · Pfeiltyp-Buttons] nur Farbpunkt statt Text — Pfeilname nur als `:aria-label` (**Labels stammen aus Teil A (Spiel-Daten)**)
-- [Z. 456 · Slider-Label (nur Screenreader)] `Abschusswinkel` — sichtbares Label entfernt
-- [Z. 462–463 · Winkelanzeige] `{aimDeg}°` (aimDeg, mit `+` bei positiv)
-- [Z. 474 · Button] `🏹 Schießen`
-- [Z. 482 · Fortschrittsanzeige] `Aufklärung · {attemptsTotal} Versuche insgesamt` (attemptsTotal)
-- [Z. 488 · Button] `← Level 3`
-- [Z. 492 · Icon] `📦`
-- [Z. 493 · Überschrift] `{game8Data.debrief.title}` (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 496 · Lernbox-Titel] `⚠️ Das Wichtigste`
-- [Z. 497 · Lernbox-Text] `{game8Data.debrief.text}` (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 501 · Rückblick-Überschrift] `{game8Data.debrief.rulesHeading}` (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 502 · Rückblick-Regeln] `{level.rule}` je Level (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 507 · Button] `Nochmal spielen`
-- [Z. 510 · Button] `Abschließen ✅`
+- [Z. 456 · Slider-Label (nur Screenreader)] `Abschusswinkel` — sichtbares Label + °-Zahlenanzeige entfernt
+- [Z. 471 · Button] `🏹 Schießen`
+- [Z. 479 · Fortschrittsanzeige] `Aufklärung · {attemptsTotal} Versuche insgesamt` (attemptsTotal)
+- [Z. 485 · Button] `← Level 3`
+- [Z. 489 · Icon] `📦`
+- [Z. 490 · Überschrift] `{game8Data.debrief.title}` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 493 · Lernbox-Titel] `⚠️ Das Wichtigste`
+- [Z. 494 · Lernbox-Text] `{game8Data.debrief.text}` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 498 · Rückblick-Überschrift] `{game8Data.debrief.rulesHeading}` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 499 · Rückblick-Regeln] `{level.rule}` je Level (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 504 · Button] `Nochmal spielen`
+- [Z. 507 · Button] `Abschließen ✅`
 
 ### components/games/Game9HumanWorkGame.vue
 

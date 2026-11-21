@@ -59,8 +59,8 @@ _Pro Game: kurzes Audit (Zweck, Aufbau, Texte, Auffälligkeiten, Vorschläge) �
 - ✅ **Intro-Text (= Aufgabe) neu:** „Treffe die Mitte der Zielscheibe. Du kannst verschiedene Parameter verändern, du weißt aber nicht, was die Parameter sind."
 - ✅ **Tipp-Zeile gelöscht** („Tipp: Probiere systematisch — …") inkl. Daten-Key `intro.hint`.
 - ✅ **Howto-Box gelöscht** („🎯 Ziel: … 🏹 Drei Pfeiltypen: … 📐 Winkelregler: … 🧪 Beobachte: …") inkl. Daten-Key `intro.howto` + CSS `.game8-howto`/`.game8-intro-hint`.
-- ✅ **Steuerung ent-anonymisiert rückwärts = anonymisiert:** Pfeiltyp-Buttons zeigen nur noch Farbpunkt statt „Holz/Metall/Carbon" (Name nur noch als aria-label), sichtbares Slider-Label „Abschusswinkel" entfernt (nur noch aria-label). Tote CSS-Regeln (.game8-aim-row label, :deep(strong)) entfernt.
-- ⬜ **Offen:** Rest-Audit (Level-Chips „Level 1–3", Versuche-Zeile, Treffer-Feedback, Level-geschafft-Regeltexte, Aufklärungs-Debrief, Winkelanzeige `+12°` — Nutzer noch nicht gefragt, ob die °-Zahl bleiben soll).
+- ✅ **Steuerung ent-anonymisiert rückwärts = anonymisiert:** Pfeiltyp-Buttons zeigen nur noch Farbpunkt statt „Holz/Metall/Carbon" (Name nur noch als aria-label), sichtbares Slider-Label „Abschusswinkel" entfernt (nur noch aria-label), **±°-Zahlenanzeiche neben dem Slider ebenfalls gelöscht** (inkl. CSS `.game8-aim-value`). Tote CSS-Regeln (.game8-aim-row label, :deep(strong)) entfernt.
+- ⬜ **Offen:** Rest-Audit (Level-Chips „Level 1–3", Versuche-Zeile, Treffer-Feedback, Level-geschafft-Regeltexte, Aufklärungs-Debrief).
 ### E2.9 Game 9 „Menschliche Arbeit" ⬜
 ### E2.10 Game 10 „Bilderkennung (Taschenlampe)" ⬜
 ### E2.11 Übergreifend: Textkonsistenz + Quellen sammeln ⬜
