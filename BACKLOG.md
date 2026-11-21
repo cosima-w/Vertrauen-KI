@@ -54,7 +54,13 @@ _Pro Game: kurzes Audit (Zweck, Aufbau, Texte, Auffälligkeiten, Vorschläge) �
 - ✅ **KI-Pills unter das Bild verschoben** (waren als Chip ins Bild gelegt; jetzt eigenständige Pill zwischen Bild und Dropdowns, blau = erkannt).
 - ✅ **Alter Prototyp (`games/game7.js`) angeglichen:** Demo-Zeile („Die Erkennung ist simuliert…"), Ablauf-Zeile („Bild-Labor öffnen → …") und „Screen 2 von 2 · Bild-Labor" gelöscht (inkl. totem `headerRow`-Helper); Intro- + Aufgabe-Text gleich gezogen. In der Vue-Version existierten diese drei Texte bereits nicht (Screen-Zeile entfiel mit E2.11).
 - ⬜ **Offen:** Rest-Audit (Statuszeile, Aufklärungs-Debrief, „⚠️ Das Wichtigste" sofern vorhanden).
-### E2.8 Game 8 „Blackbox" ⬜
+### E2.8 Game 8 „Der Schießstand" (Blackbox) 🔄
+- ✅ **Titel:** „Die Blackbox-Schießbahn" → „Der Schießstand".
+- ✅ **Intro-Text (= Aufgabe) neu:** „Treffe die Mitte der Zielscheibe. Du kannst verschiedene Parameter verändern, du weißt aber nicht, was die Parameter sind."
+- ✅ **Tipp-Zeile gelöscht** („Tipp: Probiere systematisch — …") inkl. Daten-Key `intro.hint`.
+- ✅ **Howto-Box gelöscht** („🎯 Ziel: … 🏹 Drei Pfeiltypen: … 📐 Winkelregler: … 🧪 Beobachte: …") inkl. Daten-Key `intro.howto` + CSS `.game8-howto`/`.game8-intro-hint`.
+- ✅ **Steuerung ent-anonymisiert rückwärts = anonymisiert:** Pfeiltyp-Buttons zeigen nur noch Farbpunkt statt „Holz/Metall/Carbon" (Name nur noch als aria-label), sichtbares Slider-Label „Abschusswinkel" entfernt (nur noch aria-label). Tote CSS-Regeln (.game8-aim-row label, :deep(strong)) entfernt.
+- ⬜ **Offen:** Rest-Audit (Level-Chips „Level 1–3", Versuche-Zeile, Treffer-Feedback, Level-geschafft-Regeltexte, Aufklärungs-Debrief, Winkelanzeige `+12°` — Nutzer noch nicht gefragt, ob die °-Zahl bleiben soll).
 ### E2.9 Game 9 „Menschliche Arbeit" ⬜
 ### E2.10 Game 10 „Bilderkennung (Taschenlampe)" ⬜
 ### E2.11 Übergreifend: Textkonsistenz + Quellen sammeln ⬜

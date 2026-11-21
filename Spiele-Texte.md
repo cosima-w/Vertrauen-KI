@@ -2533,30 +2533,15 @@ schnee
 
 ---
 
-## Spiel 8 – Die Blackbox-Schießbahn
+## Spiel 8 – Der Schießstand
 
 _Datei: `src/data/games/game8.js` · Export: `game8Data`_
 
 → `game8Data.intro.title`
-Die Blackbox-Schießbahn
+Der Schießstand
 
 → `game8Data.intro.text`
-Du zielst auf die Mitte der Zielscheibe — doch auf dem Flug wird jeder Pfeil durch eine verborgene Regel abgelenkt. Du siehst nur zwei Dinge: was du hineingibst (Pfeiltyp + Abschusswinkel) und was herauskommt (die Trefferposition). Genau das ist eine Blackbox. Finde in 3 Leveln heraus, wie die verborgene Regel arbeitet — und triff am Ende die Mitte!
-
-→ `game8Data.intro.hint`
-Tipp: Probiere systematisch — beobachte, wohin der Pfeil weicht, und gegensteuere mit dem Winkelregler.
-
-→ `game8Data.intro.howto[0]`
-🎯 Ziel: Treffe die Mitte der Zielscheibe
-
-→ `game8Data.intro.howto[1]`
-🏹 Drei Pfeiltypen: Holz, Metall, Carbon
-
-→ `game8Data.intro.howto[2]`
-📐 Winkelregler: Abschusswinkel von −30° bis +30°
-
-→ `game8Data.intro.howto[3]`
-🧪 Beobachte: Wo landet der Pfeil — und warum wohl?
+Treffe die Mitte der Zielscheibe. Du kannst verschiedene Parameter verändern, du weißt aber nicht, was die Parameter sind.
 
 → `game8Data.arrowTypes[0].label`
 Holz
@@ -3148,26 +3133,34 @@ Diese Texte stehen direkt im Code der Spiel-Komponenten (nicht in den Daten-Date
 ### components/games/Game8BlackboxGame.vue
 
 - [Z. 242 · Icon] `🏹`
-- [Z. 254–258 · Button] `Weiter spielen — Level {unlocked}` / `Level 1 starten` (unlocked)
-- [Z. 278 · Level-Chip] `Level {level.id}` (level.id; `🔒` wenn gesperrt)
-- [Z. 282 · Versuche] `Versuche: {attemptsThisLevel} · Insgesamt: {attemptsTotal}` (attemptsThisLevel, attemptsTotal)
-- [Z. 285 · Button] `← Intro`
-- [Z. 295 · aria-label] `Schießbahn mit Zielscheibe`
-- [Z. 414 · Feedback Volltreffer] `🎯 Volltreffer! Der Pfeil saß genau in der Mitte.`
-- [Z. 417–419 · Feedback Ring] `⭕ Ring! Der Pfeil saß {result.distance} px {result.direction} neben der Mitte.` (result.distance, result.direction)
-- [Z. 421–423 · Feedback Daneben] `💨 Daneben! {result.distance} px {result.direction} an der Scheibe vorbei.` (result.distance, result.direction)
+- [Z. 243 · Überschrift] `{game8Data.intro.title}` (**stammt aus Teil A (Spiel-Daten)** — aktuell „Der Schießstand“)
+- [Z. 245 · Intro-Text] `{game8Data.intro.text}` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 248–252 · Button] `Weiter spielen — Level {unlocked}` / `Level 1 starten` (unlocked)
+- [Z. 272 · Level-Chip] `Level {level.id}` (level.id; `🔒` wenn gesperrt)
+- [Z. 276 · Versuche] `Versuche: {attemptsThisLevel} · Insgesamt: {attemptsTotal}` (attemptsThisLevel, attemptsTotal)
+- [Z. 279 · Button] `← Intro`
+- [Z. 289 · aria-label] `Schießbahn mit Zielscheibe`
+- [Z. 408 · Feedback Volltreffer] `🎯 Volltreffer! Der Pfeil saß genau in der Mitte.`
+- [Z. 411–412 · Feedback Ring] `⭕ Ring! Der Pfeil saß {result.distance} px {result.direction} neben der Mitte.` (result.distance, result.direction)
+- [Z. 415–416 · Feedback Daneben] `💨 Daneben! {result.distance} px {result.direction} an der Scheibe vorbei.` (result.distance, result.direction)
 - [Z. 178 · Richtungs-Wörter] `rechts` / `links`
-- [Z. 429–431 · Erfolgs-Text] `✅ Level {currentLevel.id} geschafft — nach {attemptsThisLevel} Versuch/Versuchen!` (currentLevel.id, attemptsThisLevel)
-- [Z. 434 · Button] `Zur Aufklärung →` / `Weiter zu Level {currentLevel.id + 1}` (currentLevel.id + 1)
-- [Z. 441 · aria-label] `Pfeiltyp wählen`
-- [Z. 458 · Slider-Label] `Abschusswinkel`
-- [Z. 469 · Winkelanzeige] `{aimDeg}°` (aimDeg, mit `+` bei positiv)
-- [Z. 480 · Button] `🏹 Schießen`
-- [Z. 488 · Fortschrittsanzeige] `Aufklärung · {attemptsTotal} Versuche insgesamt` (attemptsTotal)
-- [Z. 494 · Button] `← Level 3`
-- [Z. 502 · Lernbox-Titel] `⚠️ Das Wichtigste`
-- [Z. 513 · Button] `Nochmal spielen`
-- [Z. 516 · Button] `Abschließen ✅`
+- [Z. 423–424 · Erfolgs-Text] `✅ Level {currentLevel.id} geschafft — nach {attemptsThisLevel} Versuch/Versuchen!` (currentLevel.id, attemptsThisLevel)
+- [Z. 428 · Button] `Zur Aufklärung →` / `Weiter zu Level {currentLevel.id + 1}` (currentLevel.id + 1)
+- [Z. 435 · aria-label] `Pfeiltyp wählen`
+- [Z. 436–448 · Pfeiltyp-Buttons] nur Farbpunkt statt Text — Pfeilname nur als `:aria-label` (**Labels stammen aus Teil A (Spiel-Daten)**)
+- [Z. 456 · Slider-Label (nur Screenreader)] `Abschusswinkel` — sichtbares Label entfernt
+- [Z. 462–463 · Winkelanzeige] `{aimDeg}°` (aimDeg, mit `+` bei positiv)
+- [Z. 474 · Button] `🏹 Schießen`
+- [Z. 482 · Fortschrittsanzeige] `Aufklärung · {attemptsTotal} Versuche insgesamt` (attemptsTotal)
+- [Z. 488 · Button] `← Level 3`
+- [Z. 492 · Icon] `📦`
+- [Z. 493 · Überschrift] `{game8Data.debrief.title}` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 496 · Lernbox-Titel] `⚠️ Das Wichtigste`
+- [Z. 497 · Lernbox-Text] `{game8Data.debrief.text}` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 501 · Rückblick-Überschrift] `{game8Data.debrief.rulesHeading}` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 502 · Rückblick-Regeln] `{level.rule}` je Level (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 507 · Button] `Nochmal spielen`
+- [Z. 510 · Button] `Abschließen ✅`
 
 ### components/games/Game9HumanWorkGame.vue
 

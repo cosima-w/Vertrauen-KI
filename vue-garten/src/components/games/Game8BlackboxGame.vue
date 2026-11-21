@@ -242,13 +242,7 @@ onBeforeUnmount(() => {
             <div class="game-icon">🏹</div>
             <h2>{{ game8Data.intro.title }}</h2>
 
-            <p class="game8-intro-text" v-html="game8Data.intro.text"></p>
-
-            <div class="game8-howto">
-                <span v-for="line in game8Data.intro.howto" :key="line">{{ line }}</span>
-            </div>
-
-            <p class="game8-intro-hint">{{ game8Data.intro.hint }}</p>
+            <p class="game8-intro-text">{{ game8Data.intro.text }}</p>
 
             <BaseButton class="game8-cta" variant="primary" size="md" @click="startGame">
                 {{
@@ -447,19 +441,19 @@ onBeforeUnmount(() => {
                         :class="{ selected: arrowType === type.id }"
                         :style="{ '--type-color': type.color }"
                         :disabled="flying"
+                        :aria-label="type.label"
                         @click="arrowType = type.id"
                     >
                         <span class="game8-type-dot" aria-hidden="true"></span>
-                        {{ type.label }}
                     </button>
                 </div>
 
                 <div class="game8-aim-row">
-                    <label for="game8-aim">Abschusswinkel</label>
                     <input
                         id="game8-aim"
                         v-model.number="aimDeg"
                         type="range"
+                        aria-label="Abschusswinkel"
                         :min="game8Data.aimMin"
                         :max="game8Data.aimMax"
                         step="1"
@@ -553,30 +547,8 @@ onBeforeUnmount(() => {
 .game8-intro-text {
     max-width: 640px;
     margin: 0 auto;
-}
-
-.game8-intro-text :deep(strong) {
-    color: #e0673c;
-}
-
-.game8-howto {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    max-width: 460px;
-    margin: 12px auto 0;
-    padding: 10px 14px;
-    border: 1px solid #ffd8c9;
-    border-radius: 12px;
-    background: #ffece3;
-    text-align: left;
-    font-size: 13.5px;
-}
-
-.game8-intro-hint {
-    color: #8a7a70;
-    font-size: 13.5px;
-    margin: 10px auto 0;
+    line-height: 1.6;
+    color: #4a382e;
 }
 
 .game8-header-row {
@@ -752,7 +724,7 @@ onBeforeUnmount(() => {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 9px 18px;
+    padding: 9px 14px;
     border: 2px solid var(--type-color);
     border-radius: 999px;
     background: #fff;
@@ -793,15 +765,6 @@ onBeforeUnmount(() => {
     align-items: center;
     justify-content: center;
     gap: 12px;
-}
-
-.game8-aim-row label {
-    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
-    font-weight: 700;
-    font-size: 12.5px;
-    color: #b45a33;
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
 }
 
 .game8-aim-row input[type="range"] {

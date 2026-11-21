@@ -4,15 +4,8 @@
 // durch Beobachten und Probieren entdeckt werden.
 export const game8Data = {
     intro: {
-        title: "Die Blackbox-Schießbahn",
-        text: "Du zielst auf die Mitte der Zielscheibe — doch auf dem Flug wird jeder Pfeil durch eine verborgene Regel abgelenkt. Du siehst nur zwei Dinge: was du hineingibst (Pfeiltyp + Abschusswinkel) und was herauskommt (die Trefferposition). Genau das ist eine Blackbox. Finde in 3 Leveln heraus, wie die verborgene Regel arbeitet — und triff am Ende die Mitte!",
-        hint: "Tipp: Probiere systematisch — beobachte, wohin der Pfeil weicht, und gegensteuere mit dem Winkelregler.",
-        howto: [
-            "🎯 Ziel: Treffe die Mitte der Zielscheibe",
-            "🏹 Drei Pfeiltypen: Holz, Metall, Carbon",
-            "📐 Winkelregler: Abschusswinkel von −30° bis +30°",
-            "🧪 Beobachte: Wo landet der Pfeil — und warum wohl?",
-        ],
+        title: "Der Schießstand",
+        text: "Treffe die Mitte der Zielscheibe. Du kannst verschiedene Parameter verändern, du weißt aber nicht, was die Parameter sind.",
     },
     // Abschusswinkel-Regler
     aimMin: -30,
