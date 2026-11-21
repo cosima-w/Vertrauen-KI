@@ -42,7 +42,12 @@ _Pro Game: kurzes Audit (Zweck, Aufbau, Texte, Auffälligkeiten, Vorschläge) �
 - ⬜ **Offen:** Rest-Audit (Intro, Slider-Screen-Texte, Bias-Moment, Reflexion, „⚠️ Das Wichtigste").
 ### E2.4 Game 4 „Sycophancy" ⬜
 ### E2.5 Game 5 „Sushi-Bento" ⬜
-### E2.6 Game 6 „Finde das Muster" ⬜
+### E2.6 Game 6 „Finde das Muster" 🔄
+- ✅ **Intro-Text neu:** „In jeder Runde siehst du 8 Bilder. Sortiere sie in zwei Gruppen mit je 4 Bildern. Welche Regel dahintersteckt, musst du selbst herausfinden." (alter KI-Framing-Absatz ersetzt; 4-Bilder-Hinweis jetzt auch im Intro)
+- ✅ **Ablauf-Zeile gelöscht:** „Ablauf: 8 Bilder sortieren → Lösung überprüfen → … Insgesamt 3 Runden." (inkl. totem Daten-Block `game6Data.intro`)
+- ✅ **Swap-Toleranz verifiziert:** Links/rechts vertauschte Gruppen gelten als gelöst (E1.2-Fix, Commit `5587008`; per Node-Test nachgeprüft) — gilt in allen 3 Runden. 4-Bilder-Hinweis steht in jeder Runde („… {totalImages / 2} Bilder gehören in jede Gruppe").
+- ✅ **Bilder größer:** Board/Pool/Gruppen-Zonen/Auflösungsbox von 620–720 px auf 780–800 px verbreitert (Kacheln ≈ +25–30 %).
+- ⬜ **Offen:** Rest-Audit (Runden-Lessons, Reflexions-Impulse, „⚠️ Das Wichtigste").
 ### E2.7 Game 7 „Der Schaf-Detektor" ⬜
 ### E2.8 Game 8 „Blackbox" ⬜
 ### E2.9 Game 9 „Menschliche Arbeit" ⬜

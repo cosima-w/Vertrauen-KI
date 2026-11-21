@@ -65,11 +65,6 @@ export const game6Data = {
     title: "Finde das Muster",
     rounds: game6Rounds,
 
-    intro: {
-        title: "Finde das Muster",
-        hint: "Ablauf: 8 Bilder sortieren → Lösung überprüfen → geheime Regel aufgedeckt → nächste Runde. Insgesamt 3 Runden."
-    },
-
     // --------------------------------------------------------
     // Reflexions-Impulse (Screen 5, aufklappbar).
     // --------------------------------------------------------

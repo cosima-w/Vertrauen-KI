@@ -242,16 +242,9 @@ function finish() {
             <h2>Finde das Muster</h2>
 
             <p class="game6-intro-text">
-                KI-Modelle werden nicht programmiert, sondern trainiert: Sie bekommen
-                Beispiele – Trainingsdaten – und finden selbst heraus, welches Muster die
-                Beispiele verbindet. Genau das spielst du jetzt durch: In jeder Runde
-                siehst du 8 Bilder und sortierst sie in zwei Gruppen mit je
-                4 Bildern. Welche Regel
-                dahintersteckt, verrät dir niemand –
-                <strong>du findest sie selbst heraus</strong>.
+                In jeder Runde siehst du 8 Bilder. Sortiere sie in zwei Gruppen mit
+                je 4 Bildern. Welche Regel dahintersteckt, musst du selbst herausfinden.
             </p>
-
-            <p class="game6-intro-hint">{{ game6Data.intro.hint }}</p>
 
             <div class="ptn-howto">
                 <span>🖱️ <strong>Ziehen:</strong> Bild mit der Maus in eine Gruppe ziehen</span>
@@ -518,7 +511,7 @@ function finish() {
 }
 
 .ptn-board {
-    max-width: 720px;
+    max-width: 800px;
     margin: 0 auto;
 }
 
@@ -535,7 +528,7 @@ function finish() {
     display: grid;
     grid-template-columns: repeat(8, minmax(0, 1fr));
     gap: 6px;
-    max-width: 620px;
+    max-width: 780px;
     margin: 0 auto 10px;
     padding: 8px;
     background: #f7f7f7;
@@ -591,7 +584,7 @@ function finish() {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 12px;
-    max-width: 620px;
+    max-width: 780px;
     margin: 0 auto;
 }
 
@@ -697,7 +690,7 @@ function finish() {
 }
 
 .ptn-reveal {
-    max-width: 620px;
+    max-width: 780px;
     margin: 0 auto;
     padding: 12px 16px;
     background: #eef6ee;
