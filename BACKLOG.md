@@ -60,6 +60,7 @@ _Pro Game: kurzes Audit (Zweck, Aufbau, Texte, Auffälligkeiten, Vorschläge) �
 - ✅ **Tipp-Zeile gelöscht** („Tipp: Probiere systematisch — …") inkl. Daten-Key `intro.hint`.
 - ✅ **Howto-Box gelöscht** („🎯 Ziel: … 🏹 Drei Pfeiltypen: … 📐 Winkelregler: … 🧪 Beobachte: …") inkl. Daten-Key `intro.howto` + CSS `.game8-howto`/`.game8-intro-hint`.
 - ✅ **Steuerung ent-anonymisiert rückwärts = anonymisiert:** Pfeiltyp-Buttons zeigen nur noch Farbpunkt statt „Holz/Metall/Carbon" (Name nur noch als aria-label), sichtbares Slider-Label „Abschusswinkel" entfernt (nur noch aria-label), **±°-Zahlenanzeiche neben dem Slider ebenfalls gelöscht** (inkl. CSS `.game8-aim-value`). Tote CSS-Regeln (.game8-aim-row label, :deep(strong)) entfernt.
+- ✅ **Start immer bei Level 1:** Level-Freischaltung wird nicht mehr im localStorage gespeichert (`STORAGE_KEY`-Block + `persistUnlock()` gelöscht, Daten-Key `STORAGE_KEY` entfernt) — „Weiter spielen — Level X" erscheint nur noch innerhalb einer laufenden Sitzung, jeder frische Öffnen startet bei „Level 1 starten". (Alte Browser-Einträge `game8-blackbox-progress` sind wirkungslos.)
 - ⬜ **Offen:** Rest-Audit (Level-Chips „Level 1–3", Versuche-Zeile, Treffer-Feedback, Level-geschafft-Regeltexte, Aufklärungs-Debrief).
 ### E2.9 Game 9 „Menschliche Arbeit" ⬜
 ### E2.10 Game 10 „Bilderkennung (Taschenlampe)" ⬜

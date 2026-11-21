@@ -56,20 +56,9 @@ const targetImage = computed(() => {
     }
 })
 
-// Freigeschaltetes Level (persistiert)
+// Freigeschaltetes Level — bewusst NICHT persistiert: Jeder Besuch startet
+// bei Level 1, Freischaltungen gelten nur innerhalb der Sitzung.
 const unlocked = ref(1)
-
-try {
-    const raw = localStorage.getItem(game8Data.STORAGE_KEY)
-    if (raw) {
-        const parsed = JSON.parse(raw)
-        if (parsed && parsed.unlocked >= 1 && parsed.unlocked <= game8Data.levels.length) {
-            unlocked.value = parsed.unlocked
-        }
-    }
-} catch {
-    /* Speicher nicht verfügbar → Start bei Level 1 */
-}
 
 const currentLevel = computed(() => game8Data.levels[levelIndex.value])
 const isLastLevel = computed(() => levelIndex.value === game8Data.levels.length - 1)
@@ -80,17 +69,6 @@ function deflectFor(typeId) {
     const table = currentLevel.value.deflect || {}
     const value = table[typeId]
     return typeof value === "number" ? value : 0
-}
-
-function persistUnlock() {
-    try {
-        localStorage.setItem(
-            game8Data.STORAGE_KEY,
-            JSON.stringify({ unlocked: unlocked.value }),
-        )
-    } catch {
-        /* Speicher nicht verfügbar → Freischaltung nur für die Sitzung */
-    }
 }
 
 // ── Geometrie ──────────────────────────────────────────────────────────────
@@ -187,7 +165,6 @@ function completeLevel() {
     const next = Math.min(game8Data.levels.length, levelIndex.value + 2)
     if (next > unlocked.value) {
         unlocked.value = next
-        persistUnlock()
     }
 }
 
