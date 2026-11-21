@@ -526,15 +526,15 @@ function finish() {
 
 .ptn-pool {
     display: grid;
-    grid-template-columns: repeat(8, minmax(0, 1fr));
-    gap: 6px;
-    max-width: 780px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    max-width: 800px;
     margin: 0 auto 10px;
     padding: 8px;
     background: #f7f7f7;
     border: 2px dashed #d0d0d0;
     border-radius: 12px;
-    min-height: 72px;
+    min-height: 96px;
     align-content: start;
     transition: border-color 0.12s, background 0.12s;
 }
@@ -584,7 +584,7 @@ function finish() {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 12px;
-    max-width: 780px;
+    max-width: 800px;
     margin: 0 auto;
 }
 
@@ -626,8 +626,8 @@ function finish() {
 
 .ptn-zone-cards {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 6px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
     align-content: start;
 }
 
@@ -690,7 +690,7 @@ function finish() {
 }
 
 .ptn-reveal {
-    max-width: 780px;
+    max-width: 800px;
     margin: 0 auto;
     padding: 12px 16px;
     background: #eef6ee;
