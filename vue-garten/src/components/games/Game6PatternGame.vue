@@ -286,7 +286,6 @@ function finish() {
             </p>
 
             <div class="ptn-board">
-                <span class="ptn-pool-label">📌 Tisch – hier liegen die Bilder:</span>
                 <div
                     class="ptn-pool"
                     :class="{ 'drag-over': dragOverZone === 'pool' }"
@@ -513,15 +512,6 @@ function finish() {
 .ptn-board {
     max-width: 1000px;
     margin: 0 auto;
-}
-
-.ptn-pool-label {
-    display: block;
-    color: #777;
-    font-size: 12.5px;
-    font-style: italic;
-    margin: 0 0 6px;
-    text-align: left;
 }
 
 .ptn-pool {

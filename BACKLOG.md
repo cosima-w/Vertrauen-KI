@@ -46,7 +46,7 @@ _Pro Game: kurzes Audit (Zweck, Aufbau, Texte, Auffälligkeiten, Vorschläge) �
 - ✅ **Intro-Text neu:** „In jeder Runde siehst du 8 Bilder. Sortiere sie in zwei Gruppen mit je 4 Bildern. Welche Regel dahintersteckt, musst du selbst herausfinden." (alter KI-Framing-Absatz ersetzt; 4-Bilder-Hinweis jetzt auch im Intro)
 - ✅ **Ablauf-Zeile gelöscht:** „Ablauf: 8 Bilder sortieren → Lösung überprüfen → … Insgesamt 3 Runden." (inkl. totem Daten-Block `game6Data.intro`)
 - ✅ **Swap-Toleranz verifiziert:** Links/rechts vertauschte Gruppen gelten als gelöst (E1.2-Fix, Commit `5587008`; per Node-Test nachgeprüft) — gilt in allen 3 Runden. 4-Bilder-Hinweis steht in jeder Runde („… {totalImages / 2} Bilder gehören in jede Gruppe").
-- ✅ **Bilder größer:** Board/Pool/Gruppen-Zonen/Auflösungsbox von 620–720 px auf 780–800 px verbreitert (Kacheln ≈ +25–30 %).
+- ✅ **Bild-Layout final:** Alle Bilder in einer Reihe — Pool 1×8, Gruppen-Zonen je 1×4, Board 1000 px breit (Kacheln ~115 px; Zwischenstufen 2×4/~140 px und ~190 px verworfen, da zu viel Scrollen). Auflösungs-Textbox bleibt bei 640 px (Lesbarkeit). Pool-Beschriftung „📌 Tisch – hier liegen die Bilder:" gelöscht (inkl. CSS `.ptn-pool-label`).
 - ⬜ **Offen:** Rest-Audit (Runden-Lessons, Reflexions-Impulse, „⚠️ Das Wichtigste").
 ### E2.7 Game 7 „Der Schaf-Detektor" ⬜
 ### E2.8 Game 8 „Blackbox" ⬜

@@ -3084,29 +3084,28 @@ Diese Texte stehen direkt im Code der Spiel-Komponenten (nicht in den Daten-Date
 - [Z. 279 · Icon] `🗂️`
 - [Z. 280 · Überschrift] `{currentRound.headline}: Finde das Muster` (currentRound.headline — **stammt aus Teil A (Spiel-Daten)**)
 - [Z. 282–285 · Runden-Hinweis] `Runde {roundIndex + 1} von {game6Data.rounds.length}: Sortiere die {totalImages} Bilder in die zwei Gruppen – {totalImages / 2} Bilder gehören in jede Gruppe. Du weißt noch nicht, wonach sortiert wird.` (roundIndex + 1, game6Data.rounds.length, totalImages — gilt in allen 3 Runden)
-- [Z. 289 · Pool-Beschriftung] `📌 Tisch – hier liegen die Bilder:`
-- [Z. 311/350 · alt-Text Bildkachel] `Bild {index + 1} (Runde {currentRound.id})` (index + 1, currentRound.id)
-- [Z. 316 · Hinweis leerer Pool] `Alle Bilder haben eine Gruppe ✔`
-- [Z. 355 · Hinweis leere Zone] `Bilder hierher ziehen`
-- [Z. 336 · Zonen-Titel] `✅ {round.groupA / round.groupB}` (**Gruppennamen stammen aus Abschnitt 2**)
-- [Z. 364 · Erfolgs-Feedback] `✅ Gelöst – {totalImages} von {totalImages} Bildern richtig!` (totalImages)
-- [Z. 365 · Regel-Auflösung] `🔑 Geheime Regel: {currentRound.rule}` (currentRound.rule — **stammt aus Teil A (Spiel-Daten)**)
-- [Z. 367 · Legende-Chip] `Gruppe A = {currentRound.groupA}` (currentRound.groupA — **stammt aus Teil A (Spiel-Daten)**)
-- [Z. 368 · Legende-Chip] `Gruppe B = {currentRound.groupB}` (currentRound.groupB — **stammt aus Teil A (Spiel-Daten)**)
-- [Z. 374 · Button] `Zur Reflexion` / `Zur nächsten Runde`
-- [Z. 386 · Button] `Lösung überprüfen`
-- [Z. 389 · Button] `↩︎ Alles zurücklegen`
-- [Z. 394–396 · Hinweis] `Noch {remaining} Bild/Bilder hat/haben keine Gruppe – ordne zuerst alle {totalImages} Bilder zu.` (remaining, totalImages)
-- [Z. 401 · Feedback falsch] `⚠️ {lastScore} von {totalImages} Bildern richtig zugeordnet.` (lastScore, totalImages)
-- [Z. 402–405 · Feedback-Text] `Nicht aufgeben: Tausche Bilder zwischen den Gruppen und prüfe erneut. Tipp: Welche Gemeinsamkeit teilen die Bilder innerhalb einer Gruppe – und was unterscheidet die andere Gruppe?`
-- [Z. 412 · Fortschrittsanzeige] `Screen 5 von 5 · Reflexion`
-- [Z. 414 · Button] `← Runde 3`
-- [Z. 418 · Icon] `🧩`
-- [Z. 419 · Überschrift] `Reflexion`
-- [Z. 422 · Lernbox-Titel] `⚠️ Das Wichtigste`
-- [Z. 423–429 · Lernbox] `KI-Modelle lernen Muster aus Trainingsdaten – nicht aus Regeln, die jemand eintippt. Du hast es gerade selbst durchgespielt: Beispiele anschauen, Hypothese bilden, prüfen, bei Fehlern umsortieren, erneut prüfen. Genau so entsteht Vorhersage aus Daten: Das Muster steckt in den Beispielen – und das Modell findet es nur, wenn es in den Daten deutlich genug enthalten ist.`
-- [Z. 443 · Button] `Nochmal spielen`
-- [Z. 444 · Button] `Abschließen ✅`
+- [Z. 310/349 · alt-Text Bildkachel] `Bild {index + 1} (Runde {currentRound.id})` (index + 1, currentRound.id)
+- [Z. 315 · Hinweis leerer Pool] `Alle Bilder haben eine Gruppe ✔`
+- [Z. 354 · Hinweis leere Zone] `Bilder hierher ziehen`
+- [Z. 335 · Zonen-Titel] `✅ {round.groupA / round.groupB}` (**Gruppennamen stammen aus Abschnitt 2**)
+- [Z. 363 · Erfolgs-Feedback] `✅ Gelöst – {totalImages} von {totalImages} Bildern richtig!` (totalImages)
+- [Z. 364 · Regel-Auflösung] `🔑 Geheime Regel: {currentRound.rule}` (currentRound.rule — **stammt aus Teil A (Spiel-Daten)**)
+- [Z. 366 · Legende-Chip] `Gruppe A = {currentRound.groupA}` (currentRound.groupA — **stammt aus Teil A (Spiel-Daten)**)
+- [Z. 367 · Legende-Chip] `Gruppe B = {currentRound.groupB}` (currentRound.groupB — **stammt aus Teil A (Spiel-Daten)**)
+- [Z. 373 · Button] `Zur Reflexion` / `Zur nächsten Runde`
+- [Z. 385 · Button] `Lösung überprüfen`
+- [Z. 388 · Button] `↩︎ Alles zurücklegen`
+- [Z. 393–395 · Hinweis] `Noch {remaining} Bild/Bilder hat/haben keine Gruppe – ordne zuerst alle {totalImages} Bilder zu.` (remaining, totalImages)
+- [Z. 400 · Feedback falsch] `⚠️ {lastScore} von {totalImages} Bildern richtig zugeordnet.` (lastScore, totalImages)
+- [Z. 401–404 · Feedback-Text] `Nicht aufgeben: Tausche Bilder zwischen den Gruppen und prüfe erneut. Tipp: Welche Gemeinsamkeit teilen die Bilder innerhalb einer Gruppe – und was unterscheidet die andere Gruppe?`
+- [Z. 411 · Fortschrittsanzeige] `Screen 5 von 5 · Reflexion`
+- [Z. 413 · Button] `← Runde 3`
+- [Z. 417 · Icon] `🧩`
+- [Z. 418 · Überschrift] `Reflexion`
+- [Z. 421 · Lernbox-Titel] `⚠️ Das Wichtigste`
+- [Z. 422–428 · Lernbox] `KI-Modelle lernen Muster aus Trainingsdaten – nicht aus Regeln, die jemand eintippt. Du hast es gerade selbst durchgespielt: Beispiele anschauen, Hypothese bilden, prüfen, bei Fehlern umsortieren, erneut prüfen. Genau so entsteht Vorhersage aus Daten: Das Muster steckt in den Beispielen – und das Modell findet es nur, wenn es in den Daten deutlich genug enthalten ist.`
+- [Z. 442 · Button] `Nochmal spielen`
+- [Z. 443 · Button] `Abschließen ✅`
 
 ### components/games/Game7SheepDetector.vue
 
