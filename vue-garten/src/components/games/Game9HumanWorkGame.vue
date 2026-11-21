@@ -8,6 +8,8 @@ const emit = defineEmits(["completed"])
 
 const view = ref("intro")
 const levelIndex = ref(0)
+// Freigeschaltetes Level — bewusst NICHT persistiert: Jeder Besuch startet
+// bei Level 1, Freischaltungen gelten nur innerhalb der Sitzung.
 const unlocked = ref(1)
 const levelDone = ref(false)
 
@@ -34,38 +36,14 @@ onMounted(() => {
     probeImage(game9Data.scene.file)
 })
 
-try {
-    const raw = localStorage.getItem(game9Data.STORAGE_KEY)
-    if (raw) {
-        const parsed = JSON.parse(raw)
-        if (parsed && parsed.unlocked >= 1 && parsed.unlocked <= game9Data.levels.length) {
-            unlocked.value = parsed.unlocked
-        }
-    }
-} catch {
-    /* Speicher nicht verfügbar → Start bei Level 1 */
-}
-
 const currentLevel = computed(() => game9Data.levels[levelIndex.value])
 const isLastLevel = computed(() => levelIndex.value === game9Data.levels.length - 1)
-
-function persistUnlock() {
-    try {
-        localStorage.setItem(
-            game9Data.STORAGE_KEY,
-            JSON.stringify({ unlocked: unlocked.value }),
-        )
-    } catch {
-        /* Speicher nicht verfügbar → Freischaltung nur für die Sitzung */
-    }
-}
 
 function completeLevel() {
     levelDone.value = true
     const next = Math.min(game9Data.levels.length, levelIndex.value + 2)
     if (next > unlocked.value) {
         unlocked.value = next
-        persistUnlock()
     }
 }
 

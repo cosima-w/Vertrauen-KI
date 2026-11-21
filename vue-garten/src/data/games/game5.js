@@ -17,7 +17,6 @@ export const game5Data = {
             "✅ Wenn alles verpackt ist: „Verpackung prüfen\"",
         ],
     },
-    STORAGE_KEY: "game5-bento-progress",
 
     // ── gemeinsame Stück-Typen (Bild + Emoji-Fallback) ──
     pieces: {

@@ -39,12 +39,6 @@ onMounted(() => {
     probeFile(scene.flashFile, flashOk)
 })
 
-try {
-    localStorage.getItem(game10Data.STORAGE_KEY) // nur Sessons-Check, kein Verlauf nötig
-} catch {
-    /* Speicher nicht verfügbar → Spiel läuft trotzdem */
-}
-
 // ── Lichtkreise ────────────────────────────────────────────────────────────
 const lamps = ref(
     scene.lamps.map((lamp) => ({
@@ -211,20 +205,8 @@ function detachPointerListeners() {
 }
 
 // ── Fortschritt / Navigation ───────────────────────────────────────────────
-function persistDone() {
-    try {
-        localStorage.setItem(
-            game10Data.STORAGE_KEY,
-            JSON.stringify({ unlocked: 2 }),
-        )
-    } catch {
-        /* Speicher nicht verfügbar → Abschluss nur für die Sitzung */
-    }
-}
-
 function completeLevel() {
     levelDone.value = true
-    persistDone()
 }
 
 function startGame() {

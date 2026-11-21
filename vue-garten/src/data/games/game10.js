@@ -13,7 +13,6 @@ export const game10Data = {
         title: "Bilderkennung",
         text: `Unter dem schwarzen Schleier verbirgt sich ein Bild. Mit drei Taschenlampen suchst du die Stellen, an denen eine KI ein Objekt erkennt. Welche drei Stellen sind es? Finde es heraus!`,
     },
-    STORAGE_KEY: "game10-flashlight-progress",
 
     scene: {
         file: "images/game10/dog.jpg",

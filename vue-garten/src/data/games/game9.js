@@ -8,7 +8,6 @@ export const game9Data = {
         title: "Menschliche Arbeit",
         text: "Hinter KI steckt unsichtbare menschliche Arbeit. In drei Leveln machst du genau diese Arbeit nach. Ohne sie könnte KI nicht lernen.",
     },
-    STORAGE_KEY: "game9-humanwork-progress",
     // ── Level 1: CAPTCHA (eine Runde) ──
     captcha: {
         task: "Wähle alle Bilder aus, auf denen eine Zahl zu sehen ist.",

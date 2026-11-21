@@ -16,6 +16,8 @@ const emit = defineEmits(["completed"])
 
 const view = ref("intro")
 const levelIndex = ref(0)
+// Freigeschaltetes Level — bewusst NICHT persistiert: Jeder Besuch startet
+// bei Level 1, Freischaltungen gelten nur innerhalb der Sitzung.
 const unlocked = ref(1)
 const levelDone = ref(false)
 const attempts = ref(0)
@@ -44,39 +46,15 @@ onMounted(() => {
     })
 })
 
-try {
-    const raw = localStorage.getItem(game5Data.STORAGE_KEY)
-    if (raw) {
-        const parsed = JSON.parse(raw)
-        if (parsed && parsed.unlocked >= 1 && parsed.unlocked <= game5Data.levels.length) {
-            unlocked.value = parsed.unlocked
-        }
-    }
-} catch {
-    /* Speicher nicht verfügbar → Start bei Level 1 */
-}
-
 const level = computed(() => game5Data.levels[levelIndex.value])
 const isLastLevel = computed(() => levelIndex.value === game5Data.levels.length - 1)
 const isBpe = computed(() => !!level.value.bpe)
-
-function persistUnlock() {
-    try {
-        localStorage.setItem(
-            game5Data.STORAGE_KEY,
-            JSON.stringify({ unlocked: unlocked.value }),
-        )
-    } catch {
-        /* Speicher nicht verfügbar → Freischaltung nur für die Sitzung */
-    }
-}
 
 function completeLevel() {
     levelDone.value = true
     const next = Math.min(game5Data.levels.length, levelIndex.value + 2)
     if (next > unlocked.value) {
         unlocked.value = next
-        persistUnlock()
     }
 }
 

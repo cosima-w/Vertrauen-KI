@@ -41,7 +41,9 @@ _Pro Game: kurzes Audit (Zweck, Aufbau, Texte, Auffälligkeiten, Vorschläge) �
 - ✅ **Ziel-Kachel „🎯 Ziel: Bring Kim auf Platz 1!" gelöscht** (Template + totes CSS `.game3-slider-task` + toter Daten-Key `sliderGame.task`) — redundant, die Headline trägt die Aufgabe jetzt selbst.
 - ⬜ **Offen:** Rest-Audit (Intro, Slider-Screen-Texte, Bias-Moment, Reflexion, „⚠️ Das Wichtigste").
 ### E2.4 Game 4 „Sycophancy" ⬜
-### E2.5 Game 5 „Sushi-Bento" ⬜
+### E2.5 Game 5 „Sushi-Bento" 🔄
+- ✅ **Start immer bei Level 1:** Level-Fortschritt nicht mehr im localStorage gespeichert (`STORAGE_KEY` + `persistUnlock()` gelöscht) — Freischaltungen gelten nur innerhalb der Sitzung (gleiches Muster wie Game 8).
+- ⬜ **Offen:** Text-Audit (Fragen, Reflexion, L2-Texte, Platzhalter-Satz „Antwort verborgen – zeigt dir die Auflösung.").
 ### E2.6 Game 6 „Finde das Muster" 🔄
 - ✅ **Intro-Text neu:** „In jeder Runde siehst du 8 Bilder. Sortiere sie in zwei Gruppen mit je 4 Bildern. Welche Regel dahintersteckt, musst du selbst herausfinden." (alter KI-Framing-Absatz ersetzt; 4-Bilder-Hinweis jetzt auch im Intro)
 - ✅ **Ablauf-Zeile gelöscht:** „Ablauf: 8 Bilder sortieren → Lösung überprüfen → … Insgesamt 3 Runden." (inkl. totem Daten-Block `game6Data.intro`)
@@ -62,8 +64,10 @@ _Pro Game: kurzes Audit (Zweck, Aufbau, Texte, Auffälligkeiten, Vorschläge) �
 - ✅ **Steuerung ent-anonymisiert rückwärts = anonymisiert:** Pfeiltyp-Buttons zeigen nur noch Farbpunkt statt „Holz/Metall/Carbon" (Name nur noch als aria-label), sichtbares Slider-Label „Abschusswinkel" entfernt (nur noch aria-label), **±°-Zahlenanzeiche neben dem Slider ebenfalls gelöscht** (inkl. CSS `.game8-aim-value`). Tote CSS-Regeln (.game8-aim-row label, :deep(strong)) entfernt.
 - ✅ **Start immer bei Level 1:** Level-Freischaltung wird nicht mehr im localStorage gespeichert (`STORAGE_KEY`-Block + `persistUnlock()` gelöscht, Daten-Key `STORAGE_KEY` entfernt) — „Weiter spielen — Level X" erscheint nur noch innerhalb einer laufenden Sitzung, jeder frische Öffnen startet bei „Level 1 starten". (Alte Browser-Einträge `game8-blackbox-progress` sind wirkungslos.)
 - ⬜ **Offen:** Rest-Audit (Level-Chips „Level 1–3", Versuche-Zeile, Treffer-Feedback, Level-geschafft-Regeltexte, Aufklärungs-Debrief).
-### E2.9 Game 9 „Menschliche Arbeit" ⬜
-### E2.10 Game 10 „Bilderkennung (Taschenlampe)" ⬜
+### E2.9 Game 9 „Menschliche Arbeit" 🔄
+- ✅ **Start immer bei Level 1:** Level-Fortschritt nicht mehr im localStorage gespeichert (`STORAGE_KEY` + `persistUnlock()` gelöscht) — Freischaltungen gelten nur innerhalb der Sitzung (gleiches Muster wie Game 8).
+### E2.10 Game 10 „Bilderkennung (Taschenlampe)" 🔄
+- ✅ **localStorage komplett entfernt:** toter Session-Check + `persistDone()` (schrieb `{unlocked: 2}`, wurde nirgends gelesen) gelöscht, Daten-Key `STORAGE_KEY` entfernt.
 ### E2.11 Übergreifend: Textkonsistenz + Quellen sammeln ⬜
 - Einheitliche Tonalität, Ansprache und Terminologie über alle Games + allgemeine Oberfläche.
 - Zu jedem Thema/Game Quellen notieren (Anzeige folgt später in E5.3).
