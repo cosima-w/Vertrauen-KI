@@ -511,7 +511,7 @@ function finish() {
 }
 
 .ptn-board {
-    max-width: 800px;
+    max-width: 600px;
     margin: 0 auto;
 }
 
@@ -528,7 +528,7 @@ function finish() {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 8px;
-    max-width: 800px;
+    max-width: 600px;
     margin: 0 auto 10px;
     padding: 8px;
     background: #f7f7f7;
@@ -584,7 +584,7 @@ function finish() {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 12px;
-    max-width: 800px;
+    max-width: 600px;
     margin: 0 auto;
 }
 
@@ -690,7 +690,7 @@ function finish() {
 }
 
 .ptn-reveal {
-    max-width: 800px;
+    max-width: 600px;
     margin: 0 auto;
     padding: 12px 16px;
     background: #eef6ee;
