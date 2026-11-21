@@ -235,7 +235,6 @@ function finish() {
 
         <div v-else-if="view === 'biasMoment'" class="game-screen game3-bias-moment">
             <div class="bias-header-row">
-                <span class="game-progress">Screen 3 von 4 · Der Bias-Moment</span>
                 <button class="bias-back-button" type="button" @click="view = 'sliders'">
                     ← Ranking
                 </button>
@@ -370,10 +369,6 @@ function finish() {
     justify-content: space-between;
     gap: 12px;
     margin-bottom: 10px;
-}
-
-.bias-header-row .game-progress {
-    margin-bottom: 0;
 }
 
 .bias-back-button {

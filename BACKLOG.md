@@ -55,6 +55,7 @@ _Pro Game: kurzes Audit (Zweck, Aufbau, Texte, Auffälligkeiten, Vorschläge) �
 ### E2.11 Übergreifend: Textkonsistenz + Quellen sammeln ⬜
 - Einheitliche Tonalität, Ansprache und Terminologie über alle Games + allgemeine Oberfläche.
 - Zu jedem Thema/Game Quellen notieren (Anzeige folgt später in E5.3).
+- ✅ **Screen-Zähler überall entfernt:** Alle reinen Positions-/Level-Anzeigen („Screen X von Y · …", „Token X von Y · Runde …", „Level X von Y · …", „Ergebnis") aus Game 1, 3, 4, 6, 7 gelöscht — inkl. toter CSS-Regeln (`game1-header-row`, `stepNumber`-Computed). **Behalten** (informativ, keine Zähler): Game 2 „X von Y Fragen aufgelöst" + „Auflösung: …"-Titel, Game 4 Punkte-Zeile, Game 4/5/8/9/10 „Aufklärung · X Versuche".
 
 ## E3 — Layout & Spielrahmen
 

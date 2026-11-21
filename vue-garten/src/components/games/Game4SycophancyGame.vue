@@ -368,10 +368,6 @@ function finish() {
         <div v-else-if="view === 'duel' && currentDuelRound" class="game-screen game4-duel">
             <div class="syc-header-row">
                 <div class="syc-header-left">
-                    <span class="game-progress">
-                        Level 1 von 3 · Runde {{ duelRoundIndex + 1 }} von
-                        {{ game4Data.duelRounds.length }}
-                    </span>
                     <span class="syc-score-chip">Punkte: {{ totalScore }}</span>
                 </div>
                 <button class="syc-back-button" type="button" @click="duelBack">← zurück</button>
@@ -438,7 +434,6 @@ function finish() {
         <div v-else-if="view === 'ranking'" class="game-screen game4-ranking">
             <div class="syc-header-row">
                 <div class="syc-header-left">
-                    <span class="game-progress">Level 2 von 3 · Prompt Ranking</span>
                     <span class="syc-score-chip">Punkte: {{ totalScore }}</span>
                 </div>
                 <button class="syc-back-button" type="button" @click="view = 'duel'">
@@ -526,7 +521,6 @@ function finish() {
         <div v-else-if="view === 'builder'" class="game-screen game4-builder">
             <div class="syc-header-row">
                 <div class="syc-header-left">
-                    <span class="game-progress">Level 3 von 3 · Build Your Prompt</span>
                     <span class="syc-score-chip">Punkte: {{ totalScore }}</span>
                 </div>
                 <button class="syc-back-button" type="button" @click="view = 'ranking'">
@@ -630,7 +624,6 @@ function finish() {
         <div v-else-if="view === 'result'" class="game-screen game4-result">
             <div class="syc-header-row">
                 <div class="syc-header-left">
-                    <span class="game-progress">Ergebnis</span>
                     <span class="syc-score-chip">Punkte: {{ totalScore }}</span>
                 </div>
                 <button class="syc-back-button" type="button" @click="view = 'builder'">
@@ -708,10 +701,6 @@ function finish() {
     display: flex;
     align-items: center;
     gap: 10px;
-}
-
-.syc-header-left .game-progress {
-    margin-bottom: 0;
 }
 
 .syc-back-button {

@@ -23,12 +23,6 @@ const maxP = computed(() => Math.max(...currentStepData.value.options.map((optio
 const totalSteps = computed(() =>
     game1Data.rounds.reduce((sum, round) => sum + round.steps.length, 0),
 )
-const stepNumber = computed(() => {
-    const stepsBefore = game1Data.rounds
-        .slice(0, currentRound.value)
-        .reduce((sum, round) => sum + round.steps.length, 0)
-    return stepsBefore + currentStep.value + 1
-})
 const currentPicks = computed(() => roundPicks.value[currentRound.value] || [])
 const isLastRound = computed(() => currentRound.value === game1Data.rounds.length - 1)
 
@@ -149,13 +143,6 @@ function roundMatches(roundIndex) {
         </div>
 
         <div v-else-if="view === 'step'" class="game-screen game1-step">
-            <div class="game1-header-row">
-                <div class="game-progress">
-                    Token {{ stepNumber }} von {{ totalSteps }} · Runde
-                    {{ currentRound + 1 }}/{{ game1Data.rounds.length }}
-                </div>
-            </div>
-
             <div class="token-prompt-card">
                 <div class="token-prompt-label">Zielsatz – bastle ihn nach</div>
                 <p class="token-prompt-text">{{ currentRoundData.icon }} {{ currentRoundData.target }}</p>
@@ -305,18 +292,6 @@ function roundMatches(roundIndex) {
     max-height: calc(calc(100vh - 28px) / 1.12);
     overflow-y: auto;
     touch-action: pan-y;
-}
-
-.game1-header-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 10px;
-}
-
-.game1-header-row .game-progress {
-    margin-bottom: 0;
 }
 
 .game1-intro-text {
@@ -658,12 +633,6 @@ function roundMatches(roundIndex) {
     .token-options {
         grid-template-columns: 1fr;
     }
-
-    .game1-header-row {
-        flex-direction: column;
-        gap: 8px;
-        text-align: center;
-    }
 }
 
 /* ── Figma-Design-Overrides (Palette & Typo aus „Desktop - 54", Node 1:24) ──
@@ -690,10 +659,6 @@ function roundMatches(roundIndex) {
 /* CTA-Button (BaseButton variant="primary"): Abstand wie beim alten .game-button */
 .game1-cta {
     margin-top: 16px;
-}
-
-.game1-root .game-progress {
-    color: #8a6a5c;
 }
 
 .game1-intro-text {

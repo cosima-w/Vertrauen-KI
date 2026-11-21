@@ -267,10 +267,6 @@ function finish() {
 
         <div v-else-if="view === 'round'" class="game-screen game6-round">
             <div class="ptn-header-row">
-                <span class="game-progress">
-                    Screen {{ roundIndex + 2 }} von {{ game6Data.rounds.length + 2 }} ·
-                    {{ currentRound.headline }}
-                </span>
                 <button class="ptn-back-button" type="button" @click="view = 'intro'">
                     ← Intro
                 </button>
@@ -408,7 +404,6 @@ function finish() {
 
         <div v-else-if="view === 'reflection'" class="game-screen game6-reflection">
             <div class="ptn-header-row">
-                <span class="game-progress">Screen 5 von 5 · Reflexion</span>
                 <button class="ptn-back-button" type="button" @click="backToLastRound">
                     ← Runde 3
                 </button>

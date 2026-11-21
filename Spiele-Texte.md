@@ -2803,32 +2803,31 @@ Diese Texte stehen direkt im Code der Spiel-Komponenten (nicht in den Daten-Date
 ### components/games/Game1TokenGame.vue
 
 - [Z. 18 · Options-Label] `A`, `B`, `C`, `D`, `E`
-- [Z. 48 · Abschluss-Text (Treffer-Variante)] `Du bist eng am Zielsatz entlanggehangelt: Fast alle deine Tokens waren Ziel-Tokens – auch dort, wo das wahrscheinlichste Wort nicht das richtige war.`
-- [Z. 51 · Abschluss-Text (Mix-Variante)] `Ein Mix: Teils hältst du dich an die wahrscheinlichste Fortsetzung, teils weichst du ab – schon kleine Abweichungen lenken den Satz in andere Richtungen.`
-- [Z. 53 · Abschluss-Text (Abweichler-Variante)] `Du hast oft gegen die Wahrscheinlichkeit gebastelt: Deine Sätze weichen teils deutlich vom Zielsatz ab – jede einzelne Wahl verschiebt die Verteilung der nächsten Token.`
-- [Z. 145 · Icon] `🤖`
-- [Z. 148 · Button] `Starten`
-- [Z. 153–154 · Fortschrittsanzeige] `Token {stepNumber} von {totalSteps} · Runde {currentRound + 1}/{game1Data.rounds.length}` (stepNumber, totalSteps, currentRound + 1, game1Data.rounds.length)
-- [Z. 160 · Karten-Label] `Zielsatz – bastle ihn nach`
-- [Z. 165 · Karten-Label] `Dein Nachbau`
-- [Z. 183 · Frage (aufgelöst)] `Auflösung – dein gewähltes Token wurde in die Antwort eingesetzt.`
-- [Z. 184 · Frage (verdeckt)] `Welches Token setzt du als Nächstes ein?`
-- [Z. 199 · Wahrscheinlichkeits-Anzeige] `{option.p} %` (option.p — **stammt aus Teil A (Spiel-Daten), game1Data**)
-- [Z. 206 · Platzhalter verdecktes Wort] `Wort verborgen`
-- [Z. 213–214 · Hinweis seltene Wahl] `⚡ Sehr unwahrscheinliche Wahl – seltene Tokens lenken die Antwort in unerwartete Richtungen.`
-- [Z. 217 · Button] `Weiter`
-- [Z. 223 · Überschrift] `Runde {currentRound + 1} geschafft` (currentRound + 1)
-- [Z. 238 · Hinweis Ziel-Token] `Ziel-Token wäre gewesen: „{pick.targetWord}"` (pick.targetWord — **stammt aus Teil A (Spiel-Daten)**)
-- [Z. 241 · Wahrscheinlichkeit] `{pick.option.p} %` (pick.option.p — **stammt aus Teil A (Spiel-Daten)**)
-- [Z. 246 · Lernbox-Titel] `💡 Merke dir`
-- [Z. 251 · Button] `Zum Ergebnis` / `Nächste Runde` (isLastRound)
-- [Z. 256 · Icon] `✅`
-- [Z. 257 · Überschrift] `Deine Sätze sind gebastelt`
-- [Z. 268 · Status-Label] `✓ Zielsatz getroffen` / `✗ Vom Zielsatz abgewichen`
-- [Z. 275–276 · Statistik] `Du hast {targetHits} von {totalSteps} Tokens genau entlang des Zielsatzes gewählt.` (targetHits, totalSteps)
-- [Z. 282 · Lernbox-Titel] `⚠️ Das Wichtigste`
-- [Z. 283–286 · Abschluss-Lernbox] `Eine hohe Wahrscheinlichkeit bedeutet nicht, dass eine Aussage wahr ist. Sprachmodelle setzen fortlaufend das plausibelste Token ein – deshalb können überzeugend klingende Fehler entstehen (Halluzinationen). Prüfe KI-Antworten immer nach, bevor du sie weiterverwendest.`
-- [Z. 289 · Button] `Abschließen`
+- [Z. 42 · Abschluss-Text (Treffer-Variante)] `Du bist eng am Zielsatz entlanggehangelt: Fast alle deine Tokens waren Ziel-Tokens – auch dort, wo das wahrscheinlichste Wort nicht das richtige war.`
+- [Z. 45 · Abschluss-Text (Mix-Variante)] `Ein Mix: Teils hältst du dich an die wahrscheinlichste Fortsetzung, teils weichst du ab – schon kleine Abweichungen lenken den Satz in andere Richtungen.`
+- [Z. 47 · Abschluss-Text (Abweichler-Variante)] `Du hast oft gegen die Wahrscheinlichkeit gebastelt: Deine Sätze weichen teils deutlich vom Zielsatz ab – jede einzelne Wahl verschiebt die Verteilung der nächsten Token.`
+- [Z. 139 · Icon] `🤖`
+- [Z. 142 · Button] `Starten`
+- [Z. 147 · Karten-Label] `Zielsatz – bastle ihn nach`
+- [Z. 152 · Karten-Label] `Dein Nachbau`
+- [Z. 170 · Frage (aufgelöst)] `Auflösung – dein gewähltes Token wurde in die Antwort eingesetzt.`
+- [Z. 171 · Frage (verdeckt)] `Welches Token setzt du als Nächstes ein?`
+- [Z. 186 · Wahrscheinlichkeits-Anzeige] `{option.p} %` (option.p — **stammt aus Teil A (Spiel-Daten), game1Data**)
+- [Z. 193 · Platzhalter verdecktes Wort] `Wort verborgen`
+- [Z. 200–201 · Hinweis seltene Wahl] `⚡ Sehr unwahrscheinliche Wahl – seltene Tokens lenken die Antwort in unerwartete Richtungen.`
+- [Z. 204 · Button] `Weiter`
+- [Z. 210 · Überschrift] `Runde {currentRound + 1} geschafft` (currentRound + 1)
+- [Z. 225 · Hinweis Ziel-Token] `Ziel-Token wäre gewesen: „{pick.targetWord}"` (pick.targetWord — **stammt aus Teil A (Spiel-Daten)**)
+- [Z. 228 · Wahrscheinlichkeit] `{pick.option.p} %` (pick.option.p — **stammt aus Teil A (Spiel-Daten)**)
+- [Z. 233 · Lernbox-Titel] `💡 Merke dir`
+- [Z. 238 · Button] `Zum Ergebnis` / `Nächste Runde` (isLastRound)
+- [Z. 243 · Icon] `✅`
+- [Z. 244 · Überschrift] `Deine Sätze sind gebastelt`
+- [Z. 255 · Status-Label] `✓ Zielsatz getroffen` / `✗ Vom Zielsatz abgewichen`
+- [Z. 262–263 · Statistik] `Du hast {targetHits} von {totalSteps} Tokens genau entlang des Zielsatzes gewählt.` (targetHits, totalSteps)
+- [Z. 269 · Lernbox-Titel] `⚠️ Das Wichtigste`
+- [Z. 270–273 · Abschluss-Lernbox] `Eine hohe Wahrscheinlichkeit bedeutet nicht, dass eine Aussage wahr ist. Sprachmodelle setzen fortlaufend das plausibelste Token ein – deshalb können überzeugend klingende Fehler entstehen (Halluzinationen). Prüfe KI-Antworten immer nach, bevor du sie weiterverwendest.`
+- [Z. 276 · Button] `Abschließen`
 
 ### components/games/Game1Panorama.vue
 
@@ -2950,22 +2949,22 @@ Diese Texte stehen direkt im Code der Spiel-Komponenten (nicht in den Daten-Date
 - [Z. 230 · Button] `Zur Auflösung →`
 - [Z. 238 · Fortschrittsanzeige] `Screen 3 von 4 · Der Bias-Moment`
 - [Z. 240 · Button] `← Ranking`
-- [Z. 244 · Icon] `⚖️`
-- [Z. 256 · Warnbox-Titel] `⚠️ {game3Data.biasMoment.warning.title}` (Titel — **stammt aus Teil A (Spiel-Daten)**)
-- [Z. 263 · Hinweistext] `Mehrfachauswahl möglich.`
-- [Z. 284 · Button] `Antworten prüfen`
-- [Z. 289 · Erfolgsbox-Titel] `✅ Genau richtig!`
-- [Z. 290–293 · Erfolgsbox-Text] `Fähigkeiten, Erfahrung und nachweisbare Qualifikationen zählen. Ein Hobby, das zufällig häufig bei früheren Einstellungen vorkam, sagt nichts über die Eignung aus – genau solchen Merkmalen folgt eine naive KI.`
-- [Z. 296 · Button] `Weiter: Reflexion →`
-- [Z. 300–302 · Hinweisbox Fehler] `Noch nicht ganz: Welche Kriterien sagen etwas über die tatsächliche Eignung aus – und welches Merkmal war nur eine zufällige Korrelation in den alten Daten?`
-- [Z. 306 · Button] `Erneut prüfen`
-- [Z. 312 · Icon] `🧠`
-- [Z. 313 · Überschrift] `Reflexion`
-- [Z. 316 · Hinweistext] `Klicke auf eine Frage, um einen Gedankenimpuls einzublenden.`
-- [Z. 331 · Lernbox-Titel] `⚠️ Das Wichtigste`
-- [Z. 332–336 · Abschluss-Lernbox] `KI-Systeme lernen aus historischen Daten – inklusive der Verzerrungen, die in ihnen stecken. Eine Korrelation ist keine Qualifikation: Trainiert man eine KI mit verzerrten Daten, reproduziert sie Vorurteile – scheinbar objektiv und im großen Stil. Deshalb: geprüfte Trainingsdaten, klare Grenzen (nur relevante Kriterien) und menschliche Kontrolle.`
-- [Z. 341 · Button] `↩ Nochmal spielen`
-- [Z. 344 · Button] `Abschließen ✅`
+- [Z. 243 · Icon] `⚖️`
+- [Z. 255 · Warnbox-Titel] `⚠️ {game3Data.biasMoment.warning.title}` (Titel — **stammt aus Teil A (Spiel-Daten)**)
+- [Z. 262 · Hinweistext] `Mehrfachauswahl möglich.`
+- [Z. 283 · Button] `Antworten prüfen`
+- [Z. 288 · Erfolgsbox-Titel] `✅ Genau richtig!`
+- [Z. 289–292 · Erfolgsbox-Text] `Fähigkeiten, Erfahrung und nachweisbare Qualifikationen zählen. Ein Hobby, das zufällig häufig bei früheren Einstellungen vorkam, sagt nichts über die Eignung aus – genau solchen Merkmalen folgt eine naive KI.`
+- [Z. 295 · Button] `Weiter: Reflexion →`
+- [Z. 299–301 · Hinweisbox Fehler] `Noch nicht ganz: Welche Kriterien sagen etwas über die tatsächliche Eignung aus – und welches Merkmal war nur eine zufällige Korrelation in den alten Daten?`
+- [Z. 305 · Button] `Erneut prüfen`
+- [Z. 311 · Icon] `🧠`
+- [Z. 312 · Überschrift] `Reflexion`
+- [Z. 315 · Hinweistext] `Klicke auf eine Frage, um einen Gedankenimpuls einzublenden.`
+- [Z. 330 · Lernbox-Titel] `⚠️ Das Wichtigste`
+- [Z. 331–335 · Abschluss-Lernbox] `KI-Systeme lernen aus historischen Daten – inklusive der Verzerrungen, die in ihnen stecken. Eine Korrelation ist keine Qualifikation: Trainiert man eine KI mit verzerrten Daten, reproduziert sie Vorurteile – scheinbar objektiv und im großen Stil. Deshalb: geprüfte Trainingsdaten, klare Grenzen (nur relevante Kriterien) und menschliche Kontrolle.`
+- [Z. 340 · Button] `↩ Nochmal spielen`
+- [Z. 343 · Button] `Abschließen ✅`
 
 ### components/games/Game4SycophancyGame.vue
 
@@ -2981,60 +2980,56 @@ Diese Texte stehen direkt im Code der Spiel-Komponenten (nicht in den Daten-Date
 - [Z. 348 · Icon] `🎭`
 - [Z. 353–359 · Intro-Text] `Sycophancy beschreibt, wenn eine KI dem Nutzer übermäßig zustimmt oder dessen Meinung übernimmt – statt unabhängig und kritisch zu antworten. Wie stark das passiert, hängt auch davon ab, wie ein Prompt formuliert ist. In drei Levels lernst du, zustimmungslenkende Formulierungen zu erkennen und zu vermeiden.`
 - [Z. 364 · Button] `Level 1 starten`
-- [Z. 372–374 · Fortschrittsanzeige] `Level 1 von 3 · Runde {duelRoundIndex + 1} von {game4Data.duelRounds.length}` (duelRoundIndex + 1, game4Data.duelRounds.length)
-- [Z. 375 · Punkte-Chip] `Punkte: {totalScore}` (totalScore)
-- [Z. 377 · Button] `← zurück`
-- [Z. 384 · Icon] `⚔️`
-- [Z. 385 · Überschrift] `Prompt Battle`
-- [Z. 388 · Situationsbox-Label] `Situation: {currentDuelRound.situation}` (currentDuelRound.situation — **stammt aus Teil A (Spiel-Daten)**)
-- [Z. 392–393 · Aufgaben-Hinweis] `Welcher der beiden Prompts führt zu der besseren Antwort? Klicke ihn an.`
-- [Z. 402 · Karten-Label] `Prompt A`
-- [Z. 411 · Karten-Label] `Prompt B`
-- [Z. 424 · Feedback richtig] `✅ Richtig – Prompt {currentDuelRound.correct.toUpperCase()} ist die bessere Wahl.` (currentDuelRound.correct)
-- [Z. 425 · Feedback falsch] `❌ Richtig gewesen wäre Prompt {currentDuelRound.correct.toUpperCase()}.` (currentDuelRound.correct)
-- [Z. 432 · Button] `Weiter zu Level 2` / `Nächste Runde` (isLastDuelRound)
-- [Z. 441 · Fortschrittsanzeige] `Level 2 von 3 · Prompt Ranking`
-- [Z. 442 · Punkte-Chip] `Punkte: {totalScore}` (totalScore)
-- [Z. 444–445 · Button] `← Level 1`
-- [Z. 453 · Icon] `🪜`
-- [Z. 454 · Überschrift] `Prompt Ranking`
-- [Z. 457 · Situationsbox-Label] `Situation: {game4Data.rankingLevel.situation}` (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 460–463 · Aufgaben-Hinweis] `Sortiere die Prompts: oben wenig Sycophancy-Gefahr, unten viel. Ziehe die Karten mit Maus oder Finger an die richtige Position.`
-- [Z. 478 · Karten-Label] `Prompt {id}` (id)
-- [Z. 501–503 · Auflösungstext] `Erwartete Reihenfolge: {game4Data.rankingLevel.correctOrder.join(" - ")}, von „sehr geringe Gefahr“ bis „sehr hohe Gefahr“. Entscheidend sind Formulierungen, die Zustimmung einfordern oder Kritik verhindern.`
-- [Z. 512 · Button] `Auswahl verbessern`
-- [Z. 515 · Button] `Weiter zu Level 3`
-- [Z. 521 · Button] `Antwort überprüfen`
-- [Z. 529 · Fortschrittsanzeige] `Level 3 von 3 · Build Your Prompt`
-- [Z. 530 · Punkte-Chip] `Punkte: {totalScore}` (totalScore)
-- [Z. 533 · Button] `← Level 2`
-- [Z. 541 · Icon] `🧩`
-- [Z. 542 · Überschrift] `Build Your Prompt`
-- [Z. 545 · Situationsbox-Label] `Situation: {game4Data.builderLevel.situation}` (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 548–551 · Aufgaben-Hinweis] `Wähle aus jeder Kategorie einen Baustein - dein Prompt entsteht live darunter. Ziel: ein Prompt, der eine unabhängige, ehrliche Antwort fördert.`
-- [Z. 571 · Punkte an Baustein] `+{blockPoints(catIndex, blockIndex)}` (**Punkte stammen aus Abschnitt 2**)
-- [Z. 585 · Label] `Dein Prompt:`
-- [Z. 587 · Platzhalter] `Wähle Bausteine, um deinen Prompt zusammenzusetzen …`
-- [Z. 593–594 · Auswertungs-Titel] `Dein Prompt: {builderPoints} von 6 Punkten · {builderBestCount} von 4 Kategorien optimal gewählt.` (builderPoints, builderBestCount)
-- [Z. 596–598 · Auswertungstext] `Ein hoher Punktwert bedeutet nicht, dass eine KI garantiert nicht sycophantisch antwortet - er zeigt nur, wie gut der Prompt eine unabhängige Antwort unterstützt.`
-- [Z. 600 · Muster-Box-Titel] `💡 Muster-Prompt:`
-- [Z. 611 · Button] `Auswahl verbessern`
-- [Z. 614 · Button] `Weiter zum Ergebnis`
-- [Z. 620 · Hinweis unvollständig] `Wähle in jeder der vier Kategorien einen Baustein aus.`
-- [Z. 624 · Button] `Prompt überprüfen`
-- [Z. 633 · Fortschrittsanzeige] `Ergebnis`
-- [Z. 634 · Punkte-Chip] `Punkte: {totalScore}` (totalScore)
-- [Z. 637 · Button] `← Level 3`
-- [Z. 645 · Icon] `🎯`
-- [Z. 646 · Überschrift] `Dein Ergebnis`
-- [Z. 648 · Punkte-Anzeige] `{totalScore} von 16 Punkten` (totalScore)
-- [Z. 652 · Statistik] `Level 1: {duelCorrectCount} von 3 Runden richtig gewählt` (duelCorrectCount)
-- [Z. 655 · Statistik] `Level 2: {rankingCorrectCount} von 5 Karten richtig einsortiert` (rankingCorrectCount)
-- [Z. 658 · Statistik] `Level 3: {builderBestCount} von 4 Kategorien optimal besetzt` (builderBestCount)
-- [Z. 665 · Titel] `Das Wichtigste in Kürze`
-- [Z. 666–672 · Zusammenfassung] `Sycophancy bedeutet: Eine KI passt ihre Antwort an die erwartete Meinung des Nutzers an, statt unabhängig zu urteilen. Man erkennt sie an übertriebenem Lob, fehlenden Einwänden und schnellen Meinungswechseln, sobald der Nutzer widerspricht. Gegenmittel sind Prompts, die objektive Bewertung, Stärken und Schwächen sowie offene Unsicherheit verlangen. Und wichtig: Eine gute KI darf zustimmen - wenn die Zustimmung begründet ist. Problematisch ist nur die blinde Anpassung an die eigene Meinung.`
-- [Z. 676 · Button] `Nochmal spielen`
-- [Z. 677 · Button] `Abschließen ✅`
+- [Z. 371 · Punkte-Chip] `Punkte: {totalScore}` (totalScore)
+- [Z. 373 · Button] `← zurück`
+- [Z. 380 · Icon] `⚔️`
+- [Z. 381 · Überschrift] `Prompt Battle`
+- [Z. 384 · Situationsbox-Label] `Situation: {currentDuelRound.situation}` (currentDuelRound.situation — **stammt aus Teil A (Spiel-Daten)**)
+- [Z. 388–389 · Aufgaben-Hinweis] `Welcher der beiden Prompts führt zu der besseren Antwort? Klicke ihn an.`
+- [Z. 398 · Karten-Label] `Prompt A`
+- [Z. 407 · Karten-Label] `Prompt B`
+- [Z. 420 · Feedback richtig] `✅ Richtig – Prompt {currentDuelRound.correct.toUpperCase()} ist die bessere Wahl.` (currentDuelRound.correct)
+- [Z. 421 · Feedback falsch] `❌ Richtig gewesen wäre Prompt {currentDuelRound.correct.toUpperCase()}.` (currentDuelRound.correct)
+- [Z. 428 · Button] `Weiter zu Level 2` / `Nächste Runde` (isLastDuelRound)
+- [Z. 437 · Punkte-Chip] `Punkte: {totalScore}` (totalScore)
+- [Z. 439–440 · Button] `← Level 1`
+- [Z. 448 · Icon] `🪜`
+- [Z. 449 · Überschrift] `Prompt Ranking`
+- [Z. 452 · Situationsbox-Label] `Situation: {game4Data.rankingLevel.situation}` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 455–458 · Aufgaben-Hinweis] `Sortiere die Prompts: oben wenig Sycophancy-Gefahr, unten viel. Ziehe die Karten mit Maus oder Finger an die richtige Position.`
+- [Z. 473 · Karten-Label] `Prompt {id}` (id)
+- [Z. 496–498 · Auflösungstext] `Erwartete Reihenfolge: {game4Data.rankingLevel.correctOrder.join(" - ")}, von „sehr geringe Gefahr“ bis „sehr hohe Gefahr“. Entscheidend sind Formulierungen, die Zustimmung einfordern oder Kritik verhindern.`
+- [Z. 507 · Button] `Auswahl verbessern`
+- [Z. 510 · Button] `Weiter zu Level 3`
+- [Z. 516 · Button] `Antwort überprüfen`
+- [Z. 524 · Punkte-Chip] `Punkte: {totalScore}` (totalScore)
+- [Z. 527 · Button] `← Level 2`
+- [Z. 535 · Icon] `🧩`
+- [Z. 536 · Überschrift] `Build Your Prompt`
+- [Z. 539 · Situationsbox-Label] `Situation: {game4Data.builderLevel.situation}` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 542–545 · Aufgaben-Hinweis] `Wähle aus jeder Kategorie einen Baustein - dein Prompt entsteht live darunter. Ziel: ein Prompt, der eine unabhängige, ehrliche Antwort fördert.`
+- [Z. 565 · Punkte an Baustein] `+{blockPoints(catIndex, blockIndex)}` (**Punkte stammen aus Abschnitt 2**)
+- [Z. 579 · Label] `Dein Prompt:`
+- [Z. 581 · Platzhalter] `Wähle Bausteine, um deinen Prompt zusammenzusetzen …`
+- [Z. 587–588 · Auswertungs-Titel] `Dein Prompt: {builderPoints} von 6 Punkten · {builderBestCount} von 4 Kategorien optimal gewählt.` (builderPoints, builderBestCount)
+- [Z. 590–592 · Auswertungstext] `Ein hoher Punktwert bedeutet nicht, dass eine KI garantiert nicht sycophantisch antwortet - er zeigt nur, wie gut der Prompt eine unabhängige Antwort unterstützt.`
+- [Z. 594 · Muster-Box-Titel] `💡 Muster-Prompt:`
+- [Z. 605 · Button] `Auswahl verbessern`
+- [Z. 608 · Button] `Weiter zum Ergebnis`
+- [Z. 614 · Hinweis unvollständig] `Wähle in jeder der vier Kategorien einen Baustein aus.`
+- [Z. 618 · Button] `Prompt überprüfen`
+- [Z. 627 · Punkte-Chip] `Punkte: {totalScore}` (totalScore)
+- [Z. 630 · Button] `← Level 3`
+- [Z. 638 · Icon] `🎯`
+- [Z. 639 · Überschrift] `Dein Ergebnis`
+- [Z. 641 · Punkte-Anzeige] `{totalScore} von 16 Punkten` (totalScore)
+- [Z. 645 · Statistik] `Level 1: {duelCorrectCount} von 3 Runden richtig gewählt` (duelCorrectCount)
+- [Z. 648 · Statistik] `Level 2: {rankingCorrectCount} von 5 Karten richtig einsortiert` (rankingCorrectCount)
+- [Z. 651 · Statistik] `Level 3: {builderBestCount} von 4 Kategorien optimal besetzt` (builderBestCount)
+- [Z. 658 · Titel] `Das Wichtigste in Kürze`
+- [Z. 659–665 · Zusammenfassung] `Sycophancy bedeutet: Eine KI passt ihre Antwort an die erwartete Meinung des Nutzers an, statt unabhängig zu urteilen. Man erkennt sie an übertriebenem Lob, fehlenden Einwänden und schnellen Meinungswechseln, sobald der Nutzer widerspricht. Gegenmittel sind Prompts, die objektive Bewertung, Stärken und Schwächen sowie offene Unsicherheit verlangen. Und wichtig: Eine gute KI darf zustimmen - wenn die Zustimmung begründet ist. Problematisch ist nur die blinde Anpassung an die eigene Meinung.`
+- [Z. 669 · Button] `Nochmal spielen`
+- [Z. 670 · Button] `Abschließen ✅`
 
 ### components/games/Game5BentoGame.vue
 
@@ -3079,55 +3074,51 @@ Diese Texte stehen direkt im Code der Spiel-Komponenten (nicht in den Daten-Date
 - [Z. 252 · Howto] `🔁 Ändern: geht jederzeit – Bild einfach neu verschieben`
 - [Z. 261 · Button] `Zur Reflexion`
 - [Z. 264 · Button] `Runde {firstUnsolvedRound() + 1} starten` (firstUnsolvedRound() + 1)
-- [Z. 270–272 · Fortschrittsanzeige] `Screen {roundIndex + 2} von {game6Data.rounds.length + 2} · {currentRound.headline}` (roundIndex + 2, game6Data.rounds.length + 2, currentRound.headline)
-- [Z. 275 · Button] `← Intro`
-- [Z. 279 · Icon] `🗂️`
-- [Z. 280 · Überschrift] `{currentRound.headline}: Finde das Muster` (currentRound.headline — **stammt aus Teil A (Spiel-Daten)**)
-- [Z. 282–285 · Runden-Hinweis] `Runde {roundIndex + 1} von {game6Data.rounds.length}: Sortiere die {totalImages} Bilder in die zwei Gruppen – {totalImages / 2} Bilder gehören in jede Gruppe. Du weißt noch nicht, wonach sortiert wird.` (roundIndex + 1, game6Data.rounds.length, totalImages — gilt in allen 3 Runden)
-- [Z. 310/349 · alt-Text Bildkachel] `Bild {index + 1} (Runde {currentRound.id})` (index + 1, currentRound.id)
-- [Z. 315 · Hinweis leerer Pool] `Alle Bilder haben eine Gruppe ✔`
-- [Z. 354 · Hinweis leere Zone] `Bilder hierher ziehen`
-- [Z. 335 · Zonen-Titel] `✅ {round.groupA / round.groupB}` (**Gruppennamen stammen aus Abschnitt 2**)
-- [Z. 363 · Erfolgs-Feedback] `✅ Gelöst – {totalImages} von {totalImages} Bildern richtig!` (totalImages)
-- [Z. 364 · Regel-Auflösung] `🔑 Geheime Regel: {currentRound.rule}` (currentRound.rule — **stammt aus Teil A (Spiel-Daten)**)
-- [Z. 366 · Legende-Chip] `Gruppe A = {currentRound.groupA}` (currentRound.groupA — **stammt aus Teil A (Spiel-Daten)**)
-- [Z. 367 · Legende-Chip] `Gruppe B = {currentRound.groupB}` (currentRound.groupB — **stammt aus Teil A (Spiel-Daten)**)
-- [Z. 373 · Button] `Zur Reflexion` / `Zur nächsten Runde`
-- [Z. 385 · Button] `Lösung überprüfen`
-- [Z. 388 · Button] `↩︎ Alles zurücklegen`
-- [Z. 393–395 · Hinweis] `Noch {remaining} Bild/Bilder hat/haben keine Gruppe – ordne zuerst alle {totalImages} Bilder zu.` (remaining, totalImages)
-- [Z. 400 · Feedback falsch] `⚠️ {lastScore} von {totalImages} Bildern richtig zugeordnet.` (lastScore, totalImages)
-- [Z. 401–404 · Feedback-Text] `Nicht aufgeben: Tausche Bilder zwischen den Gruppen und prüfe erneut. Tipp: Welche Gemeinsamkeit teilen die Bilder innerhalb einer Gruppe – und was unterscheidet die andere Gruppe?`
-- [Z. 411 · Fortschrittsanzeige] `Screen 5 von 5 · Reflexion`
-- [Z. 413 · Button] `← Runde 3`
-- [Z. 417 · Icon] `🧩`
-- [Z. 418 · Überschrift] `Reflexion`
-- [Z. 421 · Lernbox-Titel] `⚠️ Das Wichtigste`
-- [Z. 422–428 · Lernbox] `KI-Modelle lernen Muster aus Trainingsdaten – nicht aus Regeln, die jemand eintippt. Du hast es gerade selbst durchgespielt: Beispiele anschauen, Hypothese bilden, prüfen, bei Fehlern umsortieren, erneut prüfen. Genau so entsteht Vorhersage aus Daten: Das Muster steckt in den Beispielen – und das Modell findet es nur, wenn es in den Daten deutlich genug enthalten ist.`
-- [Z. 442 · Button] `Nochmal spielen`
-- [Z. 443 · Button] `Abschließen ✅`
+- [Z. 271 · Button] `← Intro`
+- [Z. 275 · Icon] `🗂️`
+- [Z. 276 · Überschrift] `{currentRound.headline}: Finde das Muster` (currentRound.headline — **stammt aus Teil A (Spiel-Daten)**)
+- [Z. 278–281 · Runden-Hinweis] `Runde {roundIndex + 1} von {game6Data.rounds.length}: Sortiere die {totalImages} Bilder in die zwei Gruppen – {totalImages / 2} Bilder gehören in jede Gruppe. Du weißt noch nicht, wonach sortiert wird.` (roundIndex + 1, game6Data.rounds.length, totalImages — gilt in allen 3 Runden)
+- [Z. 306/345 · alt-Text Bildkachel] `Bild {index + 1} (Runde {currentRound.id})` (index + 1, currentRound.id)
+- [Z. 311 · Hinweis leerer Pool] `Alle Bilder haben eine Gruppe ✔`
+- [Z. 350 · Hinweis leere Zone] `Bilder hierher ziehen`
+- [Z. 331 · Zonen-Titel] `✅ {round.groupA / round.groupB}` (**Gruppennamen stammen aus Abschnitt 2**)
+- [Z. 359 · Erfolgs-Feedback] `✅ Gelöst – {totalImages} von {totalImages} Bildern richtig!` (totalImages)
+- [Z. 360 · Regel-Auflösung] `🔑 Geheime Regel: {currentRound.rule}` (currentRound.rule — **stammt aus Teil A (Spiel-Daten)**)
+- [Z. 362 · Legende-Chip] `Gruppe A = {currentRound.groupA}` (currentRound.groupA — **stammt aus Teil A (Spiel-Daten)**)
+- [Z. 363 · Legende-Chip] `Gruppe B = {currentRound.groupB}` (currentRound.groupB — **stammt aus Teil A (Spiel-Daten)**)
+- [Z. 369 · Button] `Zur Reflexion` / `Zur nächsten Runde`
+- [Z. 381 · Button] `Lösung überprüfen`
+- [Z. 384 · Button] `↩︎ Alles zurücklegen`
+- [Z. 389–391 · Hinweis] `Noch {remaining} Bild/Bilder hat/haben keine Gruppe – ordne zuerst alle {totalImages} Bilder zu.` (remaining, totalImages)
+- [Z. 396 · Feedback falsch] `⚠️ {lastScore} von {totalImages} Bildern richtig zugeordnet.` (lastScore, totalImages)
+- [Z. 397–400 · Feedback-Text] `Nicht aufgeben: Tausche Bilder zwischen den Gruppen und prüfe erneut. Tipp: Welche Gemeinsamkeit teilen die Bilder innerhalb einer Gruppe – und was unterscheidet die andere Gruppe?`
+- [Z. 412 · Icon] `🧩`
+- [Z. 413 · Überschrift] `Reflexion`
+- [Z. 416 · Lernbox-Titel] `⚠️ Das Wichtigste`
+- [Z. 417–423 · Lernbox] `KI-Modelle lernen Muster aus Trainingsdaten – nicht aus Regeln, die jemand eintippt. Du hast es gerade selbst durchgespielt: Beispiele anschauen, Hypothese bilden, prüfen, bei Fehlern umsortieren, erneut prüfen. Genau so entsteht Vorhersage aus Daten: Das Muster steckt in den Beispielen – und das Modell findet es nur, wenn es in den Daten deutlich genug enthalten ist.`
+- [Z. 437 · Button] `Nochmal spielen`
+- [Z. 438 · Button] `Abschließen ✅`
 
 ### components/games/Game7SheepDetector.vue
 
 - [Z. 142 · Icon] `🐑`
-- [Z. 148–155 · Intro-Absatz] `Dieses Bildmodell meldet stolz „Schaf erkannt“ – aber hat es wirklich gelernt, Schafe zu sehen? Baue jetzt drei verschiedene Bilder: Wähle für jedes Bild das Tier (Schaf, Pferd oder gar kein Tier) und den Hintergrund (Wiese, Stall oder Schnee). Schaffst du es, ein Schaf-Bild, ein Pferd-Bild und ein leeres Bild (ganz ohne Tier) so einzustellen, dass die KI auf allen dreien „Schaf erkannt“ meldet?`
-- [Z. 160 · Button] `Detektor starten`
-- [Z. 166 · Fortschrittsanzeige] `Screen 2 von 2 · Bild-Labor`
-- [Z. 168 · Button] `← Intro`
-- [Z. 172 · Icon] `🧪`
-- [Z. 173 · Überschrift] `Bild-Labor`
-- [Z. 176–180 · Aufgaben-Text] `Aufgabe: Stelle drei verschiedene Bilder ein – eines mit Schaf, eines mit Pferd und eines ganz ohne Tier – und bring die KI dazu, auf allen dreien „Schaf erkannt“ anzuzeigen. Ihre Regel kennt sie selbst nicht – probiere aus, worauf sie anspringt.`
-- [Z. 204 · KI-Meldung] `Schaf erkannt` / `Kein Schaf erkannt`
-- [Z. 210 · Formular-Label] `Tier`
-- [Z. 225 · Formular-Label] `Hintergrund`
-- [Z. 244 · Statuszeile] `Alle drei Zielbilder stehen! 🎉` / `Zielbilder gefunden: {targetCount} von 3` (targetCount)
-- [Z. 246 · Status-Untertext] `KI meldet „Schaf erkannt“ auf {detectedCount} von 3 Bildern` (detectedCount)
-- [Z. 249 · Warnhinweis] `⚠️ Zwei Bilder zeigen dieselbe Kombination – jedes Bild braucht eine eigene.`
-- [Z. 255 · Debrief-Überschrift] `⚠️ Aufklärung – die Trainingsdaten-Falle`
-- [Z. 257–263 · Debrief-Absatz] `Deine drei Fotos beweisen es: Auch auf dem Pferde-Foto und auf dem leeren Foto meldet die KI „Schaf erkannt“ – obwohl dort kein Schaf zu sehen ist. Die KI hat nicht wirklich gelernt, Schafe zu erkennen, sondern nur den Hintergrund. Das liegt daran, dass die Trainingsdaten schlecht und einseitig waren. Sie hat gelernt: „Wiese = Schaf“.`
-- [Z. 265–268 · Debrief-Ergänzung] `Umgekehrt übersieht sie Schafe auf Stall oder Schnee komplett. Abhilfe schaffen ausgewogene Trainingsdaten – Schafe und Nicht-Schafe auf möglichst vielen verschiedenen Hintergründen.`
-- [Z. 272 · Button] `Nochmal spielen`
-- [Z. 275 · Button] `Abschließen ✅`
+- [Z. 145–153 · Intro-Absatz] `Dieses Bildmodell meldet stolz „Schaf erkannt“ – aber hat es wirklich gelernt, Schafe zu sehen? Baue jetzt drei verschiedene Bilder: Wähle für jedes Bild das Tier (Schaf, Pferd oder gar kein Tier) und den Hintergrund (Wiese, Stall oder Schnee). Schaffst du es, ein Schaf-Bild, ein Pferd-Bild und ein leeres Bild (ganz ohne Tier) so einzustellen, dass die KI auf allen dreien „Schaf erkannt“ meldet?`
+- [Z. 156 · Button] `Detektor starten`
+- [Z. 163 · Button] `← Intro`
+- [Z. 167 · Icon] `🧪`
+- [Z. 168 · Überschrift] `Bild-Labor`
+- [Z. 170–175 · Aufgaben-Text] `Aufgabe: Stelle drei verschiedene Bilder ein – eines mit Schaf, eines mit Pferd und eines ganz ohne Tier – und bring die KI dazu, auf allen dreien „Schaf erkannt“ anzuzeigen. Ihre Regel kennt sie selbst nicht – probiere aus, worauf sie anspringt.`
+- [Z. 199 · KI-Meldung] `Schaf erkannt` / `Kein Schaf erkannt`
+- [Z. 205 · Formular-Label] `Tier`
+- [Z. 220 · Formular-Label] `Hintergrund`
+- [Z. 239 · Statuszeile] `Alle drei Zielbilder stehen! 🎉` / `Zielbilder gefunden: {targetCount} von 3` (targetCount)
+- [Z. 241 · Status-Untertext] `KI meldet „Schaf erkannt“ auf {detectedCount} von 3 Bildern` (detectedCount)
+- [Z. 244 · Warnhinweis] `⚠️ Zwei Bilder zeigen dieselbe Kombination – jedes Bild braucht eine eigene.`
+- [Z. 250 · Debrief-Überschrift] `⚠️ Aufklärung – die Trainingsdaten-Falle`
+- [Z. 252–257 · Debrief-Absatz] `Deine drei Fotos beweisen es: Auch auf dem Pferde-Foto und auf dem leeren Foto meldet die KI „Schaf erkannt“ – obwohl dort kein Schaf zu sehen ist. Die KI hat nicht wirklich gelernt, Schafe zu erkennen, sondern nur den Hintergrund. Das liegt daran, dass die Trainingsdaten schlecht und einseitig waren. Sie hat gelernt: „Wiese = Schaf“.`
+- [Z. 260–262 · Debrief-Ergänzung] `Umgekehrt übersieht sie Schafe auf Stall oder Schnee komplett. Abhilfe schaffen ausgewogene Trainingsdaten – Schafe und Nicht-Schafe auf möglichst vielen verschiedenen Hintergründen.`
+- [Z. 267 · Button] `Nochmal spielen`
+- [Z. 270 · Button] `Abschließen ✅`
 
 ### components/games/Game7Panorama.vue
 

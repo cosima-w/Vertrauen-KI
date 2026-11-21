@@ -159,7 +159,6 @@ function finish() {
 
         <div v-else-if="view === 'lab'" class="game-screen game7-lab">
             <div class="td-header-row">
-                <span class="game-progress">Screen 2 von 2 · Bild-Labor</span>
                 <button class="td-back-button" type="button" @click="view = 'intro'">
                     ← Intro
                 </button>
