@@ -143,13 +143,9 @@ function finish() {
             <h2>{{ game7Data.intro.title }}</h2>
 
             <p class="game7-intro-text">
-                Dieses Bildmodell meldet stolz „Schaf erkannt“ – aber hat es wirklich
-                gelernt, Schafe zu sehen? Baue jetzt drei <strong>verschiedene</strong>
-                Bilder: Wähle für jedes Bild das Tier (Schaf, Pferd oder gar kein Tier)
-                und den Hintergrund (Wiese, Stall oder Schnee). Schaffst du es, ein
-                Schaf-Bild, ein Pferd-Bild und ein leeres Bild (ganz ohne Tier) so
-                einzustellen, dass die KI auf <strong>allen dreien</strong> „Schaf
-                erkannt“ meldet?
+                Baue drei verschiedene Bilder, dass die KI auf allen Bildern
+                „Schaf erkannt“ meldet. Du kannst den Hintergrund und das Tier
+                ändern. Die Bilder müssen alle verschieden aussehen.
             </p>
 
             <BaseButton class="game7-cta" variant="primary" size="md" @click="view = 'lab'">
@@ -168,10 +164,9 @@ function finish() {
             <h2>Bild-Labor</h2>
 
             <p class="td-task">
-                <strong>Aufgabe:</strong> Stelle drei verschiedene Bilder ein – eines mit
-                Schaf, eines mit Pferd und eines ganz ohne Tier – und bring die KI dazu,
-                auf allen dreien „Schaf erkannt“ anzuzeigen. Ihre Regel kennt sie selbst
-                nicht – probiere aus, worauf sie anspringt.
+                <strong>Aufgabe:</strong> Stelle drei verschiedene Bilder ein und bringe
+                KI dazu, auf allen dreien „Schaf erkannt“ anzuzeigen. Probiere aus,
+                worauf sie anspringt.
             </p>
 
             <div class="td-lab">
@@ -191,13 +186,13 @@ function finish() {
                             v-else
                             class="td-animal-emoji"
                         >{{ animal(panel).emoji }}</span>
+                    </div>
 
-                        <div
-                            class="td-verdict"
-                            :class="detectsSheep(panel.background) ? 'td-ok' : 'td-no'"
-                        >
-                            {{ detectsSheep(panel.background) ? "Schaf erkannt" : "Kein Schaf erkannt" }}
-                        </div>
+                    <div
+                        class="td-verdict"
+                        :class="detectsSheep(panel.background) ? 'td-ok' : 'td-no'"
+                    >
+                        {{ detectsSheep(panel.background) ? "Schaf erkannt" : "Kein Schaf erkannt" }}
                     </div>
 
                     <div class="td-controls">
@@ -404,25 +399,21 @@ function finish() {
     opacity: 0.55;
 }
 
-/* KI-Meldung als Chip direkt im Bild (spart eine Zeile je Panel).
+/* KI-Meldung als Chip unterhalb des Bildes.
    Design: erkannt = Blau gefüllt (wie Hover-Pill), sonst neutral weiß. */
 .td-verdict {
-    position: absolute;
-    left: 50%;
-    bottom: 6px;
-    transform: translateX(-50%);
+    align-self: center;
     white-space: nowrap;
-    padding: 4px 10px;
+    padding: 4px 12px;
     border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.85);
-    background: rgba(255, 255, 255, 0.92);
-    box-shadow: 0 1px 4px rgba(74, 56, 46, 0.18);
+    border: 1px solid transparent;
+    background: #fff;
+    box-shadow: 0 1px 4px rgba(74, 56, 46, 0.14);
     color: #8a7a70;
     font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
     font-size: 12.5px;
     font-weight: 700;
     text-align: center;
-    z-index: 2;
 }
 
 .td-animal {
@@ -452,8 +443,8 @@ function finish() {
 }
 
 .td-verdict.td-no {
-    border-color: rgba(255, 255, 255, 0.85);
-    background: rgba(255, 255, 255, 0.92);
+    border-color: #e8dcd4;
+    background: #fff;
     color: #8a7a70;
 }
 

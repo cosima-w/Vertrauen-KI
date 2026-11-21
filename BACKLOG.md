@@ -48,7 +48,12 @@ _Pro Game: kurzes Audit (Zweck, Aufbau, Texte, Auffälligkeiten, Vorschläge) �
 - ✅ **Swap-Toleranz verifiziert:** Links/rechts vertauschte Gruppen gelten als gelöst (E1.2-Fix, Commit `5587008`; per Node-Test nachgeprüft) — gilt in allen 3 Runden. 4-Bilder-Hinweis steht in jeder Runde („… {totalImages / 2} Bilder gehören in jede Gruppe").
 - ✅ **Bild-Layout final:** Alle Bilder in einer Reihe — Pool 1×8, Gruppen-Zonen je 1×4, Board 1000 px breit (Kacheln ~115 px; Zwischenstufen 2×4/~140 px und ~190 px verworfen, da zu viel Scrollen). Auflösungs-Textbox bleibt bei 640 px (Lesbarkeit). Pool-Beschriftung „📌 Tisch – hier liegen die Bilder:" gelöscht (inkl. CSS `.ptn-pool-label`).
 - ⬜ **Offen:** Rest-Audit (Runden-Lessons, Reflexions-Impulse, „⚠️ Das Wichtigste").
-### E2.7 Game 7 „Der Schaf-Detektor" ⬜
+### E2.7 Game 7 „Der Schaf-Detektor" 🔄
+- ✅ **Intro-Text neu:** „Baue drei verschiedene Bilder, dass die KI auf allen Bildern „Schaf erkannt" meldet. Du kannst den Hintergrund und das Tier ändern. Die Bilder müssen alle verschieden aussehen."
+- ✅ **Aufgabe-Text gekürzt:** „Aufgabe: Stelle drei verschiedene Bilder ein und bringe KI dazu, auf allen dreien „Schaf erkannt" anzuzeigen. Probiere aus, worauf sie anspringt."
+- ✅ **KI-Pills unter das Bild verschoben** (waren als Chip ins Bild gelegt; jetzt eigenständige Pill zwischen Bild und Dropdowns, blau = erkannt).
+- ✅ **Alter Prototyp (`games/game7.js`) angeglichen:** Demo-Zeile („Die Erkennung ist simuliert…"), Ablauf-Zeile („Bild-Labor öffnen → …") und „Screen 2 von 2 · Bild-Labor" gelöscht (inkl. totem `headerRow`-Helper); Intro- + Aufgabe-Text gleich gezogen. In der Vue-Version existierten diese drei Texte bereits nicht (Screen-Zeile entfiel mit E2.11).
+- ⬜ **Offen:** Rest-Audit (Statuszeile, Aufklärungs-Debrief, „⚠️ Das Wichtigste" sofern vorhanden).
 ### E2.8 Game 8 „Blackbox" ⬜
 ### E2.9 Game 9 „Menschliche Arbeit" ⬜
 ### E2.10 Game 10 „Bilderkennung (Taschenlampe)" ⬜

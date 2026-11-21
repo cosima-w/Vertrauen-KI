@@ -3102,23 +3102,23 @@ Diese Texte stehen direkt im Code der Spiel-Komponenten (nicht in den Daten-Date
 ### components/games/Game7SheepDetector.vue
 
 - [Z. 142 · Icon] `🐑`
-- [Z. 145–153 · Intro-Absatz] `Dieses Bildmodell meldet stolz „Schaf erkannt“ – aber hat es wirklich gelernt, Schafe zu sehen? Baue jetzt drei verschiedene Bilder: Wähle für jedes Bild das Tier (Schaf, Pferd oder gar kein Tier) und den Hintergrund (Wiese, Stall oder Schnee). Schaffst du es, ein Schaf-Bild, ein Pferd-Bild und ein leeres Bild (ganz ohne Tier) so einzustellen, dass die KI auf allen dreien „Schaf erkannt“ meldet?`
-- [Z. 156 · Button] `Detektor starten`
-- [Z. 163 · Button] `← Intro`
-- [Z. 167 · Icon] `🧪`
-- [Z. 168 · Überschrift] `Bild-Labor`
-- [Z. 170–175 · Aufgaben-Text] `Aufgabe: Stelle drei verschiedene Bilder ein – eines mit Schaf, eines mit Pferd und eines ganz ohne Tier – und bring die KI dazu, auf allen dreien „Schaf erkannt“ anzuzeigen. Ihre Regel kennt sie selbst nicht – probiere aus, worauf sie anspringt.`
-- [Z. 199 · KI-Meldung] `Schaf erkannt` / `Kein Schaf erkannt`
-- [Z. 205 · Formular-Label] `Tier`
-- [Z. 220 · Formular-Label] `Hintergrund`
-- [Z. 239 · Statuszeile] `Alle drei Zielbilder stehen! 🎉` / `Zielbilder gefunden: {targetCount} von 3` (targetCount)
-- [Z. 241 · Status-Untertext] `KI meldet „Schaf erkannt“ auf {detectedCount} von 3 Bildern` (detectedCount)
-- [Z. 244 · Warnhinweis] `⚠️ Zwei Bilder zeigen dieselbe Kombination – jedes Bild braucht eine eigene.`
-- [Z. 250 · Debrief-Überschrift] `⚠️ Aufklärung – die Trainingsdaten-Falle`
-- [Z. 252–257 · Debrief-Absatz] `Deine drei Fotos beweisen es: Auch auf dem Pferde-Foto und auf dem leeren Foto meldet die KI „Schaf erkannt“ – obwohl dort kein Schaf zu sehen ist. Die KI hat nicht wirklich gelernt, Schafe zu erkennen, sondern nur den Hintergrund. Das liegt daran, dass die Trainingsdaten schlecht und einseitig waren. Sie hat gelernt: „Wiese = Schaf“.`
-- [Z. 260–262 · Debrief-Ergänzung] `Umgekehrt übersieht sie Schafe auf Stall oder Schnee komplett. Abhilfe schaffen ausgewogene Trainingsdaten – Schafe und Nicht-Schafe auf möglichst vielen verschiedenen Hintergründen.`
-- [Z. 267 · Button] `Nochmal spielen`
-- [Z. 270 · Button] `Abschließen ✅`
+- [Z. 145–149 · Intro-Absatz] `Baue drei verschiedene Bilder, dass die KI auf allen Bildern „Schaf erkannt“ meldet. Du kannst den Hintergrund und das Tier ändern. Die Bilder müssen alle verschieden aussehen.`
+- [Z. 152 · Button] `Detektor starten`
+- [Z. 159 · Button] `← Intro`
+- [Z. 163 · Icon] `🧪`
+- [Z. 164 · Überschrift] `Bild-Labor`
+- [Z. 166–170 · Aufgaben-Text] `Aufgabe: Stelle drei verschiedene Bilder ein und bringe KI dazu, auf allen dreien „Schaf erkannt“ anzuzeigen. Probiere aus, worauf sie anspringt.`
+- [Z. 195 · KI-Meldung (Pill unter dem Bild)] `Schaf erkannt` / `Kein Schaf erkannt`
+- [Z. 200 · Formular-Label] `Tier`
+- [Z. 215 · Formular-Label] `Hintergrund`
+- [Z. 234 · Statuszeile] `Alle drei Zielbilder stehen! 🎉` / `Zielbilder gefunden: {targetCount} von 3` (targetCount)
+- [Z. 236 · Status-Untertext] `KI meldet „Schaf erkannt“ auf {detectedCount} von 3 Bildern` (detectedCount)
+- [Z. 239 · Warnhinweis] `⚠️ Zwei Bilder zeigen dieselbe Kombination – jedes Bild braucht eine eigene.`
+- [Z. 245 · Debrief-Überschrift] `⚠️ Aufklärung – die Trainingsdaten-Falle`
+- [Z. 247–252 · Debrief-Absatz] `Deine drei Fotos beweisen es: Auch auf dem Pferde-Foto und auf dem leeren Foto meldet die KI „Schaf erkannt“ – obwohl dort kein Schaf zu sehen ist. Die KI hat nicht wirklich gelernt, Schafe zu erkennen, sondern nur den Hintergrund. Das liegt daran, dass die Trainingsdaten schlecht und einseitig waren. Sie hat gelernt: „Wiese = Schaf“.`
+- [Z. 255–257 · Debrief-Ergänzung] `Umgekehrt übersieht sie Schafe auf Stall oder Schnee komplett. Abhilfe schaffen ausgewogene Trainingsdaten – Schafe und Nicht-Schafe auf möglichst vielen verschiedenen Hintergründen.`
+- [Z. 262 · Button] `Nochmal spielen`
+- [Z. 265 · Button] `Abschließen ✅`
 
 ### components/games/Game7Panorama.vue
 

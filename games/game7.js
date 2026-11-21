@@ -42,11 +42,8 @@
 const game7 = {
     title: "Der Schaf-Detektor",
 
-    demoNotice: "⚠️ Demo: Die Erkennung ist simuliert – sie zeigt vereinfacht, wie ein Bildmodell mit einseitigen Trainingsdaten reagiert.",
-
     intro: {
-        title: "Der Schaf-Detektor",
-        hint: "Ablauf: Bild-Labor öffnen → drei verschiedene Bilder bauen → Aufklärung lesen."
+        title: "Der Schaf-Detektor"
     },
 
     // --------------------------------------------------------
@@ -151,17 +148,6 @@ const game7 = {
         this.showIntro();
     },
 
-    headerRow(label, backLabel, backMethod) {
-        const back = backLabel
-            ? `<button class="td-back-button" type="button"
-                    onclick="game7.${backMethod}">${backLabel}</button>`
-            : "<span></span>";
-        return `<div class="td-header-row">
-                    <span class="game-progress">${label}</span>
-                    ${back}
-                </div>`;
-    },
-
     // --------------------------------------------------------
     // Screen 1: Intro – Idee + Aufgabe.
     // --------------------------------------------------------
@@ -174,20 +160,12 @@ const game7 = {
                 <div class="game-icon">🐑</div>
                 <h2>${this.intro.title}</h2>
 
-                <div class="td-demo-notice">${this.demoNotice}</div>
-
                 <p class="game7-intro-text">
-                    Dieses Bildmodell meldet stolz „Schaf erkannt“ – aber hat
-                    es wirklich gelernt, Schafe zu sehen? Baue jetzt drei
-                    <strong>verschiedene</strong> Bilder: Wähle für jedes Bild
-                    das Tier (Schaf, Pferd oder gar kein Tier) und den
-                    Hintergrund (Wiese, Stall, Schnee oder Stadt). Schaffst
-                    du es, ein Schaf-Bild, ein Pferd-Bild und ein leeres Bild
-                    (ganz ohne Tier) so einzustellen, dass die KI auf
-                    <strong>allen dreien</strong> „Schaf erkannt“ meldet?
+                    Baue drei verschiedene Bilder, dass die KI auf allen
+                    Bildern „Schaf erkannt“ meldet. Du kannst den Hintergrund
+                    und das Tier ändern. Die Bilder müssen alle verschieden
+                    aussehen.
                 </p>
-
-                <p class="game7-intro-hint">${this.intro.hint}</p>
 
                 <button class="game-button" type="button"
                     onclick="game7.showLab()">Detektor starten</button>
@@ -208,17 +186,18 @@ const game7 = {
 
         container.innerHTML = `
             <div class="game-screen game7-lab">
-                ${this.headerRow("Screen 2 von 2 · Bild-Labor", "← Intro", "showIntro()")}
+                <div class="td-header-row">
+                    <button class="td-back-button" type="button"
+                        onclick="game7.showIntro()">← Intro</button>
+                </div>
 
                 <div class="game-icon">🧪</div>
                 <h2>Bild-Labor</h2>
 
                 <p class="td-task">
                     <strong>Aufgabe:</strong> Stelle drei verschiedene Bilder
-                    ein – eines mit Schaf, eines mit Pferd und eines ganz ohne
-                    Tier – und bring die KI dazu, auf allen dreien „Schaf
-                    erkannt“ anzuzeigen. Ihre Regel kennt sie selbst nicht –
-                    probiere aus, worauf sie anspringt.
+                    ein und bringe KI dazu, auf allen dreien „Schaf erkannt“
+                    anzuzeigen. Probiere aus, worauf sie anspringt.
                 </p>
 
                 <div class="td-lab">
