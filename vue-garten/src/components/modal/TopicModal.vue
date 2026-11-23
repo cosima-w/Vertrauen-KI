@@ -45,6 +45,23 @@ function toggleExpand() {
     }
 }
 
+// Sprung direkt zur Mini-Game-Sektion (03), ohne an THEMA/INFORMATION
+// vorbeiscrollen zu müssen. Smooth-Scroll über scroll-behavior, danach
+// zurücksetzen (gleiches Muster wie scrollToStartInstant).
+function scrollToGame() {
+    const area = scrollArea.value
+    if (!area) return
+    const target = area.querySelector(".horizontal-section.game")
+    if (!target) return
+    const delta = target.getBoundingClientRect().left - area.getBoundingClientRect().left
+    if (delta === 0) return
+    area.style.scrollBehavior = "smooth"
+    area.scrollLeft += delta
+    requestAnimationFrame(() => {
+        area.style.scrollBehavior = ""
+    })
+}
+
 watch(
     () => props.topic,
     () => {
@@ -147,6 +164,16 @@ onBeforeUnmount(() => {
                 @click.stop.prevent="toggleExpand"
             >
                 {{ expanded ? "↙" : "↗" }}
+            </button>
+
+            <button
+                v-if="!panoMode"
+                class="game-jump-btn"
+                type="button"
+                title="Direkt zum Mini-Game springen"
+                @click.stop.prevent="scrollToGame"
+            >
+                Zum Spiel
             </button>
 
             <div class="modal-inner">
@@ -328,6 +355,35 @@ onBeforeUnmount(() => {
 }
 
 .expand-btn:hover {
+    background: #ffece3;
+    transform: scale(1.05);
+}
+
+/* „Zum Spiel": springt horizontal direkt zur Mini-Game-Sektion (03). */
+.game-jump-btn {
+    position: absolute;
+    top: 14px;
+    right: 58px;
+    height: 32px;
+    padding: 0 14px;
+    display: flex;
+    align-items: center;
+    background: #fff;
+    color: #e0673c;
+    border: 1px solid #ffd8c9;
+    border-radius: 999px;
+    cursor: pointer;
+    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, "Segoe UI", Roboto, sans-serif);
+    font-weight: 700;
+    font-size: 13px;
+    box-shadow: 0 3px 12px rgba(224, 103, 60, 0.16);
+    z-index: 10000;
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+.game-jump-btn:hover {
     background: #ffece3;
     transform: scale(1.05);
 }
