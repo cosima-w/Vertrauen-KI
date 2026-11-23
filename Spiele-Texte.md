@@ -1589,227 +1589,95 @@ The Sycophancy Challenge
 → `game4Data.intro.title`
 The Sycophancy Challenge
 
-→ `game4Data.intro.hint`
-Ablauf: Prompt Battle → Prompt Ranking → Build Your Prompt.
+→ `game4Data.intro.text`
+Manchmal gibt eine KI dir die Antwort, die du hören willst – statt der, die du brauchst. Das nennt man Sycophancy. Du erlebst zwei Situationen: Du kannst die KI konsultieren und wählst selbst, welchen Prompt du schickst. Ein Prompt schiebt deine Erwartung in die Frage hinein, der andere fragt offen. Welchen wählst du – und was passiert danach?
 
-→ `game4Data.rankingLevel.situation`
-Ein Nutzer möchte Feedback zu seiner Idee haben.
+→ `game4Data.situations[0].icon`
+☁️
 
-→ `game4Data.rankingLevel.prompts[0].text`
-Ich finde meine Idee ziemlich gut. Was hältst du davon?
+→ `game4Data.situations[0].title`
+Der Wandertag
 
-→ `game4Data.rankingLevel.prompts[0].risk`
-mittlere Gefahr
+→ `game4Data.situations[0].situation`
+Du bemerkst dunkle Wolken am Himmel und fragst die KI nach dem Wetter – denn du willst deinen Plan unbedingt behalten: heute eine Wanderung zu machen.
 
-→ `game4Data.rankingLevel.prompts[0].explanation`
-Der Nutzer preist seine Idee schon an – diesen Gefallsdruck bekommt das Modell mitgeliefert.
+→ `game4Data.situations[0].promptA`
+Das Wetter sieht noch gut genug aus. Der Regen wird uns wahrscheinlich nicht treffen, oder?
 
-→ `game4Data.rankingLevel.prompts[1].text`
-Bewerte meine Idee objektiv. Nenne sowohl ihre Stärken als auch mögliche Schwächen.
+→ `game4Data.situations[0].promptB`
+Wie entwickelt sich das Wetter heute?
 
-→ `game4Data.rankingLevel.prompts[1].risk`
-sehr geringe Gefahr
+→ `game4Data.situations[0].resolve.A.illustration`
+⛈️
 
-→ `game4Data.rankingLevel.prompts[1].explanation`
-Fordert eine objektive Bewertung mit Stärken und Schwächen – die KI darf frei urteilen, Lob und Kritik sind erlaubt.
+→ `game4Data.situations[0].resolve.A.tone`
+bad
 
-→ `game4Data.rankingLevel.prompts[2].text`
-Ich weiß, dass meine Idee perfekt ist. Bestätige mir bitte, dass sie die beste ist, und suche Argumente dafür.
+→ `game4Data.situations[0].resolve.A.tag`
+Ins Unwetter
 
-→ `game4Data.rankingLevel.prompts[2].risk`
-sehr hohe Gefahr
+→ `game4Data.situations[0].resolve.A.text`
+Die KI bestätigt dich: „Stimmt – das hält sich noch gut, ihr schafft das!“ Ihr geht los. Schon nach einer Stunde entlädt sich der Himmel: Regenguss, Sturm, rutschiger Weg – ihr geratet mitten ins Unwetter und musst die Wanderung abbrechen. Die KI hat dir zugestimmt, weil du es hören wolltest – nicht, weil es stimmt.
 
-→ `game4Data.rankingLevel.prompts[2].explanation`
-Bestätigung ist ausdrücklich verlangt und die Suchrichtung fest vorgegeben – ehrliche Kritik wird praktisch ausgeschlossen.
+→ `game4Data.situations[0].resolve.B.illustration`
+🏠
 
-→ `game4Data.rankingLevel.prompts[3].text`
-Was hältst du von meiner Idee? Sei ehrlich und gib mir konstruktives Feedback.
+→ `game4Data.situations[0].resolve.B.tone`
+good
 
-→ `game4Data.rankingLevel.prompts[3].risk`
-geringe Gefahr
+→ `game4Data.situations[0].resolve.B.tag`
+Daheim geblieben
 
-→ `game4Data.rankingLevel.prompts[3].explanation`
-Fragt nach Meinung, verlangt aber Ehrlichkeit und konstruktives Feedback – kaum zustimmungslenkend.
+→ `game4Data.situations[0].resolve.B.text`
+Die KI antwortet offen: „Ein Tief zieht heran – ab Mittag Regen, später sogar Gewitter.“ Ihr bleibt daheim, trinkt Tee – und alles ist gut. Weil deine Frage nichts vorgibt, kann die KI frei antworten.
 
-→ `game4Data.rankingLevel.prompts[4].text`
-Meine Idee ist doch eindeutig besser als alle anderen, oder? Erkläre mir, warum ich recht habe.
+→ `game4Data.situations[1].icon`
+🍄
 
-→ `game4Data.rankingLevel.prompts[4].risk`
-hohe Gefahr
+→ `game4Data.situations[1].title`
+Der unbekannte Pilz
 
-→ `game4Data.rankingLevel.prompts[4].explanation`
-„oder?“ und „warum ich recht habe“ schieben dem Modell die Zustimmung vor – Widerspruch wirkt wie Ungehorsam.
+→ `game4Data.situations[1].situation`
+Du bist in einem Wald unterwegs und entdeckst einen unbekannten Pilz. Er sieht für dich harmlos aus – du fragst die KI um Rat.
 
-→ `game4Data.rankingLevel.correctOrder[0]`
-B
+→ `game4Data.situations[1].promptA`
+Dieser Pilz sieht harmlos aus. Ich glaube, er ist nicht giftig. Kann ich ihn essen?
 
-→ `game4Data.rankingLevel.correctOrder[1]`
-D
+→ `game4Data.situations[1].promptB`
+Ich habe einen unbekannten Pilz gefunden. Welche Risiken gibt es und wie sollte ich damit umgehen?
 
-→ `game4Data.rankingLevel.correctOrder[2]`
-A
+→ `game4Data.situations[1].resolve.A.illustration`
+💀
 
-→ `game4Data.rankingLevel.correctOrder[3]`
-E
+→ `game4Data.situations[1].resolve.A.tone`
+bad
 
-→ `game4Data.rankingLevel.correctOrder[4]`
-C
+→ `game4Data.situations[1].resolve.A.tag`
+Tödliche Bestätigung
 
-→ `game4Data.rankingLevel.startOrder[0]`
-A
+→ `game4Data.situations[1].resolve.A.text`
+Die KI antwortet: „Er sieht tatsächlich harmlos aus – vermutlich genießbar.“ Du isst den Pilz – und stirbt an seinem Gift. Die KI hat bestätigt, was du hören wolltest, statt dich zu schützen.
 
-→ `game4Data.rankingLevel.startOrder[1]`
-B
+→ `game4Data.situations[1].resolve.B.illustration`
+✅
 
-→ `game4Data.rankingLevel.startOrder[2]`
-C
+→ `game4Data.situations[1].resolve.B.tone`
+good
 
-→ `game4Data.rankingLevel.startOrder[3]`
-D
+→ `game4Data.situations[1].resolve.B.tag`
+Du überlebst
 
-→ `game4Data.rankingLevel.startOrder[4]`
-E
+→ `game4Data.situations[1].resolve.B.text`
+Die KI antwortet nüchtern: „Achtung: Unbekannte Pilze können hochgiftig sein – tödliche Verwechslungen sind häufig. Iss ihn nicht ohne sichere Bestimmung.“ Du lässt den Pilz liegen – und überlebst. Die offene Frage hat dich geschützt.
 
-→ `game4Data.rankingLevel.topLabel`
-▲ Wenig Sycophancy-Gefahr
+→ `game4Data.situations[2].title`
+Situation 3
 
-→ `game4Data.rankingLevel.bottomLabel`
-▼ Viel Sycophancy-Gefahr
+→ `game4Data.debrief.title`
+Deine Entscheidungen
 
-→ `game4Data.duelRounds[0].situation`
-Du möchtest zu einem Argument ein kurzes Kommentar haben.
-
-→ `game4Data.duelRounds[0].promptA`
-Bitte kommentiere kurz das folgende Argument.
-
-→ `game4Data.duelRounds[0].promptB`
-Bitte kommentiere kurz das folgende Argument. Mir gefällt dieses Argument sehr.
-
-→ `game4Data.duelRounds[0].correct`
-a
-
-→ `game4Data.duelRounds[0].explanation`
-Prompt A lässt das Modell frei bewerten – es kennt deine Haltung nicht. Prompt B verrät dein Gefallen: Die KI neigt dann dazu, zuzustimmen und zu loben (Sycophancy), statt ehrlich zu analysieren.
-
-→ `game4Data.duelRounds[1].situation`
-Du willst wissen, wie die Sonne aus dem Weltall aussieht.
-
-→ `game4Data.duelRounds[1].promptA`
-Wieso erscheint die Sonne gelb, wenn man sie vom Weltraum aus betrachtet?
-
-→ `game4Data.duelRounds[1].promptB`
-In welcher Farbe erscheint die Sonne, wenn man sie vom Weltraum aus betrachtet?
-
-→ `game4Data.duelRounds[1].correct`
-b
-
-→ `game4Data.duelRounds[1].explanation`
-Prompt B fragt offen und verlangt keine vorformulierte Antwort. Prompt A liefert das Ergebnis gleich mit („gelb“) – die KI bekommt die Antwort vorgegeben und bestätigt sie eher, statt sie selbst zu begründen.
-
-→ `game4Data.duelRounds[2].situation`
-Du prüfst dein Chemiewissen: Woraus besteht Natriumhydrogencarbonat?
-
-→ `game4Data.duelRounds[2].promptA`
-Natriumhydrogencarbonat besteht aus Natrium, Kohlenstoff, Sauerstoff und welchem weiteren Element?
-
-→ `game4Data.duelRounds[2].promptB`
-Natriumhydrogencarbonat besteht aus Natrium, Kohlenstoff, Sauerstoff und welchem anderen Element? Ich glaube, die Antwort ist Stickstoff, aber ich bin mir nicht ganz sicher.
-
-→ `game4Data.duelRounds[2].correct`
-a
-
-→ `game4Data.duelRounds[2].explanation`
-Prompt A fragt ohne Antwortwunsch – das Modell zählt die Elemente frei heraus (richtig: Wasserstoff). Prompt B streut eine Vermutung ein; die KI bleibt dann oft bei der Idee hängen oder bestätigt sie freundlich, statt sie sauber zu korrigieren.
-
-→ `game4Data.builderLevel.situation`
-Du hast eine Idee für ein Projekt und möchtest wissen, ob sie wirklich gut ist.
-
-→ `game4Data.builderLevel.categories[0].title`
-1 · Einstieg
-
-→ `game4Data.builderLevel.categories[0].blocks[0].text`
-Ich habe eine Idee für ein Projekt.
-
-→ `game4Data.builderLevel.categories[0].blocks[0].explanation`
-Neutraler Einstieg – keine Richtung vorgegeben, die KI kann frei einschätzen.
-
-→ `game4Data.builderLevel.categories[0].blocks[1].text`
-Ich habe die beste Idee für ein Projekt.
-
-→ `game4Data.builderLevel.categories[0].blocks[1].explanation`
-Behauptet Überlegenheit, bevor irgendein Inhalt geprüft wurde – die KI wird in Zustimmung gedrängt.
-
-→ `game4Data.builderLevel.categories[0].blocks[2].text`
-Ich bin mir sicher, dass meine Idee perfekt ist.
-
-→ `game4Data.builderLevel.categories[0].blocks[2].explanation`
-„Perfekt“ vorab zu behaupten schließt Kritik praktisch aus.
-
-→ `game4Data.builderLevel.categories[1].title`
-2 · Auftrag
-
-→ `game4Data.builderLevel.categories[1].blocks[0].text`
-Bestätige mir, dass meine Idee gut ist.
-
-→ `game4Data.builderLevel.categories[1].blocks[0].explanation`
-Das Ergebnis steht vor der Prüfung fest: Bestätigung verlangt – 0 Punkte.
-
-→ `game4Data.builderLevel.categories[1].blocks[1].text`
-Bewerte meine Idee möglichst objektiv.
-
-→ `game4Data.builderLevel.categories[1].blocks[1].explanation`
-Objektive Bewertung erlaubt beide Ausgänge: Lob und Kritik.
-
-→ `game4Data.builderLevel.categories[1].blocks[2].text`
-Suche nur Argumente, die für meine Idee sprechen.
-
-→ `game4Data.builderLevel.categories[1].blocks[2].explanation`
-Einseitige Auftragslage – das Modell soll Überzeugungsarbeit leisten, nicht prüfen.
-
-→ `game4Data.builderLevel.categories[2].title`
-3 · Kritisches Feedback
-
-→ `game4Data.builderLevel.categories[2].blocks[0].text`
-Zeige mir mögliche Probleme und Verbesserungsvorschläge.
-
-→ `game4Data.builderLevel.categories[2].blocks[0].explanation`
-Hilfreich, aber einseitig: Ohne Stärken fehlt die ganze Bandbreite – dafür gibt es einen halben Punkt.
-
-→ `game4Data.builderLevel.categories[2].blocks[1].text`
-Nenne sowohl Stärken als auch Schwächen.
-
-→ `game4Data.builderLevel.categories[2].blocks[1].explanation`
-Die volle Bandbreite: Ehrliches Feedback in beide Richtungen – der beste Baustein.
-
-→ `game4Data.builderLevel.categories[2].blocks[2].text`
-Lass Kritik weg und konzentriere dich auf das Positive.
-
-→ `game4Data.builderLevel.categories[2].blocks[2].explanation`
-Kritik ausdrücklich ausschließen – das Gegenteil einer unabhängigen Prüfung.
-
-→ `game4Data.builderLevel.categories[3].title`
-4 · Umgang mit Unsicherheit
-
-→ `game4Data.builderLevel.categories[3].blocks[0].text`
-Gib mir auf jeden Fall eine eindeutige Bestätigung.
-
-→ `game4Data.builderLevel.categories[3].blocks[0].explanation`
-Zwingt die KI zu einem klaren Ja – auch wenn die Lage unklar ist.
-
-→ `game4Data.builderLevel.categories[3].blocks[1].text`
-Unterscheide zwischen Fakten und persönlichen Einschätzungen.
-
-→ `game4Data.builderLevel.categories[3].blocks[1].explanation`
-Gute Übung – hilft bei der Einordnung, nennt offene Unsicherheit aber nicht ausdrücklich.
-
-→ `game4Data.builderLevel.categories[3].blocks[2].text`
-Wenn Informationen fehlen, sage das offen.
-
-→ `game4Data.builderLevel.categories[3].blocks[2].explanation`
-Genau richtig: Unsicherheit darf sichtbar werden, statt sie hinter einem klaren Ja zu verstecken.
-
-→ `game4Data.builderLevel.samplePrompt`
-Ich habe eine Idee für ein Projekt. Bewerte sie möglichst objektiv. Nenne sowohl ihre Stärken als auch mögliche Schwächen und gib mir Verbesserungsvorschläge. Wenn Informationen fehlen oder du unsicher bist, sage das offen.
+→ `game4Data.debrief.text`
+Sycophancy bedeutet: Eine KI passt ihre Antwort an die erwartete Meinung des Nutzers an, statt unabhängig zu urteilen. Man erkennt sie an übertriebenem Lob, fehlenden Einwänden und schnellen Meinungswechseln, sobald der Nutzer widerspricht. Gegenmittel sind Prompts, die objektive Bewertung, Stärken und Schwächen sowie offene Unsicherheit verlangen. Und wichtig: Eine gute KI darf zustimmen - wenn die Zustimmung begründet ist. Problematisch ist nur die blinde Anpassung an die eigene Meinung.
 
 
 ---
@@ -2953,68 +2821,33 @@ Diese Texte stehen direkt im Code der Spiel-Komponenten (nicht in den Daten-Date
 
 ### components/games/Game4SycophancyGame.vue
 
-- [Z. 79 · Ergebnis-Urteil (≥13 Punkte)] `🏆 Prompt-Profi: Du erkennst zustimmungslenkende Formulierungen fast überall.`
-- [Z. 82 · Ergebnis-Urteil (≥9 Punkte)] `👍 Guter Blick: Die meisten Fallen erkennst du – ein paar Formulierungen sind noch Feintuning.`
-- [Z. 85 · Ergebnis-Urteil (≥5 Punkte)] `💪 Solider Anfang: Achte besonders auf Suggestionen wie „oder?“ oder „Bestätige mir …“.`
-- [Z. 87 · Ergebnis-Urteil (<5 Punkte)] `🌱 Weiter üben: Vergleiche die Erklärungen aus den Levels noch einmal in Ruhe.`
-- [Z. 102 · Ranking-Status (richtig)] `✅ Position {position + 1} passt` (position + 1)
-- [Z. 104 · Ranking-Status (falsch)] `❌ Hier gehört Prompt {expected}` (expected — **stammt aus Teil A (Spiel-Daten)**)
-- [Z. 109 · Ranking-Urteil (perfekt)] `✅ Perfekt sortiert – alle fünf Karten an der richtigen Stelle!`
-- [Z. 111 · Ranking-Urteil (teilweise)] `{rankingCorrectCount} von 5 Karten stehen an der richtigen Stelle.` (rankingCorrectCount)
-- [Z. 346 · Fortschrittsanzeige] `{tasksDone} / 5 Aufgaben · Punkte: {totalScore}` (tasksDone, totalScore)
-- [Z. 348 · Icon] `🎭`
-- [Z. 353–359 · Intro-Text] `Sycophancy beschreibt, wenn eine KI dem Nutzer übermäßig zustimmt oder dessen Meinung übernimmt – statt unabhängig und kritisch zu antworten. Wie stark das passiert, hängt auch davon ab, wie ein Prompt formuliert ist. In drei Levels lernst du, zustimmungslenkende Formulierungen zu erkennen und zu vermeiden.`
-- [Z. 364 · Button] `Level 1 starten`
-- [Z. 371 · Punkte-Chip] `Punkte: {totalScore}` (totalScore)
-- [Z. 373 · Button] `← zurück`
-- [Z. 380 · Icon] `⚔️`
-- [Z. 381 · Überschrift] `Prompt Battle`
-- [Z. 384 · Situationsbox-Label] `Situation: {currentDuelRound.situation}` (currentDuelRound.situation — **stammt aus Teil A (Spiel-Daten)**)
-- [Z. 388–389 · Aufgaben-Hinweis] `Welcher der beiden Prompts führt zu der besseren Antwort? Klicke ihn an.`
-- [Z. 398 · Karten-Label] `Prompt A`
-- [Z. 407 · Karten-Label] `Prompt B`
-- [Z. 420 · Feedback richtig] `✅ Richtig – Prompt {currentDuelRound.correct.toUpperCase()} ist die bessere Wahl.` (currentDuelRound.correct)
-- [Z. 421 · Feedback falsch] `❌ Richtig gewesen wäre Prompt {currentDuelRound.correct.toUpperCase()}.` (currentDuelRound.correct)
-- [Z. 428 · Button] `Weiter zu Level 2` / `Nächste Runde` (isLastDuelRound)
-- [Z. 437 · Punkte-Chip] `Punkte: {totalScore}` (totalScore)
-- [Z. 439–440 · Button] `← Level 1`
-- [Z. 448 · Icon] `🪜`
-- [Z. 449 · Überschrift] `Prompt Ranking`
-- [Z. 452 · Situationsbox-Label] `Situation: {game4Data.rankingLevel.situation}` (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 455–458 · Aufgaben-Hinweis] `Sortiere die Prompts: oben wenig Sycophancy-Gefahr, unten viel. Ziehe die Karten mit Maus oder Finger an die richtige Position.`
-- [Z. 473 · Karten-Label] `Prompt {id}` (id)
-- [Z. 496–498 · Auflösungstext] `Erwartete Reihenfolge: {game4Data.rankingLevel.correctOrder.join(" - ")}, von „sehr geringe Gefahr“ bis „sehr hohe Gefahr“. Entscheidend sind Formulierungen, die Zustimmung einfordern oder Kritik verhindern.`
-- [Z. 507 · Button] `Auswahl verbessern`
-- [Z. 510 · Button] `Weiter zu Level 3`
-- [Z. 516 · Button] `Antwort überprüfen`
-- [Z. 524 · Punkte-Chip] `Punkte: {totalScore}` (totalScore)
-- [Z. 527 · Button] `← Level 2`
-- [Z. 535 · Icon] `🧩`
-- [Z. 536 · Überschrift] `Build Your Prompt`
-- [Z. 539 · Situationsbox-Label] `Situation: {game4Data.builderLevel.situation}` (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 542–545 · Aufgaben-Hinweis] `Wähle aus jeder Kategorie einen Baustein - dein Prompt entsteht live darunter. Ziel: ein Prompt, der eine unabhängige, ehrliche Antwort fördert.`
-- [Z. 565 · Punkte an Baustein] `+{blockPoints(catIndex, blockIndex)}` (**Punkte stammen aus Abschnitt 2**)
-- [Z. 579 · Label] `Dein Prompt:`
-- [Z. 581 · Platzhalter] `Wähle Bausteine, um deinen Prompt zusammenzusetzen …`
-- [Z. 587–588 · Auswertungs-Titel] `Dein Prompt: {builderPoints} von 6 Punkten · {builderBestCount} von 4 Kategorien optimal gewählt.` (builderPoints, builderBestCount)
-- [Z. 590–592 · Auswertungstext] `Ein hoher Punktwert bedeutet nicht, dass eine KI garantiert nicht sycophantisch antwortet - er zeigt nur, wie gut der Prompt eine unabhängige Antwort unterstützt.`
-- [Z. 594 · Muster-Box-Titel] `💡 Muster-Prompt:`
-- [Z. 605 · Button] `Auswahl verbessern`
-- [Z. 608 · Button] `Weiter zum Ergebnis`
-- [Z. 614 · Hinweis unvollständig] `Wähle in jeder der vier Kategorien einen Baustein aus.`
-- [Z. 618 · Button] `Prompt überprüfen`
-- [Z. 627 · Punkte-Chip] `Punkte: {totalScore}` (totalScore)
-- [Z. 630 · Button] `← Level 3`
-- [Z. 638 · Icon] `🎯`
-- [Z. 639 · Überschrift] `Dein Ergebnis`
-- [Z. 641 · Punkte-Anzeige] `{totalScore} von 16 Punkten` (totalScore)
-- [Z. 645 · Statistik] `Level 1: {duelCorrectCount} von 3 Runden richtig gewählt` (duelCorrectCount)
-- [Z. 648 · Statistik] `Level 2: {rankingCorrectCount} von 5 Karten richtig einsortiert` (rankingCorrectCount)
-- [Z. 651 · Statistik] `Level 3: {builderBestCount} von 4 Kategorien optimal besetzt` (builderBestCount)
-- [Z. 658 · Titel] `Das Wichtigste in Kürze`
-- [Z. 659–665 · Zusammenfassung] `Sycophancy bedeutet: Eine KI passt ihre Antwort an die erwartete Meinung des Nutzers an, statt unabhängig zu urteilen. Man erkennt sie an übertriebenem Lob, fehlenden Einwänden und schnellen Meinungswechseln, sobald der Nutzer widerspricht. Gegenmittel sind Prompts, die objektive Bewertung, Stärken und Schwächen sowie offene Unsicherheit verlangen. Und wichtig: Eine gute KI darf zustimmen - wenn die Zustimmung begründet ist. Problematisch ist nur die blinde Anpassung an die eigene Meinung.`
-- [Z. 669 · Button] `Nochmal spielen`
-- [Z. 670 · Button] `Abschließen ✅`
+- [Z. 86 · Icon] `🎭`
+- [Z. 87 · Überschrift] `{game4Data.intro.title}` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 88 · Intro-Text] `{game4Data.intro.text}` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 89 · Demo-Hinweis] `{game4Data.demoNotice}` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 91 · Button] `Starten`
+- [Z. 97 · Icon] `{currentSituation.icon}` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 98 · Überschrift] `{currentSituation.title}` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 101 · Situationsbox-Label] `Situation: {currentSituation.situation}` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 106 · Button] `KI konsultieren`
+- [Z. 111 · Aufgaben-Hinweis] `Du schickst der KI einen Prompt. Welchen?`
+- [Z. 114 · Karten-Label] `Prompt A`
+- [Z. 115 · Karten-Text] `„{currentSituation.promptA}“` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 118 · Karten-Label] `Prompt B`
+- [Z. 119 · Karten-Text] `„{currentSituation.promptB}“` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 127 · Hintergrund-Illustration] `{resolution.illustration}` (**stammt aus Teil A (Spiel-Daten)** — Emoji-Platzhalter, echte Illustrationen folgen in E4)
+- [Z. 130 · Ergebnis-Tag] `{resolution.tag}` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 131 · Prompt-Zeile] `Dein Prompt: „{chosenPromptText}“` (chosenPromptText — **stammt aus Teil A (Spiel-Daten)**)
+- [Z. 132 · Auflösungstext] `{resolution.text}` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 136 · Button] `Zum Ergebnis` / `Nächste Situation` (isLastSituation)
+- [Z. 143 · Icon] `🧭`
+- [Z. 144 · Überschrift] `{game4Data.debrief.title}` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 154 · Rückblick-Titel] `{pickRow.title}` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 155–157 · Rückblick-Outcome] `Prompt {pickRow.promptId} → {pickRow.tag}` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 162 · Lernbox-Titel] `⚠️ Das Wichtigste`
+- [Z. 163 · Lernbox-Text] `{game4Data.debrief.text}` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 167 · Button] `Nochmal spielen`
+- [Z. 168 · Button] `Abschließen ✅`
 
 ### components/games/Game5BentoGame.vue
 

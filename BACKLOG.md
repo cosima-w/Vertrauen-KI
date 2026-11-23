@@ -40,7 +40,9 @@ _Pro Game: kurzes Audit (Zweck, Aufbau, Texte, Auffälligkeiten, Vorschläge) �
 - ✅ **Headline im Game** (Slider-Screen): „Das Ranking verändern" → **„Bring Kim auf Platz 1!"**
 - ✅ **Ziel-Kachel „🎯 Ziel: Bring Kim auf Platz 1!" gelöscht** (Template + totes CSS `.game3-slider-task` + toter Daten-Key `sliderGame.task`) — redundant, die Headline trägt die Aufgabe jetzt selbst.
 - ⬜ **Offen:** Rest-Audit (Intro, Slider-Screen-Texte, Bias-Moment, Reflexion, „⚠️ Das Wichtigste").
-### E2.4 Game 4 „Sycophancy" ⬜
+### E2.4 Game 4 „Sycophancy" 🔄
+- ✅ **Komplett umbaut (Nutzer-Vorgabe):** Flow wie Game 1 — pro Situation wird eine Geschichte geschildert, „KI konsultieren" zeigt zwei Prompts (Leading vs. Neutral), die Wahl führt zur Auflösung mit Hintergrund-Illustration (Emoji-Platzhalter, echte Illustrationen in E4). Situation 1 „Der Wandertag" (Wetter), Situation 2 „Der unbekannte Pilz". Alte Level **Prompt Ranking** und **Build Your Prompt** gelöscht (Daten + Komponente, inkl. Drag-Logik, Punktesystem, Ergebnis-Urteilen — −15 kB JS). Situation 3 in den Daten als `placeholder: true` angelegt — wird im Spiel übersprungen und erscheint automatisch, sobald die Story gefüllt ist. Debrief = Rückblick der Entscheidungen + „⚠️ Das Wichtigste" (Sycophancy-Erklärung). Demo-Notice behalten.
+- ⬜ **Offen:** Situation 3 (Story vom Nutzer), Intro-Text ggf. überarbeiten (noch nicht abgestimmt), Illustrationen (E4), Rückblick-Formulierung „Prompt A → …" prüfen.
 ### E2.5 Game 5 „Sushi-Bento" 🔄
 - ✅ **Start immer bei Level 1:** Level-Fortschritt nicht mehr im localStorage gespeichert (`STORAGE_KEY` + `persistUnlock()` gelöscht) — Freischaltungen gelten nur innerhalb der Sitzung (gleiches Muster wie Game 8).
 - ⬜ **Offen:** Text-Audit (Fragen, Reflexion, L2-Texte, Platzhalter-Satz „Antwort verborgen – zeigt dir die Auflösung.").
