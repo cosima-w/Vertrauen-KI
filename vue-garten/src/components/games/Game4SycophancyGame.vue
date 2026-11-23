@@ -96,7 +96,7 @@ function finish() {
             <div class="game-icon">{{ currentSituation.icon }}</div>
             <h2>{{ currentSituation.title }}</h2>
 
-            <div class="syc-situation">
+            <div v-if="!chosenPrompt" class="syc-situation">
                 <strong>Situation:</strong> {{ currentSituation.situation }}
             </div>
 
@@ -122,7 +122,13 @@ function finish() {
 
             <template v-else>
                 <div class="syc-resolve-stage">
-                    <div class="syc-resolve-illu" aria-hidden="true">
+                    <img
+                        v-if="resolution.image"
+                        class="syc-resolve-image"
+                        :src="resolution.image"
+                        alt=""
+                    />
+                    <div v-else class="syc-resolve-illu" aria-hidden="true">
                         {{ resolution.illustration }}
                     </div>
                     <div class="syc-resolve-card" :class="resolution.tone">
@@ -265,28 +271,28 @@ function finish() {
     line-height: 1.45;
 }
 
-/* Auflösung: große Hintergrund-Illustration, Text-Karte davor */
+/* Auflösung: Illustration ÜBER dem Text (Emoji-Platzhalter, später echte
+   Illustration als Bild über das `image`-Feld in den Daten) */
 .syc-resolve-stage {
-    position: relative;
     max-width: 560px;
-    min-height: 270px;
-    margin: 14px auto 16px;
+    margin: 12px auto 16px;
     display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: center;
+    gap: 12px;
 }
 
 .syc-resolve-illu {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: clamp(120px, 40vw, 190px);
-    opacity: 0.22;
-    filter: saturate(0.8);
+    font-size: clamp(90px, 26vw, 125px);
+    line-height: 1.15;
     user-select: none;
     pointer-events: none;
+}
+
+.syc-resolve-image {
+    max-width: min(100%, 360px);
+    max-height: 220px;
+    object-fit: contain;
 }
 
 .syc-resolve-card {

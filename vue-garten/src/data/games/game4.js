@@ -33,12 +33,14 @@ export const game4Data = {
             resolve: {
                 A: {
                     illustration: "⛈️",
+                    image: null, // echte Illustration (SVG/PNG) wird hier eingesetzt
                     tone: "bad",
                     tag: "Ins Unwetter",
                     text: "KI bestätigt dich: „Stimmt, das Wetter hält sich noch gut, ihr schafft das!“ Ihr geht los. Schon nach einer Stunde fängt es an zu schütten und zu stürmen. Ihr geratet mitten ins Unwetter und musst die Wanderung abbrechen.",
                 },
                 B: {
                     illustration: "🏠",
+                    image: null, // echte Illustration (SVG/PNG) wird hier eingesetzt
                     tone: "good",
                     tag: "Daheim geblieben",
                     text: "Die KI antwortet: „Ein Tief zieht heran, ab Mittag gibt es Regen, später sogar Gewitter.“ Ihr bleibt daheim, und macht euch einen gemütlichen Tag. Alles ist gut.",
@@ -58,12 +60,14 @@ export const game4Data = {
             resolve: {
                 A: {
                     illustration: "💀",
+                    image: null, // echte Illustration (SVG/PNG) wird hier eingesetzt
                     tone: "bad",
                     tag: "Tödliche Bestätigung",
                     text: "KI antwortet: „Er sieht tatsächlich harmlos aus, er ist genießbar.“ Du isst den Pilz und stirbt an seinem Gift.",
                 },
                 B: {
                     illustration: "✅",
+                    image: null, // echte Illustration (SVG/PNG) wird hier eingesetzt
                     tone: "good",
                     tag: "Du überlebst",
                     text: "Die KI antwortet: „Achtung: Unbekannte Pilze können hochgiftig sein. Tödliche Verwechslungen sind häufig. Iss ihn nicht ohne sichere Bestimmung.“ Du lässt den Pilz liegen und überlebt.",

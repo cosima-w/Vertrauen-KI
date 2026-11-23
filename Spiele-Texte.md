@@ -2824,26 +2824,27 @@ Diese Texte stehen direkt im Code der Spiel-Komponenten (nicht in den Daten-Date
 - [Z. 90 · Button] `Starten`
 - [Z. 96 · Icon] `{currentSituation.icon}` (**stammt aus Teil A (Spiel-Daten)**)
 - [Z. 97 · Überschrift] `{currentSituation.title}` (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 100 · Situationsbox-Label] `Situation: {currentSituation.situation}` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 99–100 · Situationsbox-Label] `Situation: {currentSituation.situation}` (**stammt aus Teil A (Spiel-Daten)** — nur bis zur Entscheidung sichtbar, in der Auflösung ausgeblendet)
 - [Z. 105 · Button] `KI konsultieren`
 - [Z. 110 · Aufgaben-Hinweis] `Du schickst der KI einen Prompt. Welchen?`
 - [Z. 113 · Karten-Label] `Prompt A`
 - [Z. 114 · Karten-Text] `„{currentSituation.promptA}“` (**stammt aus Teil A (Spiel-Daten)**)
 - [Z. 117 · Karten-Label] `Prompt B`
 - [Z. 118 · Karten-Text] `„{currentSituation.promptB}“` (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 126 · Hintergrund-Illustration] `{resolution.illustration}` (**stammt aus Teil A (Spiel-Daten)** — Emoji-Platzhalter, echte Illustrationen folgen in E4)
-- [Z. 129 · Ergebnis-Tag] `{resolution.tag}` (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 130 · Prompt-Zeile] `Dein Prompt: „{chosenPromptText}“` (chosenPromptText — **stammt aus Teil A (Spiel-Daten)**)
-- [Z. 131 · Auflösungstext] `{resolution.text}` (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 135 · Button] `Zum Ergebnis` / `Nächste Situation` (isLastSituation)
-- [Z. 142 · Icon] `🧭`
-- [Z. 143 · Überschrift] `{game4Data.debrief.title}` (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 153 · Rückblick-Titel] `{pickRow.title}` (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 154–156 · Rückblick-Outcome] `Prompt {pickRow.promptId} → {pickRow.tag}` (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 161 · Lernbox-Titel] `⚠️ Das Wichtigste`
-- [Z. 162 · Lernbox-Text] `{game4Data.debrief.text}` (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 166 · Button] `Nochmal spielen`
-- [Z. 167 · Button] `Abschließen ✅`
+- [Z. 126–129 · Illustration (Bild)] `{resolution.image}` (**stammt aus Teil A (Spiel-Daten)** — Feld `image`, aktuell `null`; echte Illustrationen folgen)
+- [Z. 131–133 · Illustration (Emoji-Platzhalter)] `{resolution.illustration}` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 135 · Ergebnis-Tag] `{resolution.tag}` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 136 · Prompt-Zeile] `Dein Prompt: „{chosenPromptText}“` (chosenPromptText — **stammt aus Teil A (Spiel-Daten)**)
+- [Z. 137 · Auflösungstext] `{resolution.text}` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 141 · Button] `Zum Ergebnis` / `Nächste Situation` (isLastSituation)
+- [Z. 148 · Icon] `🧭`
+- [Z. 149 · Überschrift] `{game4Data.debrief.title}` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 159 · Rückblick-Titel] `{pickRow.title}` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 160–162 · Rückblick-Outcome] `Prompt {pickRow.promptId} → {pickRow.tag}` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 167 · Lernbox-Titel] `⚠️ Das Wichtigste`
+- [Z. 168 · Lernbox-Text] `{game4Data.debrief.text}` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 172 · Button] `Nochmal spielen`
+- [Z. 173 · Button] `Abschließen ✅`
 
 ### components/games/Game5BentoGame.vue
 
