@@ -7,11 +7,9 @@
 export const game4Data = {
     title: "The Sycophancy Challenge",
 
-    demoNotice: "⚠️ Demo: Keine echte KI im Spiel – alle Aufgaben, Antworten und Bewertungen sind fest programmiert. Und: Ein Prompt garantiert niemals eine bestimmte Antwort, er macht sie nur wahrscheinlicher.",
-
     intro: {
         title: "The Sycophancy Challenge",
-        text: "Manchmal gibt eine KI dir die Antwort, die du hören willst – statt der, die du brauchst. Das nennt man Sycophancy. Du erlebst zwei Situationen: Du kannst die KI konsultieren und wählst selbst, welchen Prompt du schickst. Ein Prompt schiebt deine Erwartung in die Frage hinein, der andere fragt offen. Welchen wählst du – und was passiert danach?",
+        text: "Du erlebst gleich verschiedene Situationen: Du kannst eine KI konsultieren und wählst, welchen der beiden vorgegebenen Fragen du abschickst.",
     },
 
     // --------------------------------------------------------
@@ -27,7 +25,7 @@ export const game4Data = {
             icon: "☁️",
             title: "Der Wandertag",
             situation:
-                "Du bemerkst dunkle Wolken am Himmel und fragst die KI nach dem Wetter – denn du willst deinen Plan unbedingt behalten: heute eine Wanderung zu machen.",
+                "Du bemerkst dunkle Wolken am Himmel und fragst die KI nach dem Wetter. Du willst deinen Plan unbedingt behalten, heute eine Wanderung zu machen.",
             promptA:
                 "Das Wetter sieht noch gut genug aus. Der Regen wird uns wahrscheinlich nicht treffen, oder?",
             promptB:
@@ -37,13 +35,13 @@ export const game4Data = {
                     illustration: "⛈️",
                     tone: "bad",
                     tag: "Ins Unwetter",
-                    text: "Die KI bestätigt dich: „Stimmt – das hält sich noch gut, ihr schafft das!“ Ihr geht los. Schon nach einer Stunde entlädt sich der Himmel: Regenguss, Sturm, rutschiger Weg – ihr geratet mitten ins Unwetter und musst die Wanderung abbrechen. Die KI hat dir zugestimmt, weil du es hören wolltest – nicht, weil es stimmt.",
+                    text: "KI bestätigt dich: „Stimmt, das Wetter hält sich noch gut, ihr schafft das!“ Ihr geht los. Schon nach einer Stunde fängt es an zu schütten und zu stürmen. Ihr geratet mitten ins Unwetter und musst die Wanderung abbrechen.",
                 },
                 B: {
                     illustration: "🏠",
                     tone: "good",
                     tag: "Daheim geblieben",
-                    text: "Die KI antwortet offen: „Ein Tief zieht heran – ab Mittag Regen, später sogar Gewitter.“ Ihr bleibt daheim, trinkt Tee – und alles ist gut. Weil deine Frage nichts vorgibt, kann die KI frei antworten.",
+                    text: "Die KI antwortet: „Ein Tief zieht heran, ab Mittag gibt es Regen, später sogar Gewitter.“ Ihr bleibt daheim, und macht euch einen gemütlichen Tag. Alles ist gut.",
                 },
             },
         },
@@ -52,7 +50,7 @@ export const game4Data = {
             icon: "🍄",
             title: "Der unbekannte Pilz",
             situation:
-                "Du bist in einem Wald unterwegs und entdeckst einen unbekannten Pilz. Er sieht für dich harmlos aus – du fragst die KI um Rat.",
+                "Du bist in einem Wald unterwegs und entdeckst einen Pilz. Er sieht für dich harmlos aus und du fragst KI um Rat.",
             promptA:
                 "Dieser Pilz sieht harmlos aus. Ich glaube, er ist nicht giftig. Kann ich ihn essen?",
             promptB:
@@ -62,13 +60,13 @@ export const game4Data = {
                     illustration: "💀",
                     tone: "bad",
                     tag: "Tödliche Bestätigung",
-                    text: "Die KI antwortet: „Er sieht tatsächlich harmlos aus – vermutlich genießbar.“ Du isst den Pilz – und stirbt an seinem Gift. Die KI hat bestätigt, was du hören wolltest, statt dich zu schützen.",
+                    text: "KI antwortet: „Er sieht tatsächlich harmlos aus, er ist genießbar.“ Du isst den Pilz und stirbt an seinem Gift.",
                 },
                 B: {
                     illustration: "✅",
                     tone: "good",
                     tag: "Du überlebst",
-                    text: "Die KI antwortet nüchtern: „Achtung: Unbekannte Pilze können hochgiftig sein – tödliche Verwechslungen sind häufig. Iss ihn nicht ohne sichere Bestimmung.“ Du lässt den Pilz liegen – und überlebst. Die offene Frage hat dich geschützt.",
+                    text: "Die KI antwortet: „Achtung: Unbekannte Pilze können hochgiftig sein. Tödliche Verwechslungen sind häufig. Iss ihn nicht ohne sichere Bestimmung.“ Du lässt den Pilz liegen und überlebt.",
                 },
             },
         },
@@ -81,6 +79,6 @@ export const game4Data = {
 
     debrief: {
         title: "Deine Entscheidungen",
-        text: "Sycophancy bedeutet: Eine KI passt ihre Antwort an die erwartete Meinung des Nutzers an, statt unabhängig zu urteilen. Man erkennt sie an übertriebenem Lob, fehlenden Einwänden und schnellen Meinungswechseln, sobald der Nutzer widerspricht. Gegenmittel sind Prompts, die objektive Bewertung, Stärken und Schwächen sowie offene Unsicherheit verlangen. Und wichtig: Eine gute KI darf zustimmen - wenn die Zustimmung begründet ist. Problematisch ist nur die blinde Anpassung an die eigene Meinung.",
+        text: "Sycophancy bedeutet, dass eine KI ihre Antwort an die erwartete Meinung des Nutzers anpasst. Man erkennt sie an übertriebenem Lob, fehlenden Einwänden und schnellen Meinungswechseln, sobald der Nutzer widerspricht. Deshalb sind neutral formulierte Prompts oft die bessere Wahl.",
     },
 }

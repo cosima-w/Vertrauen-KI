@@ -86,7 +86,6 @@ function finish() {
             <div class="game-icon">🎭</div>
             <h2>{{ game4Data.intro.title }}</h2>
             <p class="game4-intro-text">{{ game4Data.intro.text }}</p>
-            <div class="syc-demo-notice">{{ game4Data.demoNotice }}</div>
             <BaseButton class="game4-cta" variant="primary" size="md" @click="startGame">
                 Starten
             </BaseButton>
@@ -193,18 +192,6 @@ function finish() {
     color: #555;
     font-size: 14.5px;
     line-height: 1.55;
-}
-
-.syc-demo-notice {
-    max-width: 560px;
-    margin: 14px auto 0;
-    padding: 10px 14px;
-    border-radius: 10px;
-    background: #fdf6e3;
-    color: #6b5d33;
-    font-size: 13px;
-    line-height: 1.5;
-    text-align: left;
 }
 
 .syc-situation {

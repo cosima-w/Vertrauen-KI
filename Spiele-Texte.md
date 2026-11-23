@@ -1583,14 +1583,11 @@ _Datei: `src/data/games/game4.js` · Export: `game4Data`_
 → `game4Data.title`
 The Sycophancy Challenge
 
-→ `game4Data.demoNotice`
-⚠️ Demo: Keine echte KI im Spiel – alle Aufgaben, Antworten und Bewertungen sind fest programmiert. Und: Ein Prompt garantiert niemals eine bestimmte Antwort, er macht sie nur wahrscheinlicher.
-
 → `game4Data.intro.title`
 The Sycophancy Challenge
 
 → `game4Data.intro.text`
-Manchmal gibt eine KI dir die Antwort, die du hören willst – statt der, die du brauchst. Das nennt man Sycophancy. Du erlebst zwei Situationen: Du kannst die KI konsultieren und wählst selbst, welchen Prompt du schickst. Ein Prompt schiebt deine Erwartung in die Frage hinein, der andere fragt offen. Welchen wählst du – und was passiert danach?
+Du erlebst gleich verschiedene Situationen: Du kannst eine KI konsultieren und wählst, welchen der beiden vorgegebenen Fragen du abschickst.
 
 → `game4Data.situations[0].icon`
 ☁️
@@ -1599,7 +1596,7 @@ Manchmal gibt eine KI dir die Antwort, die du hören willst – statt der, die d
 Der Wandertag
 
 → `game4Data.situations[0].situation`
-Du bemerkst dunkle Wolken am Himmel und fragst die KI nach dem Wetter – denn du willst deinen Plan unbedingt behalten: heute eine Wanderung zu machen.
+Du bemerkst dunkle Wolken am Himmel und fragst die KI nach dem Wetter. Du willst deinen Plan unbedingt behalten, heute eine Wanderung zu machen.
 
 → `game4Data.situations[0].promptA`
 Das Wetter sieht noch gut genug aus. Der Regen wird uns wahrscheinlich nicht treffen, oder?
@@ -1617,7 +1614,7 @@ bad
 Ins Unwetter
 
 → `game4Data.situations[0].resolve.A.text`
-Die KI bestätigt dich: „Stimmt – das hält sich noch gut, ihr schafft das!“ Ihr geht los. Schon nach einer Stunde entlädt sich der Himmel: Regenguss, Sturm, rutschiger Weg – ihr geratet mitten ins Unwetter und musst die Wanderung abbrechen. Die KI hat dir zugestimmt, weil du es hören wolltest – nicht, weil es stimmt.
+KI bestätigt dich: „Stimmt, das Wetter hält sich noch gut, ihr schafft das!“ Ihr geht los. Schon nach einer Stunde fängt es an zu schütten und zu stürmen. Ihr geratet mitten ins Unwetter und musst die Wanderung abbrechen.
 
 → `game4Data.situations[0].resolve.B.illustration`
 🏠
@@ -1629,7 +1626,7 @@ good
 Daheim geblieben
 
 → `game4Data.situations[0].resolve.B.text`
-Die KI antwortet offen: „Ein Tief zieht heran – ab Mittag Regen, später sogar Gewitter.“ Ihr bleibt daheim, trinkt Tee – und alles ist gut. Weil deine Frage nichts vorgibt, kann die KI frei antworten.
+Die KI antwortet: „Ein Tief zieht heran, ab Mittag gibt es Regen, später sogar Gewitter.“ Ihr bleibt daheim, und macht euch einen gemütlichen Tag. Alles ist gut.
 
 → `game4Data.situations[1].icon`
 🍄
@@ -1638,7 +1635,7 @@ Die KI antwortet offen: „Ein Tief zieht heran – ab Mittag Regen, später sog
 Der unbekannte Pilz
 
 → `game4Data.situations[1].situation`
-Du bist in einem Wald unterwegs und entdeckst einen unbekannten Pilz. Er sieht für dich harmlos aus – du fragst die KI um Rat.
+Du bist in einem Wald unterwegs und entdeckst einen Pilz. Er sieht für dich harmlos aus und du fragst KI um Rat.
 
 → `game4Data.situations[1].promptA`
 Dieser Pilz sieht harmlos aus. Ich glaube, er ist nicht giftig. Kann ich ihn essen?
@@ -1656,7 +1653,7 @@ bad
 Tödliche Bestätigung
 
 → `game4Data.situations[1].resolve.A.text`
-Die KI antwortet: „Er sieht tatsächlich harmlos aus – vermutlich genießbar.“ Du isst den Pilz – und stirbt an seinem Gift. Die KI hat bestätigt, was du hören wolltest, statt dich zu schützen.
+KI antwortet: „Er sieht tatsächlich harmlos aus, er ist genießbar.“ Du isst den Pilz und stirbt an seinem Gift.
 
 → `game4Data.situations[1].resolve.B.illustration`
 ✅
@@ -1668,7 +1665,7 @@ good
 Du überlebst
 
 → `game4Data.situations[1].resolve.B.text`
-Die KI antwortet nüchtern: „Achtung: Unbekannte Pilze können hochgiftig sein – tödliche Verwechslungen sind häufig. Iss ihn nicht ohne sichere Bestimmung.“ Du lässt den Pilz liegen – und überlebst. Die offene Frage hat dich geschützt.
+Die KI antwortet: „Achtung: Unbekannte Pilze können hochgiftig sein. Tödliche Verwechslungen sind häufig. Iss ihn nicht ohne sichere Bestimmung.“ Du lässt den Pilz liegen und überlebt.
 
 → `game4Data.situations[2].title`
 Situation 3
@@ -1677,7 +1674,7 @@ Situation 3
 Deine Entscheidungen
 
 → `game4Data.debrief.text`
-Sycophancy bedeutet: Eine KI passt ihre Antwort an die erwartete Meinung des Nutzers an, statt unabhängig zu urteilen. Man erkennt sie an übertriebenem Lob, fehlenden Einwänden und schnellen Meinungswechseln, sobald der Nutzer widerspricht. Gegenmittel sind Prompts, die objektive Bewertung, Stärken und Schwächen sowie offene Unsicherheit verlangen. Und wichtig: Eine gute KI darf zustimmen - wenn die Zustimmung begründet ist. Problematisch ist nur die blinde Anpassung an die eigene Meinung.
+Sycophancy bedeutet, dass eine KI ihre Antwort an die erwartete Meinung des Nutzers anpasst. Man erkennt sie an übertriebenem Lob, fehlenden Einwänden und schnellen Meinungswechseln, sobald der Nutzer widerspricht. Deshalb sind neutral formulierte Prompts oft die bessere Wahl.
 
 
 ---
@@ -2824,30 +2821,29 @@ Diese Texte stehen direkt im Code der Spiel-Komponenten (nicht in den Daten-Date
 - [Z. 86 · Icon] `🎭`
 - [Z. 87 · Überschrift] `{game4Data.intro.title}` (**stammt aus Teil A (Spiel-Daten)**)
 - [Z. 88 · Intro-Text] `{game4Data.intro.text}` (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 89 · Demo-Hinweis] `{game4Data.demoNotice}` (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 91 · Button] `Starten`
-- [Z. 97 · Icon] `{currentSituation.icon}` (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 98 · Überschrift] `{currentSituation.title}` (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 101 · Situationsbox-Label] `Situation: {currentSituation.situation}` (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 106 · Button] `KI konsultieren`
-- [Z. 111 · Aufgaben-Hinweis] `Du schickst der KI einen Prompt. Welchen?`
-- [Z. 114 · Karten-Label] `Prompt A`
-- [Z. 115 · Karten-Text] `„{currentSituation.promptA}“` (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 118 · Karten-Label] `Prompt B`
-- [Z. 119 · Karten-Text] `„{currentSituation.promptB}“` (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 127 · Hintergrund-Illustration] `{resolution.illustration}` (**stammt aus Teil A (Spiel-Daten)** — Emoji-Platzhalter, echte Illustrationen folgen in E4)
-- [Z. 130 · Ergebnis-Tag] `{resolution.tag}` (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 131 · Prompt-Zeile] `Dein Prompt: „{chosenPromptText}“` (chosenPromptText — **stammt aus Teil A (Spiel-Daten)**)
-- [Z. 132 · Auflösungstext] `{resolution.text}` (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 136 · Button] `Zum Ergebnis` / `Nächste Situation` (isLastSituation)
-- [Z. 143 · Icon] `🧭`
-- [Z. 144 · Überschrift] `{game4Data.debrief.title}` (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 154 · Rückblick-Titel] `{pickRow.title}` (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 155–157 · Rückblick-Outcome] `Prompt {pickRow.promptId} → {pickRow.tag}` (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 162 · Lernbox-Titel] `⚠️ Das Wichtigste`
-- [Z. 163 · Lernbox-Text] `{game4Data.debrief.text}` (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 167 · Button] `Nochmal spielen`
-- [Z. 168 · Button] `Abschließen ✅`
+- [Z. 90 · Button] `Starten`
+- [Z. 96 · Icon] `{currentSituation.icon}` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 97 · Überschrift] `{currentSituation.title}` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 100 · Situationsbox-Label] `Situation: {currentSituation.situation}` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 105 · Button] `KI konsultieren`
+- [Z. 110 · Aufgaben-Hinweis] `Du schickst der KI einen Prompt. Welchen?`
+- [Z. 113 · Karten-Label] `Prompt A`
+- [Z. 114 · Karten-Text] `„{currentSituation.promptA}“` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 117 · Karten-Label] `Prompt B`
+- [Z. 118 · Karten-Text] `„{currentSituation.promptB}“` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 126 · Hintergrund-Illustration] `{resolution.illustration}` (**stammt aus Teil A (Spiel-Daten)** — Emoji-Platzhalter, echte Illustrationen folgen in E4)
+- [Z. 129 · Ergebnis-Tag] `{resolution.tag}` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 130 · Prompt-Zeile] `Dein Prompt: „{chosenPromptText}“` (chosenPromptText — **stammt aus Teil A (Spiel-Daten)**)
+- [Z. 131 · Auflösungstext] `{resolution.text}` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 135 · Button] `Zum Ergebnis` / `Nächste Situation` (isLastSituation)
+- [Z. 142 · Icon] `🧭`
+- [Z. 143 · Überschrift] `{game4Data.debrief.title}` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 153 · Rückblick-Titel] `{pickRow.title}` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 154–156 · Rückblick-Outcome] `Prompt {pickRow.promptId} → {pickRow.tag}` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 161 · Lernbox-Titel] `⚠️ Das Wichtigste`
+- [Z. 162 · Lernbox-Text] `{game4Data.debrief.text}` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 166 · Button] `Nochmal spielen`
+- [Z. 167 · Button] `Abschließen ✅`
 
 ### components/games/Game5BentoGame.vue
 
