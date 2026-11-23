@@ -213,7 +213,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-    <div class="game8-root mini-game-box">
+    <div class="game8-root mini-game-box game-root">
         <!-- ══ Intro ══ -->
         <div v-if="view === 'intro'" class="game-screen game8-intro">
             <div class="game-icon">🏹</div>
@@ -490,19 +490,8 @@ onBeforeUnmount(() => {
 
 <style scoped>
 .game8-root {
-    width: 100%;
-    max-width: none;
-    box-sizing: border-box;
-    background: transparent;
-    box-shadow: none;
-    border-radius: 0;
-    padding: 0;
-    padding-right: 6px;
-    zoom: 1.05;
-    max-height: calc(calc(100vh - 28px) / 1.05);
-    overflow-y: auto;
-    touch-action: pan-y;
-    /* Design-Look: Cabinet Grotesk für Überschriften, Lora für Text */
+    /* Design-Look: Cabinet Grotesk für Überschriften, Lora für Text.
+       Layout/Gerüst (zoom, Höhe, Abstände) kommt aus .game-root. */
     font-family: var(--pp-body-font, Lora, Georgia, serif);
     color: #4a382e;
 }
@@ -623,7 +612,7 @@ onBeforeUnmount(() => {
     border-radius: 999px;
     background: rgba(255, 255, 255, 0.94);
     border: 1.5px solid #ffd8c9;
-    font-size: 13px;
+    font-size: var(--game-chip);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -705,7 +694,7 @@ onBeforeUnmount(() => {
     color: #4a382e;
     font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
     font-weight: 700;
-    font-size: 14px;
+    font-size: var(--game-text);
     cursor: pointer;
     transition:
         background 0.15s ease,
@@ -782,7 +771,7 @@ onBeforeUnmount(() => {
     border-radius: 12px;
     background: #fdf8f3;
     text-align: left;
-    font-size: 13px;
+    font-size: var(--game-text-sm);
 }
 
 .game8-rules-box strong {
