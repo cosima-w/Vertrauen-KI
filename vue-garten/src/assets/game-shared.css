@@ -1,4 +1,31 @@
 /* Gemeinsame Basis-Styles fuer alle Mini-Games (aus style.css:1043-1099). */
+
+/* ── Gemeinsames Game-Gerüst (E3 Einheitslook) ──────────────────────
+   Jedes Mini-Game setzt auf seinem äußeren Container die Klasse
+   .game-root (neben .mini-game-box). Sie ersetzt die früheren
+   pro-Game-zoom-Werte (1.05–1.12) und liefert die gemeinsamen
+   Schriftgrößen-Tokens. Die Panorama-Layer (Game1Panorama,
+   Game7Panorama) nehmen bewusst nicht teil — Vollbild-Ansichten
+   ohne Seitenpanel. */
+.game-root {
+    --game-text: 14.5px; /* Fließtext */
+    --game-text-sm: 13px; /* Neben-/Hilfstexte */
+    --game-chip: 12.5px; /* Chips, Tags, Karten-Labels */
+
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+    background: transparent;
+    box-shadow: none;
+    border-radius: 0;
+    padding: 0;
+    padding-right: 6px;
+    zoom: 1.12;
+    max-height: calc(calc(100vh - 28px) / 1.12);
+    overflow-y: auto;
+    touch-action: pan-y;
+}
+
 .game-screen {
     width: 100%;
     max-width: 850px;

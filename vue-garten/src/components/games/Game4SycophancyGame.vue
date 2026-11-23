@@ -80,7 +80,7 @@ function finish() {
 </script>
 
 <template>
-    <div class="game4-root mini-game-box">
+    <div class="game4-root mini-game-box game-root">
         <!-- Intro -->
         <div v-if="view === 'intro'" class="game-screen game4-intro">
             <div class="game-icon">🎭</div>
@@ -177,26 +177,11 @@ function finish() {
 </template>
 
 <style scoped>
-.game4-root {
-    width: 100%;
-    max-width: none;
-    box-sizing: border-box;
-    background: transparent;
-    box-shadow: none;
-    border-radius: 0;
-    padding: 0;
-    padding-right: 6px;
-    zoom: 1.12;
-    max-height: calc(calc(100vh - 28px) / 1.12);
-    overflow-y: auto;
-    touch-action: pan-y;
-}
-
 .game4-intro-text {
     max-width: 560px;
     margin: 6px auto 0;
     color: #555;
-    font-size: 14.5px;
+    font-size: var(--game-text);
     line-height: 1.55;
 }
 
@@ -207,7 +192,7 @@ function finish() {
     border-radius: 12px;
     background: #f0f4fb;
     text-align: left;
-    font-size: 14.5px;
+    font-size: var(--game-text);
     line-height: 1.5;
     color: #555;
 }
@@ -219,7 +204,7 @@ function finish() {
 .syc-task-hint {
     margin: 14px 0 10px;
     color: #555;
-    font-size: 14px;
+    font-size: var(--game-text);
 }
 
 .syc-prompt-grid {
@@ -259,7 +244,7 @@ function finish() {
 
 .syc-prompt-label {
     font-weight: 700;
-    font-size: 12.5px;
+    font-size: var(--game-chip);
     letter-spacing: 0.02em;
     color: #888;
     text-transform: uppercase;
@@ -267,7 +252,7 @@ function finish() {
 
 .syc-prompt-text {
     color: #333;
-    font-size: 14px;
+    font-size: var(--game-text);
     line-height: 1.45;
 }
 
@@ -304,7 +289,7 @@ function finish() {
     border-radius: 14px;
     background: rgba(255, 255, 255, 0.94);
     text-align: left;
-    font-size: 14.5px;
+    font-size: var(--game-text);
     line-height: 1.55;
     color: #444;
 }
@@ -326,7 +311,7 @@ function finish() {
     background: #888;
     color: #fff;
     font-weight: 700;
-    font-size: 12px;
+    font-size: var(--game-chip);
 }
 
 .syc-resolve-card.good .syc-resolve-tag {
@@ -339,7 +324,7 @@ function finish() {
 
 .syc-resolve-prompt {
     margin: 10px 0 6px;
-    font-size: 13px;
+    font-size: var(--game-text-sm);
     font-style: italic;
     color: #666;
 }
@@ -365,7 +350,7 @@ function finish() {
     border-radius: 12px;
     background: #f9f9f9;
     text-align: left;
-    font-size: 14px;
+    font-size: var(--game-text);
 }
 
 .syc-recap-row.good {
@@ -399,7 +384,7 @@ function finish() {
     background: #f0f4fb;
     text-align: left;
     color: #444;
-    font-size: 14px;
+    font-size: var(--game-text);
     line-height: 1.55;
 }
 

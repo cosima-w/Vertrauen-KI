@@ -78,8 +78,11 @@ _Pro Game: kurzes Audit (Zweck, Aufbau, Texte, Auffälligkeiten, Vorschläge) �
 
 ## E3 — Layout & Spielrahmen
 
-### E3.1 Games ohne Scrollen; Größen & Textgrößen einheitlich ⬜
+### E3.1 Games ohne Scrollen; Größen & Textgrößen einheitlich 🔄
 - Feste Spielfläche passend zum Viewport, innen nur gezielt scrollen; einheitliche Typo-Skala über alle 10 Spiele.
+- ✅ **Basis abgenickt & angelegt (`game-shared.css`):** `.game-root` (zoom 1.12, einheitliche Höhenberechnung) + Tokens `--game-text` 14.5 px / `--game-text-sm` 13 px / `--game-chip` 12.5 px. **Buttons: BaseButton (orange) überall** statt `.game-button` (grün) — beim Ausrollen pro Game mitgezogen. Panoramen (Game 1: zoom 1.9, Game 7: 1.25) bleiben bewusst außen vor (Vollbild-Layer).
+- ✅ **Game 4 umgestellt:** `.game-root`-Klasse statt eigenem zoom-Block, alle Schriftgrößen auf Tokens (14.5/13/12.5), Buttons bereits BaseButton.
+- ⬜ **Offen (Ausroll-Reihenfolge):** 8 → 2 → 3 → 5 → 6 → 7 → 9 → 10 → Panorama-Sonderfall prüfen. Pro Game: Root-Klasse + Tokens + BaseButton + Scroll-Check (430 px Panel), je ein Commit, Nutzer testet je Stand (Strg+F5). Game 5 hat den größten Streubereich (10 px-Schrift). Am Ende: toten `.game-button`-Stil prüfen.
 - _Hinweis: erst nach E2, damit die Textmengen final sind._
 
 ### E3.2 Raster/Layout-System anlegen ⬜
