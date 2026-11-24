@@ -410,9 +410,8 @@ onBeforeUnmount(() => {
                 </div>
             </div>
 
-            <!-- Steuerung: Pfeilwahl (drei optisch identische Pfeile —
-                 Blackbox: Man sieht ihnen die Materialien nicht an),
-                 Winkel + Schießen -->
+            <!-- Steuerung: Pfeilwahl (farbige Buttons, der geflogene Pfeil
+                 sieht immer gleich aus), Winkel + Schießen -->
             <div class="game8-controls">
                 <div class="game8-arrow-picker" role="group" aria-label="Pfeil wählen">
                     <button
@@ -421,16 +420,12 @@ onBeforeUnmount(() => {
                         type="button"
                         class="game8-type-button"
                         :class="{ selected: arrowType === type.id }"
+                        :style="{ '--type-color': type.color }"
                         :disabled="flying"
                         :aria-label="type.label"
                         @click="arrowType = type.id"
                     >
-                        <img
-                            class="game8-type-arrow"
-                            :src="game8Data.arrow.file"
-                            alt=""
-                            aria-hidden="true"
-                        />
+                        <span class="game8-type-dot" aria-hidden="true"></span>
                     </button>
                 </div>
 
@@ -700,15 +695,19 @@ onBeforeUnmount(() => {
 .game8-type-button {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    padding: 7px 12px;
-    border: 2px solid #e3c3ae;
-    border-radius: 12px;
+    gap: 8px;
+    padding: 9px 14px;
+    border: 2px solid var(--type-color);
+    border-radius: 999px;
     background: #fff;
+    color: #4a382e;
+    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
+    font-weight: 700;
+    font-size: var(--game-text);
     cursor: pointer;
     transition:
         background 0.15s ease,
-        border-color 0.15s ease,
+        color 0.15s ease,
         transform 0.15s ease;
 }
 
@@ -716,19 +715,21 @@ onBeforeUnmount(() => {
     transform: translateY(-2px);
 }
 
-/* Auswahl wird über den Orange-Rahmen markiert — die drei Buttons sehen
-   ansonsten identisch aus (Blackbox: kein Farbhinweis auf Materialien) */
 .game8-type-button.selected {
-    border-color: #e0673c;
-    background: #ffece3;
+    background: var(--type-color);
+    color: #f2efe4;
 }
 
-/* Mini-Ausgabe der gemeinsamen Pfeil-Illustration auf allen drei Buttons */
-.game8-type-arrow {
-    width: 15px;
-    height: 44px;
-    object-fit: contain;
-    pointer-events: none;
+.game8-type-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--type-color);
+    box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.6);
+}
+
+.game8-type-button.selected .game8-type-dot {
+    background: #f2efe4;
 }
 
 .game8-aim-row {

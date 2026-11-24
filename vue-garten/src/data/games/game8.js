@@ -35,20 +35,20 @@ export const game8Data = {
         boardR: 0.2306,
     },
     // Der eine sichtbare Pfeil (handgezeichnete Illustration, Spitze oben):
-    // fliegend, steckend, am Bogen — und auf allen drei Wahl-Buttons identisch,
-    // damit die Materialtypen ihre Verschiedenheit nicht optisch verraten.
+    // fliegend, steckend und als Ziel-Anzeige am Bogen — im Flug sehen alle
+    // Pfeile gleich aus.
     arrow: {
         file: "images/game8/Pfeil.png",
         length: 62, // Länge auf der 850×470-Bühne (Einheiten)
         aspect: 179 / 520, // Breite/Länge der PNG-Grafik
     },
-    // Drei Pfeile im Bestand — optisch identisch, im Inneren verschiedene
-    // Materialien. Die Farben sind bewusst weg (Blackbox: Man sieht den
-    // Pfeilen nicht an, dass sie unterschiedlich sind).
+    // Drei Pfeile im Bestand — im Inneren verschiedene Materialien. Die
+    // Farben erscheinen nur auf den Wahl-Buttons; der geflogene Pfeil
+    // sieht immer gleich aus (die Optik im Flug verrät das Material nicht).
     arrowTypes: [
-        { id: "holz", label: "Holz" },
-        { id: "metall", label: "Metall" },
-        { id: "carbon", label: "Carbon" },
+        { id: "holz", label: "Holz", color: "#a9743f" },
+        { id: "metall", label: "Metall", color: "#8a94a6" },
+        { id: "carbon", label: "Carbon", color: "#0b27c6" },
     ],
     // Verborgene Ablenkungsregeln (in Grad, positiv = rechts).
     // Die Regeln stehen nirgends im UI — sie werden durch Beobachten entdeckt.

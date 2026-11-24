@@ -2411,11 +2411,20 @@ Treffe die Mitte der Zielscheibe. Du kannst verschiedene Parameter verändern, d
 → `game8Data.arrowTypes[0].label`
 Holz
 
+→ `game8Data.arrowTypes[0].color`
+#a9743f
+
 → `game8Data.arrowTypes[1].label`
 Metall
 
+→ `game8Data.arrowTypes[1].color`
+#8a94a6
+
 → `game8Data.arrowTypes[2].label`
 Carbon
+
+→ `game8Data.arrowTypes[2].color`
+#0b27c6
 
 → `game8Data.levels[0].rule`
 Level 1 — feste Regel: Jeder Pfeil wurde auf dem Flug um 18° nach links abgelenkt. Gegensteuern (18° nach rechts zielen) hat die Mitte getroffen.
@@ -2971,20 +2980,20 @@ Diese Texte stehen direkt im Code der Spiel-Komponenten (nicht in den Daten-Date
 - [Z. 158 · Richtungs-Wörter] `rechts` / `links`
 - [Z. 403–404 · Erfolgs-Text] `✅ Level {currentLevel.id} geschafft — nach {attemptsThisLevel} Versuch/Versuchen!` (currentLevel.id, attemptsThisLevel)
 - [Z. 407–408 · Button] `Zur Aufklärung →` / `Weiter zu Level {currentLevel.id + 1}` (currentLevel.id + 1)
-- [Z. 417 · aria-label] `Pfeil wählen`
-- [Z. 418–434 · Pfeil-Buttons] drei optisch identische Buttons mit Mini-Pfeil-Grafik statt Text — Pfeilname nur als `:aria-label` (**Labels stammen aus Teil A (Spiel-Daten)**; Blackbox: Materialtypen sind optisch nicht unterscheidbar)
-- [Z. 442 · Slider-Label (nur Screenreader)] `Abschusswinkel` — sichtbares Label + °-Zahlenanzeige entfernt
-- [Z. 457 · Button] `🏹 Schießen`
-- [Z. 465 · Fortschrittsanzeige] `Aufklärung · {attemptsTotal} Versuche insgesamt` (attemptsTotal)
-- [Z. 471 · Button] `← Level 3`
-- [Z. 475 · Icon] `📦`
-- [Z. 476 · Überschrift] `{game8Data.debrief.title}` (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 479 · Lernbox-Titel] `⚠️ Das Wichtigste`
-- [Z. 480 · Lernbox-Text] `{game8Data.debrief.text}` (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 484 · Rückblick-Überschrift] `{game8Data.debrief.rulesHeading}` (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 485 · Rückblick-Regeln] `{level.rule}` je Level (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 489–490 · Button] `Nochmal spielen`
-- [Z. 492–493 · Button] `Abschließen ✅`
+- [Z. 416 · aria-label] `Pfeil wählen`
+- [Z. 417–429 · Pfeil-Buttons] nur Farbpunkt statt Text — Pfeilname nur als `:aria-label` (**Labels + Farben stammen aus Teil A (Spiel-Daten)**; der geflogene Pfeil sieht unabhängig davon immer gleich aus)
+- [Z. 437 · Slider-Label (nur Screenreader)] `Abschusswinkel` — sichtbares Label + °-Zahlenanzeige entfernt
+- [Z. 452 · Button] `🏹 Schießen`
+- [Z. 460 · Fortschrittsanzeige] `Aufklärung · {attemptsTotal} Versuche insgesamt` (attemptsTotal)
+- [Z. 466 · Button] `← Level 3`
+- [Z. 470 · Icon] `📦`
+- [Z. 471 · Überschrift] `{game8Data.debrief.title}` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 474 · Lernbox-Titel] `⚠️ Das Wichtigste`
+- [Z. 475 · Lernbox-Text] `{game8Data.debrief.text}` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 479 · Rückblick-Überschrift] `{game8Data.debrief.rulesHeading}` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 480 · Rückblick-Regeln] `{level.rule}` je Level (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 484–485 · Button] `Nochmal spielen`
+- [Z. 487–488 · Button] `Abschließen ✅`
 
 ### components/games/Game9HumanWorkGame.vue
 
