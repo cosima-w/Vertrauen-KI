@@ -34,10 +34,21 @@ export const game8Data = {
         boardCy: 0.479,
         boardR: 0.2306,
     },
+    // Der eine sichtbare Pfeil (handgezeichnete Illustration, Spitze oben):
+    // fliegend, steckend, am Bogen — und auf allen drei Wahl-Buttons identisch,
+    // damit die Materialtypen ihre Verschiedenheit nicht optisch verraten.
+    arrow: {
+        file: "images/game8/Pfeil.png",
+        length: 62, // Länge auf der 850×470-Bühne (Einheiten)
+        aspect: 179 / 520, // Breite/Länge der PNG-Grafik
+    },
+    // Drei Pfeile im Bestand — optisch identisch, im Inneren verschiedene
+    // Materialien. Die Farben sind bewusst weg (Blackbox: Man sieht den
+    // Pfeilen nicht an, dass sie unterschiedlich sind).
     arrowTypes: [
-        { id: "holz", label: "Holz", color: "#a9743f" },
-        { id: "metall", label: "Metall", color: "#8a94a6" },
-        { id: "carbon", label: "Carbon", color: "#0b27c6" },
+        { id: "holz", label: "Holz" },
+        { id: "metall", label: "Metall" },
+        { id: "carbon", label: "Carbon" },
     ],
     // Verborgene Ablenkungsregeln (in Grad, positiv = rechts).
     // Die Regeln stehen nirgends im UI — sie werden durch Beobachten entdeckt.
@@ -55,7 +66,7 @@ export const game8Data = {
         {
             id: 3,
             deflect: { holz: -18, metall: 18, carbon: 0 },
-            rule: "Level 3 — pfeilabhängige Regel: Die Ablenkung hing am Pfeiltyp — Holz flog nach links, Metall nach rechts und Carbon geradeaus.",
+            rule: "Level 3 — pfeilabhängige Regel: Die drei Pfeile sahen identisch aus — im Inneren waren es unterschiedliche Materialien: Holz flog nach links, Metall nach rechts und Carbon geradeaus.",
         },
     ],
     debrief: {

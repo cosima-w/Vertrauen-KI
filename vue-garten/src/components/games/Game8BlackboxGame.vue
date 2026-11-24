@@ -20,10 +20,16 @@ const attemptsThisLevel = ref(0)
 const attemptsTotal = ref(0)
 const flying = ref(false)
 const flyingArrow = ref(null) // { x, y, angle }
-const stuck = ref([]) // { x, y, angle, typeId }
+const stuck = ref([]) // { x, y, angle }
 const result = ref(null) // { kind: "bull"|"ring"|"miss", distance, direction }
 const levelDone = ref(false)
-const flyingArrowType = ref("holz")
+
+// Einheitliche Pfeil-Grafik: Spitze oben, Ursprung (0,0) am unteren Ende —
+// gleiche Anker-/Dreh-Konvention wie beim früheren Strich-Pfeil
+const arrowSprite = computed(() => {
+    const { file, length, aspect } = game8Data.arrow
+    return { file, w: Math.round(length * aspect * 10) / 10, h: length }
+})
 
 // Bild-Probe: existiert die Zielscheiben-Fotodatei, wird sie benutzt —
 // sonst gezeichnete Fallback-Scheibe
@@ -62,8 +68,6 @@ const unlocked = ref(1)
 
 const currentLevel = computed(() => game8Data.levels[levelIndex.value])
 const isLastLevel = computed(() => levelIndex.value === game8Data.levels.length - 1)
-const arrowTypeOf = (typeId) =>
-    game8Data.arrowTypes.find((type) => type.id === typeId) || game8Data.arrowTypes[0]
 
 function deflectFor(typeId) {
     const table = currentLevel.value.deflect || {}
@@ -122,7 +126,6 @@ function shoot() {
     attemptsThisLevel.value += 1
     attemptsTotal.value += 1
     flying.value = true
-    flyingArrowType.value = arrowType.value
     result.value = null
 
     const duration = game8Data.flightMs
@@ -147,7 +150,6 @@ function shoot() {
                 x: end.x,
                 y: end.y,
                 angle: tangentAngle(points, 1),
-                typeId: arrowType.value,
             },
         ]
         result.value = {
@@ -329,15 +331,14 @@ onBeforeUnmount(() => {
                         class="game8-arrow"
                         :transform="`translate(${hit.x} ${hit.y}) rotate(${hit.angle})`"
                     >
-                        <g :style="{ '--arrow-color': arrowTypeOf(hit.typeId).color }">
-                            <path
-                                d="M0 0 L0 -44 M0 -44 L-6 -34 M0 -44 L6 -34 M0 -12 L-7 -2 M0 -12 L7 -2"
-                                :stroke="arrowTypeOf(hit.typeId).color"
-                                stroke-width="3.4"
-                                stroke-linecap="round"
-                                fill="none"
-                            />
-                        </g>
+                        <image
+                            :href="arrowSprite.file"
+                            :xlink:href="arrowSprite.file"
+                            :x="-arrowSprite.w / 2"
+                            :y="-arrowSprite.h"
+                            :width="arrowSprite.w"
+                            :height="arrowSprite.h"
+                        />
                     </g>
 
                     <!-- Fliegender Pfeil (Animation entlang berechneter Kurve) -->
@@ -345,12 +346,13 @@ onBeforeUnmount(() => {
                         <g
                             :transform="`translate(${flyingArrow.x} ${flyingArrow.y}) rotate(${flyingArrow.angle})`"
                         >
-                            <path
-                                d="M0 6 L0 -46 M0 -46 L-6 -36 M0 -46 L6 -36 M0 -14 L-7 -4 M0 -14 L7 -4"
-                                :stroke="arrowTypeOf(flyingArrowType).color"
-                                stroke-width="3.4"
-                                stroke-linecap="round"
-                                fill="none"
+                            <image
+                                :href="arrowSprite.file"
+                                :xlink:href="arrowSprite.file"
+                                :x="-arrowSprite.w / 2"
+                                :y="-arrowSprite.h"
+                                :width="arrowSprite.w"
+                                :height="arrowSprite.h"
                             />
                         </g>
                     </g>
@@ -360,13 +362,14 @@ onBeforeUnmount(() => {
                         <g
                             :transform="`translate(${game8Data.bowX} ${game8Data.bowY - 40}) rotate(${aimDeg})`"
                         >
-                            <path
-                                d="M0 0 L0 -46 M0 -46 L-6 -36 M0 -46 L6 -36 M0 -14 L-7 -4 M0 -14 L7 -4"
-                                stroke="#4a382e"
-                                stroke-width="3.4"
-                                stroke-linecap="round"
-                                fill="none"
-                                opacity="0.85"
+                            <image
+                                class="game8-aim-arrow"
+                                :href="arrowSprite.file"
+                                :xlink:href="arrowSprite.file"
+                                :x="-arrowSprite.w / 2"
+                                :y="-arrowSprite.h"
+                                :width="arrowSprite.w"
+                                :height="arrowSprite.h"
                             />
                         </g>
                         <path
@@ -407,21 +410,27 @@ onBeforeUnmount(() => {
                 </div>
             </div>
 
-            <!-- Steuerung: Pfeiltypen + Winkel + Schießen -->
+            <!-- Steuerung: Pfeilwahl (drei optisch identische Pfeile —
+                 Blackbox: Man sieht ihnen die Materialien nicht an),
+                 Winkel + Schießen -->
             <div class="game8-controls">
-                <div class="game8-arrow-picker" role="group" aria-label="Pfeiltyp wählen">
+                <div class="game8-arrow-picker" role="group" aria-label="Pfeil wählen">
                     <button
                         v-for="type in game8Data.arrowTypes"
                         :key="type.id"
                         type="button"
                         class="game8-type-button"
                         :class="{ selected: arrowType === type.id }"
-                        :style="{ '--type-color': type.color }"
                         :disabled="flying"
                         :aria-label="type.label"
                         @click="arrowType = type.id"
                     >
-                        <span class="game8-type-dot" aria-hidden="true"></span>
+                        <img
+                            class="game8-type-arrow"
+                            :src="game8Data.arrow.file"
+                            alt=""
+                            aria-hidden="true"
+                        />
                     </button>
                 </div>
 
@@ -536,7 +545,7 @@ onBeforeUnmount(() => {
     color: #b45a33;
     font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
     font-weight: 700;
-    font-size: 12.5px;
+    font-size: var(--game-chip);
     cursor: pointer;
 }
 
@@ -558,7 +567,7 @@ onBeforeUnmount(() => {
 .game8-attempts {
     font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
     font-weight: 700;
-    font-size: 12.5px;
+    font-size: var(--game-chip);
     color: #8a7a70;
     white-space: nowrap;
 }
@@ -571,7 +580,7 @@ onBeforeUnmount(() => {
     padding: 5px 12px;
     font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
     font-weight: 700;
-    font-size: 12.5px;
+    font-size: var(--game-chip);
     cursor: pointer;
 }
 
@@ -599,6 +608,11 @@ onBeforeUnmount(() => {
 
 .game8-arrow.flying {
     filter: drop-shadow(0 3px 4px rgba(74, 56, 46, 0.25));
+}
+
+/* Ziel-Anzeige am Bogen: der gleiche Pfeil, dezent zurückgenommen */
+.game8-aim-arrow {
+    opacity: 0.85;
 }
 
 /* Ergebnis-Zeile */
@@ -662,7 +676,7 @@ onBeforeUnmount(() => {
 
 .game8-level-done p {
     margin: 0 0 2px;
-    font-size: 12.5px;
+    font-size: var(--game-chip);
     line-height: 1.45;
     color: #6b4a3a;
 }
@@ -686,19 +700,15 @@ onBeforeUnmount(() => {
 .game8-type-button {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    padding: 9px 14px;
-    border: 2px solid var(--type-color);
-    border-radius: 999px;
+    justify-content: center;
+    padding: 7px 12px;
+    border: 2px solid #e3c3ae;
+    border-radius: 12px;
     background: #fff;
-    color: #4a382e;
-    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
-    font-weight: 700;
-    font-size: var(--game-text);
     cursor: pointer;
     transition:
         background 0.15s ease,
-        color 0.15s ease,
+        border-color 0.15s ease,
         transform 0.15s ease;
 }
 
@@ -706,21 +716,19 @@ onBeforeUnmount(() => {
     transform: translateY(-2px);
 }
 
+/* Auswahl wird über den Orange-Rahmen markiert — die drei Buttons sehen
+   ansonsten identisch aus (Blackbox: kein Farbhinweis auf Materialien) */
 .game8-type-button.selected {
-    background: var(--type-color);
-    color: #f2efe4;
+    border-color: #e0673c;
+    background: #ffece3;
 }
 
-.game8-type-dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: var(--type-color);
-    box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.6);
-}
-
-.game8-type-button.selected .game8-type-dot {
-    background: #f2efe4;
+/* Mini-Ausgabe der gemeinsamen Pfeil-Illustration auf allen drei Buttons */
+.game8-type-arrow {
+    width: 15px;
+    height: 44px;
+    object-fit: contain;
+    pointer-events: none;
 }
 
 .game8-aim-row {
@@ -751,7 +759,7 @@ onBeforeUnmount(() => {
     border-radius: 12px;
     background: #ffece3;
     text-align: left;
-    font-size: 13.5px;
+    font-size: var(--game-text-sm);
     line-height: 1.55;
 }
 
