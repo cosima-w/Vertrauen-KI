@@ -2553,13 +2553,13 @@ Hast du erkannt, um was es sich handelt?
 KI kann mit diesen drei Merkmalen erkennen, dass es sich um einen Hund handelt.
 
 → `game10Data.scene.explain`
-Was dahintersteckt: Eine KI erkennt Objekte über Merkmale, die an genau diesen Stellen stecken — Augen, Konturen, Muster, Proportionen. Erst werden Kanten und Farbverläufe gefunden, dann Formen wie Augen und Schnauze, am Ende das Ganze: „Hund, 97 %".
+Eine KI erkennt Objekte über Merkmale, die an genau diesen Stellen stecken, Augen, Konturen, Muster, Proportionen. Erst werden Kanten und Farbverläufe gefunden, dann Formen wie Augen und Schnauze, am Ende das Ganze: „Hund, 97 %".
 
 → `game10Data.debrief.title`
 Aufklärung — Wie KI Bilder sieht
 
 → `game10Data.debrief.text`
-Für dich war die Aufgabe leicht: Augen, Fell, Pfoten — klar ein Hund. Eine KI „sieht" aber keine Bilder, sondern nur Zahlen. Aus Millionen Beispielen lernt sie Muster: erst Kanten und Farbverläufe, dann Formen wie Augen und Schnauze, zuletzt das Ganze — <strong>„Hund, 97 %"</strong>. Genau die Bereiche, die du mit deinen Lichtkreisen aufgedeckt hast, sind die Stellen, an denen die KI ihre Beweise sammelt. Und wie beim Verpacken gilt: Was die KI erkennt, hat sie aus Beispielen gelernt — gibt es davon zu wenige oder sind sie einseitig, entstehen Verzerrungen, die du in den nächsten Spielen kennenlernst.
+Für dich war die Aufgabe leicht. Nase, Fell, Pfoten — klar ein Hund. Eine KI „sieht" aber keine Bilder, sondern nur Zahlen. Aus Millionen Beispielen lernt sie Muster. Genau die Bereiche, die du mit deinen Lichtkreisen aufgedeckt hast, sind die Stellen, an denen die KI ihre Beweise sammelt. Was eine KI erkennt, hat sie aus Beispielen gelernt. Gibt es davon zu wenige oder sind sie einseitig, entstehen Verzerrungen, wie du in den nächsten Spielen siehst.
 
 
 
