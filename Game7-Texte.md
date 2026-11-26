@@ -69,14 +69,14 @@ Wird als Bild aus `images/game7/` angezeigt; fehlt die Datei, bleiben Farbverlau
 
 - Status gelöst: `Alle drei Zielbilder stehen! 🎉`
 - Status unterwegs: `Zielbilder gefunden: {n} von 3`
-- Zählerzeile: `KI meldet „Schaf erkannt" auf {n} von 3 Bildern`
-- Hinweis bei doppelten Bildern: `⚠️ Zwei Bilder zeigen dieselbe Kombination – jedes Bild braucht eine eigene.`
+- Zählerzeile: `KI meldet „Schaf erkannt" auf {n} von 3 Bildern` [LÖSCHEN]
+- Hinweis bei doppelten Bildern: `⚠️ Zwei Bilder zeigen dieselbe Kombination auch Tier und Hintergrund. Jedes Bild braucht eine eigene Kombination.`
 
 ### Aufklärung (Debrief, erscheint nach dem Lösen)
 
 - Titel: `⚠️ Aufklärung – die Trainingsdaten-Falle`
-- Text: `Deine drei Fotos beweisen es: Auch auf dem Pferde-Foto und auf dem leeren Foto meldet die KI „Schaf erkannt" – obwohl dort kein Schaf zu sehen ist. Die KI hat nicht wirklich gelernt, Schafe zu erkennen, sondern nur den Hintergrund. Das liegt daran, dass die Trainingsdaten schlecht und einseitig waren. Sie hat gelernt: „Wiese = Schaf".`
-- Zusatztext: `Umgekehrt übersieht sie Schafe auf Stall oder Schnee komplett. Abhilfe schaffen ausgewogene Trainingsdaten – Schafe und Nicht-Schafe auf möglichst vielen verschiedenen Hintergründen.`
+- Text: `Auch auf dem Pferde-Foto und auf dem leeren Foto meldet die KI „Schaf erkannt", obwohl dort kein Schaf zu sehen ist. Das KI-Modell hat nicht gelernt, Schafe zu erkennen, sondern den Hintergrund. Das liegt daran, dass die Trainingsdaten schlecht und einseitig waren. Sie hat gelernt: „Wiese = Schaf".`
+- Zusatztext: `Umgekehrt übersieht sie Schafe auf Stall oder Schnee komplett. Ausgewogene Trainingsdaten helfen hier, nämlich Schafe auf möglichst vielen verschiedenen Hintergründen.`
 - Buttons: `Nochmal spielen` · `Abschließen ✅`
 
 ### Panorama (Komponente Game7Panorama.vue)

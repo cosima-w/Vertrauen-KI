@@ -24,9 +24,6 @@ const targetCount = computed(() => {
     return keys.size
 })
 const isSolved = computed(() => targetCount.value === 3)
-const detectedCount = computed(
-    () => panels.value.filter((panel) => detectsSheep(panel.background)).length,
-)
 const hasDuplicateCombos = computed(
     () => new Set(panels.value.map((panel) => comboKey(panel))).size
         < panels.value.length,
@@ -232,11 +229,8 @@ function finish() {
 
             <div class="td-status" :class="{ 'td-all': isSolved }">
                 <strong>{{ isSolved ? "Alle drei Zielbilder stehen! 🎉" : "Zielbilder gefunden: " + targetCount + " von 3" }}</strong>
-                <div class="td-status-sub">
-                    KI meldet „Schaf erkannt“ auf {{ detectedCount }} von 3 Bildern
-                </div>
                 <div v-if="!isSolved && hasDuplicateCombos" class="td-status-hint">
-                    ⚠️ Zwei Bilder zeigen dieselbe Kombination – jedes Bild braucht eine eigene.
+                    ⚠️ Zwei Bilder zeigen dieselbe Kombination auch Tier und Hintergrund. Jedes Bild braucht eine eigene Kombination.
                 </div>
             </div>
 
@@ -244,17 +238,16 @@ function finish() {
                 <div class="td-debrief-box">
                     <strong>⚠️ Aufklärung – die Trainingsdaten-Falle</strong>
                     <p>
-                        Deine drei Fotos beweisen es: Auch auf dem Pferde-Foto und auf dem
-                        leeren Foto meldet die KI „Schaf erkannt“ – obwohl dort kein Schaf
-                        zu sehen ist. Die KI hat nicht wirklich gelernt, Schafe zu
-                        erkennen, sondern nur den Hintergrund. Das liegt daran, dass die
-                        Trainingsdaten schlecht und einseitig waren. Sie hat gelernt:
-                        „Wiese = Schaf“.
+                        Auch auf dem Pferde-Foto und auf dem leeren Foto meldet die KI
+                        „Schaf erkannt“, obwohl dort kein Schaf zu sehen ist. Das
+                        KI-Modell hat nicht gelernt, Schafe zu erkennen, sondern den
+                        Hintergrund. Das liegt daran, dass die Trainingsdaten schlecht
+                        und einseitig waren. Sie hat gelernt: „Wiese = Schaf“.
                     </p>
                     <p class="td-debrief-extra">
-                            Umgekehrt übersieht sie Schafe auf Stall oder Schnee
-                        komplett. Abhilfe schaffen ausgewogene Trainingsdaten – Schafe und
-                        Nicht-Schafe auf möglichst vielen verschiedenen Hintergründen.
+                        Umgekehrt übersieht sie Schafe auf Stall oder Schnee komplett.
+                        Ausgewogene Trainingsdaten helfen hier, nämlich Schafe auf
+                        möglichst vielen verschiedenen Hintergründen.
                     </p>
                 </div>
                 <div class="td-actions">
@@ -494,13 +487,6 @@ function finish() {
     border-color: #e0673c;
     background: #ffece3;
     color: #c4552e;
-}
-
-.td-status-sub {
-    font-weight: 400;
-    font-size: 12.5px;
-    color: #8a7a70;
-    margin-top: 2px;
 }
 
 .td-status-hint {
