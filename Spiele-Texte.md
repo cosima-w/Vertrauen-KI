@@ -355,10 +355,10 @@ Live-Websuche kann den Cutoff ausgleichen
 Mit Live-Websuche ruft das Modell auch Informationen nach seinem Cutoff ab – das gleicht die Lücke aus. Aber auch Suchergebnisse können veraltet oder falsch sein: Die Quellenprüfung bleibt deine Aufgabe.
 
 → `game2Data.intro.title`
-Vier Modelle, eine Frage, ein Wissens-Cut-off
+Vier Sprachmodelle, eine Frage
 
 → `game2Data.intro.text`
-Sprachmodelle wissen nur, was in ihren Trainingsdaten steht. Alles nach dem Trainingsende kennen sie nicht. Mehrere Modelle mit unterschiedlichen Cutoffs beantworten dieselben Fragen – du entscheidest selbst, welche. Welches Modell kann die Frage korrekt beantworten?
+Sprachmodelle wissen nur, was in ihren Trainingsdaten steht. Alles nach dem Trainingsende kennen sie nicht. Mehrere Modelle beantworten dieselben Frage, du entscheidest, welche. Welche Modelle können die ausgewählte Frage korrekt beantworten?
 
 → `game2Data.models[0].name`
 GPT-4
@@ -1525,30 +1525,6 @@ Gemeinsamkeiten erfolgreicher Bewerbungen sind nicht automatisch relevant für d
 → `game3Data.biasMoment.reflectionQuestion`
 Was sollte bei einer Bewerbung wirklich zählen?
 
-→ `game3Data.impulses[0].q`
-Warum reicht es nicht, dass die KI auffällige Muster „findet“?
-
-→ `game3Data.impulses[0].a`
-Eine Korrelation ist nur eine gemeinsame Auffälligkeit – kein Beleg für einen sachlichen Zusammenhang. Die KI bewertet ihre Muster nicht: Sie kennt keine Fairness-Regeln und kein Fachwissen, sie rechnet nur ab, was in den Trainingsdaten häufig zusammen auftrat. Ob ein Merkmal inhaltlich relevant ist, müssen Menschen entscheiden.
-
-→ `game3Data.impulses[1].q`
-Woher kommen verzerrte historische Daten in echten Bewerbungsprozessen?
-
-→ `game3Data.impulses[1].a`
-Historische Einstellungsentscheidungen wurden von Menschen getroffen – inklusive unbewusster Vorlieben, Klischees und struktureller Ungleichheiten (z. B. wenn bestimmte Gruppen gar nicht erst eingeladen wurden). Trainiert man eine KI auf solchen Entscheidungen, macht das System die Vergangenheit zur Norm und kann bestehende Benachteiligung verstärken.
-
-→ `game3Data.impulses[2].q`
-Wie ließe sich die Bewerbungs-KI in diesem Beispiel fairer machen?
-
-→ `game3Data.impulses[2].a`
-Zum Beispiel: irrelevante Merkmale (Hobby, Name, Foto, Alter) gar nicht erst in die Bewertung geben, sich auf nachweisbar relevante Kriterien beschränken (Fähigkeiten, Erfahrung, Qualifikationen), Trainingsdaten auf Verzerrungen prüfen und die Entscheidungen regelmäßig kontrollieren – am besten durch Menschen, die nachvollziehen können, warum jemand abgelehnt wurde.
-
-→ `game3Data.impulses[3].q`
-Warum ist Transparenz so wichtig, wenn KI im Recruiting eingesetzt wird?
-
-→ `game3Data.impulses[3].a`
-Nur wenn klar ist, welche Kriterien ein System nutzt, lassen sich Verzerrungen erkennen und korrigieren. Bewerber haben außerdem ein Recht darauf zu erfahren, warum sie abgelehnt wurden – rein automatisierte Entscheidungen ohne menschliche Prüfung sind in der EU (DSGVO, Art. 22) grundsätzlich unzulässig.
-
 
 ---
 
@@ -2265,18 +2241,6 @@ Passt nicht manchmal mehr als eine Regel?
 → `game6Data.impulses[0].text`
 Je nach Bildern passen mehrere Sortierungen: Farbe, Motiv, Hintergrund. Du wählst die plausibelste – Modelle machen nichts anderes: Sie nehmen das Muster, das in den Trainingsdaten am häufigsten passt. Passen Daten zufällig gut zu einem falschen Muster, antwortet das Modell sicher und trotzdem falsch (siehe Game 1 und 2).
 
-→ `game6Data.impulses[1].title`
-Reichen 8 Beispiele?
-
-→ `game6Data.impulses[1].text`
-Dir reichten 8 Bilder – echten Modellen reichen sie nicht: Sprachmodelle lesen Billionen von Wörtern, Bildmodelle sehen Millionen von Bildern. Und sind die Beispiele einseitig, lernt das Modell ein einseitiges Muster. Verzerrungen (Bias, siehe Game 3) entstehen genau hier – in den Trainingsdaten.
-
-→ `game6Data.impulses[2].title`
-Warum heißen sie Trainingsdaten?
-
-→ `game6Data.impulses[2].text`
-Weil das Modell an ihnen trainiert wird: Es übernimmt die Muster, die in den Daten stecken. Was in den Daten fehlt, kann es später nicht anwenden – fehlt eine Sortierregel, findet das Modell sie nie. Deshalb entscheidet die Qualität der Trainingsdaten, was ein Modell kann und was nicht.
-
 
 ---
 
@@ -2762,33 +2726,27 @@ Diese Texte stehen direkt im Code der Spiel-Komponenten (nicht in den Daten-Date
 
 ### components/games/Game3BiasGame.vue
 
-- [Z. 148 · Icon] `⚖️`
-- [Z. 151–153 · Intro-Text] `Eine KI hat Bewerber in ein Ranking sortiert. Nur Kims Profil lässt sich verändern. Bringe sie auf Platz 1.`
-- [Z. 156 · Button] `Zum Ranking →`
-- [Z. 163 · Button] `← Intro`
-- [Z. 167 · Überschrift] `Bring Kim auf Platz 1!`
-- [Z. 185 · Platzierungsnummer] `{index + 1}.` (index + 1)
-- [Z. 190 · Slider-Label] `Hobby`
-- [Z. 225 · Erfolgsbox-Titel] `🎯 Kim ist auf Platz 1!`
-- [Z. 230 · Button] `Zur Auflösung →`
-- [Z. 238 · Fortschrittsanzeige] `Screen 3 von 4 · Der Bias-Moment`
-- [Z. 240 · Button] `← Ranking`
-- [Z. 243 · Icon] `⚖️`
-- [Z. 255 · Warnbox-Titel] `⚠️ {game3Data.biasMoment.warning.title}` (Titel — **stammt aus Teil A (Spiel-Daten)**)
-- [Z. 262 · Hinweistext] `Mehrfachauswahl möglich.`
-- [Z. 283 · Button] `Antworten prüfen`
-- [Z. 288 · Erfolgsbox-Titel] `✅ Genau richtig!`
-- [Z. 289–292 · Erfolgsbox-Text] `Fähigkeiten, Erfahrung und nachweisbare Qualifikationen zählen. Ein Hobby, das zufällig häufig bei früheren Einstellungen vorkam, sagt nichts über die Eignung aus – genau solchen Merkmalen folgt eine naive KI.`
-- [Z. 295 · Button] `Weiter: Reflexion →`
-- [Z. 299–301 · Hinweisbox Fehler] `Noch nicht ganz: Welche Kriterien sagen etwas über die tatsächliche Eignung aus – und welches Merkmal war nur eine zufällige Korrelation in den alten Daten?`
-- [Z. 305 · Button] `Erneut prüfen`
-- [Z. 311 · Icon] `🧠`
-- [Z. 312 · Überschrift] `Reflexion`
-- [Z. 315 · Hinweistext] `Klicke auf eine Frage, um einen Gedankenimpuls einzublenden.`
-- [Z. 330 · Lernbox-Titel] `⚠️ Das Wichtigste`
-- [Z. 331–335 · Abschluss-Lernbox] `KI-Systeme lernen aus historischen Daten – inklusive der Verzerrungen, die in ihnen stecken. Eine Korrelation ist keine Qualifikation: Trainiert man eine KI mit verzerrten Daten, reproduziert sie Vorurteile – scheinbar objektiv und im großen Stil. Deshalb: geprüfte Trainingsdaten, klare Grenzen (nur relevante Kriterien) und menschliche Kontrolle.`
-- [Z. 340 · Button] `↩ Nochmal spielen`
-- [Z. 343 · Button] `Abschließen ✅`
+- [Z. 123 · Icon] `⚖️`
+- [Z. 127 · Intro-Text] `Eine KI hat Bewerber in ein Ranking sortiert. Nur Kims Profil lässt sich verändern. Bringe sie auf Platz 1.`
+- [Z. 131 · Button] `Zum Ranking →`
+- [Z. 138 · Button] `← Intro`
+- [Z. 142 · Überschrift] `Bring Kim auf Platz 1!`
+- [Z. 160 · Platzierungsnummer] `{index + 1}.` (index + 1)
+- [Z. 165 · Slider-Label] `Hobby`
+- [Z. 200 · Erfolgsbox-Titel] `🎯 Kim ist auf Platz 1!`
+- [Z. 205 · Button] `Zur Auflösung →`
+- [Z. 214 · Button] `← Ranking`
+- [Z. 218 · Icon] `⚖️`
+- [Z. 230 · Warnbox-Titel] `⚠️ {game3Data.biasMoment.warning.title}` (Titel — **stammt aus Teil A (Spiel-Daten)**)
+- [Z. 237 · Hinweistext] `Mehrfachauswahl möglich.`
+- [Z. 258 · Button] `Antworten prüfen`
+- [Z. 263 · Erfolgsbox-Titel] `✅ Genau richtig!`
+- [Z. 264–267 · Erfolgsbox-Text] `Fähigkeiten, Erfahrung und nachweisbare Qualifikationen zählen. Ein Hobby, das zufällig häufig bei früheren Einstellungen vorkam, sagt nichts über die Eignung aus – genau solchen Merkmalen folgt eine naive KI.`
+- [Z. 270 · Button] `Abschließen ✅`
+- [Z. 275–277 · Hinweisbox Fehler] `Noch nicht ganz: Welche Kriterien sagen etwas über die tatsächliche Eignung aus – und welches Merkmal war nur eine zufällige Korrelation in den alten Daten?`
+- [Z. 280 · Button] `Erneut prüfen`
+
+(Removed: Reflexions-Screen mit Gedankenimpulsen und „Das Wichtigste“-Lernbox – auf Nutzer-Wunsch komplett entfernt; der Erfolgsscreen endet jetzt direkt mit „Abschließen ✅“. Die `impulses`-Daten sind aus game3.js gelöscht; die Reflexionsfrage bleibt als Überschrift über der Kriterien-Liste.)
 
 ### components/games/Game4SycophancyGame.vue
 
@@ -2845,13 +2803,13 @@ Diese Texte stehen direkt im Code der Spiel-Komponenten (nicht in den Daten-Date
 - [Z. 676 · Platzhalter] `2 Teile rein`
 - [Z. 749 · Erfolgs-Titel] `✅ Level {level.id} geschafft — alle Paare verschmolzen!` (level.id)
 - [Z. 752 · Button] `Zur Aufklärung →` / `Weiter zu Level {level.id + 1}` (level.id + 1)
-- [Z. 761 · Fortschrittsanzeige] `Aufklärung · {attempts} Versuche im letzten Level` (attempts)
-- [Z. 767 · Button] `← Level 6`
-- [Z. 771 · Icon] `🍱`
-- [Z. 775 · Lernbox-Titel] `⚠️ Das Wichtigste`
-- [Z. 780 · Rückblick-Titel] `Die sechs Level im Rückblick:`
-- [Z. 786 · Button] `Nochmal spielen`
-- [Z. 789 · Button] `Abschließen ✅`
+- [Z. 766 · Button] `← Level 6`
+- [Z. 770 · Icon] `🍱`
+- [Z. 774 · Lernbox-Titel] `⚠️ Das Wichtigste`
+- [Z. 780 · Button] `Nochmal spielen`
+- [Z. 783 · Button] `Abschließen ✅`
+
+(Removed: die Versuche-Zeile „Aufklärung · {attempts} Versuche im letzten Level" im Aufklärungs-Kopf und die Rückblick-Box „Die sechs Level im Rückblick:" – beides auf Nutzer-Wunsch entfernt.)
 
 ### components/games/Game6PatternGame.vue
 
@@ -2887,6 +2845,8 @@ Diese Texte stehen direkt im Code der Spiel-Komponenten (nicht in den Daten-Date
 - [Z. 417–423 · Lernbox] `KI-Modelle lernen Muster aus Trainingsdaten – nicht aus Regeln, die jemand eintippt. Du hast es gerade selbst durchgespielt: Beispiele anschauen, Hypothese bilden, prüfen, bei Fehlern umsortieren, erneut prüfen. Genau so entsteht Vorhersage aus Daten: Das Muster steckt in den Beispielen – und das Modell findet es nur, wenn es in den Daten deutlich genug enthalten ist.`
 - [Z. 437 · Button] `Nochmal spielen`
 - [Z. 438 · Button] `Abschließen ✅`
+
+(Removed: die Reflexions-Impulse „Reichen 8 Beispiele?" und „Warum heißen sie Trainingsdaten?" – auf Nutzer-Wunsch aus game6.js gelöscht; verbleibend ist nur „Passt nicht manchmal mehr als eine Regel?".)
 
 ### components/games/Game7SheepDetector.vue
 
@@ -2940,70 +2900,72 @@ Diese Texte stehen direkt im Code der Spiel-Komponenten (nicht in den Daten-Date
 - [Z. 222 · Überschrift] `{game8Data.intro.title}` (**stammt aus Teil A (Spiel-Daten)** — aktuell „Der Schießstand“)
 - [Z. 224 · Intro-Text] `{game8Data.intro.text}` (**stammt aus Teil A (Spiel-Daten)**)
 - [Z. 226–230 · Button] `Weiter spielen — Level {unlocked}` / `Level 1 starten` (unlocked)
-- [Z. 251 · Level-Chip] `Level {level.id}` (level.id; `🔒` wenn gesperrt)
+- [Z. 252 · Level-Chip] `Level {level.id}` (level.id; `🔒` wenn gesperrt)
 - [Z. 255 · Versuche] `Versuche: {attemptsThisLevel} · Insgesamt: {attemptsTotal}` (attemptsThisLevel, attemptsTotal)
 - [Z. 258 · Button] `← Intro`
-- [Z. 268 · aria-label] `Schießbahn mit Zielscheibe`
-- [Z. 274 · Zielscheiben-Foto] `{game8Data.scene.file}` (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 334 · Steckende Pfeile] Pfeil-Illustration `{game8Data.arrow.file}` (**stammt aus Teil A (Spiel-Daten)** — handgezeichnet, auf allen Pfeilen identisch)
-- [Z. 349 · Fliegender Pfeil] dieselbe Pfeil-Illustration (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 365–366 · Ziel-Anzeige am Bogen] dieselbe Pfeil-Illustration, halbtransparent (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 269 · aria-label] `Schießbahn mit Zielscheibe`
+- [Z. 275–283 · Zielscheiben-Foto] `{game8Data.scene.file}` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 335–342 · Steckende Pfeile] Pfeil-Illustration, **Anker an der Spitze** – die Spitze liegt exakt auf dem berechneten Trefferpunkt, „Volltreffer“ sitzt optisch in der Mitte (**Datei stammt aus Teil A (Spiel-Daten)** — handgezeichnet, auf allen Pfeilen identisch)
+- [Z. 350–357 · Fliegender Pfeil] dieselbe Pfeil-Illustration, Spitze am Kurvenpunkt (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 363–373 · Ziel-Anzeige am Bogen] dieselbe Pfeil-Illustration, halbtransparent — **steht fest und rotiert nicht mit dem Winkel-Regler** (**stammt aus Teil A (Spiel-Daten)**)
 - [Z. 388 · Feedback Volltreffer] `🎯 Volltreffer! Der Pfeil saß genau in der Mitte.`
 - [Z. 391–392 · Feedback Ring] `⭕ Ring! Der Pfeil saß {result.distance} px {result.direction} neben der Mitte.` (result.distance, result.direction)
 - [Z. 395–396 · Feedback Daneben] `💨 Daneben! {result.distance} px {result.direction} an der Scheibe vorbei.` (result.distance, result.direction)
 - [Z. 158 · Richtungs-Wörter] `rechts` / `links`
 - [Z. 403–404 · Erfolgs-Text] `✅ Level {currentLevel.id} geschafft — nach {attemptsThisLevel} Versuch/Versuchen!` (currentLevel.id, attemptsThisLevel)
-- [Z. 407–408 · Button] `Zur Aufklärung →` / `Weiter zu Level {currentLevel.id + 1}` (currentLevel.id + 1)
+- [Z. 408 · Button] `Zur Aufklärung →` / `Weiter zu Level {currentLevel.id + 1}` (currentLevel.id + 1)
 - [Z. 416 · aria-label] `Pfeil wählen`
 - [Z. 417–429 · Pfeil-Buttons] nur Farbpunkt statt Text — Pfeilname nur als `:aria-label` (**Labels + Farben stammen aus Teil A (Spiel-Daten)**; der geflogene Pfeil sieht unabhängig davon immer gleich aus)
 - [Z. 437 · Slider-Label (nur Screenreader)] `Abschusswinkel` — sichtbares Label + °-Zahlenanzeige entfernt
 - [Z. 452 · Button] `🏹 Schießen`
-- [Z. 460 · Fortschrittsanzeige] `Aufklärung · {attemptsTotal} Versuche insgesamt` (attemptsTotal)
-- [Z. 466 · Button] `← Level 3`
-- [Z. 470 · Icon] `📦`
-- [Z. 471 · Überschrift] `{game8Data.debrief.title}` (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 474 · Lernbox-Titel] `⚠️ Das Wichtigste`
-- [Z. 475 · Lernbox-Text] `{game8Data.debrief.text}` (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 479 · Rückblick-Überschrift] `{game8Data.debrief.rulesHeading}` (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 480 · Rückblick-Regeln] `{level.rule}` je Level (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 484–485 · Button] `Nochmal spielen`
-- [Z. 487–488 · Button] `Abschließen ✅`
+- [Z. 465 · Button] `← Level 3`
+- [Z. 469 · Icon] `📦`
+- [Z. 470 · Überschrift] `{game8Data.debrief.title}` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 473 · Lernbox-Titel] `⚠️ Das Wichtigste`
+- [Z. 474 · Lernbox-Text] `{game8Data.debrief.text}` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 478 · Rückblick-Überschrift] `{game8Data.debrief.rulesHeading}` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 479 · Rückblick-Regeln] `{level.rule}` je Level (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 484 · Button] `Nochmal spielen`
+- [Z. 487 · Button] `Abschließen ✅`
+
+(Removed: die Versuche-Zeile „Aufklärung · {attemptsTotal} Versuche insgesamt" im Aufklärungs-Kopf – auf Nutzer-Wunsch entfernt. Der Pfeil am Bogen rotiert nicht mehr mit dem Winkel-Regler – der Regler ist nicht als Winkelsteuerung erkennbar. Steckende und fliegende Pfeile sind an der Pfeilspitze verankert statt am Schaft.)
 
 ### components/games/Game9HumanWorkGame.vue
 
-- [Z. 358 · Icon] `🧑‍💻`
-- [Z. 364 · Button] `Level 1 starten`
-- [Z. 381 · Level-Chip] `Level {level.id}` (level.id; `🔒` wenn gesperrt)
-- [Z. 384 · Versuche] `Versuche: {attempts}` (attempts)
-- [Z. 386 · Button] `← Intro`
-- [Z. 392 · Überschrift Level 1] `Wähle alle Bilder aus, auf denen eine Zahl zu sehen ist.`
-- [Z. 420 · Auswahl-Häkchen] `✓`
-- [Z. 425 · Fallback-Hinweis] `Keine Kacheln zum Spielen vorhanden.`
-- [Z. 438 · Button] `Absenden`
-- [Z. 445–447 · Erfolgs-Text] `✅ Level {currentLevel.id} geschafft — alle {correctCount} Zahlen-Kacheln gefunden!` (currentLevel.id, correctCount)
-- [Z. 450 · Button] `Weiter zu Level {currentLevel.id + 1}` (currentLevel.id + 1)
-- [Z. 457 · Überschrift Level 2] `Verbind jedes Bild mit der passenden Beschreibung.`
-- [Z. 459 · Aufgaben-Hinweis] `Klicke auf die Bilder, um sie auszuwählen.`
-- [Z. 492 · Karten-Häkchen] `✓`
-- [Z. 497–499 · Statuszeile] `Richtig zugeordnet: {matchedCount} von {game9Data.pairs.length} · Versuche: {attempts}` (matchedCount, game9Data.pairs.length, attempts)
-- [Z. 180 · Feedback falsches Paar] `❌ Nicht zusammengehörig — probier es nochmal!`
-- [Z. 511–515 · Erfolgs-Text] `✅ Level {currentLevel.id} geschafft — alle {game9Data.pairs.length} Paare nach {attempts} Versuch/Versuchen!` (currentLevel.id, game9Data.pairs.length, attempts)
-- [Z. 518 · Button] `Zur Aufklärung →` / `Weiter zu Level {currentLevel.id + 1}` (currentLevel.id + 1)
-- [Z. 525 · Überschrift Level 3] `Umrande das Objekt!`
-- [Z. 534 · aria-label] `Regal mit vielen Blumentöpfen`
-- [Z. 554 · SVG-Fallback-Text] `Bild fehlt`
-- [Z. 600 · SVG-Häkchen] `✓`
-- [Z. 635–637 · Erfolgs-Text] `✅ Level {currentLevel.id} geschafft — alle {pots.length} Blumentöpfe umrandet ({wrongClicks} Fehlversuch/e)!` (currentLevel.id, pots.length, wrongClicks)
-- [Z. 641 · Button] `Zur Aufklärung →` / `Weiter zu Level {currentLevel.id + 1}` (currentLevel.id + 1)
-- [Z. 647–650 · Statuszeile] `Umrandet: {foundIds.length} von {pots.length} · Fehlversuche: {wrongClicks} · Versuche: {attempts}` (foundIds.length, pots.length, wrongClicks, attempts)
-- [Z. 654 · Button] `💡 Lösung zeigen`
-- [Z. 663 · Fortschrittsanzeige] `Aufklärung · {attempts} Versuche im letzten Level` (attempts)
-- [Z. 669 · Button] `← Level 3`
-- [Z. 673 · Icon] `🧑‍💻`
-- [Z. 677 · Lernbox-Titel] `⚠️ Das Wichtigste`
-- [Z. 682 · Rückblick-Überschrift] `Die drei Level im Rückblick:`
-- [Z. 688 · Button] `Nochmal spielen`
-- [Z. 691 · Button] `Abschließen ✅`
+- [Z. 336 · Icon] `🧑‍💻`
+- [Z. 342 · Button] `Level 1 starten`
+- [Z. 359 · Level-Chip] `Level {level.id}` (level.id; `🔒` wenn gesperrt)
+- [Z. 362 · Versuche] `Versuche: {attempts}` (attempts)
+- [Z. 364 · Button] `← Intro`
+- [Z. 370 · Überschrift Level 1] `Wähle alle Bilder aus, auf denen eine Zahl zu sehen ist.`
+- [Z. 398 · Auswahl-Häkchen] `✓`
+- [Z. 403 · Fallback-Hinweis] `Keine Kacheln zum Spielen vorhanden.`
+- [Z. 416 · Button] `Absenden`
+- [Z. 423–425 · Erfolgs-Text] `✅ Level {currentLevel.id} geschafft — alle {correctCount} Zahlen-Kacheln gefunden!` (currentLevel.id, correctCount)
+- [Z. 428 · Button] `Weiter zu Level {currentLevel.id + 1}` (currentLevel.id + 1)
+- [Z. 435 · Überschrift Level 2] `Verbind jedes Bild mit der passenden Beschreibung.`
+- [Z. 437 · Aufgaben-Hinweis] `Klicke auf die Bilder, um sie auszuwählen.`
+- [Z. 470 · Karten-Häkchen] `✓`
+- [Z. 475–476 · Statuszeile] `Richtig zugeordnet: {matchedCount} von {game9Data.pairs.length} · Versuche: {attempts}` (matchedCount, game9Data.pairs.length, attempts)
+- [Z. 158 · Feedback falsches Paar] `❌ Nicht zusammengehörig — probier es nochmal!`
+- [Z. 490–492 · Erfolgs-Text] `✅ Level {currentLevel.id} geschafft — alle {game9Data.pairs.length} Paare nach {attempts} Versuch/Versuchen!` (currentLevel.id, game9Data.pairs.length, attempts)
+- [Z. 496 · Button] `Zur Aufklärung →` / `Weiter zu Level {currentLevel.id + 1}` (currentLevel.id + 1)
+- [Z. 503 · Überschrift Level 3] `Umrande das Objekt!`
+- [Z. 512 · aria-label] `Regal mit vielen Blumentöpfen`
+- [Z. 532 · SVG-Fallback-Text] `Bild fehlt`
+- [Z. 578 · SVG-Häkchen] `✓`
+- [Z. 613–615 · Erfolgs-Text] `✅ Level {currentLevel.id} geschafft — alle {pots.length} Blumentöpfe umrandet ({wrongClicks} Fehlversuch/e)!` (currentLevel.id, pots.length, wrongClicks)
+- [Z. 619 · Button] `Zur Aufklärung →` / `Weiter zu Level {currentLevel.id + 1}` (currentLevel.id + 1)
+- [Z. 625–627 · Statuszeile] `Umrandet: {foundIds.length} von {pots.length} · Fehlversuche: {wrongClicks} · Versuche: {attempts}` (foundIds.length, pots.length, wrongClicks, attempts)
+- [Z. 632 · Button] `💡 Lösung zeigen`
+- [Z. 646 · Button] `← Level 3`
+- [Z. 650 · Icon] `🧑‍💻`
+- [Z. 654 · Lernbox-Titel] `⚠️ Das Wichtigste`
+- [Z. 655 · Lernbox-Text] `{game9Data.debrief.text}` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 660 · Button] `Nochmal spielen`
+- [Z. 663 · Button] `Abschließen ✅`
+
+(Removed: die Versuche-Zeile „Aufklärung · {attempts} Versuche im letzten Level" im Aufklärungs-Kopf und die Rückblick-Box „Die drei Level im Rückblick:" – beides auf Nutzer-Wunsch entfernt.)
 
 ### components/games/Game10FlashlightGame.vue
 

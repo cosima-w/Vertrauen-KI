@@ -72,14 +72,6 @@ export const game6Data = {
         {
             title: "Passt nicht manchmal mehr als eine Regel?",
             text: "Je nach Bildern passen mehrere Sortierungen: Farbe, Motiv, Hintergrund. Du wählst die plausibelste – Modelle machen nichts anderes: Sie nehmen das Muster, das in den Trainingsdaten am häufigsten passt. Passen Daten zufällig gut zu einem falschen Muster, antwortet das Modell sicher und trotzdem falsch (siehe Game 1 und 2)."
-        },
-        {
-            title: "Reichen 8 Beispiele?",
-            text: "Dir reichten 8 Bilder – echten Modellen reichen sie nicht: Sprachmodelle lesen Billionen von Wörtern, Bildmodelle sehen Millionen von Bildern. Und sind die Beispiele einseitig, lernt das Modell ein einseitiges Muster. Verzerrungen (Bias, siehe Game 3) entstehen genau hier – in den Trainingsdaten."
-        },
-        {
-            title: "Warum heißen sie Trainingsdaten?",
-            text: "Weil das Modell an ihnen trainiert wird: Es übernimmt die Muster, die in den Daten stecken. Was in den Daten fehlt, kann es später nicht anwenden – fehlt eine Sortierregel, findet das Modell sie nie. Deshalb entscheidet die Qualität der Trainingsdaten, was ein Modell kann und was nicht."
         }
     ],
 }

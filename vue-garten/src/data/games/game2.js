@@ -14,9 +14,9 @@ export const game2Data = {
     },
 
     intro: {
-        title: "Vier Modelle, eine Frage, ein Wissens-Cut-off",
+        title: "Vier Sprachmodelle, eine Frage",
         text: `
-            Sprachmodelle wissen nur, was in ihren Trainingsdaten steht. Alles nach dem Trainingsende kennen sie nicht. Mehrere Modelle mit unterschiedlichen Cutoffs beantworten dieselben Fragen – du entscheidest selbst, welche. Welches Modell kann die Frage korrekt beantworten?
+            Sprachmodelle wissen nur, was in ihren Trainingsdaten steht. Alles nach dem Trainingsende kennen sie nicht. Mehrere Modelle beantworten dieselben Frage, du entscheidest, welche. Welche Modelle können die ausgewählte Frage korrekt beantworten?
         `
     },
 

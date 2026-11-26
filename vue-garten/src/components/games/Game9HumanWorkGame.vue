@@ -638,7 +638,6 @@ onBeforeUnmount(() => {
         <!-- ══ Aufklärung ══ -->
         <div v-else class="game-screen game9-debrief">
             <div class="game9-header-row">
-                <span class="game-progress">Aufklärung · {{ attempts }} Versuche im letzten Level</span>
                 <button
                     class="game9-back-button"
                     type="button"
@@ -654,11 +653,6 @@ onBeforeUnmount(() => {
             <div class="game9-learn-box">
                 <strong>⚠️ Das Wichtigste</strong>
                 {{ game9Data.debrief.text }}
-            </div>
-
-            <div class="game9-rules-box">
-                <strong>Die drei Level im Rückblick:</strong>
-                <p v-for="level in game9Data.levels" :key="level.id">{{ level.rule }}</p>
             </div>
 
             <div class="game9-actions">
@@ -1134,29 +1128,6 @@ onBeforeUnmount(() => {
     color: #c4552e;
     font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
     font-weight: 700;
-}
-
-.game9-rules-box {
-    max-width: 700px;
-    margin: 10px auto 0;
-    padding: 10px 14px;
-    border: 1px dashed #e3c3ae;
-    border-radius: 12px;
-    background: #fdf8f3;
-    text-align: left;
-    font-size: 13px;
-}
-
-.game9-rules-box strong {
-    display: block;
-    margin-bottom: 4px;
-    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
-    color: #b45a33;
-}
-
-.game9-rules-box p {
-    margin: 3px 0;
-    line-height: 1.45;
 }
 
 .game9-actions {

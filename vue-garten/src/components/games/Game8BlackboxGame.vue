@@ -24,8 +24,9 @@ const stuck = ref([]) // { x, y, angle }
 const result = ref(null) // { kind: "bull"|"ring"|"miss", distance, direction }
 const levelDone = ref(false)
 
-// Einheitliche Pfeil-Grafik: Spitze oben, Ursprung (0,0) am unteren Ende —
-// gleiche Anker-/Dreh-Konvention wie beim früheren Strich-Pfeil
+// Einheitliche Pfeil-Grafik: Spitze oben. Verankert wird am Kurven- bzw.
+// Trefferpunkt mit der SPITZE (image y=0), der Schaft zeigt nach hinten —
+// so liegt die Spitze exakt auf dem berechneten Trefferpunkt.
 const arrowSprite = computed(() => {
     const { file, length, aspect } = game8Data.arrow
     return { file, w: Math.round(length * aspect * 10) / 10, h: length }
@@ -335,7 +336,7 @@ onBeforeUnmount(() => {
                             :href="arrowSprite.file"
                             :xlink:href="arrowSprite.file"
                             :x="-arrowSprite.w / 2"
-                            :y="-arrowSprite.h"
+                            :y="0"
                             :width="arrowSprite.w"
                             :height="arrowSprite.h"
                         />
@@ -350,18 +351,17 @@ onBeforeUnmount(() => {
                                 :href="arrowSprite.file"
                                 :xlink:href="arrowSprite.file"
                                 :x="-arrowSprite.w / 2"
-                                :y="-arrowSprite.h"
+                                :y="0"
                                 :width="arrowSprite.w"
                                 :height="arrowSprite.h"
                             />
                         </g>
                     </g>
 
-                    <!-- Bogen unten mittig + zielsuchender Pfeil (zeigt Zielwinkel) -->
+                    <!-- Bogen unten mittig + Pfeil (bewusst OHNE Winkel-Anzeige:
+                         der Regler soll nicht als Winkelsteuerung erkennbar sein) -->
                     <g v-if="!flying">
-                        <g
-                            :transform="`translate(${game8Data.bowX} ${game8Data.bowY - 40}) rotate(${aimDeg})`"
-                        >
+                        <g :transform="`translate(${game8Data.bowX} ${game8Data.bowY - 40})`">
                             <image
                                 class="game8-aim-arrow"
                                 :href="arrowSprite.file"
@@ -457,7 +457,6 @@ onBeforeUnmount(() => {
         <!-- ══ Aufklärung / Debrief ══ -->
         <div v-else class="game-screen game8-debrief">
             <div class="game8-header-row">
-                <span class="game-progress">Aufklärung · {{ attemptsTotal }} Versuche insgesamt</span>
                 <button
                     class="game8-back-button"
                     type="button"

@@ -154,26 +154,4 @@ export const game3Data = {
         },
         reflectionQuestion: "Was sollte bei einer Bewerbung wirklich zählen?"
     },
-
-    // --------------------------------------------------------
-    // Reflexion (Screen 6): Gedankenimpulse zum Aufklappen.
-    // --------------------------------------------------------
-    impulses: [
-        {
-            q: "Warum reicht es nicht, dass die KI auffällige Muster „findet“?",
-            a: "Eine Korrelation ist nur eine gemeinsame Auffälligkeit – kein Beleg für einen sachlichen Zusammenhang. Die KI bewertet ihre Muster nicht: Sie kennt keine Fairness-Regeln und kein Fachwissen, sie rechnet nur ab, was in den Trainingsdaten häufig zusammen auftrat. Ob ein Merkmal inhaltlich relevant ist, müssen Menschen entscheiden."
-        },
-        {
-            q: "Woher kommen verzerrte historische Daten in echten Bewerbungsprozessen?",
-            a: "Historische Einstellungsentscheidungen wurden von Menschen getroffen – inklusive unbewusster Vorlieben, Klischees und struktureller Ungleichheiten (z. B. wenn bestimmte Gruppen gar nicht erst eingeladen wurden). Trainiert man eine KI auf solchen Entscheidungen, macht das System die Vergangenheit zur Norm und kann bestehende Benachteiligung verstärken."
-        },
-        {
-            q: "Wie ließe sich die Bewerbungs-KI in diesem Beispiel fairer machen?",
-            a: "Zum Beispiel: irrelevante Merkmale (Hobby, Name, Foto, Alter) gar nicht erst in die Bewertung geben, sich auf nachweisbar relevante Kriterien beschränken (Fähigkeiten, Erfahrung, Qualifikationen), Trainingsdaten auf Verzerrungen prüfen und die Entscheidungen regelmäßig kontrollieren – am besten durch Menschen, die nachvollziehen können, warum jemand abgelehnt wurde."
-        },
-        {
-            q: "Warum ist Transparenz so wichtig, wenn KI im Recruiting eingesetzt wird?",
-            a: "Nur wenn klar ist, welche Kriterien ein System nutzt, lassen sich Verzerrungen erkennen und korrigieren. Bewerber haben außerdem ein Recht darauf zu erfahren, warum sie abgelehnt wurden – rein automatisierte Entscheidungen ohne menschliche Prüfung sind in der EU (DSGVO, Art. 22) grundsätzlich unzulässig."
-        }
-    ],
 }

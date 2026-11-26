@@ -112,31 +112,6 @@ function criteriaOptionClass(option) {
     }
 }
 
-function restart() {
-    criteriaSelection.value = {}
-    criteriaChecked.value = false
-    // Slider-Sandbox auf die ursprünglichen (realen) Werte zurücksetzen
-    sliderPeople.value = game3Data.historicalApplicants.map((person) => ({
-        id: person.id,
-        name: person.name,
-        hobby: person.hobby,
-        hired: person.hired,
-        original: {
-            exp: person.experienceYears,
-            fachl: person.fachlicheQuali,
-            team: person.teamfaehig,
-            hobby: person.hobby,
-        },
-        values: {
-            exp: person.experienceYears,
-            fachl: person.fachlicheQuali,
-            team: person.teamfaehig,
-        },
-    }))
-    sliderSolved.value = false
-    view.value = "intro"
-}
-
 function finish() {
     emit("completed")
 }
@@ -291,8 +266,8 @@ function finish() {
                     nichts über die Eignung aus – genau solchen Merkmalen folgt eine naive
                     KI.
                 </div>
-                <button class="game-button" type="button" @click="view = 'reflection'">
-                    Weiter: Reflexion →
+                <button class="game-button" type="button" @click="finish">
+                    Abschließen ✅
                 </button>
             </template>
             <template v-else>
@@ -305,44 +280,6 @@ function finish() {
                     Erneut prüfen
                 </button>
             </template>
-        </div>
-
-        <div v-else-if="view === 'reflection'" class="game-screen game3-reflection">
-            <div class="game-icon">🧠</div>
-            <h2>Reflexion</h2>
-
-            <p class="game3-intro-hint">
-                Klicke auf eine Frage, um einen Gedankenimpuls einzublenden.
-            </p>
-
-            <div class="bias-impulse-list">
-                <details
-                    v-for="(item, index) in game3Data.impulses"
-                    :key="index"
-                    class="bias-impulse"
-                >
-                    <summary>{{ item.q }}</summary>
-                    <p>{{ item.a }}</p>
-                </details>
-            </div>
-
-            <div class="token-learn-box warn">
-                <strong>⚠️ Das Wichtigste</strong>
-                KI-Systeme lernen aus historischen Daten – inklusive der Verzerrungen, die
-                in ihnen stecken. Eine Korrelation ist keine Qualifikation: Trainiert man
-                eine KI mit verzerrten Daten, reproduziert sie Vorurteile – scheinbar
-                objektiv und im großen Stil. Deshalb: geprüfte Trainingsdaten, klare
-                Grenzen (nur relevante Kriterien) und menschliche Kontrolle.
-            </div>
-
-            <div class="bias-actions">
-                <button class="game-button secondary" type="button" @click="restart">
-                    ↩ Nochmal spielen
-                </button>
-                <button class="game-button" type="button" @click="finish">
-                    Abschließen ✅
-                </button>
-            </div>
         </div>
     </div>
 </template>
@@ -784,41 +721,6 @@ function finish() {
     height: 16px;
     accent-color: #2563eb;
     flex-shrink: 0;
-}
-
-.bias-impulse-list {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    max-width: 760px;
-    margin: 0 auto 12px;
-    text-align: left;
-}
-
-.bias-impulse {
-    border: 1px solid #e3e3e3;
-    border-radius: 12px;
-    background: #fafafa;
-    padding: 8px 14px;
-}
-
-.bias-impulse summary {
-    cursor: pointer;
-    font-weight: 600;
-}
-
-.bias-impulse p {
-    margin: 8px 0 0;
-    color: #444;
-    line-height: 1.5;
-}
-
-.bias-actions {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 12px;
-    margin-top: 12px;
 }
 
 /* ── Screen 2: Slider-Sandbox (dynamisches Ranking) ── */
