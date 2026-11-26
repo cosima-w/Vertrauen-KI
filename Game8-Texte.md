@@ -58,7 +58,7 @@ Level 3 — pfeilabhängige Regel: Die drei Pfeile sahen identisch aus — im In
 Aufklärung — die Blackbox
 
 **Text (Lernbox):**
-Zu keinem Zeitpunkt konntest du in die Ablenkung hineinsehen: Es gab nur die Eingabe (Pfeiltyp + Winkel) und die Ausgabe (Trefferposition). Genau so untersuchen Forscher KI-Modelle: Sie geben Testeingaben hinein und beobachten, was herauskommt — und schließen daraus, was im Inneren passiert. Bei großen Modellen ist die verborgene Regel so komplex, dass sie sich nie vollständig aufschlüsseln lässt. Was hineingeht und was herauskommt ist klar — das „Warum" bleibt im Inneren der Blackbox.
+Zu keinem Zeitpunkt konntest du in die Ablenkung hineinsehen: Es gab nur die Eingabe (2 Parameter) und die Ausgabe (Trefferposition).Bei KI weiß man auch nicht genau, was im Inneren passiert. Bei großen Modellen ist die verborgene Regel so komplex, dass sie sich nicht vollständig aufschlüsseln lässt. Was hineingeht und was herauskommt ist klar, aber das „Warum" bleibt im Inneren der Blackbox.
 
 **Zwischenüberschrift (Regel-Box):**
 Die verborgenen Regeln im Rückblick:
@@ -86,8 +86,8 @@ Die verborgenen Regeln im Rückblick:
 ### Level-Spiel (Ergebnis nach dem Schuss)
 
 - Volltreffer: `🎯 Volltreffer! Der Pfeil saß genau in der Mitte.` („Volltreffer!" fett)
-- Ring: `⭕ Ring! Der Pfeil saß {n} px {links|rechts} neben der Mitte.` („Ring!" fett)
-- Daneben: `💨 Daneben! {n} px {links|rechts} an der Scheibe vorbei.` („Daneben!" fett)
+- Ring: `⭕ Ring! Der Pfeil saß {links|rechts} neben der Mitte.` („Ring!" fett)
+- Daneben: `💨 Daneben! {links|rechts} an der Scheibe vorbei.` („Daneben!" fett)
 
 ### Level-Spiel (Level geschafft)
 

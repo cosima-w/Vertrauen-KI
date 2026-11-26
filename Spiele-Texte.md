@@ -2379,7 +2379,7 @@ Level 3 — pfeilabhängige Regel: Die drei Pfeile sahen identisch aus — im In
 Aufklärung — die Blackbox
 
 → `game8Data.debrief.text`
-Zu keinem Zeitpunkt konntest du in die Ablenkung hineinsehen: Es gab nur die Eingabe (Pfeiltyp + Winkel) und die Ausgabe (Trefferposition). Genau so untersuchen Forscher KI-Modelle: Sie geben Testeingaben hinein und beobachten, was herauskommt — und schließen daraus, was im Inneren passiert. Bei großen Modellen ist die verborgene Regel so komplex, dass sie sich nie vollständig aufschlüsseln lässt. Was hineingeht und was herauskommt ist klar — das „Warum" bleibt im Inneren der Blackbox.
+Zu keinem Zeitpunkt konntest du in die Ablenkung hineinsehen: Es gab nur die Eingabe (2 Parameter) und die Ausgabe (Trefferposition). Bei KI weiß man auch nicht genau, was im Inneren passiert. Bei großen Modellen ist die verborgene Regel so komplex, dass sie sich nicht vollständig aufschlüsseln lässt. Was hineingeht und was herauskommt ist klar, aber das „Warum" bleibt im Inneren der Blackbox.
 
 → `game8Data.debrief.rulesHeading`
 Die verborgenen Regeln im Rückblick:
@@ -2910,26 +2910,26 @@ Diese Texte stehen direkt im Code der Spiel-Komponenten (nicht in den Daten-Date
 - [Z. 350–357 · Fliegender Pfeil] dieselbe Pfeil-Illustration, Spitze am Kurvenpunkt (**stammt aus Teil A (Spiel-Daten)**)
 - [Z. 363–373 · Ziel-Anzeige am Bogen] dieselbe Pfeil-Illustration, halbtransparent — **steht fest und rotiert nicht mit dem Winkel-Regler** (**stammt aus Teil A (Spiel-Daten)**)
 - [Z. 388 · Feedback Volltreffer] `🎯 Volltreffer! Der Pfeil saß genau in der Mitte.`
-- [Z. 391–392 · Feedback Ring] `⭕ Ring! Der Pfeil saß {result.distance} px {result.direction} neben der Mitte.` (result.distance, result.direction)
-- [Z. 395–396 · Feedback Daneben] `💨 Daneben! {result.distance} px {result.direction} an der Scheibe vorbei.` (result.distance, result.direction)
+- [Z. 391 · Feedback Ring] `⭕ Ring! Der Pfeil saß {result.direction} neben der Mitte.` (result.direction)
+- [Z. 394 · Feedback Daneben] `💨 Daneben! {result.direction} an der Scheibe vorbei.` (result.direction)
 - [Z. 158 · Richtungs-Wörter] `rechts` / `links`
-- [Z. 403–404 · Erfolgs-Text] `✅ Level {currentLevel.id} geschafft — nach {attemptsThisLevel} Versuch/Versuchen!` (currentLevel.id, attemptsThisLevel)
-- [Z. 408 · Button] `Zur Aufklärung →` / `Weiter zu Level {currentLevel.id + 1}` (currentLevel.id + 1)
-- [Z. 416 · aria-label] `Pfeil wählen`
-- [Z. 417–429 · Pfeil-Buttons] nur Farbpunkt statt Text — Pfeilname nur als `:aria-label` (**Labels + Farben stammen aus Teil A (Spiel-Daten)**; der geflogene Pfeil sieht unabhängig davon immer gleich aus)
-- [Z. 437 · Slider-Label (nur Screenreader)] `Abschusswinkel` — sichtbares Label + °-Zahlenanzeige entfernt
-- [Z. 452 · Button] `🏹 Schießen`
-- [Z. 465 · Button] `← Level 3`
-- [Z. 469 · Icon] `📦`
-- [Z. 470 · Überschrift] `{game8Data.debrief.title}` (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 473 · Lernbox-Titel] `⚠️ Das Wichtigste`
-- [Z. 474 · Lernbox-Text] `{game8Data.debrief.text}` (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 478 · Rückblick-Überschrift] `{game8Data.debrief.rulesHeading}` (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 479 · Rückblick-Regeln] `{level.rule}` je Level (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 484 · Button] `Nochmal spielen`
-- [Z. 487 · Button] `Abschließen ✅`
+- [Z. 401–402 · Erfolgs-Text] `✅ Level {currentLevel.id} geschafft — nach {attemptsThisLevel} Versuch/Versuchen!` (currentLevel.id, attemptsThisLevel)
+- [Z. 406 · Button] `Zur Aufklärung →` / `Weiter zu Level {currentLevel.id + 1}` (currentLevel.id + 1)
+- [Z. 414 · aria-label] `Pfeil wählen`
+- [Z. 415–427 · Pfeil-Buttons] nur Farbpunkt statt Text — Pfeilname nur als `:aria-label` (**Labels + Farben stammen aus Teil A (Spiel-Daten)**; der geflogene Pfeil sieht unabhängig davon immer gleich aus)
+- [Z. 435 · Slider-Label (nur Screenreader)] `Abschusswinkel` — sichtbares Label + °-Zahlenanzeige entfernt
+- [Z. 450 · Button] `🏹 Schießen`
+- [Z. 463 · Button] `← Level 3`
+- [Z. 467 · Icon] `📦`
+- [Z. 468 · Überschrift] `{game8Data.debrief.title}` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 471 · Lernbox-Titel] `⚠️ Das Wichtigste`
+- [Z. 472 · Lernbox-Text] `{game8Data.debrief.text}` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 476 · Rückblick-Überschrift] `{game8Data.debrief.rulesHeading}` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 477 · Rückblick-Regeln] `{level.rule}` je Level (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 482 · Button] `Nochmal spielen`
+- [Z. 485 · Button] `Abschließen ✅`
 
-(Removed: die Versuche-Zeile „Aufklärung · {attemptsTotal} Versuche insgesamt" im Aufklärungs-Kopf – auf Nutzer-Wunsch entfernt. Der Pfeil am Bogen rotiert nicht mehr mit dem Winkel-Regler – der Regler ist nicht als Winkelsteuerung erkennbar. Steckende und fliegende Pfeile sind an der Pfeilspitze verankert statt am Schaft.)
+(Removed: die Versuche-Zeile „Aufklärung · {attemptsTotal} Versuche insgesamt" im Aufklärungs-Kopf – auf Nutzer-Wunsch entfernt. Der Pfeil am Bogen rotiert nicht mehr mit dem Winkel-Regler – der Regler ist nicht als Winkelsteuerung erkennbar. Steckende und fliegende Pfeile sind an der Pfeilspitze verankert statt am Schaft. Die px-Angaben in den Ring-/Daneben-Feedbacks sind entfallen – `result.distance` wird nicht mehr angezeigt.)
 
 ### components/games/Game9HumanWorkGame.vue
 

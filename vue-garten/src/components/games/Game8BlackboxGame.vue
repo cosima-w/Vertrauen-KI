@@ -388,12 +388,10 @@ onBeforeUnmount(() => {
                         🎯 <strong>Volltreffer!</strong> Der Pfeil saß genau in der Mitte.
                     </template>
                     <template v-else-if="result.kind === 'ring'">
-                        ⭕ <strong>Ring!</strong> Der Pfeil saß {{ result.distance }} px
-                        {{ result.direction }} neben der Mitte.
+                        ⭕ <strong>Ring!</strong> Der Pfeil saß {{ result.direction }} neben der Mitte.
                     </template>
                     <template v-else>
-                        💨 <strong>Daneben!</strong> {{ result.distance }} px
-                        {{ result.direction }} an der Scheibe vorbei.
+                        💨 <strong>Daneben!</strong> {{ result.direction }} an der Scheibe vorbei.
                     </template>
                 </div>
 
