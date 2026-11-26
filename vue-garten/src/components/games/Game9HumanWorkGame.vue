@@ -106,7 +106,7 @@ const cards = ref([])
 const firstPick = ref(null)
 const matchedIds = ref([])
 const shakeIdx = ref([])
-const pairFeedback = ref(null) // { kind: "ok" | "fail", text }
+const pairFeedback = ref(null) // { kind: "fail", text }
 
 function shuffled(array) {
     const copy = [...array]
@@ -149,7 +149,7 @@ function onCardClick(index) {
     firstPick.value = null
     if (cardA.pairId === cardB.pairId && cardA.type !== cardB.type) {
         matchedIds.value = [...matchedIds.value, cardA.pairId]
-        pairFeedback.value = null // Antworten erscheinen erst, wenn alle Paare stehen
+        pairFeedback.value = null // kein Feedback bei richtigen Paaren — nur Karten bleiben offen
         if (matchedCount.value === game9Data.pairs.length) completeLevel()
         return
     }
@@ -491,10 +491,6 @@ onBeforeUnmount(() => {
                         {{ game9Data.pairs.length }} Paare nach
                         {{ attempts }} {{ attempts === 1 ? "Versuch" : "Versuchen" }}!
                     </strong>
-                    <!-- Antworten erst jetzt auf einen Schlag (nicht pro Paar) -->
-                    <div class="game9-pair-answers">
-                        <p v-for="pair in game9Data.pairs" :key="pair.id">{{ pair.praise }}</p>
-                    </div>
                     <p>{{ currentLevel.rule }}</p>
                     <BaseButton class="game9-cta" variant="primary" size="md" @click="nextStep">
                         {{ isLastLevel ? "Zur Aufklärung →" : `Weiter zu Level ${currentLevel.id + 1}` }}
@@ -1102,18 +1098,6 @@ onBeforeUnmount(() => {
     font-size: 12.5px;
     line-height: 1.45;
     color: #6b4a3a;
-}
-
-/* Antworten der Paar-Zuordnung (erscheinen gesammelt erst nach dem Lösen) */
-.game9-pair-answers {
-    margin: 4px 0 2px;
-    text-align: left;
-    font-size: 12.5px;
-}
-
-.game9-pair-answers p {
-    margin: 2px 0;
-    line-height: 1.45;
 }
 
 /* Fluss-Variante (Level 1/2): normal im Textfluss statt absolut */

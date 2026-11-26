@@ -37,7 +37,6 @@ export const game9Data = {
             fallback: "☕",
             label: "Kaffeetasse",
             text: "Ein guter Start in den Tag.",
-            praise: "✅ Passt! Der Klassiker am Morgen.",
         },
         {
             id: "banana",
@@ -45,7 +44,6 @@ export const game9Data = {
             fallback: "🍌",
             label: "Banane",
             text: "Für den schneller Hunger.",
-            praise: "✅ Passt! Der schnelle Snack.",
         },
         {
             id: "sunset",
@@ -53,7 +51,6 @@ export const game9Data = {
             fallback: "🌅",
             label: "Sonnenuntergang",
             text: "Stimmungsvolles Licht.",
-            praise: "✅ Passt! Stimmung erkannt.",
         },
         {
             id: "bike",
@@ -61,7 +58,6 @@ export const game9Data = {
             fallback: "🚲",
             label: "Fahrrad",
             text: "Ein umweltfreundliches Fortbewegungsmittel.",
-            praise: "✅ Passt! Umweltfreundlich unterwegs.",
         },
         {
             id: "pizza",
@@ -69,7 +65,6 @@ export const game9Data = {
             fallback: "🍕",
             label: "Pizza",
             text: "Ein beliebtes italienisches Gericht.",
-            praise: "✅ Passt! Buon appetito.",
         },
     ],
     // ── Level 3: Objekte markieren (Annotation) — Blumentöpfe umranden ──
@@ -105,19 +100,19 @@ export const game9Data = {
     levels: [
         {
             id: 1,
-            rule: "Was dahintersteckt: CAPTCHA-Antworten werden doppelt genutzt — sie prüfen, ob du ein Mensch bist, und labeln gleichzeitig Bilder (Hausnummern, Ampeln, Preise …) als Trainingsdaten. Millionen Menschen leisten diese Arbeit täglich, oft für wenig Geld.",
+            rule: "Was dahintersteckt: CAPTCHA-Antworten werden doppelt genutzt. Sie prüfen, ob du ein Mensch bist, und labeln gleichzeitig Bilder (Hausnummern, Ampeln, Preise …) als Trainingsdaten.",
         },
         {
             id: 2,
-            rule: "Was dahintersteckt: Bildbeschreibungen entstehen millionenfach durch menschliche Handarbeit. Clickworker beschreiben Fotos — genau diese Beschreibungen brauchen KI-Modelle, um Bilder zu verstehen und selbst Bildunterschriften zu erzeugen.",
+            rule: "Was dahintersteckt: Bildbeschreibungen entstehen millionenfach durch menschliche Handarbeit. Genau diese Beschreibungen brauchen KI-Modelle im Training.",
         },
         {
             id: 3,
-            rule: "Was dahintersteckt: Objekte markieren (Annotation) ist Handarbeit — Menschen zeichnen Rahmen um jedes einzelne Objekt in jedem Bild. Erst diese mühsame Arbeit macht es KI-Möglich, Objekte selbstständig zu erkennen.",
+            rule: "Was dahintersteckt: Objekte markieren ist Handarbeit. Menschen zeichnen Rahmen um einzelne Objekte in Bildern. Erst diese mühsame Arbeit macht es KI-Möglich, Objekte selbstständig zu erkennen.",
         },
     ],
     debrief: {
         title: "Aufklärung — unsichtbare Arbeit",
-        text: "Alle drei Level haben etwas gemeinsam: Ohne Menschen gäbe es hier nichts zu lösen. CAPTCHA-Klicken, Bildbeschreibungen und Objekt-Markierungen sind reale Arbeiten, mit denen Menschen Trainingsdaten für KI erzeugen — oft unsichtbar im Hintergrund und schlecht bezahlt (man spricht auch von „Ghost Work\"). Die nächste Stufe: Menschen bewerten KI-Antworten mit Daumen hoch/runter, damit Modelle lernen, was Menschen als gute Antwort empfinden (RLHF). KI-Modelle sind also nie „menschenfrei\" — sie stecken voller menschlicher Arbeit, versteckt in den Trainingsdaten.",
+        text: "CAPTCHA-Klicken, Bildbeschreibungen und Objekt-Markierungen sind reale Aufgaben, mit denen Menschen Trainingsdaten für KI erzeugen. Die nächste Stufe: Menschen bewerten KI-Antworten mit Daumen hoch/runter, damit Modelle lernen, was Menschen als gute Antwort empfinden (RLHF). KI-Modelle sind also nie „menschenfrei\". Sie stecken voller menschlicher Arbeit.",
     },
 }

@@ -2470,9 +2470,6 @@ Kaffeetasse
 → `game9Data.pairs[0].text`
 Ein guter Start in den Tag.
 
-→ `game9Data.pairs[0].praise`
-✅ Passt! Der Klassiker am Morgen.
-
 → `game9Data.pairs[1].fallback`
 🍌
 
@@ -2481,9 +2478,6 @@ Banane
 
 → `game9Data.pairs[1].text`
 Für den schneller Hunger.
-
-→ `game9Data.pairs[1].praise`
-✅ Passt! Der schnelle Snack.
 
 → `game9Data.pairs[2].fallback`
 🌅
@@ -2494,9 +2488,6 @@ Sonnenuntergang
 → `game9Data.pairs[2].text`
 Stimmungsvolles Licht.
 
-→ `game9Data.pairs[2].praise`
-✅ Passt! Stimmung erkannt.
-
 → `game9Data.pairs[3].fallback`
 🚲
 
@@ -2505,9 +2496,6 @@ Fahrrad
 
 → `game9Data.pairs[3].text`
 Ein umweltfreundliches Fortbewegungsmittel.
-
-→ `game9Data.pairs[3].praise`
-✅ Passt! Umweltfreundlich unterwegs.
 
 → `game9Data.pairs[4].fallback`
 🍕
@@ -2518,26 +2506,23 @@ Pizza
 → `game9Data.pairs[4].text`
 Ein beliebtes italienisches Gericht.
 
-→ `game9Data.pairs[4].praise`
-✅ Passt! Buon appetito.
-
 → `game9Data.scene.task`
 Ziehe mit der Maus ein Rechteck um jeden Blumentopf!
 
 → `game9Data.levels[0].rule`
-Was dahintersteckt: CAPTCHA-Antworten werden doppelt genutzt — sie prüfen, ob du ein Mensch bist, und labeln gleichzeitig Bilder (Hausnummern, Ampeln, Preise …) als Trainingsdaten. Millionen Menschen leisten diese Arbeit täglich, oft für wenig Geld.
+Was dahintersteckt: CAPTCHA-Antworten werden doppelt genutzt. Sie prüfen, ob du ein Mensch bist, und labeln gleichzeitig Bilder (Hausnummern, Ampeln, Preise …) als Trainingsdaten.
 
 → `game9Data.levels[1].rule`
-Was dahintersteckt: Bildbeschreibungen entstehen millionenfach durch menschliche Handarbeit. Clickworker beschreiben Fotos — genau diese Beschreibungen brauchen KI-Modelle, um Bilder zu verstehen und selbst Bildunterschriften zu erzeugen.
+Was dahintersteckt: Bildbeschreibungen entstehen millionenfach durch menschliche Handarbeit. Genau diese Beschreibungen brauchen KI-Modelle im Training.
 
 → `game9Data.levels[2].rule`
-Was dahintersteckt: Objekte markieren (Annotation) ist Handarbeit — Menschen zeichnen Rahmen um jedes einzelne Objekt in jedem Bild. Erst diese mühsame Arbeit macht es KI-Möglich, Objekte selbstständig zu erkennen.
+Was dahintersteckt: Objekte markieren ist Handarbeit. Menschen zeichnen Rahmen um einzelne Objekte in Bildern. Erst diese mühsame Arbeit macht es KI-Möglich, Objekte selbstständig zu erkennen.
 
 → `game9Data.debrief.title`
 Aufklärung — unsichtbare Arbeit
 
 → `game9Data.debrief.text`
-Alle drei Level haben etwas gemeinsam: Ohne Menschen gäbe es hier nichts zu lösen. CAPTCHA-Klicken, Bildbeschreibungen und Objekt-Markierungen sind reale Arbeiten, mit denen Menschen Trainingsdaten für KI erzeugen — oft unsichtbar im Hintergrund und schlecht bezahlt (man spricht auch von „Ghost Work"). Die nächste Stufe: Menschen bewerten KI-Antworten mit Daumen hoch/runter, damit Modelle lernen, was Menschen als gute Antwort empfinden (RLHF). KI-Modelle sind also nie „menschenfrei" — sie stecken voller menschlicher Arbeit, versteckt in den Trainingsdaten.
+CAPTCHA-Klicken, Bildbeschreibungen und Objekt-Markierungen sind reale Aufgaben, mit denen Menschen Trainingsdaten für KI erzeugen. Die nächste Stufe: Menschen bewerten KI-Antworten mit Daumen hoch/runter, damit Modelle lernen, was Menschen als gute Antwort empfinden (RLHF). KI-Modelle sind also nie „menschenfrei". Sie stecken voller menschlicher Arbeit.
 
 
 ---
@@ -2950,24 +2935,23 @@ Diese Texte stehen direkt im Code der Spiel-Komponenten (nicht in den Daten-Date
 - [Z. 475–476 · Statuszeile] `Richtig zugeordnet: {matchedCount} von {game9Data.pairs.length} · Versuche: {attempts}` (matchedCount, game9Data.pairs.length, attempts)
 - [Z. 158 · Feedback falsches Paar] `❌ Nicht zusammengehörig — probier es nochmal!`
 - [Z. 490–492 · Erfolgs-Text] `✅ Level {currentLevel.id} geschafft — alle {game9Data.pairs.length} Paare nach {attempts} Versuch/Versuchen!` (currentLevel.id, game9Data.pairs.length, attempts)
-- [Z. 495–497 · Paar-Antworten (erscheinen gesammelt erst nach dem Lösen, nicht pro richtigem Paar)] `{pair.praise}` je Paar (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 500 · Button] `Zur Aufklärung →` / `Weiter zu Level {currentLevel.id + 1}` (currentLevel.id + 1)
-- [Z. 507 · Überschrift Level 3] `Umrande das Objekt!`
-- [Z. 516 · aria-label] `Regal mit vielen Blumentöpfen`
-- [Z. 536 · SVG-Fallback-Text] `Bild fehlt`
-- [Z. 582 · SVG-Häkchen] `✓`
-- [Z. 617–619 · Erfolgs-Text] `✅ Level {currentLevel.id} geschafft — alle {pots.length} Blumentöpfe umrandet ({wrongClicks} Fehlversuch/e)!` (currentLevel.id, pots.length, wrongClicks)
-- [Z. 623 · Button] `Zur Aufklärung →` / `Weiter zu Level {currentLevel.id + 1}` (currentLevel.id + 1)
-- [Z. 629–631 · Statuszeile] `Umrandet: {foundIds.length} von {pots.length} · Fehlversuche: {wrongClicks} · Versuche: {attempts}` (foundIds.length, pots.length, wrongClicks, attempts)
-- [Z. 636 · Button] `💡 Lösung zeigen`
-- [Z. 650 · Button] `← Level 3`
-- [Z. 654 · Icon] `🧑‍💻`
-- [Z. 658 · Lernbox-Titel] `⚠️ Das Wichtigste`
-- [Z. 659 · Lernbox-Text] `{game9Data.debrief.text}` (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 664 · Button] `Nochmal spielen`
-- [Z. 667 · Button] `Abschließen ✅`
+- [Z. 496 · Button] `Zur Aufklärung →` / `Weiter zu Level {currentLevel.id + 1}` (currentLevel.id + 1)
+- [Z. 503 · Überschrift Level 3] `Umrande das Objekt!`
+- [Z. 512 · aria-label] `Regal mit vielen Blumentöpfen`
+- [Z. 532 · SVG-Fallback-Text] `Bild fehlt`
+- [Z. 578 · SVG-Häkchen] `✓`
+- [Z. 613–615 · Erfolgs-Text] `✅ Level {currentLevel.id} geschafft — alle {pots.length} Blumentöpfe umrandet ({wrongClicks} Fehlversuch/e)!` (currentLevel.id, pots.length, wrongClicks)
+- [Z. 619 · Button] `Zur Aufklärung →` / `Weiter zu Level {currentLevel.id + 1}` (currentLevel.id + 1)
+- [Z. 625–627 · Statuszeile] `Umrandet: {foundIds.length} von {pots.length} · Fehlversuche: {wrongClicks} · Versuche: {attempts}` (foundIds.length, pots.length, wrongClicks, attempts)
+- [Z. 632 · Button] `💡 Lösung zeigen`
+- [Z. 646 · Button] `← Level 3`
+- [Z. 650 · Icon] `🧑‍💻`
+- [Z. 654 · Lernbox-Titel] `⚠️ Das Wichtigste`
+- [Z. 655 · Lernbox-Text] `{game9Data.debrief.text}` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 660 · Button] `Nochmal spielen`
+- [Z. 663 · Button] `Abschließen ✅`
 
-(Removed: die Versuche-Zeile „Aufklärung · {attempts} Versuche im letzten Level" im Aufklärungs-Kopf und die Rückblick-Box „Die drei Level im Rückblick:" – beides auf Nutzer-Wunsch entfernt. In Level 2 erscheint bei jedem richtigen Paar kein „✅ Passt!…"-Feedback mehr – die Lob-Texte (praise) stehen gesammelt erst in der Level-geschafft-Box, sobald alle Paare zugeordnet sind.)
+(Removed: die Versuche-Zeile „Aufklärung · {attempts} Versuche im letzten Level" im Aufklärungs-Kopf und die Rückblick-Box „Die drei Level im Rückblick:" – beides auf Nutzer-Wunsch entfernt. In Level 2 gibt es keinerlei Feedback bei richtigen Paaren mehr – die fünf Lob-Texte (praise) sind auf Nutzer-Wunsch komplett aus game9.js gelöscht; bei falschen Paaren erscheint weiterhin der Fehl-Hinweis.)
 
 ### components/games/Game10FlashlightGame.vue
 

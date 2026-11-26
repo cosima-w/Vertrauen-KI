@@ -60,9 +60,6 @@ Kaffeetasse
 **Beschreibung (Text-Karte):**
 Ein guter Start in den Tag.
 
-**Feedback bei Treffer:**
-✅ Passt! Der Klassiker am Morgen.
-
 ### 4.2 🍌 Banane
 
 **Bild-Label (Alt-Text):**
@@ -70,9 +67,6 @@ Banane
 
 **Beschreibung (Text-Karte):**
 Für den schneller Hunger.
-
-**Feedback bei Treffer:**
-✅ Passt! Der schnelle Snack.
 
 ### 4.3 🌅 Sonnenuntergang
 
@@ -82,9 +76,6 @@ Sonnenuntergang
 **Beschreibung (Text-Karte):**
 Stimmungsvolles Licht.
 
-**Feedback bei Treffer:**
-✅ Passt! Stimmung erkannt.
-
 ### 4.4 🚲 Fahrrad
 
 **Bild-Label (Alt-Text):**
@@ -93,9 +84,6 @@ Fahrrad
 **Beschreibung (Text-Karte):**
 Ein umweltfreundliches Fortbewegungsmittel.
 
-**Feedback bei Treffer:**
-✅ Passt! Umweltfreundlich unterwegs.
-
 ### 4.5 🍕 Pizza
 
 **Bild-Label (Alt-Text):**
@@ -103,9 +91,6 @@ Pizza
 
 **Beschreibung (Text-Karte):**
 Ein beliebtes italienisches Gericht.
-
-**Feedback bei Treffer:**
-✅ Passt! Buon appetito.
 
 ---
 
@@ -123,17 +108,17 @@ Ziehe mit der Maus ein Rechteck um jeden Blumentopf!
 ### 6.1 Level 1
 
 **Regel:**
-Was dahintersteckt: CAPTCHA-Antworten werden doppelt genutzt — sie prüfen, ob du ein Mensch bist, und labeln gleichzeitig Bilder (Hausnummern, Ampeln, Preise …) als Trainingsdaten. Millionen Menschen leisten diese Arbeit täglich, oft für wenig Geld.
+Was dahintersteckt: CAPTCHA-Antworten werden doppelt genutzt. Sie prüfen, ob du ein Mensch bist, und labeln gleichzeitig Bilder (Hausnummern, Ampeln, Preise …) als Trainingsdaten. 
 
 ### 6.2 Level 2
 
 **Regel:**
-Was dahintersteckt: Bildbeschreibungen entstehen millionenfach durch menschliche Handarbeit. Clickworker beschreiben Fotos — genau diese Beschreibungen brauchen KI-Modelle, um Bilder zu verstehen und selbst Bildunterschriften zu erzeugen.
+Was dahintersteckt: Bildbeschreibungen entstehen millionenfach durch menschliche Handarbeit. Genau diese Beschreibungen brauchen KI-Modelle im Training.
 
 ### 6.3 Level 3
 
 **Regel:**
-Was dahintersteckt: Objekte markieren (Annotation) ist Handarbeit — Menschen zeichnen Rahmen um jedes einzelne Objekt in jedem Bild. Erst diese mühsame Arbeit macht es KI-Möglich, Objekte selbstständig zu erkennen.
+Was dahintersteckt: Objekte markieren ist Handarbeit. Menschen zeichnen Rahmen um einzelne Objekte in Bildern. Erst diese mühsame Arbeit macht es KI-Möglich, Objekte selbstständig zu erkennen.
 
 ---
 
@@ -143,7 +128,7 @@ Was dahintersteckt: Objekte markieren (Annotation) ist Handarbeit — Menschen z
 Aufklärung — unsichtbare Arbeit
 
 **Text:**
-Alle drei Level haben etwas gemeinsam: Ohne Menschen gäbe es hier nichts zu lösen. CAPTCHA-Klicken, Bildbeschreibungen und Objekt-Markierungen sind reale Arbeiten, mit denen Menschen Trainingsdaten für KI erzeugen — oft unsichtbar im Hintergrund und schlecht bezahlt (man spricht auch von „Ghost Work"). Die nächste Stufe: Menschen bewerten KI-Antworten mit Daumen hoch/runter, damit Modelle lernen, was Menschen als gute Antwort empfinden (RLHF). KI-Modelle sind also nie „menschenfrei" — sie stecken voller menschlicher Arbeit, versteckt in den Trainingsdaten.
+CAPTCHA-Klicken, Bildbeschreibungen und Objekt-Markierungen sind reale Aufgaben, mit denen Menschen Trainingsdaten für KI erzeugen. Die nächste Stufe: Menschen bewerten KI-Antworten mit Daumen hoch/runter, damit Modelle lernen, was Menschen als gute Antwort empfinden (RLHF). KI-Modelle sind also nie „menschenfrei". Sie stecken voller menschlicher Arbeit.
 
 ---
 
