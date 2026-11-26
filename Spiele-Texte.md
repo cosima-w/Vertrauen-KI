@@ -2950,23 +2950,24 @@ Diese Texte stehen direkt im Code der Spiel-Komponenten (nicht in den Daten-Date
 - [Z. 475–476 · Statuszeile] `Richtig zugeordnet: {matchedCount} von {game9Data.pairs.length} · Versuche: {attempts}` (matchedCount, game9Data.pairs.length, attempts)
 - [Z. 158 · Feedback falsches Paar] `❌ Nicht zusammengehörig — probier es nochmal!`
 - [Z. 490–492 · Erfolgs-Text] `✅ Level {currentLevel.id} geschafft — alle {game9Data.pairs.length} Paare nach {attempts} Versuch/Versuchen!` (currentLevel.id, game9Data.pairs.length, attempts)
-- [Z. 496 · Button] `Zur Aufklärung →` / `Weiter zu Level {currentLevel.id + 1}` (currentLevel.id + 1)
-- [Z. 503 · Überschrift Level 3] `Umrande das Objekt!`
-- [Z. 512 · aria-label] `Regal mit vielen Blumentöpfen`
-- [Z. 532 · SVG-Fallback-Text] `Bild fehlt`
-- [Z. 578 · SVG-Häkchen] `✓`
-- [Z. 613–615 · Erfolgs-Text] `✅ Level {currentLevel.id} geschafft — alle {pots.length} Blumentöpfe umrandet ({wrongClicks} Fehlversuch/e)!` (currentLevel.id, pots.length, wrongClicks)
-- [Z. 619 · Button] `Zur Aufklärung →` / `Weiter zu Level {currentLevel.id + 1}` (currentLevel.id + 1)
-- [Z. 625–627 · Statuszeile] `Umrandet: {foundIds.length} von {pots.length} · Fehlversuche: {wrongClicks} · Versuche: {attempts}` (foundIds.length, pots.length, wrongClicks, attempts)
-- [Z. 632 · Button] `💡 Lösung zeigen`
-- [Z. 646 · Button] `← Level 3`
-- [Z. 650 · Icon] `🧑‍💻`
-- [Z. 654 · Lernbox-Titel] `⚠️ Das Wichtigste`
-- [Z. 655 · Lernbox-Text] `{game9Data.debrief.text}` (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 660 · Button] `Nochmal spielen`
-- [Z. 663 · Button] `Abschließen ✅`
+- [Z. 495–497 · Paar-Antworten (erscheinen gesammelt erst nach dem Lösen, nicht pro richtigem Paar)] `{pair.praise}` je Paar (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 500 · Button] `Zur Aufklärung →` / `Weiter zu Level {currentLevel.id + 1}` (currentLevel.id + 1)
+- [Z. 507 · Überschrift Level 3] `Umrande das Objekt!`
+- [Z. 516 · aria-label] `Regal mit vielen Blumentöpfen`
+- [Z. 536 · SVG-Fallback-Text] `Bild fehlt`
+- [Z. 582 · SVG-Häkchen] `✓`
+- [Z. 617–619 · Erfolgs-Text] `✅ Level {currentLevel.id} geschafft — alle {pots.length} Blumentöpfe umrandet ({wrongClicks} Fehlversuch/e)!` (currentLevel.id, pots.length, wrongClicks)
+- [Z. 623 · Button] `Zur Aufklärung →` / `Weiter zu Level {currentLevel.id + 1}` (currentLevel.id + 1)
+- [Z. 629–631 · Statuszeile] `Umrandet: {foundIds.length} von {pots.length} · Fehlversuche: {wrongClicks} · Versuche: {attempts}` (foundIds.length, pots.length, wrongClicks, attempts)
+- [Z. 636 · Button] `💡 Lösung zeigen`
+- [Z. 650 · Button] `← Level 3`
+- [Z. 654 · Icon] `🧑‍💻`
+- [Z. 658 · Lernbox-Titel] `⚠️ Das Wichtigste`
+- [Z. 659 · Lernbox-Text] `{game9Data.debrief.text}` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 664 · Button] `Nochmal spielen`
+- [Z. 667 · Button] `Abschließen ✅`
 
-(Removed: die Versuche-Zeile „Aufklärung · {attempts} Versuche im letzten Level" im Aufklärungs-Kopf und die Rückblick-Box „Die drei Level im Rückblick:" – beides auf Nutzer-Wunsch entfernt.)
+(Removed: die Versuche-Zeile „Aufklärung · {attempts} Versuche im letzten Level" im Aufklärungs-Kopf und die Rückblick-Box „Die drei Level im Rückblick:" – beides auf Nutzer-Wunsch entfernt. In Level 2 erscheint bei jedem richtigen Paar kein „✅ Passt!…"-Feedback mehr – die Lob-Texte (praise) stehen gesammelt erst in der Level-geschafft-Box, sobald alle Paare zugeordnet sind.)
 
 ### components/games/Game10FlashlightGame.vue
 
