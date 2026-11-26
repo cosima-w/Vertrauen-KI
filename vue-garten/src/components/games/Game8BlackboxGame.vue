@@ -473,6 +473,7 @@ onBeforeUnmount(() => {
             </div>
 
             <!-- Regeln kompakt (bewusst ohne Kasten-Optik) -->
+            <h3 class="game8-rules-heading">{{ game8Data.debrief.rulesHeading }}</h3>
             <div class="game8-rules-list">
                 <p v-for="level in game8Data.levels" :key="level.id">{{ level.rule }}</p>
             </div>
@@ -767,6 +768,16 @@ onBeforeUnmount(() => {
     color: #c4552e;
     font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
     font-weight: 700;
+}
+
+.game8-rules-heading {
+    max-width: 700px;
+    margin: 10px auto 0;
+    text-align: left;
+    font-size: var(--game-text);
+    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
+    font-weight: 700;
+    color: #b45a33;
 }
 
 .game8-rules-list {

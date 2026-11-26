@@ -33,22 +33,22 @@ Die drei Pfeile sehen im Flug identisch aus — die Farben erscheinen nur auf de
 
 ## 3. Level-Regeln (3 Level)
 
-Die Regel-Texte erscheinen zweimal: nach bestandenem Level in der Level-geschafft-Box und in der Auflösung unter „Die verborgenen Regeln im Rückblick:".
+Die Regel-Texte erscheinen nur noch in der Auflösung unter der Zwischenüberschrift „Die Regeln im Game" — nicht mehr nach bestandenem Level in der Level-geschafft-Box.
 
 ### 3.1 Level 1
 
 **Regel:**
-Level 1 — Regel: Jeder Pfeil wurde auf dem Flug um 18° nach links abgelenkt.
+Level 1: Jeder Pfeil wurde auf dem Flug um 18° nach links abgelenkt.
 
 ### 3.2 Level 2
 
 **Regel:**
-Level 2 — Regel: Jeder Pfeil wurde um 18° nach rechts abgelenkt.
+Level 2: Jeder Pfeil wurde um 18° nach rechts abgelenkt.
 
 ### 3.3 Level 3
 
 **Regel:**
-Level 3 — pfeilabhängige Regel: Die drei Pfeile haben unterschiedliche Materialien: Holz flog nach links, Metall nach rechts und Carbon geradeaus.
+Level 3: Die drei Pfeile haben unterschiedliche Materialien: Holz flog nach links, Metall nach rechts und Carbon geradeaus.
 
 ---
 
@@ -60,8 +60,8 @@ Aufklärung — die Blackbox
 **Text (Lernbox):**
 Zu keinem Zeitpunkt konntest du in die Ablenkung hineinsehen: Es gab nur die Eingabe (2 Parameter) und die Ausgabe (Trefferposition).Bei KI weiß man auch nicht genau, was im Inneren passiert. Bei großen Modellen ist die verborgene Regel so komplex, dass sie sich nicht vollständig aufschlüsseln lässt. Was hineingeht und was herauskommt ist klar, aber das „Warum" bleibt im Inneren der Blackbox.
 
-**Zwischenüberschrift (Regel-Box):**
-Die verborgenen Regeln im Rückblick:
+**Zwischenüberschrift (Regel-Liste, ohne Kasten):**
+Die Regeln im Game
 
 ---
 
@@ -92,7 +92,6 @@ Die verborgenen Regeln im Rückblick:
 ### Level-Spiel (Level geschafft)
 
 - Kopfzeile: `✅ Level {n} geschafft — nach {k} Versuchen!` (bei {k} = 1: „… nach 1 Versuch!")
-- Darunter der Regel-Text des Levels (siehe Abschnitt 3)
 - Button (letztes Level): `Zur Aufklärung →`
 - Button (sonst): `Weiter zu Level {n}` ({n} = nächstes Level)
 
@@ -101,5 +100,5 @@ Die verborgenen Regeln im Rückblick:
 - Game-Icon: 📦 (reine Deko, kein Text)
 - Zurück-Button: `← Level 3` (hartcodiert — stimmt nur, solange es 3 Level gibt)
 - Lernbox-Kopf: `⚠️ Das Wichtigste` + Debrief-Text (siehe Abschnitt 4)
-- Regel-Box: Zwischenüberschrift (siehe Abschnitt 4) + alle drei Regel-Texte (siehe Abschnitt 3)
+- Regel-Liste: Zwischenüberschrift (siehe Abschnitt 4) + alle drei Regel-Texte (siehe Abschnitt 3) — bewusst ohne Kasten-Optik
 - Buttons: `Nochmal spielen` · `Abschließen ✅`
