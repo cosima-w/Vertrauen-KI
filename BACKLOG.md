@@ -85,11 +85,11 @@ _Pro Game: kurzes Audit (Zweck, Aufbau, Texte, Auffälligkeiten, Vorschläge) �
 - ✅ **Game 8 umgestellt:** `.game-root` statt zoom 1.05 (jetzt 1.12 — Inhalte ~7 % größer), drei Schriftgrößen auf Tokens, Buttons waren schon BaseButton; eigenes Schrift-Thema (Lora/Cabinet, brauner Text) bleibt als bewusstes Game-Profil erhalten.
 - ✅ **Game 8 Pfeil-Illustration (`Pfeil.png`, 179×520 px, transparent):** ersetzt den gezeichneten Strich-Pfeil an allen Spielstellen — fliegend, steckend, als Ziel-Anzeige am Bogen. Materialtypen (Holz/Metall/Carbon) bleiben als verborgene Blackbox-Mechanik; die Wahl-Buttons zeigen weiterhin die farbigen Punkte (Nutzer-Wunsch), der geflogene Pfeil sieht aber immer gleich aus; Level-3-Offenbarungstext angepasst („Die drei Pfeile sahen identisch aus …").
 - ✅ **Sprung-Button im Modal (E3.2):** fixer „Zum Spiel"-Pill-Button oben rechts (TopicModal), scrollt horizontal direkt zur Sektion 03 MINI GAME; ausgeblendet im Panorama-Modus.
-- ⬜ **Offen (Ausroll-Reihenfolge):** 2 → 3 → 5 → 6 → 7 → 9 → 10 → Panorama-Sonderfall prüfen. Pro Game: Root-Klasse + Tokens + BaseButton + Scroll-Check (430 px Panel), je ein Commit, Nutzer testet je Stand (Strg+F5). **Ohne Sticky-Buttons (Nutzer-Entscheid)** — zu volle Screens nur kürzen/verdichten oder splitten (Inhalt erscheint erst nach Button-Klick), zuerst relevant für Game 2/3 („Zur Auflösung →"-Screens). Game 5 hat den größten Streubereich (10 px-Schrift). Am Ende: toten `.game-button`-Stil prüfen.
+- ⬜ **Offen (Restrollout 2, 3, 5, 6, 7, 9, 10) — NEUER PROZESS (Nutzer-Entscheid):** Die Layouts der restlichen Games gestaltet der **Nutzer selbst in Figma** und stellt sie bereit; Umsetzung pro Game in einem Rutsch: Figma-Frame(s) auslesen (MCP, Breite 430 px, Auto Layout, echte Texte, Verhaltens-Kommentare) → Layout umsetzen + `.game-root` + Tokens + BaseButton + Scroll-Check, je ein Commit, Nutzer testet je Stand (Strg+F5). **Ohne Sticky-Buttons (Nutzer-Entscheid)** — zu volle Screens nur kürzen/verdichten oder splitten (Inhalt erscheint erst nach Button-Klick), zuerst relevant für Game 2/3 („Zur Auflösung →"-Screens). Game 5 hat den größten Streubereich (10 px-Schrift). Am Ende: toten `.game-button`-Stil prüfen. Der mechanische Ausrollweg (ohne Figma) ist damit obsolet.
 - _Hinweis: erst nach E2, damit die Textmengen final sind._
 
-### E3.2 Raster/Layout-System anlegen ⬜
-- CSS-Grid/Flex-Grundlage für alle Spiel-Screens (und ggf. zuerst in Figma durchspielen).
+### E3.2 Raster/Layout-System anlegen 🔄 → aufgegangen im Figma-Prozess (E3.1-Restrollout)
+- Nutzer gestaltet die Game-Layouts selbst in Figma (ein Frame pro Screen, 430 px, Auto Layout); Umsetzung über das Figma-MCP-Auslesen je Game — siehe E3.1-Restrollout.
 
 ### E3.3 Intro-Screen vor jedem Game überarbeiten ⬜
 - Einheitlicher Aufbau, Platz für Animationen/Illus, klarer Start-CTA.
