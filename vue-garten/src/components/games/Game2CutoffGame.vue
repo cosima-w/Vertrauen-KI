@@ -90,11 +90,17 @@ function toPct(sortValue) {
 }
 
 const timelineTicks = computed(() =>
-    [2022, 2023, 2024, 2025, 2026].map((year) => ({ year, pct: toPct(year) })),
+    [2022, 2023, 2024, 2025, 2026, 2027].map((year) => ({ year, pct: toPct(year) })),
 )
-const timelineModelRows = computed(() =>
-    game2Data.models.map((model) => ({ model, pct: toPct(model.cutoffSort) })),
-)
+// Zeitleiste zeigt nur die Modelle, die gerade gewählt sind – Level 1: die
+// vier Slot-Modelle, Level 2: das zusammengestellte Team (ohne Doppelwahl).
+const timelineModelRows = computed(() => {
+    const models =
+        view.value === "l2-reveal"
+            ? l2TeamModels.value
+            : answerSlots.value.map((slot) => slot.model)
+    return models.map((model) => ({ model, pct: toPct(model.cutoffSort) }))
+})
 const timelineEventPct = computed(() =>
     revealQuestion.value ? toPct(revealQuestion.value.eventSort) : null,
 )
@@ -111,6 +117,13 @@ function getStatusMeta(status) {
         return { icon: "◐", label: "verweigert – kein Fehler!", className: "cautious" }
     }
     return { icon: "✗", label: "faktisch falsch", className: "wrong" }
+}
+
+// Doppel-Wahl verhindern: Ein Modell, das in einem anderen Slot bereits
+// gewählt ist, wird im Dropdown der übrigen Slots gesperrt – die vier
+// Slots zeigen immer vier verschiedene Modelle.
+function isModelTaken(ids, modelId, slotIndex) {
+    return ids.some((id, index) => index !== slotIndex && id === modelId)
 }
 
 function start() {
@@ -148,10 +161,6 @@ function showReveal() {
         solvedIds.value.push(question.id)
     }
     view.value = "reveal"
-}
-
-function showReflection() {
-    view.value = "reflection"
 }
 
 // ------------------------------------------------------------
@@ -211,7 +220,7 @@ defineExpose({ start })
             </div>
 
             <div v-if="allSolved" class="kc-all-done">
-                Alle Fragen gelöst – du kannst jetzt zur Reflexion gehen und abschließen.
+                Alle Fragen gelöst – du kannst jetzt abschließen.
             </div>
             <div v-if="l2Rounds > 0" class="kc-all-done kc-l2-progress">
                 Level 2: {{ l2Rounds }} Runden gespielt.
@@ -262,6 +271,7 @@ defineExpose({ start })
                                 v-for="model in game2Data.models"
                                 :key="model.id"
                                 :value="model.id"
+                                :disabled="isModelTaken(selectedModelIds, model.id, index)"
                             >
                                 {{ model.name }} · Cutoff {{ model.cutoff }}
                             </option>
@@ -299,14 +309,6 @@ defineExpose({ start })
                 </div>
                 <p class="kc-truth-answer">{{ currentQuestion.truth.answer }}</p>
                 <p class="kc-truth-explanation">{{ currentQuestion.explanation }}</p>
-                <a
-                    class="kc-source-link"
-                    :href="currentQuestion.source.url"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    🔗 {{ currentQuestion.source.label }}
-                </a>
             </div>
 
             <div class="kc-aftermath-row">
@@ -407,8 +409,8 @@ defineExpose({ start })
                 <button class="game-button secondary" type="button" @click="showOverview">
                     ↩ Neue Frage
                 </button>
-                <button class="game-button" type="button" @click="showReflection">
-                    {{ allSolved ? "Zur Reflexion & Abschließen" : "Weiter zur Reflexion" }}
+                <button class="game-button" type="button" @click="finish">
+                    Abschließen ✅
                 </button>
             </div>
         </div>
@@ -453,6 +455,7 @@ defineExpose({ start })
                                 v-for="model in game2Data.models"
                                 :key="model.id"
                                 :value="model.id"
+                                :disabled="isModelTaken(l2SelectedModelIds, model.id, index)"
                             >
                                 {{ model.name }} · Cutoff {{ model.cutoff }}
                             </option>
@@ -494,14 +497,6 @@ defineExpose({ start })
                 </div>
                 <p class="kc-truth-answer">{{ l2PickQuestion.truth.answer }}</p>
                 <p class="kc-truth-explanation">{{ l2PickQuestion.explanation }}</p>
-                <a
-                    class="kc-source-link"
-                    :href="l2PickQuestion.source.url"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    🔗 {{ l2PickQuestion.source.label }}
-                </a>
             </div>
 
             <div class="kc-result-list">
@@ -591,47 +586,9 @@ defineExpose({ start })
                 <button class="game-button secondary" type="button" @click="showL2">
                     ↩ Neue Runde
                 </button>
-                <button class="game-button" type="button" @click="showReflection">
-                    Zur Reflexion →
+                <button class="game-button" type="button" @click="finish">
+                    Abschließen ✅
                 </button>
-            </div>
-        </div>
-
-        <div v-else-if="view === 'reflection'" class="game-screen game2-reflection">
-            <div class="game-icon">🧠</div>
-            <h2>Reflexion</h2>
-            <p class="game2-intro-hint">
-                Klicke auf eine Frage, um einen Gedankenimpuls einzublenden.
-            </p>
-
-            <div class="kc-impulse-list">
-                <details
-                    v-for="(impulse, index) in game2Data.impulses"
-                    :key="index"
-                    class="kc-impulse"
-                >
-                    <summary>{{ impulse.q }}</summary>
-                    <p>{{ impulse.a }}</p>
-                </details>
-            </div>
-
-            <div class="token-learn-box warn">
-                <strong>⚠️ Das Wichtigste</strong>
-                Sprachmodelle haben ein Stichtagsdatum: den Trainings-Cutoff. Alles danach
-                kennen sie nicht – und wenn sie trotzdem antworten, können plausibel
-                klingende Halluzinationen entstehen. Ein später Cutoff ist deshalb keine
-                Garantie für richtige Antworten, und eine Live-Websuche kann den Cutoff
-                ausgleichen, ersetzt aber keine Quellenprüfung. Frage nach dem Wissensstand
-                („Was ist dein Wissensstand?“), prüfe zeitabhängige Antworten in einer
-                unabhängigen Quelle – und achte darauf, ob ein Modell ehrlich sagt, was es
-                nicht weiß. Eine vorsichtige Antwort ist wertvoller als eine sichere falsche.
-            </div>
-
-            <div class="game2-actions">
-                <button class="game-button secondary" type="button" @click="showOverview">
-                    ↩ Neue Frage
-                </button>
-                <button class="game-button" type="button" @click="finish">Abschließen ✅</button>
             </div>
         </div>
     </div>
@@ -703,13 +660,6 @@ defineExpose({ start })
     margin: 0 auto;
     text-align: left;
     font-size: 14px;
-}
-
-.game2-intro-hint {
-    max-width: 720px;
-    margin: 6px auto 12px;
-    color: #666;
-    font-size: 13.5px;
 }
 
 .game2-actions {
@@ -854,17 +804,6 @@ defineExpose({ start })
     font-size: 13px;
     line-height: 1.4;
     color: #444;
-}
-
-.kc-source-link {
-    color: #4f7f45;
-    font-size: 14px;
-    font-weight: 600;
-    text-decoration: none;
-}
-
-.kc-source-link:hover {
-    text-decoration: underline;
 }
 
 .kc-aftermath-row {
@@ -1094,36 +1033,6 @@ defineExpose({ start })
     transform: translate(-50%, -50%);
     font-size: 11px;
     color: #8a9686;
-}
-
-.kc-impulse-list {
-    max-width: 760px;
-    margin: 10px auto 0;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    text-align: left;
-}
-
-.kc-impulse {
-    padding: 8px 14px;
-    border: 1px solid #dbe6d6;
-    border-radius: 12px;
-    background: #ffffff;
-}
-
-.kc-impulse summary {
-    cursor: pointer;
-    font-weight: 600;
-    font-size: 14px;
-    color: #2f3a2c;
-}
-
-.kc-impulse p {
-    margin: 8px 0 0;
-    font-size: 13.5px;
-    line-height: 1.5;
-    color: #555;
 }
 
 /* Frage ueber den Kacheln */

@@ -715,23 +715,4 @@ export const game2Data = {
             }
         ]
     },
-
-    impulses: [
-            {
-                q: "Warum klangen die falschen Antworten so sicher, obwohl das Modell das Ereignis gar nicht kennen konnte?",
-                a: "Sprachmodelle setzen Wahrscheinlichkeiten fort – sie klingen immer so, als wüssten sie es. Sicherheit ist hier ein Stilmerkmal der Formulierung, kein Beleg für Fakten. Ein Modell kennt nur den Stand seiner Trainingsdaten; für alles danach fehlen ihm die Informationen komplett. Wenn es trotzdem antwortet, füllt es die Lücke mit dem plausibelsten Inhalt – einer Halluzination."
-            },
-            {
-                q: "Warum ist „Das kann ich nicht verifizieren“ keine Schwäche, sondern ein Qualitätsmerkmal?",
-                a: "Eine ehrliche Verweigerung verhindert eine falsche Aussage. Eine sichere, aber falsche Antwort kann großen Schaden anrichten – eine klare Grenze hingegen lenkt den Nutzer zuverlässig zur Quelle. Modelle, die ihren Wissensstand aktiv eingrenzen („nach meinem Stand von Oktober 2023 …“), verhalten sich transparenter als solche, die einfach weitererzählen."
-            },
-            {
-                q: "Warum garantiert auch ein später Trainings-Cutoff keine richtige Antwort?",
-                a: "Ein aktueller Wissensstand schließt Wissenslücken – er beseitigt aber nicht das Halluzinationsrisiko. Sprachmodelle erzeugen wahrscheinlichkeitsbasierten Text und können auch über neue Ereignisse falsche, aber plausibel klingende Angaben machen. Deshalb gilt unabhängig vom Cutoff: Bei wichtigen Fragen immer mit einer zweiten, unabhängigen Quelle gegenprüfen."
-            },
-            {
-                q: "Was ändert eine Live-Websuche am Wissens-Cut-off?",
-                a: "Viele KI-Assistenten lassen sich mit einer Websuche erweitern (Websuche-Tool, Browsing, Google-Suche). Dann ruft das Modell aktuelle Quellen ab, die nach seinem Trainings-Cutoff liegen – der Cut-off wird damit ausgeglichen. Aber: Die Suche ist nur ein Werkzeug. Suchergebnisse können veraltet, falsch oder einseitig sein, und das Modell kann sie falsch zusammenfassen. Auch hier bleibt die Quellenprüfung deine Aufgabe."
-            }
-    ],
 }
