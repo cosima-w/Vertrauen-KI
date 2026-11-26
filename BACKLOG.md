@@ -1,6 +1,6 @@
 # Backlog — KI-Garten Website & Spiele
 
-_Stand: 20.11.2026 · Arbeitsweise pro Aufgabe: Umsetzung → Build-Check → Git-Commit → Freigabe im Browser (localhost:5173)._
+_Stand: 26.11.2026 · Arbeitsweise pro Aufgabe: Umsetzung → Build-Check → Git-Commit → Freigabe im Browser (localhost:5173)._
 
 Legende: ⬜ offen · 🔄 in Arbeit · ✅ erledigt
 
@@ -121,12 +121,39 @@ _Pro Game: kurzes Audit (Zweck, Aufbau, Texte, Auffälligkeiten, Vorschläge) �
 
 ### E5.1 Haupt-Startscreen überarbeiten + Einleitungstext ⬜
 - Die Seite mit den 20 Themen-Kacheln: neuer Aufbau + kurzer Einstiegstext „Worum geht es auf dieser Website?".
+- **Überlagert von E6:** Kacheln werden zu animierten Teasern (Poster → Hover → Game).
 
 ### E5.2 Begriffserklärungen als Dropdown/Tooltip im Text ⬜
 - Glossar-Komponente: markierte Begriffe klickbar → Erklärung aufklappen; Begriff-Liste entsteht im Content-Pass (E2).
 
 ### E5.3 Quellen zu den Texten hinterlegen ⬜
 - Quellen stammen aus E2.11; Anzeigeort klären (z. B. Fußnote auf Themen-Seite / am Ende der Aufklärung).
+
+## E6 — Animierte Kacheln & Game-Startscreens (Lottie) ⬜
+
+_Konzept (mit Nutzer abgestimmt): **eine Animation pro Game, doppelt verwendet** — die Animation zeigt jeweils das Spielthema (Teaser, kein Garten-Motiv)._
+
+### E6.1 Website-Startscreen: Kachel-Collage ⬜
+- Kachel-Grid à la Mailand-Karten-Referenz (organische Formen via `clip-path`/`mask`), jede Kachel = ein Game.
+- **Verhalten (Nutzer-Entscheid):** Standard = statisches Poster-PNG; **Hover** spielt die Animation (lazy geladen), Maus raus = stopp + zurück zum Poster; Klick = Navigation ins Game. Touch: kein Hover, direkte Navigation. `prefers-reduced-motion`: überall Poster.
+- Zu jedem Zeitpunkt max. eine aktive Animation (Performance).
+
+### E6.2 Game-Startscreen: Animation in Dauerschleife ⬜
+- Dieselbe Lottie-JSON, größer, animiert beim Betreten des Games (Loop; ggf. „Replay"-Detail später klären).
+- Hängt an E3.3 (einheitlicher Intro-Screen).
+
+### E6.3 Assets (Nutzer animiert in After Effects) ⬜
+- Pro Game: Lottie-JSON (Export via LottieFiles-Plugin) + Poster-PNG (Frame 1, nahtloser Hover-Übergang) in `public/images/gameN/`.
+- **Design-Regeln:** einheitliches Artboard (z. B. 400×500 Hochformat), Sicherheitszone mittig (Kachel-Maske darf Rand abschneiden), 2–3 bewegte Elemente pro Szene, Loop 2–5 s, schlank halten (wenige Farben/Pfade — Lottie-Größe).
+- Nutzer: AE vorhanden (eingerostet), Lottie neu — Einstieg über Puppet-Pins + LottieFiles-Export, erste Testszene wird sofort im Browser geprüft.
+
+### E6.4 Integration (Code) ⬜
+- `GameAnimation.vue` als lottie-web-Wrapper (Poster-Standard → Hover-Play → Game-Loop), lazy Loading der JSONs.
+- Einstieg über Game 1 als Pilot, dann ausrollen.
+
+### E6.5 Maskottchen ⬜ (offen: separates Element neben den Kacheln oder entfällt)
+- Empfehlung: geschichtetes SVG (Körper/Arme/Beine/Auge als einzelne Pfade, aus Figma) → **Code-Animation** (Winken um Schulter-Pivot, Blinzeln, Laufen als Bob+Beinschwung), interaktiv (Reaktion auf Hover/Klick).
+- AE/Lottie nur für komplexe Szenen; überschneidet sich mit E3.4 (Abschluss-Animation) — dort mitdenken.
 
 ## Ideen-Parkplatz
 - Es müssen noch Inhalte zum Thema Vertrauen in KI untergebracht werden, vielleicht als zweite Ebene und nicht als Games selbst.
