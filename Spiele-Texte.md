@@ -2692,68 +2692,71 @@ Diese Texte stehen direkt im Code der Spiel-Komponenten (nicht in den Daten-Date
 
 ### components/games/Game2CutoffGame.vue
 
-- [Z. 92–93 · Zeitleisten-Jahresticks] `2022`–`2027` (Fenster in game2.js: 2021.5–2027, damit „lebt noch“-Ereignisse 2026 rechts vom 2026-Tick liegen)
-- [Z. 114 · Status-Label] `faktisch richtig` (Icon `✓`)
-- [Z. 117 · Status-Label] `verweigert – kein Fehler!` (Icon `◐`)
-- [Z. 119 · Status-Label] `faktisch falsch` (Icon `✗`)
-- [Z. 198 · Fortschrittsanzeige] `{solvedIds.length} von {game2Data.questions.length} Fragen aufgelöst` (solvedIds.length, game2Data.questions.length)
-- [Z. 201 · Icon] `📅`
-- [Z. 207–210 · Level-1-Karte] `Level 1 · Antworten vergleichen` / `Wähle pro Slot frei, welches Modell antwortet – und vergleiche die unterschiedlichen Antworten.`
-- [Z. 214–217 · Level-2-Karte] `Level 2 · Alle Modelle richtig?` / `Stelle vier Modelle per Dropdown zusammen und wähle die Person, die alle korrekt beantworten.`
-- [Z. 223 · Hinweis alles gelöst] `Alle Fragen gelöst – du kannst jetzt abschließen.`
-- [Z. 226 · Level-2-Fortschritt] `Level 2: {l2Rounds} Runden gespielt.` (l2Rounds)
-- [Z. 234 · Button] `← Übersicht`
-- [Z. 238 · Überschrift] `Vier Antworten, eine Frage`
-- [Z. 241–243 · Hinweistext] `Wähle im Dropdown, welches Modell antwortet und vergleiche die unterschiedlichen Antworten. Du kannst auch zwischen verschiedenen Fragen wählen.`
-- [Z. 246–257 · Frage-Leiste über den Kacheln] `{currentQuestion.icon}` + `{currentQuestion.question}` + Umschalt-Button (stand vorher UNTER den Kacheln)
-- [Z. 253 · aria-label] `Andere Frage anzeigen`
-- [Z. 255 · Button] `↻ andere Frage`
-- [Z. 263 · Slot-Label] `Modell {index + 1}` (index + 1)
-- [Z. 276 · Dropdown-Option] `{model.name} · Cutoff {model.cutoff}` (model.name, model.cutoff — **stammt aus Teil A (Spiel-Daten)**; `:disabled` sperrt Modelle, die in einem anderen Slot gewählt sind – immer 4 verschiedene)
-- [Z. 284 · Cutoff-Zeile] `Trainings-Cutoff: {slot.model.cutoff} · {slot.model.tag}` (slot.model.cutoff, slot.model.tag — **stammt aus Teil A (Spiel-Daten)**)
-- [Z. 291 · Button] `Zur Auflösung →`
-- [Z. 299 · Fortschrittsanzeige] `Auflösung: {currentQuestion.icon} {currentQuestion.question}` (currentQuestion.icon, currentQuestion.question — **stammt aus Teil A (Spiel-Daten)**)
-- [Z. 302 · Button] `← Antworten`
-- [Z. 308 · Wahrheitsbox-Label] `Was stimmt? ({currentQuestion.truth.asOf})` (currentQuestion.truth.asOf — **stammt aus Teil A (Spiel-Daten)**)
-- [Z. 316 · Warnbox-Titel] `⚠️ {game2Data.cutoffWarning.title}` (Titel — **stammt aus Teil A (Spiel-Daten)**)
-- [Z. 321 · Infobox-Titel] `🌐 {game2Data.liveSearchInfo.title}` (Titel — **stammt aus Teil A (Spiel-Daten)**)
-- [Z. 333 · Ergebnis-Markierung] Status-Icon (siehe Z. 114–119)
-- [Z. 342 · Ergebnis-Status] Status-Label (siehe Z. 114–119)
-- [Z. 354 · Zeitleisten-Titel] `Zeitleiste: Was konnte wer wissen?` (zeigt nur die aktuell gewählten Modelle)
-- [Z. 361/372 · Zeitleisten-Label] `📅 Ereignis`
-- [Z. 375–376 · Hinweis außerhalb Zeitraum] `{currentQuestion.eventDate} – liegt außerhalb des gezeigten Zeitraums` (currentQuestion.eventDate — **stammt aus Teil A (Spiel-Daten)**)
-- [Z. 389 · Achsen-Label] `Zeitraum`
-- [Z. 404 · Lernbox-Titel] `💡 Merke dir`
-- [Z. 410 · Button] `↩ Neue Frage`
-- [Z. 413 · Button] `Abschließen ✅`
+- [Z. 94–95 · Zeitleisten-Jahresticks] `2022`–`2027` (Fenster in game2.js: 2021.5–2027, damit „lebt noch“-Ereignisse 2026 rechts vom 2026-Tick liegen)
+- [Z. 116 · Status-Label] `faktisch richtig` (Icon `✓`)
+- [Z. 119 · Status-Label] `verweigert – kein Fehler!` (Icon `◐`)
+- [Z. 121 · Status-Label] `faktisch falsch` (Icon `✗`)
+- [Z. 200 · Fortschrittsanzeige] `{solvedIds.length} von {game2Data.questions.length} Fragen aufgelöst` (solvedIds.length, game2Data.questions.length)
+- [Z. 203 · Icon] `📅`
+- [Z. 209–212 · Level-1-Karte] `Level 1 · Antworten vergleichen` / `Wähle pro Slot frei, welches Modell antwortet – und vergleiche die unterschiedlichen Antworten.`
+- [Z. 216–219 · Level-2-Karte] `Level 2 · Alle Modelle richtig?` / `Stelle vier Modelle per Dropdown zusammen und wähle die Person, die alle korrekt beantworten.`
+- [Z. 225 · Hinweis alles gelöst] `Alle Fragen gelöst – du kannst jetzt abschließen.`
+- [Z. 228 · Level-2-Fortschritt] `Level 2: {l2Rounds} Runden gespielt.` (l2Rounds)
+- [Z. 236 · Button] `← Übersicht`
+- [Z. 240 · Überschrift] `Vier Antworten, eine Frage`
+- [Z. 243–245 · Hinweistext] `Wähle im Dropdown, welches Modell antwortet und vergleiche die unterschiedlichen Antworten. Du kannst auch zwischen verschiedenen Fragen wählen.`
+- [Z. 248–259 · Frage-Leiste über den Kacheln] `{currentQuestion.icon}` + `{currentQuestion.question}` + Umschalt-Button (stand vorher UNTER den Kacheln)
+- [Z. 255 · aria-label] `Andere Frage anzeigen`
+- [Z. 257 · Button] `↻ andere Frage`
+- [Z. 265 · Slot-Label] `Modell {index + 1}` (index + 1)
+- [Z. 278 · Dropdown-Option] `{model.name} · Cutoff {model.cutoff}` (model.name, model.cutoff — **stammt aus Teil A (Spiel-Daten)**; `:disabled` sperrt Modelle, die in einem anderen Slot gewählt sind – immer 4 verschiedene)
+- [Z. 286 · Cutoff-Zeile] `Trainings-Cutoff: {slot.model.cutoff} · {slot.model.tag}` (slot.model.cutoff, slot.model.tag — **stammt aus Teil A (Spiel-Daten)**)
+- [Z. 293 · Button] `Zur Auflösung →`
+- [Z. 301 · Fortschrittsanzeige] `Auflösung: {currentQuestion.icon} {currentQuestion.question}` (currentQuestion.icon, currentQuestion.question — **stammt aus Teil A (Spiel-Daten)**)
+- [Z. 304 · Button] `← Antworten`
+- [Z. 310 · Wahrheitsbox-Label] `Was stimmt? ({currentQuestion.truth.asOf})` (currentQuestion.truth.asOf — **stammt aus Teil A (Spiel-Daten)**)
+- [Z. 318 · Warnbox-Titel] `⚠️ {game2Data.cutoffWarning.title}` (Titel — **stammt aus Teil A (Spiel-Daten)**)
+- [Z. 323 · Infobox-Titel] `🌐 {game2Data.liveSearchInfo.title}` (Titel — **stammt aus Teil A (Spiel-Daten)**)
+- [Z. 335 · Ergebnis-Markierung] Status-Icon (siehe Z. 116–121)
+- [Z. 344 · Ergebnis-Status] Status-Label (siehe Z. 116–121)
+- [Z. 356 · Zeitleisten-Titel] `Zeitleiste: Was konnte wer wissen?` (zeigt nur die aktuell gewählten Modelle)
+- [Z. 363/374 · Zeitleisten-Label] `📅 Ereignis`
+- [Z. 377–378 · Hinweis außerhalb Zeitraum] `{currentQuestion.eventDate} – liegt außerhalb des gezeigten Zeitraums` (currentQuestion.eventDate — **stammt aus Teil A (Spiel-Daten)**)
+- [Z. 391 · Achsen-Label] `Zeitraum`
+- [Z. 406 · Lernbox-Titel] `💡 Merke dir`
+- [Z. 412 · Button] `↩ Neue Frage`
+- [Z. 415 · Button] `Abschließen ✅`
 
 **Level 2 (gleiche Oberfläche wie Level 1: Frage-Leiste über vier Slots):**
 
-- [Z. 422 · Button] `← Übersicht`
-- [Z. 426 · Überschrift] `{game2Data.level2.title}` = „Welche Person können alle vier korrekt beantworten?“ (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 428 · Hinweistext] `{game2Data.level2.hint}` = „Stelle die vier Modelle per Dropdown ein und wähle dann die Person, die deiner Meinung nach alle vier Modelle korrekt beantworten. Was die Modelle geantwortet haben, siehst du erst in der Auflösung – zusammen mit der Frage, ob du richtig liegst.“ (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 430–441 · Frage-Leiste über den Kacheln] `{l2ActiveQuestion.icon}` + `{l2ActiveQuestion.question}` + Umschalt-Button (stand vorher UNTER den Kacheln)
-- [Z. 437 · aria-label] `Andere Frage anzeigen`
-- [Z. 439 · Button] `↻ andere Frage`
-- [Z. 447 · Slot-Label] `Modell {index + 1}` (index + 1)
-- [Z. 460 · Dropdown-Option] `{model.name} · Cutoff {model.cutoff}` (model.name, model.cutoff — **stammt aus Teil A (Spiel-Daten)**; `:disabled` sperrt Modelle, die in einem anderen Slot gewählt sind – immer 4 verschiedene)
-- [Z. 468 · Cutoff-Zeile] `Trainings-Cutoff: {slot.model.cutoff} · {slot.model.tag}` (slot.model.cutoff, slot.model.tag — **stammt aus Teil A (Spiel-Daten)**)
-- [Z. 469 · Antwort-Platzhalter] `Antwort verborgen – zeigt dir die Auflösung.`
-- [Z. 475 · Button] `Zur Auflösung →`
-- [Z. 483 · Fortschrittsanzeige] `Auflösung: {l2PickQuestion.icon} {l2PickQuestion.question}` (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 486 · Button] `← Zur Frage`
-- [Z. 491 · Treffer-Prüfung] `{l2VerdictText}` → `level2.success` / `level2.fail` (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 496 · Wahrheitsbox-Label] `Was stimmt? ({l2PickQuestion.truth.asOf})` (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 509 · Ergebnis-Markierung] Status-Icon (siehe Z. 114–119)
-- [Z. 518 · Ergebnis-Status] Status-Label (siehe Z. 114–119)
-- [Z. 524 · Antworttext in der Auflösung] `„{l2PickQuestion.answers[model.id].text}“` (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 531 · Zeitleisten-Titel] `Zeitleiste: Was konnte wer wissen?` (zeigt nur das aktuell zusammengestellte Team)
-- [Z. 538/549 · Zeitleisten-Label] `📅 Ereignis`
-- [Z. 552–553 · Hinweis außerhalb Zeitraum] `{revealQuestion.eventDate} – liegt außerhalb des gezeigten Zeitraums` (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 566 · Achsen-Label] `Zeitraum`
-- [Z. 581 · Lernbox-Titel] `💡 Merke dir`
-- [Z. 587 · Button] `↩ Neue Runde`
-- [Z. 590 · Button] `Abschließen ✅`
+- [Z. 424 · Button] `← Übersicht`
+- [Z. 428 · Überschrift] `{game2Data.level2.title}` = „Welche Person können alle vier korrekt beantworten?“ (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 430 · Hinweistext] `{game2Data.level2.hint}` = „Stelle die vier Modelle per Dropdown ein und wähle dann die Person, die deiner Meinung nach alle vier Modelle korrekt beantworten. Was die Modelle geantwortet haben, siehst du erst in der Auflösung – zusammen mit der Frage, ob du richtig liegst.“ (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 432–443 · Frage-Leiste über den Kacheln] `{l2ActiveQuestion.icon}` + `{l2ActiveQuestion.question}` + Umschalt-Button (stand vorher UNTER den Kacheln)
+- [Z. 439 · aria-label] `Andere Frage anzeigen`
+- [Z. 441 · Button] `↻ andere Frage`
+- [Z. 449 · Slot-Label] `Modell {index + 1}` (index + 1)
+- [Z. 462 · Dropdown-Option] `{model.name} · Cutoff {model.cutoff}` (model.name, model.cutoff — **stammt aus Teil A (Spiel-Daten)**; `:disabled` sperrt Modelle, die in einem anderen Slot gewählt sind – immer 4 verschiedene)
+- [Z. 470 · Cutoff-Zeile] `Trainings-Cutoff: {slot.model.cutoff} · {slot.model.tag}` (slot.model.cutoff, slot.model.tag — **stammt aus Teil A (Spiel-Daten)**)
+- [Z. 471 · Antwort-Platzhalter] `Antwort verborgen – zeigt dir die Auflösung.`
+- [Z. 477 · Button] `Zur Auflösung →`
+- [Z. 485 · Fortschrittsanzeige] `Auflösung: {l2PickQuestion.icon} {l2PickQuestion.question}` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 488 · Button] `← Zur Frage`
+- [Z. 493 · Treffer-Prüfung] `{l2VerdictText}` → `level2.success` / `level2.fail` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 498 · Wahrheitsbox-Label] `Was stimmt? ({l2PickQuestion.truth.asOf})` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 511 · Ergebnis-Markierung] Status-Icon (siehe Z. 116–121)
+- [Z. 518 · Modell-Name in der Auflösung] `Modell {index + 1} · {slot.model.name}` (index + 1, slot.model.name — Ergebnisliste zeigt alle vier Slots, damit nie eine Antwort fehlt)
+- [Z. 520 · Ergebnis-Status] Status-Label (siehe Z. 116–121)
+- [Z. 526 · Antworttext in der Auflösung] `„{l2PickQuestion.answers[slot.modelId].text}“` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 533 · Zeitleisten-Titel] `Zeitleiste: Was konnte wer wissen?` (zeigt nur das aktuell zusammengestellte Team)
+- [Z. 540/551 · Zeitleisten-Label] `📅 Ereignis`
+- [Z. 554–555 · Hinweis außerhalb Zeitraum] `{revealQuestion.eventDate} – liegt außerhalb des gezeigten Zeitraums` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 568 · Achsen-Label] `Zeitraum`
+- [Z. 583 · Lernbox-Titel] `💡 Merke dir`
+- [Z. 589 · Button] `↩ Neue Runde`
+- [Z. 592 · Button] `Abschließen ✅`
+
+(Removed: Reflexions-Screen mit Gedankenimpulsen und „Das Wichtigste“-Lernbox – auf Nutzer-Wunsch komplett entfernt; die Wikipedia-Quellenlinks in den Auflösungen sind ebenfalls entfernt, die `source`-Felder liegen weiterhin ungenutzt in game2.js. Die Level-2-Ergebnisliste zeigt alle vier Slots statt der bereinigten Modellliste – Doppel-Wahlen konnten vorher dazu führen, dass in der Auflösung eine Antwort fehlte.)
 
 (Removed: Reflexions-Screen mit Gedankenimpulsen und „Das Wichtigste“-Lernbox – auf Nutzer-Wunsch komplett entfernt; die Wikipedia-Quellenlinks in den Auflösungen sind ebenfalls entfernt, die `source`-Felder liegen weiterhin ungenutzt in game2.js.)
 

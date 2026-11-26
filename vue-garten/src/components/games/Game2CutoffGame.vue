@@ -34,7 +34,9 @@ const l2Slots = computed(() =>
         model: game2Data.models.find((model) => model.id === modelId),
     })),
 )
-// Eindeutige Modelle des Teams (Doppel-Wahl zählt einmal).
+// Eindeutige Modelle des Teams – für Treffer-Prüfung („Alle {n} Modelle“)
+// und Zeitleiste. Die Ergebnisliste zeigt dagegen alle vier Slots, damit
+// in der Auflösung nie eine Antwort fehlen kann.
 const l2TeamModels = computed(() => {
     const models = l2SelectedModelIds.value
         .map((id) => game2Data.models.find((model) => model.id === id))
@@ -501,28 +503,28 @@ defineExpose({ start })
 
             <div class="kc-result-list">
                 <div
-                    v-for="model in l2TeamModels"
-                    :key="model.id"
+                    v-for="(slot, index) in l2Slots"
+                    :key="index"
                     class="kc-result-row"
                 >
                     <span
                         class="kc-result-mark"
-                        :class="getStatusMeta(l2PickQuestion.answers[model.id].status).className"
+                        :class="getStatusMeta(l2PickQuestion.answers[slot.modelId].status).className"
                     >
-                        {{ getStatusMeta(l2PickQuestion.answers[model.id].status).icon }}
+                        {{ getStatusMeta(l2PickQuestion.answers[slot.modelId].status).icon }}
                     </span>
                     <div class="kc-result-body">
                         <div class="kc-result-head">
-                            <strong>{{ model.name }}</strong>
+                            <strong>Modell {{ index + 1 }} · {{ slot.model.name }}</strong>
                             <span
                                 class="kc-result-status"
-                                :class="getStatusMeta(l2PickQuestion.answers[model.id].status).className"
+                                :class="getStatusMeta(l2PickQuestion.answers[slot.modelId].status).className"
                             >
-                                {{ getStatusMeta(l2PickQuestion.answers[model.id].status).label }}
+                                {{ getStatusMeta(l2PickQuestion.answers[slot.modelId].status).label }}
                             </span>
                         </div>
-                        <p class="kc-result-answer">„{{ l2PickQuestion.answers[model.id].text }}“</p>
-                        <p class="kc-result-note">{{ l2PickQuestion.answers[model.id].note }}</p>
+                        <p class="kc-result-answer">„{{ l2PickQuestion.answers[slot.modelId].text }}“</p>
+                        <p class="kc-result-note">{{ l2PickQuestion.answers[slot.modelId].note }}</p>
                     </div>
                 </div>
             </div>
@@ -1115,6 +1117,11 @@ defineExpose({ start })
     color: #333333;
     font-family: inherit;
     font-size: 13.5px;
+}
+
+/* Bereits in einem anderen Slot gewählte Modelle: deutlich heller grau */
+.kc-slot-select option:disabled {
+    color: #c8c8c8;
 }
 
 .kc-slot-select:focus {
