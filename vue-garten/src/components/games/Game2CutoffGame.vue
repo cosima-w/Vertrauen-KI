@@ -90,7 +90,7 @@ function toPct(sortValue) {
 }
 
 const timelineTicks = computed(() =>
-    [2022, 2023, 2024, 2025].map((year) => ({ year, pct: toPct(year) })),
+    [2022, 2023, 2024, 2025, 2026].map((year) => ({ year, pct: toPct(year) })),
 )
 const timelineModelRows = computed(() =>
     game2Data.models.map((model) => ({ model, pct: toPct(model.cutoffSort) })),
@@ -234,6 +234,19 @@ defineExpose({ start })
                 Fragen wählen.
             </p>
 
+            <div class="kc-question-bar">
+                <span class="kc-question-icon">{{ currentQuestion.icon }}</span>
+                <strong class="kc-question-name">{{ currentQuestion.question }}</strong>
+                <button
+                    type="button"
+                    class="kc-question-cycle"
+                    @click="cycleQuestion"
+                    aria-label="Andere Frage anzeigen"
+                >
+                    ↻ andere Frage
+                </button>
+            </div>
+
             <div class="kc-answer-grid">
                 <div v-for="(slot, index) in answerSlots" :key="index" class="kc-answer-card">
                     <div class="kc-slot-row">
@@ -261,19 +274,6 @@ defineExpose({ start })
                     <div class="kc-answer-cutoff">Trainings-Cutoff: {{ slot.model.cutoff }} · {{ slot.model.tag }}</div>
                     <p class="kc-answer-text">„{{ currentQuestion.answers[slot.modelId].text }}“</p>
                 </div>
-            </div>
-
-            <div class="kc-question-bar">
-                <span class="kc-question-icon">{{ currentQuestion.icon }}</span>
-                <strong class="kc-question-name">{{ currentQuestion.question }}</strong>
-                <button
-                    type="button"
-                    class="kc-question-cycle"
-                    @click="cycleQuestion"
-                    aria-label="Andere Frage anzeigen"
-                >
-                    ↻ andere Frage
-                </button>
             </div>
 
             <div class="game2-actions">
@@ -425,6 +425,19 @@ defineExpose({ start })
 
             <p class="kc-slot-hint">{{ game2Data.level2.hint }}</p>
 
+            <div class="kc-question-bar">
+                <span class="kc-question-icon">{{ l2ActiveQuestion.icon }}</span>
+                <strong class="kc-question-name">{{ l2ActiveQuestion.question }}</strong>
+                <button
+                    type="button"
+                    class="kc-question-cycle"
+                    @click="cycleL2Question"
+                    aria-label="Andere Frage anzeigen"
+                >
+                    ↻ andere Frage
+                </button>
+            </div>
+
             <div class="kc-answer-grid">
                 <div v-for="(slot, index) in l2Slots" :key="index" class="kc-answer-card">
                     <div class="kc-slot-row">
@@ -452,19 +465,6 @@ defineExpose({ start })
                     <div class="kc-answer-cutoff">Trainings-Cutoff: {{ slot.model.cutoff }} · {{ slot.model.tag }}</div>
                     <p class="kc-answer-text kc-answer-hidden">Antwort verborgen – zeigt dir die Auflösung.</p>
                 </div>
-            </div>
-
-            <div class="kc-question-bar">
-                <span class="kc-question-icon">{{ l2ActiveQuestion.icon }}</span>
-                <strong class="kc-question-name">{{ l2ActiveQuestion.question }}</strong>
-                <button
-                    type="button"
-                    class="kc-question-cycle"
-                    @click="cycleL2Question"
-                    aria-label="Andere Frage anzeigen"
-                >
-                    ↻ andere Frage
-                </button>
             </div>
 
             <div class="game2-actions">
@@ -1126,13 +1126,13 @@ defineExpose({ start })
     color: #555;
 }
 
-/* Frage unter den Kacheln */
+/* Frage ueber den Kacheln */
 .kc-question-bar {
     display: flex;
     align-items: center;
     gap: 10px;
     max-width: 820px;
-    margin: 10px auto 0;
+    margin: 2px auto 12px;
     padding: 8px 14px;
     border: 1px solid #dbe6d6;
     border-radius: 14px;

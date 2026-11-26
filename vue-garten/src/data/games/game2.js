@@ -95,9 +95,11 @@ export const game2Data = {
         }
     ],
 
-    // Zeitleisten-Fenster für die Prozentberechnung.
+    // Zeitleisten-Fenster für die Prozentberechnung. Geht bewusst bis Ende
+    // 2027, damit die „lebt noch (Stand 2026)“-Ereignisse innerhalb der
+    // Achse liegen und nicht an die 2025-Position geklemmt werden.
     timelineStart: 2021.5,
-    timelineEnd: 2025.25,
+    timelineEnd: 2027,
 
     // --------------------------------------------------------
     // Fragenkatalog – Kategorie "Leben sie noch?". Pro Frage:
@@ -347,7 +349,7 @@ export const game2Data = {
             icon: "🎭",
             question: "Lebt Dieter Hallervorden heute noch?",
             eventDate: "lebt noch (Stand Okt. 2026)",
-            eventSort: 2025.25,
+            eventSort: 2026.79,
             truth: {
                 answer: "Ja. Dieter Hallervorden lebt noch (Stand: Oktober 2026). Er wurde am 5. September 1935 geboren.",
                 asOf: "Stand: Oktober 2026"
@@ -485,7 +487,7 @@ export const game2Data = {
                 icon: "🇩🇪",
                 question: "Lebt Angela Merkel heute noch?",
                 eventDate: "lebt noch (Stand Nov. 2026)",
-                eventSort: 2025.25,
+                eventSort: 2026.87,
                 truth: {
                     answer: "Ja. Angela Merkel lebt noch (Stand: November 2026). Sie wurde am 17. Juli 1954 geboren und war von 2005 bis 2021 Bundeskanzlerin.",
                     asOf: "Stand: November 2026"
@@ -662,7 +664,7 @@ export const game2Data = {
                 icon: "💃",
                 question: "Lebt Heidi Klum heute noch?",
                 eventDate: "lebt noch (Stand Nov. 2026)",
-                eventSort: 2025.25,
+                eventSort: 2026.87,
                 truth: {
                     answer: "Ja. Heidi Klum lebt noch (Stand: November 2026). Sie wurde am 1. Juni 1973 geboren.",
                     asOf: "Stand: November 2026"

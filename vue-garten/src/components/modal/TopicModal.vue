@@ -46,20 +46,17 @@ function toggleExpand() {
 }
 
 // Sprung direkt zur Mini-Game-Sektion (03), ohne an THEMA/INFORMATION
-// vorbeiscrollen zu müssen. Smooth-Scroll über scroll-behavior, danach
-// zurücksetzen (gleiches Muster wie scrollToStartInstant).
+// vorbeiscrollen zu müssen. scrollTo mit behavior-Option statt Inline-
+// scroll-behavior: Ein Wechsel der CSS-Eigenschaft bricht in Chromium
+// laufende Smooth-Scrolls sofort ab — der Button wirkte dadurch tot.
 function scrollToGame() {
     const area = scrollArea.value
     if (!area) return
     const target = area.querySelector(".horizontal-section.game")
     if (!target) return
     const delta = target.getBoundingClientRect().left - area.getBoundingClientRect().left
-    if (delta === 0) return
-    area.style.scrollBehavior = "smooth"
-    area.scrollLeft += delta
-    requestAnimationFrame(() => {
-        area.style.scrollBehavior = ""
-    })
+    if (Math.abs(delta) < 1) return
+    area.scrollTo({ left: area.scrollLeft + delta, behavior: "smooth" })
 }
 
 watch(

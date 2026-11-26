@@ -2716,7 +2716,7 @@ Diese Texte stehen direkt im Code der Spiel-Komponenten (nicht in den Daten-Date
 
 ### components/games/Game2CutoffGame.vue
 
-- [Z. 92 · Zeitleisten-Jahresticks] `2022`, `2023`, `2024`, `2025`
+- [Z. 92–93 · Zeitleisten-Jahresticks] `2022`, `2023`, `2024`, `2025`, `2026` (Fenster in game2.js: 2021.5–2027, damit „lebt noch“-Ereignisse 2026 auf der Achse liegen)
 - [Z. 108 · Status-Label] `faktisch richtig` (Icon `✓`)
 - [Z. 111 · Status-Label] `verweigert – kein Fehler!` (Icon `◐`)
 - [Z. 113 · Status-Label] `faktisch falsch` (Icon `✗`)
@@ -2729,11 +2729,12 @@ Diese Texte stehen direkt im Code der Spiel-Komponenten (nicht in den Daten-Date
 - [Z. 225 · Button] `← Übersicht`
 - [Z. 229 · Überschrift] `Vier Antworten, eine Frage`
 - [Z. 232–234 · Hinweistext] `Wähle im Dropdown, welches Modell antwortet und vergleiche die unterschiedlichen Antworten. Du kannst auch zwischen verschiedenen Fragen wählen.`
-- [Z. 241 · Slot-Label] `Modell {index + 1}` (index + 1)
-- [Z. 253 · Dropdown-Option] `{model.name} · Cutoff {model.cutoff}` (model.name, model.cutoff — **stammt aus Teil A (Spiel-Daten)**)
-- [Z. 261 · Cutoff-Zeile] `Trainings-Cutoff: {slot.model.cutoff} · {slot.model.tag}` (slot.model.cutoff, slot.model.tag — **stammt aus Teil A (Spiel-Daten)**)
-- [Z. 273 · aria-label] `Andere Frage anzeigen`
-- [Z. 275 · Button] `↻ andere Frage`
+- [Z. 237–248 · Frage-Leiste über den Kacheln] `{currentQuestion.icon}` + `{currentQuestion.question}` + Umschalt-Button (stand vorher UNTER den Kacheln)
+- [Z. 244 · aria-label] `Andere Frage anzeigen`
+- [Z. 246 · Button] `↻ andere Frage`
+- [Z. 254 · Slot-Label] `Modell {index + 1}` (index + 1)
+- [Z. 266 · Dropdown-Option] `{model.name} · Cutoff {model.cutoff}` (model.name, model.cutoff — **stammt aus Teil A (Spiel-Daten)**)
+- [Z. 274 · Cutoff-Zeile] `Trainings-Cutoff: {slot.model.cutoff} · {slot.model.tag}` (slot.model.cutoff, slot.model.tag — **stammt aus Teil A (Spiel-Daten)**)
 - [Z. 281 · Button] `Zur Auflösung →`
 - [Z. 289 · Fortschrittsanzeige] `Auflösung: {currentQuestion.icon} {currentQuestion.question}` (currentQuestion.icon, currentQuestion.question — **stammt aus Teil A (Spiel-Daten)**)
 - [Z. 292 · Button] `← Antworten`
@@ -2751,17 +2752,18 @@ Diese Texte stehen direkt im Code der Spiel-Komponenten (nicht in den Daten-Date
 - [Z. 408 · Button] `↩ Neue Frage`
 - [Z. 411 · Button] `Zur Reflexion & Abschließen` / `Weiter zur Reflexion` (allSolved)
 
-**Level 2 (gleiche Oberfläche wie Level 1: vier Slots + Frage-Leiste):**
+**Level 2 (gleiche Oberfläche wie Level 1: Frage-Leiste über vier Slots):**
 
 - [Z. 420 · Button] `← Übersicht`
 - [Z. 424 · Überschrift] `{game2Data.level2.title}` = „Welche Person können alle vier korrekt beantworten?“ (**stammt aus Teil A (Spiel-Daten)**)
 - [Z. 426 · Hinweistext] `{game2Data.level2.hint}` = „Stelle die vier Modelle per Dropdown ein und wähle dann die Person, die deiner Meinung nach alle vier Modelle korrekt beantworten. Was die Modelle geantwortet haben, siehst du erst in der Auflösung – zusammen mit der Frage, ob du richtig liegst.“ (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 432 · Slot-Label] `Modell {index + 1}` (index + 1)
-- [Z. 444 · Dropdown-Option] `{model.name} · Cutoff {model.cutoff}` (model.name, model.cutoff — **stammt aus Teil A (Spiel-Daten)**)
-- [Z. 452 · Cutoff-Zeile] `Trainings-Cutoff: {slot.model.cutoff} · {slot.model.tag}` (slot.model.cutoff, slot.model.tag — **stammt aus Teil A (Spiel-Daten)**)
-- [Z. 453 · Antwort-Platzhalter] `Antwort verborgen – zeigt dir die Auflösung.`
-- [Z. 464 · aria-label] `Andere Frage anzeigen`
-- [Z. 466 · Button] `↻ andere Frage`
+- [Z. 428–439 · Frage-Leiste über den Kacheln] `{l2ActiveQuestion.icon}` + `{l2ActiveQuestion.question}` + Umschalt-Button (stand vorher UNTER den Kacheln)
+- [Z. 435 · aria-label] `Andere Frage anzeigen`
+- [Z. 437 · Button] `↻ andere Frage`
+- [Z. 445 · Slot-Label] `Modell {index + 1}` (index + 1)
+- [Z. 457 · Dropdown-Option] `{model.name} · Cutoff {model.cutoff}` (model.name, model.cutoff — **stammt aus Teil A (Spiel-Daten)**)
+- [Z. 465 · Cutoff-Zeile] `Trainings-Cutoff: {slot.model.cutoff} · {slot.model.tag}` (slot.model.cutoff, slot.model.tag — **stammt aus Teil A (Spiel-Daten)**)
+- [Z. 466 · Antwort-Platzhalter] `Antwort verborgen – zeigt dir die Auflösung.`
 - [Z. 472 · Button] `Zur Auflösung →`
 - [Z. 480 · Fortschrittsanzeige] `Auflösung: {l2PickQuestion.icon} {l2PickQuestion.question}` (**stammt aus Teil A (Spiel-Daten)**)
 - [Z. 483 · Button] `← Zur Frage`
@@ -2771,20 +2773,20 @@ Diese Texte stehen direkt im Code der Spiel-Komponenten (nicht in den Daten-Date
 - [Z. 514 · Ergebnis-Markierung] Status-Icon (siehe Z. 108–113)
 - [Z. 523 · Ergebnis-Status] Status-Label (siehe Z. 108–113)
 - [Z. 529 · Antworttext in der Auflösung] `„{l2PickQuestion.answers[model.id].text}“` (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 535 · Zeitleisten-Titel] `Zeitleiste: Was konnte wer wissen?`
-- [Z. 542/553 · Zeitleisten-Label] `📅 Ereignis`
-- [Z. 556–557 · Hinweis außerhalb Zeitraum] `{revealQuestion.eventDate} – liegt außerhalb des gezeigten Zeitraums` (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 570 · Achsen-Label] `Zeitraum`
-- [Z. 585 · Lernbox-Titel] `💡 Merke dir`
-- [Z. 591 · Button] `↩ Neue Runde`
-- [Z. 594 · Button] `Zur Reflexion →`
-- [Z. 600 · Icon] `🧠`
-- [Z. 601 · Überschrift] `Reflexion`
-- [Z. 603 · Hinweistext] `Klicke auf eine Frage, um einen Gedankenimpuls einzublenden.`
-- [Z. 618 · Lernbox-Titel] `⚠️ Das Wichtigste`
-- [Z. 619–626 · Abschluss-Lernbox] `Sprachmodelle haben ein Stichtagsdatum: den Trainings-Cutoff. Alles danach kennen sie nicht – und wenn sie trotzdem antworten, können plausibel klingende Halluzinationen entstehen. Ein später Cutoff ist deshalb keine Garantie für richtige Antworten, und eine Live-Websuche kann den Cutoff ausgleichen, ersetzt aber keine Quellenprüfung. Frage nach dem Wissensstand („Was ist dein Wissensstand?“), prüfe zeitabhängige Antworten in einer unabhängigen Quelle – und achte darauf, ob ein Modell ehrlich sagt, was es nicht weiß. Eine vorsichtige Antwort ist wertvoller als eine sichere falsche.`
-- [Z. 631 · Button] `↩ Neue Frage`
-- [Z. 633 · Button] `Abschließen ✅`
+- [Z. 536 · Zeitleisten-Titel] `Zeitleiste: Was konnte wer wissen?`
+- [Z. 543/554 · Zeitleisten-Label] `📅 Ereignis`
+- [Z. 557–558 · Hinweis außerhalb Zeitraum] `{revealQuestion.eventDate} – liegt außerhalb des gezeigten Zeitraums` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 571 · Achsen-Label] `Zeitraum`
+- [Z. 586 · Lernbox-Titel] `💡 Merke dir`
+- [Z. 592 · Button] `↩ Neue Runde`
+- [Z. 595 · Button] `Zur Reflexion →`
+- [Z. 601 · Icon] `🧠`
+- [Z. 602 · Überschrift] `Reflexion`
+- [Z. 604 · Hinweistext] `Klicke auf eine Frage, um einen Gedankenimpuls einzublenden.`
+- [Z. 619 · Lernbox-Titel] `⚠️ Das Wichtigste`
+- [Z. 619–627 · Abschluss-Lernbox] `Sprachmodelle haben ein Stichtagsdatum: den Trainings-Cutoff. Alles danach kennen sie nicht – und wenn sie trotzdem antworten, können plausibel klingende Halluzinationen entstehen. Ein später Cutoff ist deshalb keine Garantie für richtige Antworten, und eine Live-Websuche kann den Cutoff ausgleichen, ersetzt aber keine Quellenprüfung. Frage nach dem Wissensstand („Was ist dein Wissensstand?“), prüfe zeitabhängige Antworten in einer unabhängigen Quelle – und achte darauf, ob ein Modell ehrlich sagt, was es nicht weiß. Eine vorsichtige Antwort ist wertvoller als eine sichere falsche.`
+- [Z. 632 · Button] `↩ Neue Frage`
+- [Z. 634 · Button] `Abschließen ✅`
 
 ### components/games/Game3BiasGame.vue
 
