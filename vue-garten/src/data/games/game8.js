@@ -56,22 +56,21 @@ export const game8Data = {
         {
             id: 1,
             deflect: { holz: -18, metall: -18, carbon: -18 },
-            rule: "Level 1 — feste Regel: Jeder Pfeil wurde auf dem Flug um 18° nach links abgelenkt. Gegensteuern (18° nach rechts zielen) hat die Mitte getroffen.",
+            rule: "Level 1 — Regel: Jeder Pfeil wurde auf dem Flug um 18° nach links abgelenkt.",
         },
         {
             id: 2,
             deflect: { holz: 18, metall: 18, carbon: 18 },
-            rule: "Level 2 — feste Regel: Jeder Pfeil wurde um 18° nach rechts abgelenkt. Diesmal half nur, nach links zu zielen.",
+            rule: "Level 2 — Regel: Jeder Pfeil wurde um 18° nach rechts abgelenkt.",
         },
         {
             id: 3,
             deflect: { holz: -18, metall: 18, carbon: 0 },
-            rule: "Level 3 — pfeilabhängige Regel: Die drei Pfeile sahen identisch aus — im Inneren waren es unterschiedliche Materialien: Holz flog nach links, Metall nach rechts und Carbon geradeaus.",
+            rule: "Level 3 — pfeilabhängige Regel: Die drei Pfeile haben unterschiedliche Materialien: Holz flog nach links, Metall nach rechts und Carbon geradeaus.",
         },
     ],
     debrief: {
         title: "Aufklärung — die Blackbox",
         text: "Zu keinem Zeitpunkt konntest du in die Ablenkung hineinsehen: Es gab nur die Eingabe (2 Parameter) und die Ausgabe (Trefferposition). Bei KI weiß man auch nicht genau, was im Inneren passiert. Bei großen Modellen ist die verborgene Regel so komplex, dass sie sich nicht vollständig aufschlüsseln lässt. Was hineingeht und was herauskommt ist klar, aber das „Warum\" bleibt im Inneren der Blackbox.",
-        rulesHeading: "Die verborgenen Regeln im Rückblick:",
     },
 }

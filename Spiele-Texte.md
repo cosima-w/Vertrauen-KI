@@ -2367,22 +2367,19 @@ Carbon
 #0b27c6
 
 → `game8Data.levels[0].rule`
-Level 1 — feste Regel: Jeder Pfeil wurde auf dem Flug um 18° nach links abgelenkt. Gegensteuern (18° nach rechts zielen) hat die Mitte getroffen.
+Level 1 — Regel: Jeder Pfeil wurde auf dem Flug um 18° nach links abgelenkt.
 
 → `game8Data.levels[1].rule`
-Level 2 — feste Regel: Jeder Pfeil wurde um 18° nach rechts abgelenkt. Diesmal half nur, nach links zu zielen.
+Level 2 — Regel: Jeder Pfeil wurde um 18° nach rechts abgelenkt.
 
 → `game8Data.levels[2].rule`
-Level 3 — pfeilabhängige Regel: Die drei Pfeile sahen identisch aus — im Inneren waren es unterschiedliche Materialien: Holz flog nach links, Metall nach rechts und Carbon geradeaus.
+Level 3 — pfeilabhängige Regel: Die drei Pfeile haben unterschiedliche Materialien: Holz flog nach links, Metall nach rechts und Carbon geradeaus.
 
 → `game8Data.debrief.title`
 Aufklärung — die Blackbox
 
 → `game8Data.debrief.text`
 Zu keinem Zeitpunkt konntest du in die Ablenkung hineinsehen: Es gab nur die Eingabe (2 Parameter) und die Ausgabe (Trefferposition). Bei KI weiß man auch nicht genau, was im Inneren passiert. Bei großen Modellen ist die verborgene Regel so komplex, dass sie sich nicht vollständig aufschlüsseln lässt. Was hineingeht und was herauskommt ist klar, aber das „Warum" bleibt im Inneren der Blackbox.
-
-→ `game8Data.debrief.rulesHeading`
-Die verborgenen Regeln im Rückblick:
 
 
 ---
@@ -2924,12 +2921,11 @@ Diese Texte stehen direkt im Code der Spiel-Komponenten (nicht in den Daten-Date
 - [Z. 468 · Überschrift] `{game8Data.debrief.title}` (**stammt aus Teil A (Spiel-Daten)**)
 - [Z. 471 · Lernbox-Titel] `⚠️ Das Wichtigste`
 - [Z. 472 · Lernbox-Text] `{game8Data.debrief.text}` (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 476 · Rückblick-Überschrift] `{game8Data.debrief.rulesHeading}` (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 477 · Rückblick-Regeln] `{level.rule}` je Level (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 476–478 · Regel-Liste (kompakt, ohne Kasten-Optik)] `{level.rule}` je Level (**stammt aus Teil A (Spiel-Daten)** — steht direkt unter der Lernbox)
 - [Z. 482 · Button] `Nochmal spielen`
 - [Z. 485 · Button] `Abschließen ✅`
 
-(Removed: die Versuche-Zeile „Aufklärung · {attemptsTotal} Versuche insgesamt" im Aufklärungs-Kopf – auf Nutzer-Wunsch entfernt. Der Pfeil am Bogen rotiert nicht mehr mit dem Winkel-Regler – der Regler ist nicht als Winkelsteuerung erkennbar. Steckende und fliegende Pfeile sind an der Pfeilspitze verankert statt am Schaft. Die px-Angaben in den Ring-/Daneben-Feedbacks sind entfallen – `result.distance` wird nicht mehr angezeigt.)
+(Removed: die Versuche-Zeile „Aufklärung · {attemptsTotal} Versuche insgesamt" im Aufklärungs-Kopf – auf Nutzer-Wunsch entfernt. Der Pfeil am Bogen rotiert nicht mehr mit dem Winkel-Regler – der Regler ist nicht als Winkelsteuerung erkennbar. Steckende und fliegende Pfeile sind an der Pfeilspitze verankert statt am Schaft. Die px-Angaben in den Ring-/Daneben-Feedbacks sind entfallen – `result.distance` wird nicht mehr angezeigt. Die Regel-Texte erscheinen nicht mehr nach jedem Level in der Level-geschafft-Box; der Regel-Rückblick-Kasten in der Aufklärung ist durch eine kompakte Liste unter der Lernbox ersetzt (ohne „Rückblick"-Überschrift), `rulesHeading` ist aus game8.js gelöscht.)
 
 ### components/games/Game9HumanWorkGame.vue
 

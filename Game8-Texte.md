@@ -38,17 +38,17 @@ Die Regel-Texte erscheinen zweimal: nach bestandenem Level in der Level-geschaff
 ### 3.1 Level 1
 
 **Regel:**
-Level 1 — feste Regel: Jeder Pfeil wurde auf dem Flug um 18° nach links abgelenkt. Gegensteuern (18° nach rechts zielen) hat die Mitte getroffen.
+Level 1 — Regel: Jeder Pfeil wurde auf dem Flug um 18° nach links abgelenkt.
 
 ### 3.2 Level 2
 
 **Regel:**
-Level 2 — feste Regel: Jeder Pfeil wurde um 18° nach rechts abgelenkt. Diesmal half nur, nach links zu zielen.
+Level 2 — Regel: Jeder Pfeil wurde um 18° nach rechts abgelenkt.
 
 ### 3.3 Level 3
 
 **Regel:**
-Level 3 — pfeilabhängige Regel: Die drei Pfeile sahen identisch aus — im Inneren waren es unterschiedliche Materialien: Holz flog nach links, Metall nach rechts und Carbon geradeaus.
+Level 3 — pfeilabhängige Regel: Die drei Pfeile haben unterschiedliche Materialien: Holz flog nach links, Metall nach rechts und Carbon geradeaus.
 
 ---
 
@@ -87,7 +87,7 @@ Die verborgenen Regeln im Rückblick:
 
 - Volltreffer: `🎯 Volltreffer! Der Pfeil saß genau in der Mitte.` („Volltreffer!" fett)
 - Ring: `⭕ Ring! Der Pfeil saß {links|rechts} neben der Mitte.` („Ring!" fett)
-- Daneben: `💨 Daneben! {links|rechts} an der Scheibe vorbei.` („Daneben!" fett)
+- Daneben: `💨 Daneben! {Links|Rechts} an der Scheibe vorbei.` („Daneben!" fett)
 
 ### Level-Spiel (Level geschafft)
 

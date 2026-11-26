@@ -395,13 +395,13 @@ onBeforeUnmount(() => {
                     </template>
                 </div>
 
-                <!-- Level geschafft -->
+                <!-- Level geschafft (Regel-Texte erscheinen erst gesammelt
+                     in der Aufklärung) -->
                 <div v-if="levelDone" class="game8-level-done">
                     <strong>
                         ✅ Level {{ currentLevel.id }} geschafft — nach
                         {{ attemptsThisLevel }} {{ attemptsThisLevel === 1 ? "Versuch" : "Versuchen" }}!
                     </strong>
-                    <p>{{ currentLevel.rule }}</p>
                     <BaseButton class="game8-cta" variant="primary" size="md" @click="nextStep">
                         {{ isLastLevel ? "Zur Aufklärung →" : `Weiter zu Level ${currentLevel.id + 1}` }}
                     </BaseButton>
@@ -472,8 +472,8 @@ onBeforeUnmount(() => {
                 {{ game8Data.debrief.text }}
             </div>
 
-            <div class="game8-rules-box">
-                <strong>{{ game8Data.debrief.rulesHeading }}</strong>
+            <!-- Regeln kompakt (bewusst ohne Kasten-Optik) -->
+            <div class="game8-rules-list">
                 <p v-for="level in game8Data.levels" :key="level.id">{{ level.rule }}</p>
             </div>
 
@@ -769,25 +769,15 @@ onBeforeUnmount(() => {
     font-weight: 700;
 }
 
-.game8-rules-box {
+.game8-rules-list {
     max-width: 700px;
-    margin: 10px auto 0;
-    padding: 10px 14px;
-    border: 1px dashed #e3c3ae;
-    border-radius: 12px;
-    background: #fdf8f3;
+    margin: 6px auto 0;
     text-align: left;
     font-size: var(--game-text-sm);
+    color: #6b5a50;
 }
 
-.game8-rules-box strong {
-    display: block;
-    margin-bottom: 4px;
-    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
-    color: #b45a33;
-}
-
-.game8-rules-box p {
+.game8-rules-list p {
     margin: 3px 0;
     line-height: 1.45;
 }
