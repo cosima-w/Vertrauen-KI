@@ -31,6 +31,10 @@ let cursor = null
 let cursorClick = null
 let button = null
 let persons = []
+// Ziel-Translation des Cursors auf dem Button (in SVG-Benutzerkoordinaten) –
+// der kleine Klick-Dip wird beim Klicken auf diese Position aufgesetzt.
+let cursorTravelX = 0
+let cursorTravelY = 0
 let cancelled = false
 const timers = new Set()
 let motionQuery = null
@@ -115,9 +119,26 @@ function moveCursorToButton() {
     const tipY = cursorRect.top + cursorRect.height * 0.08
     const targetX = buttonRect.left + buttonRect.width * 0.5
     const targetY = buttonRect.top + buttonRect.height * 0.55
+    cursorTravelX = (targetX - tipX) / scale
+    cursorTravelY = (targetY - tipY) / scale
     for (const layer of [cursor, cursorClick]) {
         layer.style.transition = "transform 0.9s ease-in-out"
-        layer.style.transform = `translate(${(targetX - tipX) / scale}px, ${(targetY - tipY) / scale}px)`
+        layer.style.transform = `translate(${cursorTravelX}px, ${cursorTravelY}px)`
+    }
+}
+
+// Minimaler „Klick-Dip“: Beim Drücken taucht der Cursor (mit der
+// Klick-Ebene gemeinsam) ein paar Bildschirm-Pixel nach unten, beim
+// Loslassen wieder zurück – die Button-Position selbst bleibt unverändert.
+function dipCursor(down) {
+    const svgRect = svg.getBoundingClientRect()
+    const viewBoxWidth = svg.viewBox?.baseVal?.width || 1246
+    const scale = svgRect.width / viewBoxWidth
+    if (!scale) return
+    const dy = (down ? 4 : 0) / scale
+    for (const layer of [cursor, cursorClick]) {
+        layer.style.transition = "transform 140ms ease-out"
+        layer.style.transform = `translate(${cursorTravelX}px, ${cursorTravelY + dy}px)`
     }
 }
 
@@ -131,12 +152,14 @@ async function runLoop() {
         // Klick: nur die „klickt“-Ebene wird ein- und ausgeblendet – sie
         // liegt über dem normalen Cursor, der auf dem Button stehen bleibt.
         show(cursorClick, true)
+        dipCursor(true) // Cursor taucht minimal nach unten
         activeIndex = (activeIndex + 1) % persons.length
         setOpacity(persons[(activeIndex + persons.length - 1) % persons.length], "0")
         setOpacity(persons[activeIndex], "1")
         await sleep(500)
         if (cancelled) return
         show(cursorClick, false)
+        dipCursor(false) // Cursor kommt wieder hoch
         await sleep(1700) // neue Frage halten
     }
 }
