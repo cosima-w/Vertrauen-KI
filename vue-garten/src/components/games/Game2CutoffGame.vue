@@ -142,14 +142,16 @@ defineExpose({ start })
 <template>
     <div class="game2-root mini-game-box game-root">
         <!-- ══ Startscreen (Figma 23:40) ══ -->
-        <div v-if="view === 'overview'" class="game-screen game2-overview">
-            <h2>{{ game2Data.title }}</h2>
+        <div v-if="view === 'overview'" class="game2-overview">
+            <h2 class="game2-title">{{ game2Data.title }}</h2>
 
             <Game2StartArt class="game2-art" />
 
             <div class="game2-task-box">
-                <span class="game2-task-label">{{ game2Data.task.label }}</span>
-                <p class="game2-task-text">{{ game2Data.task.text }}</p>
+                <div class="game2-task-inner">
+                    <span class="game2-task-label">{{ game2Data.task.label }}</span>
+                    <p class="game2-task-text">{{ game2Data.task.text }}</p>
+                </div>
             </div>
 
             <BaseButton class="game2-cta" variant="primary" size="md" @click="showL2">
@@ -354,39 +356,103 @@ defineExpose({ start })
 }
 
 /* ── Startscreen (Figma 23:40) ────────────────────────────── */
-/* Animation (SVG mit Cursor-Fahrt + Frage-Überblendung) */
-.game2-art {
-    margin-top: 2px;
+/* 1:1-Bühne: Der Figma-Frame (1920×1080) wird proportional in den
+   verfügbaren Bereich skaliert. Positionen sind Prozentwerte des
+   Frames, Maße und Typografie in cqw (1 cqw = 1 % der Bühnenbreite
+   = 19,2 Frame-px) – alles bleibt exakt im Figma-Verhältnis, egal
+   wie breit das Panel ist. Der max-width-Cap leitet sich aus dem
+   .game-root-Höhenbudget ab, damit der Startscreen nie scrollt. */
+.game2-overview {
+    position: relative;
+    width: 100%;
+    max-width: calc(calc(100vh - 28px) / 1.12 * 1.7778);
+    margin: 0 auto;
+    aspect-ratio: 1920 / 1080;
+    container-type: inline-size;
+    text-align: center;
 }
 
-/* Aufgabe-Box: cremefarben, Label orange, Text linksbündig */
-.game2-task-box {
-    max-width: 560px;
-    margin: 14px auto 0;
-    padding: 12px 16px;
-    border-radius: 16px;
+/* Titel: Cabinet Grotesk Bold 54, orange, zentriert (Text 23:45) */
+.game2-overview .game2-title {
+    position: absolute;
+    top: 6.25%; /* 67,5/1080 */
+    left: 0;
+    right: 0;
+    margin: 0;
+    font-size: 2.8125cqw; /* 54/19,2 */
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.05625cqw; /* -1,08/19,2 */
+}
+
+/* Illustration (image 264): 462×231, horizontal zentriert (23:47) */
+.game2-overview .game2-art {
+    position: absolute;
+    top: 27.222%; /* 294/1080 */
+    left: 0;
+    right: 0;
+    width: 24.0625%; /* 462/1920 */
+    height: 21.389%; /* 231/1080 */
+    margin: 0 auto;
+}
+
+/* Aufgabe-Box („Zielsatz“): 1243×254, Creme, Radius 32 (1297:438) */
+.game2-overview .game2-task-box {
+    position: absolute;
+    top: 60.093%; /* 649/1080 */
+    left: 0;
+    right: 0;
+    width: 64.740%; /* 1243/1920 */
+    min-height: 23.519%; /* 254/1080 */
+    margin: 0 auto;
+    padding: 1.667cqw; /* 32/19,2 */
+    border-radius: 1.667cqw;
     background: #fff5ef;
+    display: flex;
+    justify-content: center;
     text-align: left;
 }
 
-.game2-task-label {
+/* Textblock: 1074 Frame-px breit, horizontal im Box-Zentrum */
+.game2-task-inner {
+    width: 55.938cqw; /* 1074/19,2 */
+}
+
+/* „Aufgabe“ + Fließtext: Lora 27/26, einheitliche 42-px-Zeilenhöhe */
+.game2-overview .game2-task-label {
     display: block;
-    margin-bottom: 3px;
     font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
+    font-size: 1.406cqw; /* 27/19,2 */
     font-weight: 700;
-    font-size: var(--game-chip, 12.5px);
+    line-height: 2.188cqw; /* 42/19,2 */
     color: #e56837;
 }
 
-.game2-task-text {
+.game2-overview .game2-task-text {
     margin: 0;
-    font-size: var(--game-text, 14.5px);
-    line-height: 1.5;
+    font-size: 1.406cqw;
+    font-weight: 600;
+    line-height: 2.188cqw;
     color: #2b2b2b;
+    white-space: pre-line;
 }
 
-.game2-cta {
-    margin-top: 14px;
+/* CTA „Los geht’s“: Orange-Pill 205×79, Text 28 Extrabold (23:42) */
+.game2-overview .game2-cta {
+    position: absolute;
+    top: 86.852%; /* 938/1080 */
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    width: fit-content;
+    padding: 1.25cqw 2.083cqw; /* 24/40 */
+    border-radius: 999px;
+    background: #e56837;
+    box-shadow: none;
+    font-size: 1.458cqw; /* 28/19,2 */
+    font-weight: 800;
+    line-height: 1.615cqw; /* 31/19,2 */
+    letter-spacing: normal;
 }
 
 /* ── Kopfzeilen / Navigation ──────────────────────────────── */

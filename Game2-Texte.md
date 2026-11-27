@@ -22,7 +22,8 @@ Stand der Dinge
 Aufgabe
 
 **Aufgabe-Box — Text:**
-Welche Sprachmodelle können die ausgewählte Frage beantworten? Wähle eine der Fragen aus. Stelle passend dazu vier Sprachmodell zusammen, die diese Frage beantworten können.
+Welche Sprachmodelle können die ausgewählte Frage beantworten?
+Wähle eine der Fragen aus. Stelle passend dazu vier Sprachmodell zusammen, die diese Frage beantworten können.
 
 **Button:**
 Los geht’s

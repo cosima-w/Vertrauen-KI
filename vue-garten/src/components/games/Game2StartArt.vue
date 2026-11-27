@@ -4,16 +4,21 @@
 // Das von Hand gebaute SVG (public/images/game2/game2-startscreen.svg,
 // ~1,2 MB) enthält alle Zustände als Ebenen: fünf Personen-Fragen
 // (Tina, Queen, Heidi, Dolly, Merkel – class "st5" = ausgeblendet), den
-// „andere Frage"-Button sowie zwei Cursor-Ebenen (Normal + Klick).
-// Die Datei wird per fetch lazy geladen und injiziert, damit sie nicht
-// im JS-Bundle landet.
+// „andere Frage"-Button sowie zwei Cursor-Ebenen, die zusammen eine
+// Illustration bilden (Normal + gedrückt). Die Datei wird per fetch
+// lazy geladen und injiziert, damit sie nicht im JS-Bundle landet.
 //
-// Animation als Dauerschleife (Reihenfolge wie im Spiel selbst):
-// Cursor erscheint an seiner Ruheposition neben dem Button → fährt auf
-// den Button → Klick (Mauszeiger_klickt) → Frage blendet zur nächsten
-// Person über → halten → nächster Durchlauf. Startzustand: Tina.
-// Bei prefers-reduced-motion bleibt der statische Startzustand
-// (Tina + Cursor neben dem Button) stehen.
+// Größe: Der sichtbare Bildinhalt (Frage + Button + Cursor) wird per
+// getBBox gemessen und so skaliert, dass er exakt den Container füllt,
+// den die Figma-Stage (462×231 Frame-Pixel) vorgibt.
+//
+// Animation: Der Cursor erscheint an seiner Ruheposition neben dem
+// Button, fährt auf den Button (beide Cursor-Ebenen wandern gemeinsam)
+// und klickt. Danach bleibt er auf dem Button stehen – es wird nur die
+// „klickt"-Ebene ein- und ausgeblendet, während die Frage zur nächsten
+// Person überblendet (Reihenfolge wie im Spiel: Tina → Queen → Heidi →
+// Dolly → Merkel). Startzustand: Tina. Bei prefers-reduced-motion
+// bleibt der statische Startzustand stehen.
 import { onBeforeUnmount, onMounted, ref } from "vue"
 
 const SVG_URL = "/images/game2/game2-startscreen.svg"
@@ -51,10 +56,53 @@ function setOpacity(layer, value) {
     layer.style.opacity = value
 }
 
-// Cursor von seiner Ruheposition auf die Button-Mitte fahren. Der Weg
-// wird am Bildschirm gemessen und über den Skalierungsfaktor des SVG
-// (viewBox → gerenderte Breite, zoom-inclusive) in Benutzer-Koordinaten
-// zurückgerechnet – funktioniert dadurch unabhängig von Panelbreite.
+// Misst die gemeinsame BBox aller Zustands-Ebenen und skaliert das SVG
+// so, dass der sichtbare Cluster genau in den (per CSS vorgegebenen)
+// Container passt. Weiße Ränder des viewBox bleiben transparent.
+function fitToHost() {
+    const layers = [cursor, cursorClick, button, ...persons]
+    const previous = layers.map((layer) => layer.style.display)
+    for (const layer of layers) layer.style.display = "inline"
+    let minX = Infinity
+    let minY = Infinity
+    let maxX = -Infinity
+    let maxY = -Infinity
+    for (const layer of layers) {
+        const box = layer.getBBox()
+        minX = Math.min(minX, box.x)
+        minY = Math.min(minY, box.y)
+        maxX = Math.max(maxX, box.x + box.width)
+        maxY = Math.max(maxY, box.y + box.height)
+    }
+    layers.forEach((layer, index) => {
+        layer.style.display = previous[index] || ""
+    })
+
+    const viewBoxWidth = svg.viewBox?.baseVal?.width || 1246
+    const viewBoxHeight = svg.viewBox?.baseVal?.height || 400
+    const clusterWidth = maxX - minX
+    const clusterHeight = maxY - minY
+    // Die Stage-Box kommt 1:1 aus Figma (image 264: 462×231 im
+    // 1920×1080-Frame) und wird vom Eltern-Layout vorgegeben – hier wird
+    // der Bildinhalt nur passgenau und mittig hineingeskaliert.
+    const hostWidth = artHost.value?.clientWidth || 1
+    const hostHeight = artHost.value?.clientHeight || 1
+    const scale = Math.min(hostWidth / clusterWidth, hostHeight / clusterHeight)
+    const offsetX = (hostWidth - clusterWidth * scale) / 2
+    const offsetY = (hostHeight - clusterHeight * scale) / 2
+
+    svg.style.position = "absolute"
+    svg.style.width = viewBoxWidth * scale + "px"
+    svg.style.height = viewBoxHeight * scale + "px"
+    svg.style.left = offsetX - minX * scale + "px"
+    svg.style.top = offsetY - minY * scale + "px"
+}
+
+// Cursor (Normal- UND Klick-Ebene gehören zu einer Illustration und
+// wandern gemeinsam) von der Ruheposition auf die Button-Mitte fahren.
+// Der Weg wird am Bildschirm gemessen und über den Skalierungsfaktor des
+// SVG in Benutzer-Koordinaten zurückgerechnet – funktioniert dadurch
+// unabhängig von Panelbreite und zoom.
 function moveCursorToButton() {
     const svgRect = svg.getBoundingClientRect()
     const viewBoxWidth = svg.viewBox?.baseVal?.width || 1246
@@ -67,70 +115,47 @@ function moveCursorToButton() {
     const tipY = cursorRect.top + cursorRect.height * 0.08
     const targetX = buttonRect.left + buttonRect.width * 0.5
     const targetY = buttonRect.top + buttonRect.height * 0.55
-    cursor.style.transition = "transform 0.9s ease-in-out"
-    cursor.style.transform = `translate(${(targetX - tipX) / scale}px, ${(targetY - tipY) / scale}px)`
-}
-
-function fadeOutCursor() {
-    cursor.style.transition = "transform 0.9s ease-in-out, opacity 0.25s ease"
-    setOpacity(cursor, "0")
-}
-
-// Unsichtbar zur Ruheposition zurückspringen (Transition aus).
-function resetCursor() {
-    cursor.style.transition = "none"
-    cursor.style.transform = ""
-    setOpacity(cursor, "0")
-}
-
-function fadeInCursor() {
-    cursor.style.transition = "opacity 0.25s ease"
-    setOpacity(cursor, "1")
+    for (const layer of [cursor, cursorClick]) {
+        layer.style.transition = "transform 0.9s ease-in-out"
+        layer.style.transform = `translate(${(targetX - tipX) / scale}px, ${(targetY - tipY) / scale}px)`
+    }
 }
 
 async function runLoop() {
     let activeIndex = 0
+    await sleep(650) // Ruhe: Frage sichtbar, Cursor ruht neben dem Button
+    if (cancelled) return
+    moveCursorToButton()
+    await sleep(950)
     while (!cancelled) {
-        await sleep(650) // Ruhe: Frage sichtbar, Cursor ruht neben dem Button
-        if (cancelled) return
-        moveCursorToButton()
-        await sleep(950)
-        if (cancelled) return
-        // Klick: gedrückten Cursor zeigen, Frage zur nächsten Person überblenden
-        show(cursor, false)
+        // Klick: nur die „klickt“-Ebene wird ein- und ausgeblendet – sie
+        // liegt über dem normalen Cursor, der auf dem Button stehen bleibt.
         show(cursorClick, true)
         activeIndex = (activeIndex + 1) % persons.length
-        const previous = persons[(activeIndex + persons.length - 1) % persons.length]
-        setOpacity(previous, "0")
+        setOpacity(persons[(activeIndex + persons.length - 1) % persons.length], "0")
         setOpacity(persons[activeIndex], "1")
         await sleep(500)
         if (cancelled) return
         show(cursorClick, false)
-        show(cursor, true)
-        fadeOutCursor()
-        await sleep(1650) // neue Frage halten
-        if (cancelled) return
-        resetCursor()
-        await sleep(120)
-        if (cancelled) return
-        fadeInCursor()
+        await sleep(1700) // neue Frage halten
     }
 }
 
-// Statischer Erschnzustand (reduced motion / Umschalten während der Laufzeit):
+// Statischer Zustand (reduced motion / Umschalten während der Laufzeit):
 // Tina sichtbar, Cursor unaufgeregt neben dem Button – wie im Poster.
 function staticState() {
     persons.forEach((person, index) => {
         person.style.transition = "none"
         setOpacity(person, index === 0 ? "1" : "0")
     })
-    if (cursor) {
-        cursor.style.transition = "none"
-        cursor.style.transform = ""
-        cursor.style.opacity = ""
-        show(cursor, true)
+    for (const layer of [cursor, cursorClick]) {
+        if (!layer) continue
+        layer.style.transition = "none"
+        layer.style.transform = ""
+        layer.style.opacity = ""
     }
-    if (cursorClick) show(cursorClick, false)
+    show(cursor, true)
+    show(cursorClick, false)
 }
 
 onMounted(async () => {
@@ -147,6 +172,15 @@ onMounted(async () => {
         button = svg.querySelector("#Button")
         persons = PERSON_IDS.map((id) => svg.querySelector(`#${id}`))
         if (!cursor || !cursorClick || !button || persons.some((person) => !person)) return
+
+        // Stapelung deterministisch machen: Der Cursor liegt über dem
+        // Button, die „klickt“-Ebene ganz oben (SVG stapelt nach
+        // Dokumentreihenfolge, nicht per z-Index).
+        svg.appendChild(cursor)
+        svg.appendChild(cursorClick)
+
+        fitToHost()
+        window.addEventListener("resize", fitToHost)
 
         motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)")
         if (motionQuery.matches) return // statischer Startzustand bleibt stehen
@@ -178,6 +212,7 @@ onBeforeUnmount(() => {
     cancelled = true
     for (const id of timers) clearTimeout(id)
     timers.clear()
+    window.removeEventListener("resize", fitToHost)
     if (motionQuery && onMotionChange) {
         motionQuery.removeEventListener("change", onMotionChange)
     }
@@ -189,16 +224,14 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
+/* Größe/Position kommen aus der Figma-Stage (.game2-art); die Höhe wird
+   per JS an den gemessenen Bildinhalt angepasst. */
 .game2-start-art {
-    width: 100%;
-    max-width: 560px;
-    margin: 0 auto;
-    line-height: 0;
+    overflow: visible;
 }
 
 .game2-start-art :deep(svg) {
-    width: 100%;
-    height: auto;
     display: block;
+    overflow: visible;
 }
 </style>
