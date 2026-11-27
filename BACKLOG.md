@@ -29,13 +29,18 @@ _Pro Game: kurzes Audit (Zweck, Aufbau, Texte, Auffälligkeiten, Vorschläge) �
 - ✅ **Einzelwort-Token:** Alle Schritte raten jetzt genau **ein Wort** (inkl. Satzzeichen am Schlusswort) — Mehrwort-Token wie „ihre wenigen" oder „in einen abgenutzten" wurden in Einzelschritte aufgeteilt. Runde 1: 8 Schritte, Runde 2: 7, Runde 3: 7 (zuvor 14 gesamt, jetzt 22).
 - ✅ **„💡 Lernmoment" entfernt:** Lernmodus-Knopf, Lernbox nach jeder Wahl, Hinweistext im Intro und die `learn`-Texte in den Daten sind komplett raus (inkl. totem CSS).
 - ⬜ **Offen:** Audit restlicher Inhalte (Intro, `takeaway`-Box „💡 Merke dir", Abschluss-Box „⚠️ Das Wichtigste", Abschluss-Texte) — sollen die ebenfalls weg/umgebaut?
-### E2.2 Game 2 „Knowledge Cutoff" 🔄
+### E2.2 Game 2 „Stand der Dinge“ 🔄
 - ✅ **Tipp gelöscht:** „Tipp: Stelle bewusst Modelle mit älterem und neuerem Cutoff gegenüber …" (Answers-Screen, inkl. toter CSS-Klasse `kc-prompt`).
 - ✅ **Hinweistext neu:** „Wähle im Dropdown, welches Modell antwortet und vergleiche die unterschiedlichen Antworten. Du kannst auch zwischen verschiedenen Fragen wählen."
 - ✅ **Level 2 „Alle Modelle richtig?" neu:** Übersicht hat jetzt zwei Level-Karten. L2 nutzt **dieselbe Oberfläche wie Level 1**: vier Modell-Slots (freie Wahl per Dropdown) + Frage-Leiste mit „↻ andere Frage" — der User wählt die Person, die alle vier gewählten Modelle korrekt beantworten. **Antworten sind vor der Auflösung verborgen** (Platzhalter „Antwort verborgen"), erst die Auflösung zeigt Antworttexte, Treffer-Prüfung, Team-Ergebnisse (Doppel-Wahl zählt einmal), Zeitleiste. 5 neue „Lebt … heute noch?"-Fragen: Dolly Parton († 25. Aug 2026 — nach allen Cutoffs, alle Modelle falsch), Angela Merkel (lebt — richtig, aber Momentaufnahme), Tina Turner († Mai 2023 — Team zerfällt), Queen Elisabeth II. († Sept 2022 — Team zerfällt), Heidi Klum (lebt — Momentaufnahme). Fakten via Wikipedia/Wikidata verifiziert (Parton wirklich † Aug 2026).
 - ✅ **Überschrift Level 1 zurückgesetzt** auf „Vier Antworten, eine Frage" — die „Was denkst du"-Frage ist jetzt Level 2 (Level-2-Karten-Titel trägt sie).
 - ✅ Zeitleisten-Hinweis generalisiert: „liegt **außerhalb** des gezeigten Zeitraums" (vorher „vor" — Partons Tod liegt nach 2025).
 - ⬜ **Offen:** Audit restlicher Inhalte (Fragen, Reflexion, „💡 Merke dir"/„⚠️ Das Wichtigste", neue L2-Einleitungstexte) — gleiche Frage wie bei Game 1: Erklärboxen behalten oder überarbeiten?
+- ✅ **Komplett-Umbau nach Nutzer-Figma (Nov. 2026, Frame 23:40):** **Level 1 komplett gelöscht** (Nutzer-Entscheid „es soll nur noch Level 2 geben") — Views „Antworten vergleichen" + Level-1-Auflösung raus, Datenblock `questions` + die nur dort genutzten Warn-/Live-Boxen raus. Es bleibt der Level-2-Block (5 Personen × 4 Modell-Antworten) mit Treffer-Prüfung + Zeitleiste.
+- ✅ **Titel: „Knowledge Cutoff" → „Stand der Dinge"** — der Fachbegriff verschwindet aus dem Game (Überschrift, Katalog, `Game2-Texte.md`); die Themen-Pill „Knowledge Cutoff" im Game-7-Panorama bleibt bewusst stehen (Begriffs-Verlinkung).
+- ✅ **Startscreen neu:** Headline „Stand der Dinge" (orange) + **animierte SVG-Grafik** statt Intro-Text/Emoji (Cursor fährt zum „andere Frage"-Button, klickt, Frage blendet durch: Tina → Queen → Heidi → Dolly → Merkel; Dauerschleife ~4 s; `prefers-reduced-motion` = statischer Tina-Zustand; SVG ~1,2 MB lazy per fetch, nicht im Bundle) + Aufgabe-Box (creme, Label „Aufgabe" orange, Text wortgetreu aus Figma) + „Los geht's" → **startet direkt Level 2**. Fortschritts-/Runden-Zeilen entfernt („X von Y Fragen aufgelöst", „Level 2: X Runden gespielt" — Nutzer-Wunsch).
+- ✅ **E3-Rollout Game 2:** `.game-root` + Typo-Tokens, alle Aktions-Buttons auf `BaseButton` (orange), kein Scrollen im 430-px-Panel.
+- ⬜ **Offen:** Audit der Level-2-Texte (Fragen, Erklärungen, „💡 Merke dir").
 ### E2.3 Game 3 „Bias – Wenn KI Vorurteile lernt" 🔄
 - ✅ **Headline im Game** (Slider-Screen): „Das Ranking verändern" → **„Bring Kim auf Platz 1!"**
 - ✅ **Ziel-Kachel „🎯 Ziel: Bring Kim auf Platz 1!" gelöscht** (Template + totes CSS `.game3-slider-task` + toter Daten-Key `sliderGame.task`) — redundant, die Headline trägt die Aufgabe jetzt selbst.
@@ -74,7 +79,7 @@ _Pro Game: kurzes Audit (Zweck, Aufbau, Texte, Auffälligkeiten, Vorschläge) �
 ### E2.11 Übergreifend: Textkonsistenz + Quellen sammeln ⬜
 - Einheitliche Tonalität, Ansprache und Terminologie über alle Games + allgemeine Oberfläche.
 - Zu jedem Thema/Game Quellen notieren (Anzeige folgt später in E5.3).
-- ✅ **Screen-Zähler überall entfernt:** Alle reinen Positions-/Level-Anzeigen („Screen X von Y · …", „Token X von Y · Runde …", „Level X von Y · …", „Ergebnis") aus Game 1, 3, 4, 6, 7 gelöscht — inkl. toter CSS-Regeln (`game1-header-row`, `stepNumber`-Computed). **Behalten** (informativ, keine Zähler): Game 2 „X von Y Fragen aufgelöst" + „Auflösung: …"-Titel, Game 4 Punkte-Zeile, Game 4/5/8/9/10 „Aufklärung · X Versuche".
+- ✅ **Screen-Zähler überall entfernt:** Alle reinen Positions-/Level-Anzeigen („Screen X von Y · …", „Token X von Y · Runde …", „Level X von Y · …", „Ergebnis") aus Game 1, 3, 4, 6, 7 gelöscht — inkl. toter CSS-Regeln (`game1-header-row`, `stepNumber`-Computed). **Behalten** (informativ, keine Zähler): Game 2 „Auflösung: …"-Titel, Game 4 Punkte-Zeile, Game 4/5/8/9/10 „Aufklärung · X Versuche". (Game 2: „X von Y Fragen aufgelöst"/„X Runden gespielt" fielen mit dem Startscreen-Umbau weg — Nutzer-Wunsch.)
 
 ## E3 — Layout & Spielrahmen
 
@@ -85,7 +90,8 @@ _Pro Game: kurzes Audit (Zweck, Aufbau, Texte, Auffälligkeiten, Vorschläge) �
 - ✅ **Game 8 umgestellt:** `.game-root` statt zoom 1.05 (jetzt 1.12 — Inhalte ~7 % größer), drei Schriftgrößen auf Tokens, Buttons waren schon BaseButton; eigenes Schrift-Thema (Lora/Cabinet, brauner Text) bleibt als bewusstes Game-Profil erhalten.
 - ✅ **Game 8 Pfeil-Illustration (`Pfeil.png`, 179×520 px, transparent):** ersetzt den gezeichneten Strich-Pfeil an allen Spielstellen — fliegend, steckend, als Ziel-Anzeige am Bogen. Materialtypen (Holz/Metall/Carbon) bleiben als verborgene Blackbox-Mechanik; die Wahl-Buttons zeigen weiterhin die farbigen Punkte (Nutzer-Wunsch), der geflogene Pfeil sieht aber immer gleich aus; Level-3-Offenbarungstext angepasst („Die drei Pfeile sahen identisch aus …").
 - ✅ **Sprung-Button im Modal (E3.2):** fixer „Zum Spiel"-Pill-Button oben rechts (TopicModal), scrollt horizontal direkt zur Sektion 03 MINI GAME; ausgeblendet im Panorama-Modus.
-- ⬜ **Offen (Restrollout 2, 3, 5, 6, 7, 9, 10) — NEUER PROZESS (Nutzer-Entscheid):** Die Layouts der restlichen Games gestaltet der **Nutzer selbst in Figma** und stellt sie bereit; Umsetzung pro Game in einem Rutsch: Figma-Frame(s) auslesen (MCP, Breite 430 px, Auto Layout, echte Texte, Verhaltens-Kommentare) → Layout umsetzen + `.game-root` + Tokens + BaseButton + Scroll-Check, je ein Commit, Nutzer testet je Stand (Strg+F5). **Ohne Sticky-Buttons (Nutzer-Entscheid)** — zu volle Screens nur kürzen/verdichten oder splitten (Inhalt erscheint erst nach Button-Klick), zuerst relevant für Game 2/3 („Zur Auflösung →"-Screens). Game 5 hat den größten Streubereich (10 px-Schrift). Am Ende: toten `.game-button`-Stil prüfen. Der mechanische Ausrollweg (ohne Figma) ist damit obsolet.
+- ✅ **Game 2 umgestellt (Pilot des Figma-Prozesses):** Nutzer-Frame 23:40 ausgelesen (Session/fileKey s. Chat); Startscreen + Level-2-Screens auf `.game-root` + Tokens (14.5/13/12.5 px), Buttons auf BaseButton; Startscreen kompakt ohne Scroll (Headline, Animation im ~3:1-SVG, Aufgabe-Box, CTA).
+- ⬜ **Offen (Restrollout 3, 5, 6, 7, 9, 10) — NEUER PROZESS (Nutzer-Entscheid):** Die Layouts der restlichen Games gestaltet der **Nutzer selbst in Figma** und stellt sie bereit; Umsetzung pro Game in einem Rutsch: Figma-Frame(s) auslesen (MCP, Breite 430 px, Auto Layout, echte Texte, Verhaltens-Kommentare) → Layout umsetzen + `.game-root` + Tokens + BaseButton + Scroll-Check, je ein Commit, Nutzer testet je Stand (Strg+F5). **Ohne Sticky-Buttons (Nutzer-Entscheid)** — zu volle Screens nur kürzen/verdichten oder splitten (Inhalt erscheint erst nach Button-Klick), zuerst relevant für Game 2/3 („Zur Auflösung →"-Screens). Game 5 hat den größten Streubereich (10 px-Schrift). Am Ende: toten `.game-button`-Stil prüfen. Der mechanische Ausrollweg (ohne Figma) ist damit obsolet.
 - _Hinweis: erst nach E2, damit die Textmengen final sind._
 
 ### E3.2 Raster/Layout-System anlegen 🔄 → aufgegangen im Figma-Prozess (E3.1-Restrollout)
@@ -141,6 +147,7 @@ _Konzept (mit Nutzer abgestimmt): **eine Animation pro Game, doppelt verwendet**
 ### E6.2 Game-Startscreen: Animation in Dauerschleife ⬜
 - Dieselbe Lottie-JSON, größer, animiert beim Betreten des Games (Loop; ggf. „Replay"-Detail später klären).
 - Hängt an E3.3 (einheitlicher Intro-Screen).
+- ✅ **Game 2 als Pilot umgesetzt (Nov. 2026):** statt Lottie ein von Hand gebautes SVG, das alle Zustände als Ebenen mitbringt (`Game2StartArt.vue`: lazy fetch + Injizieren, Cursor-Klick-Loop ~4 s, Reihenfolge wie im Spiel, reduced-motion = statischer Zustand). Der Lottie-Weg bleibt für die übrigen Games offen (E6.3-Tests stehen aus).
 
 ### E6.3 Assets (Nutzer animiert in After Effects) ⬜
 - Pro Game: Lottie-JSON (Export via LottieFiles-Plugin) + Poster-PNG (Frame 1, nahtloser Hover-Übergang) in `public/images/gameN/`.
@@ -155,6 +162,17 @@ _Konzept (mit Nutzer abgestimmt): **eine Animation pro Game, doppelt verwendet**
 - Empfehlung: geschichtetes SVG (Körper/Arme/Beine/Auge als einzelne Pfade, aus Figma) → **Code-Animation** (Winken um Schulter-Pivot, Blinzeln, Laufen als Bob+Beinschwung), interaktiv (Reaktion auf Hover/Klick).
 - AE/Lottie nur für komplexe Szenen; überschneidet sich mit E3.4 (Abschluss-Animation) — dort mitdenken.
 
+## E7 — Vertrauens-Ebene: Hilfe-Button „KI-Hilfe+“ ⬜
+
+_Aus dem Ideen-Parkplatz („Inhalte zum Thema Vertrauen in KI unterbringen, vielleicht als zweite Ebene statt als eigenes Game“). Pilot: **nur Game 2 (Cutoff)** — bewährt sich der Mechanismus, Ausrollen auf weitere Games._
+
+### E7.1 Hilfe-Button im Spiel ⬜
+- Dezenter Hilfe-Button am Spielrand (Pilot: Game 2, Level-2-Screen).
+- Klick öffnet ein **Fake-Preis-Modal**: „KI-Hilfe+ 4,99 €/Monat*“ — bewusst **ohne** Karten-Eingabeformular (kein echtes Bezahl-UI simulieren).
+- Der eigentliche Hilfe-Inhalt ist ein **neutraler Hilfe-Kasten** (💡, keine Persona/„Helfer“-Charakter) mit einem Hinweis zur aktuellen Frage.
+- Der Helfer hat **selbst einen Cutoff** (z. B. Anfang 2023): Bei Tina Turner/Dolly Parton sicher falsch („Sie lebt noch!“), bei Queen richtig — das verstärkt das Spielthema: Auch Hilfe ist nur ein Modell mit Wissensstand.
+- Hilfe-Nutzung **intern loggen** (localStorage/Event), aber **nicht anzeigen** — Auswertungsform (Lernbericht? Lehrkraft-Sicht?) später entscheiden.
+
 ## Ideen-Parkplatz
-- Es müssen noch Inhalte zum Thema Vertrauen in KI untergebracht werden, vielleicht als zweite Ebene und nicht als Games selbst.
+- ~~Inhalte zum Thema Vertrauen in KI unterbringen (vielleicht zweite Ebene, nicht als Games)~~ → als Hilfe-Button-Ebene umgesetzt → **E7** (Pilot Game 2).
 - (Alles, was dir noch einfällt — einfach hier ergänzen, ich räume es dann in die Epics ein.)

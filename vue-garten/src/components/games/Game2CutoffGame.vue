@@ -1,28 +1,18 @@
 <script setup>
 import { ref, computed } from "vue"
 import "@/assets/game-shared.css"
+import BaseButton from "@/components/ui/BaseButton.vue"
+import Game2StartArt from "@/components/games/Game2StartArt.vue"
 import { game2Data } from "@/data/games/game2"
 
 const emit = defineEmits(["completed"])
 
 const view = ref("overview")
-const currentQuestionId = ref(null)
-const solvedIds = ref([])
-
-// Auf der Übersicht ist nur EINE Frage sichtbar; per Button blättert man weiter.
-const activeIndex = ref(0)
-const activeQuestion = computed(() => game2Data.questions[activeIndex.value] ?? null)
-
-// Die vier Vergleichsslots: Jedes Modell ist frei per Dropdown wählbar.
-const selectedModelIds = ref(["gpt4", "gpt4o", "claude35", "gemini25"])
-
-const currentQuestion = computed(() =>
-    game2Data.questions.find((question) => question.id === currentQuestionId.value) ?? null,
-)
 
 // ------------------------------------------------------------
-// Level 2 – Vier Modell-Slots (freie Auswahl per Dropdown) und
-// die Frage, die alle gewählten Modelle korrekt beantworten.
+// Level 2 – einzige Spielstufe: Vier Modell-Slots (freie
+// Auswahl per Dropdown) und die Frage (Person), die alle
+// gewählten Modelle korrekt beantworten.
 // ------------------------------------------------------------
 const l2SelectedModelIds = ref(["gpt4", "gpt4o", "claude35", "gemini25"])
 const l2Pick = ref(null)
@@ -48,7 +38,7 @@ const l2TeamModels = computed(() => {
 const l2PickQuestion = computed(() =>
     game2Data.level2.questions.find((question) => question.id === l2Pick.value) ?? null,
 )
-// Eine Frage ist gleichzeitig sichtbar; per Button blättert man weiter (wie in Level 1).
+// Eine Frage ist gleichzeitig sichtbar; per Button blättert man weiter.
 const l2ActiveIndex = ref(0)
 const l2ActiveQuestion = computed(
     () => game2Data.level2.questions[l2ActiveIndex.value] ?? null,
@@ -73,19 +63,9 @@ const l2VerdictText = computed(() => {
         .replace("{n}", l2TeamModels.value.length)
 })
 
-// Die Frage, deren Auflösung gerade gezeigt wird (Level 1 oder 2).
-const revealQuestion = computed(() =>
-    view.value === "l2-reveal" ? l2PickQuestion.value : currentQuestion.value,
-)
-
-const answerSlots = computed(() =>
-    selectedModelIds.value.map((modelId) => ({
-        modelId,
-        model: game2Data.models.find((model) => model.id === modelId),
-    })),
-)
-const allSolved = computed(() => solvedIds.value.length === game2Data.questions.length)
-
+// ------------------------------------------------------------
+// Zeitleiste in der Auflösung: Team-Modelle + Ereignis.
+// ------------------------------------------------------------
 function toPct(sortValue) {
     const span = game2Data.timelineEnd - game2Data.timelineStart
     return Math.round(((sortValue - game2Data.timelineStart) / span) * 1000) / 10
@@ -94,17 +74,11 @@ function toPct(sortValue) {
 const timelineTicks = computed(() =>
     [2022, 2023, 2024, 2025, 2026, 2027].map((year) => ({ year, pct: toPct(year) })),
 )
-// Zeitleiste zeigt nur die Modelle, die gerade gewählt sind – Level 1: die
-// vier Slot-Modelle, Level 2: das zusammengestellte Team (ohne Doppelwahl).
-const timelineModelRows = computed(() => {
-    const models =
-        view.value === "l2-reveal"
-            ? l2TeamModels.value
-            : answerSlots.value.map((slot) => slot.model)
-    return models.map((model) => ({ model, pct: toPct(model.cutoffSort) }))
-})
+const timelineModelRows = computed(() =>
+    l2TeamModels.value.map((model) => ({ model, pct: toPct(model.cutoffSort) })),
+)
 const timelineEventPct = computed(() =>
-    revealQuestion.value ? toPct(revealQuestion.value.eventSort) : null,
+    l2PickQuestion.value ? toPct(l2PickQuestion.value.eventSort) : null,
 )
 const timelineEventInRange = computed(() => {
     const pct = timelineEventPct.value
@@ -128,41 +102,13 @@ function isModelTaken(ids, modelId, slotIndex) {
     return ids.some((id, index) => index !== slotIndex && id === modelId)
 }
 
+// Einstieg (Startscreen mit Animation); „Los geht’s“ startet direkt Level 2.
 function start() {
-    showOverview()
-}
-
-function showOverview() {
-    currentQuestionId.value = null
-    // Als aktive Frage die erste noch nicht gelöste wählen.
-    const nextUnsolved = game2Data.questions.findIndex(
-        (question) => !solvedIds.value.includes(question.id),
-    )
-    activeIndex.value = nextUnsolved === -1 ? 0 : nextUnsolved
     view.value = "overview"
 }
 
-// Ein Button blättert durch die Fragen (auf Übersicht und Antworten-Screen).
-function cycleQuestion() {
-    activeIndex.value = (activeIndex.value + 1) % game2Data.questions.length
-    if (currentQuestionId.value !== null) {
-        currentQuestionId.value = activeQuestion.value.id
-    }
-}
-
-function showAnswers() {
-    if (!activeQuestion.value) return
-    currentQuestionId.value = activeQuestion.value.id
-    view.value = "answers"
-}
-
-function showReveal() {
-    const question = currentQuestion.value
-    if (!question) return
-    if (!solvedIds.value.includes(question.id)) {
-        solvedIds.value.push(question.id)
-    }
-    view.value = "reveal"
+function showOverview() {
+    view.value = "overview"
 }
 
 // ------------------------------------------------------------
@@ -194,234 +140,29 @@ defineExpose({ start })
 </script>
 
 <template>
-    <div class="game2-root mini-game-box">
+    <div class="game2-root mini-game-box game-root">
+        <!-- ══ Startscreen (Figma 23:40) ══ -->
         <div v-if="view === 'overview'" class="game-screen game2-overview">
-            <div class="game-progress">
-                {{ solvedIds.length }} von {{ game2Data.questions.length }} Fragen aufgelöst
+            <h2>{{ game2Data.title }}</h2>
+
+            <Game2StartArt class="game2-art" />
+
+            <div class="game2-task-box">
+                <span class="game2-task-label">{{ game2Data.task.label }}</span>
+                <p class="game2-task-text">{{ game2Data.task.text }}</p>
             </div>
 
-            <div class="game-icon">📅</div>
-            <h2>{{ game2Data.intro.title }}</h2>
-            <p class="game2-intro-text">{{ game2Data.intro.text }}</p>
-
-            <div class="kc-level-row">
-                <button class="kc-level-card" type="button" @click="showAnswers">
-                    <strong>Level 1 · Antworten vergleichen</strong>
-                    <span>
-                        Wähle pro Slot frei, welches Modell antwortet – und vergleiche die
-                        unterschiedlichen Antworten.
-                    </span>
-                </button>
-                <button class="kc-level-card" type="button" @click="showL2">
-                    <strong>Level 2 · Alle Modelle richtig?</strong>
-                    <span>
-                        Stelle vier Modelle per Dropdown zusammen und wähle die Person, die
-                        alle korrekt beantworten.
-                    </span>
-                </button>
-            </div>
-
-            <div v-if="allSolved" class="kc-all-done">
-                Alle Fragen gelöst – du kannst jetzt abschließen.
-            </div>
-            <div v-if="l2Rounds > 0" class="kc-all-done kc-l2-progress">
-                Level 2: {{ l2Rounds }} Runden gespielt.
-            </div>
+            <BaseButton class="game2-cta" variant="primary" size="md" @click="showL2">
+                Los geht’s
+            </BaseButton>
         </div>
 
-        <div v-else-if="view === 'answers' && currentQuestion" class="game-screen game2-answers">
-            <div class="game2-header-row">
-                <span></span>
-                <button class="game2-back-button" type="button" @click="showOverview">
-                    ← Übersicht
-                </button>
-            </div>
-
-            <h2>Vier Antworten, eine Frage</h2>
-
-            <p class="kc-slot-hint">
-                Wähle im Dropdown, welches Modell antwortet und vergleiche die
-                unterschiedlichen Antworten. Du kannst auch zwischen verschiedenen
-                Fragen wählen.
-            </p>
-
-            <div class="kc-question-bar">
-                <span class="kc-question-icon">{{ currentQuestion.icon }}</span>
-                <strong class="kc-question-name">{{ currentQuestion.question }}</strong>
-                <button
-                    type="button"
-                    class="kc-question-cycle"
-                    @click="cycleQuestion"
-                    aria-label="Andere Frage anzeigen"
-                >
-                    ↻ andere Frage
-                </button>
-            </div>
-
-            <div class="kc-answer-grid">
-                <div v-for="(slot, index) in answerSlots" :key="index" class="kc-answer-card">
-                    <div class="kc-slot-row">
-                        <label :for="'kc-slot-select-' + index" class="kc-slot-label">
-                            Modell {{ index + 1 }}
-                        </label>
-                        <select
-                            :id="'kc-slot-select-' + index"
-                            v-model="selectedModelIds[index]"
-                            class="kc-slot-select"
-                        >
-                            <option
-                                v-for="model in game2Data.models"
-                                :key="model.id"
-                                :value="model.id"
-                                :disabled="isModelTaken(selectedModelIds, model.id, index)"
-                            >
-                                {{ model.name }} · Cutoff {{ model.cutoff }}
-                            </option>
-                        </select>
-                    </div>
-                    <div class="kc-answer-head">
-                        <span class="kc-answer-name">{{ slot.model.icon }} {{ slot.model.name }}</span>
-                        <span class="kc-answer-provider">{{ slot.model.provider }}</span>
-                    </div>
-                    <div class="kc-answer-cutoff">Trainings-Cutoff: {{ slot.model.cutoff }} · {{ slot.model.tag }}</div>
-                    <p class="kc-answer-text">„{{ currentQuestion.answers[slot.modelId].text }}“</p>
-                </div>
-            </div>
-
-            <div class="game2-actions">
-                <button class="game-button" type="button" @click="showReveal">
-                    Zur Auflösung →
-                </button>
-            </div>
-        </div>
-
-        <div v-else-if="view === 'reveal' && currentQuestion" class="game-screen game2-reveal">
-            <div class="game2-header-row">
-                <div class="game-progress">
-                    Auflösung: {{ currentQuestion.icon }} {{ currentQuestion.question }}
-                </div>
-                <button class="game2-back-button" type="button" @click="showAnswers">
-                    ← Antworten
-                </button>
-            </div>
-
-            <div class="kc-truth-box">
-                <div class="kc-truth-label">
-                    Was stimmt? ({{ currentQuestion.truth.asOf }})
-                </div>
-                <p class="kc-truth-answer">{{ currentQuestion.truth.answer }}</p>
-                <p class="kc-truth-explanation">{{ currentQuestion.explanation }}</p>
-            </div>
-
-            <div class="kc-aftermath-row">
-                <div class="kc-warn-box">
-                    <strong>⚠️ {{ game2Data.cutoffWarning.title }}</strong>
-                    {{ game2Data.cutoffWarning.text }}
-                </div>
-
-                <div class="kc-live-box">
-                    <strong>🌐 {{ game2Data.liveSearchInfo.title }}</strong>
-                    {{ game2Data.liveSearchInfo.text }}
-                </div>
-            </div>
-
-            <div class="kc-result-list">
-                <div
-                    v-for="model in game2Data.models"
-                    :key="model.id"
-                    class="kc-result-row"
-                >
-                    <span
-                        class="kc-result-mark"
-                        :class="getStatusMeta(currentQuestion.answers[model.id].status).className"
-                    >
-                        {{ getStatusMeta(currentQuestion.answers[model.id].status).icon }}
-                    </span>
-                    <div class="kc-result-body">
-                        <div class="kc-result-head">
-                            <strong>{{ model.name }}</strong>
-                            <span
-                                class="kc-result-status"
-                                :class="getStatusMeta(currentQuestion.answers[model.id].status).className"
-                            >
-                                {{ getStatusMeta(currentQuestion.answers[model.id].status).label }}
-                            </span>
-                        </div>
-                        <p class="kc-result-note">{{ currentQuestion.answers[model.id].note }}</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="kc-timeline">
-                <div class="kc-timeline-title">Zeitleiste: Was konnte wer wissen?</div>
-
-                <div
-                    v-if="timelineEventInRange"
-                    class="kc-timeline-row"
-                    :class="{ event: true }"
-                >
-                    <span class="kc-timeline-name">📅 Ereignis</span>
-                    <div class="kc-timeline-track">
-                        <span
-                            class="kc-timeline-dot event"
-                            :style="{ left: timelineEventPct + '%' }"
-                        ></span>
-                    </div>
-                    <span class="kc-timeline-event-date">{{ currentQuestion.eventDate }}</span>
-                </div>
-
-                <div v-else class="kc-timeline-row event outside">
-                    <span class="kc-timeline-name">📅 Ereignis</span>
-                    <div class="kc-timeline-track">
-                        <span class="kc-timeline-outside-note">
-                            {{ currentQuestion.eventDate }} – liegt außerhalb des gezeigten
-                            Zeitraums
-                        </span>
-                    </div>
-                </div>
-
-                <div v-for="row in timelineModelRows" :key="row.model.id" class="kc-timeline-row">
-                    <span class="kc-timeline-name">{{ row.model.name }}</span>
-                    <div class="kc-timeline-track">
-                        <span class="kc-timeline-dot" :style="{ left: row.pct + '%' }"></span>
-                    </div>
-                </div>
-
-                <div class="kc-timeline-row axis-row">
-                    <span class="kc-timeline-name">Zeitraum</span>
-                    <div class="kc-timeline-track axis">
-                        <span
-                            v-for="tick in timelineTicks"
-                            :key="tick.year"
-                            class="kc-timeline-tick"
-                            :style="{ left: tick.pct + '%' }"
-                        >
-                            {{ tick.year }}
-                        </span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="token-learn-box">
-                <strong>💡 Merke dir</strong>
-                {{ currentQuestion.learn }}
-            </div>
-
-            <div class="game2-actions">
-                <button class="game-button secondary" type="button" @click="showOverview">
-                    ↩ Neue Frage
-                </button>
-                <button class="game-button" type="button" @click="finish">
-                    Abschließen ✅
-                </button>
-            </div>
-        </div>
-
+        <!-- ══ Level 2 – Team zusammenstellen & Person wählen ══ -->
         <div v-else-if="view === 'l2' && l2ActiveQuestion" class="game-screen game2-l2">
             <div class="game2-header-row">
                 <span></span>
                 <button class="game2-back-button" type="button" @click="showOverview">
-                    ← Übersicht
+                    ← Start
                 </button>
             </div>
 
@@ -473,12 +214,13 @@ defineExpose({ start })
             </div>
 
             <div class="game2-actions">
-                <button class="game-button" type="button" @click="showL2Reveal">
+                <BaseButton variant="primary" size="md" @click="showL2Reveal">
                     Zur Auflösung →
-                </button>
+                </BaseButton>
             </div>
         </div>
 
+        <!-- ══ Level 2 – Auflösung ══ -->
         <div v-else-if="view === 'l2-reveal' && l2PickQuestion" class="game-screen game2-l2reveal">
             <div class="game2-header-row">
                 <div class="game-progress">
@@ -544,14 +286,14 @@ defineExpose({ start })
                             :style="{ left: timelineEventPct + '%' }"
                         ></span>
                     </div>
-                    <span class="kc-timeline-event-date">{{ revealQuestion.eventDate }}</span>
+                    <span class="kc-timeline-event-date">{{ l2PickQuestion.eventDate }}</span>
                 </div>
 
                 <div v-else class="kc-timeline-row event outside">
                     <span class="kc-timeline-name">📅 Ereignis</span>
                     <div class="kc-timeline-track">
                         <span class="kc-timeline-outside-note">
-                            {{ revealQuestion.eventDate }} – liegt außerhalb des gezeigten
+                            {{ l2PickQuestion.eventDate }} – liegt außerhalb des gezeigten
                             Zeitraums
                         </span>
                     </div>
@@ -585,12 +327,12 @@ defineExpose({ start })
             </div>
 
             <div class="game2-actions">
-                <button class="game-button secondary" type="button" @click="showL2">
+                <BaseButton variant="primary" size="md" @click="showL2">
                     ↩ Neue Runde
-                </button>
-                <button class="game-button" type="button" @click="finish">
+                </BaseButton>
+                <BaseButton variant="primary" size="md" @click="finish">
                     Abschließen ✅
-                </button>
+                </BaseButton>
             </div>
         </div>
     </div>
@@ -598,20 +340,56 @@ defineExpose({ start })
 
 <style scoped>
 .game2-root {
-    width: 100%;
-    max-width: none;
-    box-sizing: border-box;
-    background: transparent;
-    box-shadow: none;
-    border-radius: 0;
-    padding: 0;
-    padding-right: 6px;
-    zoom: 1.05;
-    max-height: calc(calc(100vh - 28px) / 1.05);
-    overflow-y: auto;
-    touch-action: pan-y;
+    /* Design-Look: Cabinet Grotesk für Überschriften, Lora für Text.
+       Layout/Gerüst (zoom, Höhe, Abstände) kommt aus .game-root. */
+    font-family: var(--pp-body-font, Lora, Georgia, serif);
+    color: #4a382e;
 }
 
+.game2-root h2 {
+    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
+    color: #e56837;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+}
+
+/* ── Startscreen (Figma 23:40) ────────────────────────────── */
+/* Animation (SVG mit Cursor-Fahrt + Frage-Überblendung) */
+.game2-art {
+    margin-top: 2px;
+}
+
+/* Aufgabe-Box: cremefarben, Label orange, Text linksbündig */
+.game2-task-box {
+    max-width: 560px;
+    margin: 14px auto 0;
+    padding: 12px 16px;
+    border-radius: 16px;
+    background: #fff5ef;
+    text-align: left;
+}
+
+.game2-task-label {
+    display: block;
+    margin-bottom: 3px;
+    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
+    font-weight: 700;
+    font-size: var(--game-chip, 12.5px);
+    color: #e56837;
+}
+
+.game2-task-text {
+    margin: 0;
+    font-size: var(--game-text, 14.5px);
+    line-height: 1.5;
+    color: #2b2b2b;
+}
+
+.game2-cta {
+    margin-top: 14px;
+}
+
+/* ── Kopfzeilen / Navigation ──────────────────────────────── */
 .game2-header-row {
     display: flex;
     align-items: center;
@@ -639,31 +417,6 @@ defineExpose({ start })
     background: #f0f0f0;
 }
 
-.game2-demo-notice {
-    max-width: 760px;
-    margin: 0 auto 10px;
-    padding: 7px 14px;
-    border: 1px solid #ecd9b0;
-    border-radius: 12px;
-    background: #fdf3e3;
-    color: #6b5320;
-    font-size: 13px;
-    font-weight: 600;
-}
-
-.game2-demo-notice.small {
-    max-width: none;
-    padding: 7px 12px;
-    font-weight: 500;
-}
-
-.game2-intro-text {
-    max-width: 720px;
-    margin: 0 auto;
-    text-align: left;
-    font-size: 14px;
-}
-
 .game2-actions {
     display: flex;
     justify-content: center;
@@ -671,31 +424,9 @@ defineExpose({ start })
     margin-top: 9px;
 }
 
-.game2-actions .game-button.secondary {
-    background: #8a9686;
-}
-
-.kc-section-title {
-    max-width: 760px;
-    margin: 10px auto 6px;
-    font-size: 15px;
-    font-weight: 700;
-    color: #3c4a38;
-    text-align: left;
-}
-
-/* Kompakt-Overrides (Headlines/Marge/Nachricht-Afstand) */
+/* Kompakt-Overrides (Headlines/Marge/Merke-Kasten) */
 .game2-root .game-screen h2 {
     margin: 2px 0 8px;
-}
-
-.game2-root .game-icon {
-    margin-bottom: 4px;
-}
-
-.game2-root .game-button {
-    padding: 8px 16px;
-    font-size: 14px;
 }
 
 .game2-root .token-learn-box {
@@ -710,15 +441,97 @@ defineExpose({ start })
     margin-right: 4px;
 }
 
-.kc-all-done {
-    max-width: 760px;
-    margin: 10px auto 0;
-    padding: 7px 12px;
-    border-radius: 10px;
-    background: #f4f7ef;
+/* ── Level 2 ──────────────────────────────────────────────── */
+/* Frage ueber den Kacheln */
+.kc-question-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 820px;
+    margin: 2px auto 12px;
+    padding: 8px 14px;
     border: 1px solid #dbe6d6;
-    color: #3c4a38;
-    font-size: 13px;
+    border-radius: 14px;
+    background: #f4f7ef;
+    text-align: left;
+}
+
+.kc-question-icon {
+    font-size: 20px;
+    flex: 0 0 auto;
+}
+
+.kc-question-name {
+    flex: 1;
+    font-weight: 600;
+    font-size: 15px;
+    color: #2f3a2c;
+}
+
+/* Umschalt-Button rechts in der Frage-Leiste */
+.kc-question-cycle {
+    flex: 0 0 auto;
+    padding: 6px 14px;
+    border: 1px solid #cfcfcf;
+    border-radius: 20px;
+    background: #fafafa;
+    color: #555;
+    font-size: 13.5px;
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.kc-question-cycle:hover {
+    background: #f0f0f0;
+    border-color: #4f7f45;
+}
+
+/* Modell-Slots mit eigenem Dropdown */
+.kc-slot-hint {
+    max-width: 760px;
+    margin: 0 auto;
+    color: #666;
+    font-size: 13.5px;
+}
+
+.kc-slot-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 2px;
+}
+
+.kc-slot-label {
+    flex: 0 0 auto;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #6a7a64;
+    white-space: nowrap;
+}
+
+.kc-slot-select {
+    flex: 1;
+    min-width: 0;
+    padding: 6px 8px;
+    border: 1px solid #cfcfcf;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #333333;
+    font-family: inherit;
+    font-size: 13.5px;
+}
+
+/* Bereits in einem anderen Slot gewählte Modelle: deutlich heller grau */
+.kc-slot-select option:disabled {
+    color: #c8c8c8;
+}
+
+.kc-slot-select:focus {
+    outline: none;
+    border-color: #4f7f45;
 }
 
 .kc-answer-grid {
@@ -775,6 +588,33 @@ defineExpose({ start })
     color: #333;
 }
 
+.kc-answer-text.kc-answer-hidden {
+    font-style: italic;
+    color: #98a294;
+}
+
+/* Level 2 – Treffer-Prüfung */
+.kc-verdict {
+    max-width: 900px;
+    margin: 6px auto 0;
+    padding: 9px 14px;
+    border-radius: 14px;
+    font-size: 14.5px;
+    text-align: left;
+}
+
+.kc-verdict.ok {
+    border: 2px solid #4f7f45;
+    background: #f4f7ef;
+    color: #2f3a2c;
+}
+
+.kc-verdict.fail {
+    border: 2px solid #c0392b;
+    background: #fdf0ee;
+    color: #7c2d20;
+}
+
 .kc-truth-box {
     max-width: 900px;
     margin: 6px auto 0;
@@ -806,53 +646,6 @@ defineExpose({ start })
     font-size: 13px;
     line-height: 1.4;
     color: #444;
-}
-
-.kc-aftermath-row {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 6px;
-    max-width: 900px;
-    margin: 5px auto 0;
-    text-align: left;
-}
-
-.kc-aftermath-row .kc-warn-box,
-.kc-aftermath-row .kc-live-box {
-    margin: 0;
-    align-self: start;
-}
-
-.kc-warn-box {
-    max-width: 760px;
-    margin: 6px auto 0;
-    padding: 7px 12px;
-    border: 1px solid #ecd9b0;
-    border-radius: 12px;
-    background: #fdf3e3;
-    color: #6b5320;
-    font-size: 13px;
-    line-height: 1.5;
-    text-align: left;
-}
-
-.kc-live-box {
-    max-width: 760px;
-    margin: 6px auto 0;
-    padding: 7px 12px;
-    border: 1px solid #bcd3e8;
-    border-radius: 12px;
-    background: #eef4fb;
-    color: #2c4a6b;
-    font-size: 13px;
-    line-height: 1.5;
-    text-align: left;
-}
-
-.kc-warn-box strong,
-.kc-live-box strong {
-    display: block;
-    margin-bottom: 2px;
 }
 
 .kc-result-list {
@@ -937,6 +730,7 @@ defineExpose({ start })
     color: #555;
 }
 
+/* Zeitleiste */
 .kc-timeline {
     max-width: 760px;
     margin: 6px auto 0;
@@ -1037,188 +831,12 @@ defineExpose({ start })
     color: #8a9686;
 }
 
-/* Frage ueber den Kacheln */
-.kc-question-bar {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    max-width: 820px;
-    margin: 2px auto 12px;
-    padding: 8px 14px;
-    border: 1px solid #dbe6d6;
-    border-radius: 14px;
-    background: #f4f7ef;
-    text-align: left;
-}
-
-.kc-question-icon {
-    font-size: 20px;
-    flex: 0 0 auto;
-}
-
-.kc-question-name {
-    flex: 1;
-    font-weight: 600;
-    font-size: 15px;
-    color: #2f3a2c;
-}
-
-/* Umschalt-Button rechts in der Frage-Leiste */
-.kc-question-cycle {
-    flex: 0 0 auto;
-    padding: 6px 14px;
-    border: 1px solid #cfcfcf;
-    border-radius: 20px;
-    background: #fafafa;
-    color: #555;
-    font-size: 13.5px;
-    font-family: inherit;
-    font-weight: 600;
-    cursor: pointer;
-}
-
-.kc-question-cycle:hover {
-    background: #f0f0f0;
-    border-color: #4f7f45;
-}
-
-/* Modell-Slots mit eigenem Dropdown */
-.kc-slot-hint {
-    max-width: 760px;
-    margin: 0 auto;
-    color: #666;
-    font-size: 13.5px;
-}
-
-.kc-slot-row {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 2px;
-}
-
-.kc-slot-label {
-    flex: 0 0 auto;
-    font-size: 12px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: #6a7a64;
-    white-space: nowrap;
-}
-
-.kc-slot-select {
-    flex: 1;
-    min-width: 0;
-    padding: 6px 8px;
-    border: 1px solid #cfcfcf;
-    border-radius: 10px;
-    background: #ffffff;
-    color: #333333;
-    font-family: inherit;
-    font-size: 13.5px;
-}
-
-/* Bereits in einem anderen Slot gewählte Modelle: deutlich heller grau */
-.kc-slot-select option:disabled {
-    color: #c8c8c8;
-}
-
-.kc-slot-select:focus {
-    outline: none;
-    border-color: #4f7f45;
-}
-
-.game2-root .game-button:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-}
-
-/* Level-Auswahl auf der Übersicht */
-.kc-level-row {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 8px;
-    max-width: 820px;
-    margin: 10px auto 0;
-}
-
-.kc-level-card {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    padding: 10px 14px;
-    border: 1px solid #dbe6d6;
-    border-radius: 14px;
-    background: #ffffff;
-    font-family: inherit;
-    text-align: left;
-    cursor: pointer;
-}
-
-.kc-level-card:hover {
-    border-color: #4f7f45;
-}
-
-.kc-level-card strong {
-    font-size: 14.5px;
-    color: #2f3a2c;
-}
-
-.kc-level-card span {
-    font-size: 13px;
-    line-height: 1.45;
-    color: #555;
-}
-
-.kc-l2-progress {
-    background: #eef4fb;
-    border-color: #bcd3e8;
-    color: #2c4a6b;
-}
-
-/* Level 2 – Treffer-Prüfung */
-.kc-verdict {
-    max-width: 900px;
-    margin: 6px auto 0;
-    padding: 9px 14px;
-    border-radius: 14px;
-    font-size: 14.5px;
-    text-align: left;
-}
-
-.kc-verdict.ok {
-    border: 2px solid #4f7f45;
-    background: #f4f7ef;
-    color: #2f3a2c;
-}
-
-.kc-verdict.fail {
-    border: 2px solid #c0392b;
-    background: #fdf0ee;
-    color: #7c2d20;
-}
-
-.kc-answer-text.kc-answer-hidden {
-    font-style: italic;
-    color: #98a294;
-}
-
 @media (max-width: 700px) {
     .kc-answer-grid {
         grid-template-columns: 1fr;
     }
 
-    .kc-level-row {
-        grid-template-columns: 1fr;
-    }
-
-    .kc-model-grid,
     .kc-result-list {
-        grid-template-columns: 1fr;
-    }
-
-    .kc-aftermath-row {
         grid-template-columns: 1fr;
     }
 
