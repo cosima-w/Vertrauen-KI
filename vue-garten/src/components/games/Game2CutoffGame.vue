@@ -356,19 +356,19 @@ defineExpose({ start })
 }
 
 /* ── Startscreen (Figma 23:40) ────────────────────────────── */
-/* 1:1-Bühne: Der Figma-Frame (1920×1080) wird proportional in den
-   verfügbaren Bereich skaliert. Positionen sind Prozentwerte des
-   Frames, Maße und Typografie in cqw (1 cqw = 1 % der Bühnenbreite
-   = 19,2 Frame-px) – alles bleibt exakt im Figma-Verhältnis, egal
-   wie breit das Panel ist. Der max-width-Cap leitet sich aus dem
-   .game-root-Höhenbudget ab, damit der Startscreen nie scrollt. */
+/* 1:1-Bühne: Alle Positionen sind Prozentwerte des Figma-Frames
+   (1920×1080), Maße und Typografie hängen an cqh (1 cqh = 1 % der
+   Bühnenhöhe = 10,8 Frame-px). Die Bühne füllt das gesamte Panel-
+   Höhenbudget – im Vollbild erreichen die Elemente damit nahezu die
+   Pixelmaße aus Figma. Nach unten ist die Bühne auf 1920:1502
+   begrenzt (die Aufgabe-Box als größtes Element bleibt im Panel),
+   nach oben durch dasselbe Budget, damit nie gescrollt wird. */
 .game2-overview {
     position: relative;
     width: 100%;
-    max-width: calc(calc(100vh - 28px) / 1.12 * 1.7778);
-    margin: 0 auto;
-    aspect-ratio: 1920 / 1080;
-    container-type: inline-size;
+    aspect-ratio: 1920 / 1502;
+    max-height: calc(calc(100vh - 32px) / 1.12);
+    container-type: size;
     text-align: center;
 }
 
@@ -379,10 +379,10 @@ defineExpose({ start })
     left: 0;
     right: 0;
     margin: 0;
-    font-size: 2.8125cqw; /* 54/19,2 */
+    font-size: 5cqh; /* 54/10,8 */
     font-weight: 700;
     line-height: 1.2;
-    letter-spacing: -0.05625cqw; /* -1,08/19,2 */
+    letter-spacing: -0.1cqh; /* -1,08/10,8 */
 }
 
 /* Illustration (image 264): 462×231, horizontal zentriert (23:47) */
@@ -391,8 +391,8 @@ defineExpose({ start })
     top: 27.222%; /* 294/1080 */
     left: 0;
     right: 0;
-    width: 24.0625%; /* 462/1920 */
-    height: 21.389%; /* 231/1080 */
+    width: 42.778cqh; /* 462/10,8 */
+    height: 21.389cqh; /* 231/10,8 */
     margin: 0 auto;
 }
 
@@ -402,11 +402,11 @@ defineExpose({ start })
     top: 60.093%; /* 649/1080 */
     left: 0;
     right: 0;
-    width: 64.740%; /* 1243/1920 */
-    min-height: 23.519%; /* 254/1080 */
+    width: 115.093cqh; /* 1243/10,8 */
+    min-height: 23.519cqh; /* 254/10,8 */
     margin: 0 auto;
-    padding: 1.667cqw; /* 32/19,2 */
-    border-radius: 1.667cqw;
+    padding: 2.963cqh; /* 32/10,8 */
+    border-radius: 2.963cqh;
     background: #fff5ef;
     display: flex;
     justify-content: center;
@@ -415,24 +415,24 @@ defineExpose({ start })
 
 /* Textblock: 1074 Frame-px breit, horizontal im Box-Zentrum */
 .game2-task-inner {
-    width: 55.938cqw; /* 1074/19,2 */
+    width: 99.444cqh; /* 1074/10,8 */
 }
 
 /* „Aufgabe“ + Fließtext: Lora 27/26, einheitliche 42-px-Zeilenhöhe */
 .game2-overview .game2-task-label {
     display: block;
     font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
-    font-size: 1.406cqw; /* 27/19,2 */
+    font-size: 2.5cqh; /* 27/10,8 */
     font-weight: 700;
-    line-height: 2.188cqw; /* 42/19,2 */
+    line-height: 3.889cqh; /* 42/10,8 */
     color: #e56837;
 }
 
 .game2-overview .game2-task-text {
     margin: 0;
-    font-size: 1.406cqw;
+    font-size: 2.5cqh;
     font-weight: 600;
-    line-height: 2.188cqw;
+    line-height: 3.889cqh;
     color: #2b2b2b;
     white-space: pre-line;
 }
@@ -445,13 +445,13 @@ defineExpose({ start })
     right: 0;
     margin: 0 auto;
     width: fit-content;
-    padding: 1.25cqw 2.083cqw; /* 24/40 */
+    padding: 2.222cqh 3.704cqh; /* 24/40 */
     border-radius: 999px;
     background: #e56837;
     box-shadow: none;
-    font-size: 1.458cqw; /* 28/19,2 */
+    font-size: 2.593cqh; /* 28/10,8 */
     font-weight: 800;
-    line-height: 1.615cqw; /* 31/19,2 */
+    line-height: 2.87cqh; /* 31/10,8 */
     letter-spacing: normal;
 }
 
