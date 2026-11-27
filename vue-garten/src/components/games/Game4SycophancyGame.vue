@@ -186,6 +186,20 @@ function finish() {
 </template>
 
 <style scoped>
+.game4-root {
+    /* Design-Look: Cabinet Grotesk für Überschriften, Lora für Text.
+       Layout/Gerüst (zoom, Höhe, Abstände) kommt aus .game-root. */
+    font-family: var(--pp-body-font, Lora, Georgia, serif);
+    color: #4a382e;
+}
+
+.game4-root h2 {
+    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
+    color: #e56837;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+}
+
 /* ── Startscreen (Figma 27:57) ────────────────────────────── */
 /* 1:1-Bühne wie bei Game 2: Alle Positionen sind Prozentwerte des
    Figma-Frames (1920×1080), Maße und Typografie hängen an cqh
