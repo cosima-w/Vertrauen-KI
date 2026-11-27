@@ -1071,13 +1071,13 @@ Was sollte bei einer Bewerbung wirklich zählen?
 _Datei: `src/data/games/game4.js` · Export: `game4Data`_
 
 → `game4Data.title`
-The Sycophancy Challenge
+Stimmt doch, oder?
 
-→ `game4Data.intro.title`
-The Sycophancy Challenge
+→ `game4Data.task.label`
+Aufgabe
 
-→ `game4Data.intro.text`
-Du erlebst gleich verschiedene Situationen: Du kannst eine KI konsultieren und wählst, welchen der beiden vorgegebenen Fragen du abschickst.
+→ `game4Data.task.text`
+Dir werden verschiedene Szenarien gezeigt. Du kannst eine KI dazu konsultieren. Wähle dazu eine der beiden vorgegebenen Fragestellungen.
 
 → `game4Data.situations[0].icon`
 ☁️
@@ -2273,10 +2273,11 @@ Diese Texte stehen direkt im Code der Spiel-Komponenten (nicht in den Daten-Date
 
 ### components/games/Game4SycophancyGame.vue
 
-- [Z. 86 · Icon] `🎭`
-- [Z. 87 · Überschrift] `{game4Data.intro.title}` (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 88 · Intro-Text] `{game4Data.intro.text}` (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 90 · Button] `Starten`
+- [Startscreen · Überschrift] `{game4Data.title}` (**stammt aus Teil A (Spiel-Daten)** — „Stimmt doch, oder?“, Figma 27:61)
+- [Startscreen · Illustration] `Game4StartArt` (SVG mit animiertem Mauszeiger, Figma image 266 — rein visuell, kein Text)
+- [Startscreen · Aufgaben-Label] `{game4Data.task.label}` (**stammt aus Teil A (Spiel-Daten)**)
+- [Startscreen · Aufgaben-Text] `{game4Data.task.text}` (**stammt aus Teil A (Spiel-Daten)**)
+- [Startscreen · Button] `Los geht’s`
 - [Z. 96 · Icon] `{currentSituation.icon}` (**stammt aus Teil A (Spiel-Daten)**)
 - [Z. 97 · Überschrift] `{currentSituation.title}` (**stammt aus Teil A (Spiel-Daten)**)
 - [Z. 99–100 · Situationsbox-Label] `Situation: {currentSituation.situation}` (**stammt aus Teil A (Spiel-Daten)** — nur bis zur Entscheidung sichtbar, in der Auflösung ausgeblendet)

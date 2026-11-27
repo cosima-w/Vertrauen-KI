@@ -2,6 +2,7 @@
 import { ref, computed } from "vue"
 import "@/assets/game-shared.css"
 import BaseButton from "@/components/ui/BaseButton.vue"
+import Game4StartArt from "./Game4StartArt.vue"
 import { game4Data } from "@/data/games/game4"
 
 // Mini-Game 4 „Sycophancy": Pro Situation konsultiert der Spieler die KI und
@@ -81,13 +82,21 @@ function finish() {
 
 <template>
     <div class="game4-root mini-game-box game-root">
-        <!-- Intro -->
-        <div v-if="view === 'intro'" class="game-screen game4-intro">
-            <div class="game-icon">🎭</div>
-            <h2>{{ game4Data.intro.title }}</h2>
-            <p class="game4-intro-text">{{ game4Data.intro.text }}</p>
+        <!-- ══ Startscreen (Figma 27:57) ══ -->
+        <div v-if="view === 'intro'" class="game4-overview">
+            <h2 class="game4-title">{{ game4Data.title }}</h2>
+
+            <Game4StartArt class="game4-art" />
+
+            <div class="game4-task-box">
+                <div class="game4-task-inner">
+                    <span class="game4-task-label">{{ game4Data.task.label }}</span>
+                    <p class="game4-task-text">{{ game4Data.task.text }}</p>
+                </div>
+            </div>
+
             <BaseButton class="game4-cta" variant="primary" size="md" @click="startGame">
-                Starten
+                Los geht’s
             </BaseButton>
         </div>
 
@@ -177,12 +186,101 @@ function finish() {
 </template>
 
 <style scoped>
-.game4-intro-text {
-    max-width: 560px;
-    margin: 6px auto 0;
-    color: #555;
-    font-size: var(--game-text);
-    line-height: 1.55;
+/* ── Startscreen (Figma 27:57) ────────────────────────────── */
+/* 1:1-Bühne wie bei Game 2: Alle Positionen sind Prozentwerte des
+   Figma-Frames (1920×1080), Maße und Typografie hängen an cqh
+   (1 cqh = 1 % der Bühnenhöhe = 10,8 Frame-px). Die Bühne füllt das
+   Panel-Höhenbudget, ohne zu scrollen (Begrenzung 1920:1502 wie
+   bei Game 2). */
+.game4-overview {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1920 / 1502;
+    max-height: calc(calc(100vh - 32px) / 1.12);
+    container-type: size;
+    text-align: center;
+}
+
+/* Titel: Cabinet Grotesk Bold 54, orange, zentriert (27:61) */
+.game4-overview .game4-title {
+    position: absolute;
+    top: 7.037%; /* 76/1080 */
+    left: 0;
+    right: 0;
+    margin: 0;
+    font-size: 5cqh; /* 54/10,8 */
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.1cqh; /* -1,08/10,8 */
+}
+
+/* Illustration (image 266): 1229×265, horizontal zentriert (27:63) */
+.game4-overview .game4-art {
+    position: absolute;
+    top: 28.981%; /* 313/1080 */
+    left: 0;
+    right: 0;
+    width: 113.796cqh; /* 1229/10,8 */
+    height: 24.537cqh; /* 265/10,8 */
+    margin: 0 auto;
+}
+
+/* Aufgabe-Box („Zielsatz“): 1243×254, Creme, Radius 32 (1297:438) */
+.game4-overview .game4-task-box {
+    position: absolute;
+    top: 60.093%; /* 649/1080 */
+    left: 0;
+    right: 0;
+    width: 115.093cqh; /* 1243/10,8 */
+    min-height: 23.519cqh; /* 254/10,8 */
+    margin: 0 auto;
+    padding: 2.963cqh; /* 32/10,8 */
+    border-radius: 2.963cqh;
+    background: #fff5ef;
+    display: flex;
+    justify-content: center;
+    text-align: left;
+}
+
+/* Textblock: 1074 Frame-px breit, horizontal im Box-Zentrum */
+.game4-task-inner {
+    width: 99.444cqh; /* 1074/10,8 */
+}
+
+/* „Aufgabe“ + Fließtext: Lora 27, einheitliche 42-px-Zeilenhöhe */
+.game4-overview .game4-task-label {
+    display: block;
+    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
+    font-size: 2.5cqh; /* 27/10,8 */
+    font-weight: 700;
+    line-height: 3.889cqh; /* 42/10,8 */
+    color: #e56837;
+}
+
+.game4-overview .game4-task-text {
+    margin: 0;
+    font-size: 2.5cqh;
+    font-weight: 600;
+    line-height: 3.889cqh;
+    color: #2b2b2b;
+}
+
+/* CTA „Los geht’s“: Orange-Pill, Text 28 Extrabold (27:59) */
+.game4-overview .game4-cta {
+    position: absolute;
+    top: 87.222%; /* 942/1080 */
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    width: fit-content;
+    padding: 2.222cqh 3.704cqh; /* 24/40 */
+    border-radius: 999px;
+    background: #e56837;
+    box-shadow: none;
+    font-size: 2.593cqh; /* 28/10,8 */
+    font-weight: 800;
+    line-height: 2.87cqh; /* 31/10,8 */
+    letter-spacing: normal;
 }
 
 .syc-situation {

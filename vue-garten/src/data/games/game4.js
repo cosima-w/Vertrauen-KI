@@ -5,11 +5,13 @@
 // Emoji-Platzhalter, echte Illustrationen folgen in E4).
 // A/B sind reine Anzeige-Buchstaben – sie verraten nicht, welcher Prompt steuert.
 export const game4Data = {
-    title: "The Sycophancy Challenge",
+    // Startscreen-Titel (Figma 27:61)
+    title: "Stimmt doch, oder?",
 
-    intro: {
-        title: "The Sycophancy Challenge",
-        text: "Du erlebst gleich verschiedene Situationen: Du kannst eine KI konsultieren und wählst, welchen der beiden vorgegebenen Fragen du abschickst.",
+    // Startscreen-Aufgabenbox (Figma 27:62, „Zielsatz“)
+    task: {
+        label: "Aufgabe",
+        text: "Dir werden verschiedene Szenarien gezeigt. Du kannst eine KI dazu konsultieren. Wähle dazu eine der beiden vorgegebenen Fragestellungen.",
     },
 
     // --------------------------------------------------------
