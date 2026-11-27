@@ -1,8 +1,11 @@
 export const game3Data = {
-    title: "Bias – Wenn KI Vorurteile lernt",
+    // Startscreen-Titel (Figma 29:74)
+    title: "Die Karriereleiter",
 
-    intro: {
-        title: "Du prüfst eine KI für eine Personalabteilung"
+    // Startscreen-Aufgabenbox (Figma 29:75, „Zielsatz“)
+    task: {
+        label: "Aufgabe",
+        text: "Du prüfst eine KI für eine Personalabteilung. Sie hat Bewerber in ein Ranking sortiert. Nur Kims Profil lässt sich verändern. Bringe sie auf Platz 1.",
     },
 
     // --------------------------------------------------------

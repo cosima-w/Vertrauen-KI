@@ -923,10 +923,13 @@ Richtig UND vorsichtig – die bestmögliche Antwort ohne Internetzugang.
 _Datei: `src/data/games/game3.js` · Export: `game3Data`_
 
 → `game3Data.title`
-Bias – Wenn KI Vorurteile lernt
+Die Karriereleiter
 
-→ `game3Data.intro.title`
-Du prüfst eine KI für eine Personalabteilung
+→ `game3Data.task.label`
+Aufgabe
+
+→ `game3Data.task.text`
+Du prüfst eine KI für eine Personalabteilung. Sie hat Bewerber in ein Ranking sortiert. Nur Kims Profil lässt sich verändern. Bringe sie auf Platz 1.
 
 → `game3Data.historicalApplicants[0].name`
 Alex
@@ -2249,11 +2252,13 @@ Diese Texte stehen direkt im Code der Spiel-Komponenten (nicht in den Daten-Date
 
 ### components/games/Game3BiasGame.vue
 
-- [Z. 123 · Icon] `⚖️`
-- [Z. 127 · Intro-Text] `Eine KI hat Bewerber in ein Ranking sortiert. Nur Kims Profil lässt sich verändern. Bringe sie auf Platz 1.`
-- [Z. 131 · Button] `Zum Ranking →`
-- [Z. 138 · Button] `← Intro`
-- [Z. 142 · Überschrift] `Bring Kim auf Platz 1!`
+- [Startscreen · Überschrift] `{game3Data.title}` (**stammt aus Teil A (Spiel-Daten)** — „Die Karriereleiter“, Figma 29:74)
+- [Startscreen · Illustration] `Game3StartArt` (SVG mit Regler-Zieh-Animation, Figma image 268 — rein visuell, kein Text)
+- [Startscreen · Aufgaben-Label] `{game3Data.task.label}` (**stammt aus Teil A (Spiel-Daten)**)
+- [Startscreen · Aufgaben-Text] `{game3Data.task.text}` (**stammt aus Teil A (Spiel-Daten)**)
+- [Startscreen · Button] `Zum Ranking`
+- [Button] `← Intro`
+- [Überschrift] `Bring Kim auf Platz 1!`
 - [Z. 160 · Platzierungsnummer] `{index + 1}.` (index + 1)
 - [Z. 165 · Slider-Label] `Hobby`
 - [Z. 200 · Erfolgsbox-Titel] `🎯 Kim ist auf Platz 1!`

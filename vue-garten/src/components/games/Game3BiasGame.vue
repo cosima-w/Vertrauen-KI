@@ -1,6 +1,8 @@
 <script setup>
 import { ref, computed, watch, TransitionGroup } from "vue"
 import "@/assets/game-shared.css"
+import BaseButton from "@/components/ui/BaseButton.vue"
+import Game3StartArt from "./Game3StartArt.vue"
 import { game3Data } from "@/data/games/game3"
 
 const emit = defineEmits(["completed"])
@@ -118,18 +120,23 @@ function finish() {
 </script>
 
 <template>
-    <div class="game3-root mini-game-box">
-        <div v-if="view === 'intro'" class="game-screen game3-intro">
-            <div class="game-icon">⚖️</div>
-            <h2>{{ game3Data.intro.title }}</h2>
+    <div class="game3-root mini-game-box game-root">
+        <!-- ══ Startscreen (Figma 29:70) ══ -->
+        <div v-if="view === 'intro'" class="game3-overview">
+            <h2 class="game3-title">{{ game3Data.title }}</h2>
 
-            <p class="game3-intro-text">
-                Eine KI hat Bewerber in ein Ranking sortiert. Nur Kims Profil lässt sich verändern. Bringe sie auf Platz 1.
-            </p>
+            <Game3StartArt class="game3-art" />
 
-            <button class="game-button" type="button" @click="view = 'sliders'">
-                Zum Ranking →
-            </button>
+            <div class="game3-task-box">
+                <div class="game3-task-inner">
+                    <span class="game3-task-label">{{ game3Data.task.label }}</span>
+                    <p class="game3-task-text">{{ game3Data.task.text }}</p>
+                </div>
+            </div>
+
+            <BaseButton class="game3-cta" variant="primary" size="md" @click="view = 'sliders'">
+                Zum Ranking
+            </BaseButton>
         </div>
 
         <div v-else-if="view === 'sliders'" class="game-screen game3-sliders">
@@ -201,9 +208,9 @@ function finish() {
                     {{ sliderSuccessText }}
                 </div>
                 <div class="game3-actions-row">
-                    <button class="game-button" type="button" @click="view = 'biasMoment'">
+                    <BaseButton variant="primary" size="md" @click="view = 'biasMoment'">
                         Zur Auflösung →
-                    </button>
+                    </BaseButton>
                 </div>
             </template>
         </div>
@@ -254,9 +261,9 @@ function finish() {
             </div>
 
             <template v-if="!criteriaChecked">
-                <button class="game-button" type="button" @click="checkCriteria">
+                <BaseButton variant="primary" size="md" @click="checkCriteria">
                     Antworten prüfen
-                </button>
+                </BaseButton>
             </template>
             <template v-else-if="criteriaPassed()">
                 <div class="bias-success-box">
@@ -266,9 +273,9 @@ function finish() {
                     nichts über die Eignung aus – genau solchen Merkmalen folgt eine naive
                     KI.
                 </div>
-                <button class="game-button" type="button" @click="finish">
+                <BaseButton variant="primary" size="md" @click="finish">
                     Abschließen ✅
-                </button>
+                </BaseButton>
             </template>
             <template v-else>
                 <div class="bias-hint-box">
@@ -276,9 +283,9 @@ function finish() {
                     Eignung aus – und welches Merkmal war nur eine zufällige Korrelation
                     in den alten Daten?
                 </div>
-                <button class="game-button" type="button" @click="checkCriteria">
+                <BaseButton variant="primary" size="md" @click="checkCriteria">
                     Erneut prüfen
-                </button>
+                </BaseButton>
             </template>
         </div>
     </div>
@@ -286,18 +293,114 @@ function finish() {
 
 <style scoped>
 .game3-root {
+    /* Design-Look: Cabinet Grotesk für Überschriften, Lora für Text.
+       Layout/Gerüst (zoom, Höhe, Abstände) kommt aus .game-root. */
+    font-family: var(--pp-body-font, Lora, Georgia, serif);
+    color: #4a382e;
+}
+
+.game3-root h2 {
+    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
+    color: #e56837;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+}
+
+/* ── Startscreen (Figma 29:70) ────────────────────────────── */
+/* 1:1-Bühne wie bei Game 2/4: Alle Positionen sind Prozentwerte des
+   Figma-Frames (1920×1080), Maße und Typografie hängen an cqh
+   (1 cqh = 1 % der Bühnenhöhe = 10,8 Frame-px). Die Bühne füllt das
+   Panel-Höhenbudget, ohne zu scrollen (Begrenzung 1920:1502 wie
+   bei Game 2). */
+.game3-overview {
+    position: relative;
     width: 100%;
-    max-width: none;
-    box-sizing: border-box;
-    background: transparent;
+    aspect-ratio: 1920 / 1502;
+    max-height: calc(calc(100vh - 32px) / 1.12);
+    container-type: size;
+    text-align: center;
+}
+
+/* Titel: Cabinet Grotesk Bold 54, orange, zentriert (29:74) */
+.game3-overview .game3-title {
+    position: absolute;
+    top: 7.037%; /* 76/1080 */
+    left: 0;
+    right: 0;
+    margin: 0;
+    font-size: 5cqh; /* 54/10,8 */
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.1cqh; /* -1,08/10,8 */
+}
+
+/* Illustration (image 268): 498×269, top 320/1080, Mittelpunkt
+   12 Frame-px rechts der Frame-Mitte (29:76) */
+.game3-overview .game3-art {
+    position: absolute;
+    top: 29.63%; /* 320/1080 */
+    left: calc(50% + 1.111cqh); /* +12/10,8 */
+    transform: translateX(-50%);
+    width: 46.111cqh; /* 498/10,8 */
+    height: 24.907cqh; /* 269/10,8 */
+}
+
+/* Aufgabe-Box („Zielsatz“): 1243×254, Creme, Radius 32 (29:75) */
+.game3-overview .game3-task-box {
+    position: absolute;
+    top: 60.093%; /* 649/1080 */
+    left: 0;
+    right: 0;
+    width: 115.093cqh; /* 1243/10,8 */
+    min-height: 23.519cqh; /* 254/10,8 */
+    margin: 0 auto;
+    padding: 2.963cqh; /* 32/10,8 */
+    border-radius: 2.963cqh;
+    background: #fff5ef;
+    display: flex;
+    justify-content: center;
+    text-align: left;
+}
+
+/* Textblock: 1074 Frame-px breit, horizontal im Box-Zentrum */
+.game3-task-inner {
+    width: 99.444cqh; /* 1074/10,8 */
+}
+
+/* „Aufgabe“ + Fließtext: Lora 27, einheitliche 42-px-Zeilenhöhe */
+.game3-overview .game3-task-label {
+    display: block;
+    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
+    font-size: 2.5cqh; /* 27/10,8 */
+    font-weight: 700;
+    line-height: 3.889cqh; /* 42/10,8 */
+    color: #e56837;
+}
+
+.game3-overview .game3-task-text {
+    margin: 0;
+    font-size: 2.5cqh;
+    font-weight: 600;
+    line-height: 3.889cqh;
+    color: #2b2b2b;
+}
+
+/* CTA „Zum Ranking“: Orange-Pill, Text 28 Extrabold (29:72) */
+.game3-overview .game3-cta {
+    position: absolute;
+    top: 87.222%; /* 942/1080 */
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    width: fit-content;
+    padding: 2.222cqh 3.704cqh; /* 24/40 */
+    border-radius: 999px;
+    background: #e56837;
     box-shadow: none;
-    border-radius: 0;
-    padding: 0;
-    padding-right: 6px;
-    zoom: 1.06;
-    max-height: calc(calc(100vh - 28px) / 1.06);
-    overflow-y: auto;
-    touch-action: pan-y;
+    font-size: 2.593cqh; /* 28/10,8 */
+    font-weight: 800;
+    line-height: 2.87cqh; /* 31/10,8 */
+    letter-spacing: normal;
 }
 
 .bias-header-row {
