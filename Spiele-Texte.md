@@ -1954,6 +1954,15 @@ Die Regeln im Game
 
 _Datei: `src/data/games/game9.js` · Export: `game9Data`_
 
+→ `game9Data.title`
+Unsichtbare Arbeit
+
+→ `game9Data.task.label`
+Probiere es selbst aus!
+
+→ `game9Data.task.text`
+Welche Sprachmodelle können die ausgewählte Frage beantworten? Wähle eine der Fragen aus. Stelle vier Sprachmodell zusammen, die diese Frage beantworten können.
+
 → `game9Data.intro.title`
 Menschliche Arbeit
 
@@ -2494,38 +2503,43 @@ Startscreen (Figma 31:83) – im Modal von `Game1TokenGame` eingebettet, im Pano
 
 ### components/games/Game9HumanWorkGame.vue
 
-- [Z. 336 · Icon] `🧑‍💻`
-- [Z. 342 · Button] `Level 1 starten`
-- [Z. 359 · Level-Chip] `Level {level.id}` (level.id; `🔒` wenn gesperrt)
-- [Z. 362 · Versuche] `Versuche: {attempts}` (attempts)
-- [Z. 364 · Button] `← Intro`
-- [Z. 370 · Überschrift Level 1] `Wähle alle Bilder aus, auf denen eine Zahl zu sehen ist.`
-- [Z. 398 · Auswahl-Häkchen] `✓`
-- [Z. 403 · Fallback-Hinweis] `Keine Kacheln zum Spielen vorhanden.`
-- [Z. 416 · Button] `Absenden`
-- [Z. 423–425 · Erfolgs-Text] `✅ Level {currentLevel.id} geschafft — alle {correctCount} Zahlen-Kacheln gefunden!` (currentLevel.id, correctCount)
-- [Z. 428 · Button] `Weiter zu Level {currentLevel.id + 1}` (currentLevel.id + 1)
-- [Z. 435 · Überschrift Level 2] `Verbind jedes Bild mit der passenden Beschreibung.`
-- [Z. 437 · Aufgaben-Hinweis] `Klicke auf die Bilder, um sie auszuwählen.`
-- [Z. 470 · Karten-Häkchen] `✓`
-- [Z. 475–476 · Statuszeile] `Richtig zugeordnet: {matchedCount} von {game9Data.pairs.length} · Versuche: {attempts}` (matchedCount, game9Data.pairs.length, attempts)
-- [Z. 158 · Feedback falsches Paar] `❌ Nicht zusammengehörig — probier es nochmal!`
-- [Z. 490–492 · Erfolgs-Text] `✅ Level {currentLevel.id} geschafft — alle {game9Data.pairs.length} Paare nach {attempts} Versuch/Versuchen!` (currentLevel.id, game9Data.pairs.length, attempts)
-- [Z. 496 · Button] `Zur Aufklärung →` / `Weiter zu Level {currentLevel.id + 1}` (currentLevel.id + 1)
-- [Z. 503 · Überschrift Level 3] `Umrande das Objekt!`
-- [Z. 512 · aria-label] `Regal mit vielen Blumentöpfen`
-- [Z. 532 · SVG-Fallback-Text] `Bild fehlt`
-- [Z. 578 · SVG-Häkchen] `✓`
-- [Z. 613–615 · Erfolgs-Text] `✅ Level {currentLevel.id} geschafft — alle {pots.length} Blumentöpfe umrandet ({wrongClicks} Fehlversuch/e)!` (currentLevel.id, pots.length, wrongClicks)
-- [Z. 619 · Button] `Zur Aufklärung →` / `Weiter zu Level {currentLevel.id + 1}` (currentLevel.id + 1)
-- [Z. 625–627 · Statuszeile] `Umrandet: {foundIds.length} von {pots.length} · Fehlversuche: {wrongClicks} · Versuche: {attempts}` (foundIds.length, pots.length, wrongClicks, attempts)
-- [Z. 632 · Button] `💡 Lösung zeigen`
-- [Z. 646 · Button] `← Level 3`
-- [Z. 650 · Icon] `🧑‍💻`
-- [Z. 654 · Lernbox-Titel] `⚠️ Das Wichtigste`
-- [Z. 655 · Lernbox-Text] `{game9Data.debrief.text}` (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 660 · Button] `Nochmal spielen`
-- [Z. 663 · Button] `Abschließen ✅`
+- [Startscreen · Überschrift] `{game9Data.title}` (**stammt aus Teil A (Spiel-Daten)** — „Unsichtbare Arbeit", Figma-Frame)
+- [Startscreen · Illustration] `Game9StartArt` (SVG mit Rahmen-Zieh-Animation — der Cursor fährt nacheinander vor die drei Autos, drückt die Maustaste und zieht wie in Level 3 ein Rechteck auf, dessen rechte untere Ecke die Cursor-Spitze mitnimmt; beim Loslassen wird der Rahmen blau und bekommt das ✓-Badge; am Ende blenden alle Rahmen aus und der Loop startet neu — rein visuell, kein Text)
+- [Startscreen · Aufgaben-Label] `{game9Data.task.label}` (**stammt aus Teil A (Spiel-Daten)**)
+- [Startscreen · Aufgaben-Text] `{game9Data.task.text}` (**stammt aus Teil A (Spiel-Daten)**)
+- [Startscreen · Button] `Los geht’s`
+- [Z. 366 · Level-Chip] `Level {level.id}` (level.id; `🔒` wenn gesperrt)
+- [Z. 369 · Versuche] `Versuche: {attempts}` (attempts)
+- [Z. 371 · Button] `← Intro`
+- [Z. 377 · Überschrift Level 1] `Wähle alle Bilder aus, auf denen eine Zahl zu sehen ist.`
+- [Z. 405 · Auswahl-Häkchen] `✓`
+- [Z. 410 · Fallback-Hinweis] `Keine Kacheln zum Spielen vorhanden.`
+- [Z. 423 · Button] `Absenden`
+- [Z. 430–432 · Erfolgs-Text] `✅ Level {currentLevel.id} geschafft — alle {correctCount} Zahlen-Kacheln gefunden!` (currentLevel.id, correctCount)
+- [Z. 435 · Button] `Weiter zu Level {currentLevel.id + 1}` (currentLevel.id + 1)
+- [Z. 442 · Überschrift Level 2] `Verbind jedes Bild mit der passenden Beschreibung.`
+- [Z. 444 · Aufgaben-Hinweis] `Klicke auf die Bilder, um sie auszuwählen.`
+- [Z. 477 · Karten-Häkchen] `✓`
+- [Z. 482–483 · Statuszeile] `Richtig zugeordnet: {matchedCount} von {game9Data.pairs.length} · Versuche: {attempts}` (matchedCount, game9Data.pairs.length, attempts)
+- [Z. 159 · Feedback falsches Paar] `❌ Nicht zusammengehörig — probier es nochmal!`
+- [Z. 497–499 · Erfolgs-Text] `✅ Level {currentLevel.id} geschafft — alle {game9Data.pairs.length} Paare nach {attempts} Versuch/Versuchen!` (currentLevel.id, game9Data.pairs.length, attempts)
+- [Z. 503 · Button] `Zur Aufklärung →` / `Weiter zu Level {currentLevel.id + 1}` (currentLevel.id + 1)
+- [Z. 510 · Überschrift Level 3] `Umrande das Objekt!`
+- [Z. 519 · aria-label] `Regal mit vielen Blumentöpfen`
+- [Z. 539 · SVG-Fallback-Text] `Bild fehlt`
+- [Z. 585 · SVG-Häkchen] `✓`
+- [Z. 620–622 · Erfolgs-Text] `✅ Level {currentLevel.id} geschafft — alle {pots.length} Blumentöpfe umrandet ({wrongClicks} Fehlversuch/e)!` (currentLevel.id, pots.length, wrongClicks)
+- [Z. 626 · Button] `Zur Aufklärung →` / `Weiter zu Level {currentLevel.id + 1}` (currentLevel.id + 1)
+- [Z. 632–634 · Statuszeile] `Umrandet: {foundIds.length} von {pots.length} · Fehlversuche: {wrongClicks} · Versuche: {attempts}` (foundIds.length, pots.length, wrongClicks, attempts)
+- [Z. 639 · Button] `💡 Lösung zeigen`
+- [Z. 653 · Button] `← Level 3`
+- [Z. 657 · Icon] `🧑‍💻`
+- [Z. 661 · Lernbox-Titel] `⚠️ Das Wichtigste`
+- [Z. 662 · Lernbox-Text] `{game9Data.debrief.text}` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 667 · Button] `Nochmal spielen`
+- [Z. 670 · Button] `Abschließen ✅`
+
+(Removed: der alte Intro-Screen mit 🧑‍💻-Icon, Intro-Absatz „Hinter KI steckt unsichtbare menschliche Arbeit …“ und „Level 1 starten“-Button – ersetzt durch den 1:1-Startscreen aus Figma („Unsichtbare Arbeit“) mit Game9StartArt-Animation (Rahmen um die Autos ziehen, wie in Level 3), Aufgabenbox („Probiere es selbst aus!“) und „Los geht’s“-CTA. `startGame` startet weiterhin Level 1; das Intro-Icon 🧑‍💻 ist entfallen.)
 
 (Removed: die Versuche-Zeile „Aufklärung · {attempts} Versuche im letzten Level" im Aufklärungs-Kopf und die Rückblick-Box „Die drei Level im Rückblick:" – beides auf Nutzer-Wunsch entfernt. In Level 2 gibt es keinerlei Feedback bei richtigen Paaren mehr – die fünf Lob-Texte (praise) sind auf Nutzer-Wunsch komplett aus game9.js gelöscht; bei falschen Paaren erscheint weiterhin der Fehl-Hinweis.)
 

@@ -2,6 +2,7 @@
 import { ref, computed, onMounted, onBeforeUnmount } from "vue"
 import "@/assets/game-shared.css"
 import BaseButton from "@/components/ui/BaseButton.vue"
+import Game9StartArt from "./Game9StartArt.vue"
 import { game9Data } from "@/data/games/game9"
 
 const emit = defineEmits(["completed"])
@@ -331,15 +332,21 @@ onBeforeUnmount(() => {
 
 <template>
     <div class="game9-root mini-game-box">
-        <!-- ══ Intro ══ -->
-        <div v-if="view === 'intro'" class="game-screen game9-intro">
-            <div class="game-icon">🧑‍💻</div>
-            <h2>{{ game9Data.intro.title }}</h2>
+        <!-- ══ Startscreen („Unsichtbare Arbeit“) ══ -->
+        <div v-if="view === 'intro'" class="game9-overview">
+            <h2 class="game9-title">{{ game9Data.title }}</h2>
 
-            <p class="game9-intro-text" v-html="game9Data.intro.text"></p>
+            <Game9StartArt class="game9-art" />
 
-            <BaseButton class="game9-cta" variant="primary" size="md" @click="startGame">
-                Level 1 starten
+            <div class="game9-task-box">
+                <div class="game9-task-inner">
+                    <span class="game9-task-label">{{ game9Data.task.label }}</span>
+                    <p class="game9-task-text">{{ game9Data.task.text }}</p>
+                </div>
+            </div>
+
+            <BaseButton class="game9-start-cta" variant="primary" size="md" @click="startGame">
+                Los geht’s
             </BaseButton>
         </div>
 
@@ -697,33 +704,106 @@ onBeforeUnmount(() => {
     margin-top: 14px;
 }
 
-.game9-intro-text {
-    max-width: 640px;
+/* ── Startscreen: 1:1-Bühne wie bei Game 2/3/4/6/7/8 ──
+   Alle Positionen sind Prozentwerte des Figma-Frames (1920×1080),
+   Maße und Typografie hängen an cqh (1 cqh = 1 % der Bühnenhöhe =
+   10,8 Frame-px). Die Obergrenze folgt dem Game-9-Root (zoom 1.05),
+   damit nichts scrollt. */
+.game9-overview {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1920 / 1502;
+    max-height: calc(calc(100vh - 28px) / 1.05);
+    container-type: size;
+    text-align: center;
+}
+
+/* Titel: Cabinet Grotesk Bold 54, orange, zentriert (Frame-Farbe
+   #e56837) */
+.game9-overview .game9-title {
+    position: absolute;
+    top: 7.037%; /* 76/1080 */
+    left: 0;
+    right: 0;
+    margin: 0;
+    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
+    font-size: 5cqh; /* 54/10,8 */
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.1cqh; /* -1,08/10,8 */
+    color: #e56837;
+}
+
+/* Illustration: 840×366, top 224/1080, exakt mittig — aus dem
+   Frame-PNG vermessen und gegen die SVG-Ebenen (Autos-Strasse/Maus)
+   abgeglichen */
+.game9-overview .game9-art {
+    position: absolute;
+    top: 20.741%; /* 224/1080 */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 77.778cqh; /* 840/10,8 */
+    height: 33.889cqh; /* 366/10,8 */
+}
+
+/* Aufgabe-Box: 1243×254, Creme, Radius 32 */
+.game9-overview .game9-task-box {
+    position: absolute;
+    top: 60.093%; /* 649/1080 */
+    left: 0;
+    right: 0;
+    width: 115.093cqh; /* 1243/10,8 */
+    min-height: 23.519cqh; /* 254/10,8 */
     margin: 0 auto;
-}
-
-.game9-intro-text :deep(strong) {
-    color: #e0673c;
-}
-
-.game9-howto {
+    padding: 2.963cqh; /* 32/10,8 */
+    border-radius: 2.963cqh;
+    background: #fff5ef;
     display: flex;
-    flex-direction: column;
-    gap: 5px;
-    max-width: 480px;
-    margin: 12px auto 0;
-    padding: 10px 14px;
-    border: 1px solid #ffd8c9;
-    border-radius: 12px;
-    background: #ffece3;
+    justify-content: center;
     text-align: left;
-    font-size: 13.5px;
 }
 
-.game9-intro-hint {
-    color: #8a7a70;
-    font-size: 13.5px;
-    margin: 10px auto 0;
+/* Textblock: 1074 Frame-px breit, horizontal im Box-Zentrum */
+.game9-task-inner {
+    width: 99.444cqh; /* 1074/10,8 */
+}
+
+/* „Probiere es selbst aus!“ + Fließtext: Lora 27, einheitliche
+   42-px-Zeilenhöhe */
+.game9-overview .game9-task-label {
+    display: block;
+    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
+    font-size: 2.5cqh; /* 27/10,8 */
+    font-weight: 700;
+    line-height: 3.889cqh; /* 42/10,8 */
+    color: #e56837;
+}
+
+.game9-overview .game9-task-text {
+    margin: 0;
+    font-size: 2.5cqh;
+    font-weight: 600;
+    line-height: 3.889cqh;
+    color: #2b2b2b;
+}
+
+/* CTA „Los geht’s“: Orange-Pill, Text 28 Extrabold (eigene Klasse —
+   .game9-cta bringt einen Fließtext-Margin mit) */
+.game9-overview .game9-start-cta {
+    position: absolute;
+    top: 87.222%; /* 942/1080 */
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    width: fit-content;
+    padding: 2.222cqh 3.704cqh; /* 24/40 */
+    border-radius: 999px;
+    background: #e56837;
+    box-shadow: none;
+    font-size: 2.593cqh; /* 28/10,8 */
+    font-weight: 800;
+    line-height: 2.87cqh; /* 31/10,8 */
+    letter-spacing: normal;
 }
 
 .game9-header-row {

@@ -4,6 +4,15 @@
 // Alle Bild-Slots sind eigene Dateien unter images/game9/…; fehlt eine Datei,
 // zeigt das Spiel automatisch den Emoji-Fallback (Probe wie in Game 7).
 export const game9Data = {
+    title: "Unsichtbare Arbeit",
+
+    // Startscreen-Aufgabenbox (Figma-Frame „Unsichtbare Arbeit");
+    // Label-Baustein wie in Game 1–8 („Probiere es selbst aus!").
+    task: {
+        label: "Probiere es selbst aus!",
+        text: "Welche Sprachmodelle können die ausgewählte Frage beantworten? Wähle eine der Fragen aus. Stelle vier Sprachmodell zusammen, die diese Frage beantworten können.",
+    },
+
     intro: {
         title: "Menschliche Arbeit",
         text: "Hinter KI steckt unsichtbare menschliche Arbeit. In drei Leveln machst du genau diese Arbeit nach. Ohne sie könnte KI nicht lernen.",
