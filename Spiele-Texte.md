@@ -1896,6 +1896,15 @@ schnee
 
 _Datei: `src/data/games/game8.js` · Export: `game8Data`_
 
+→ `game8Data.title`
+Der Schießstand
+
+→ `game8Data.task.label`
+Probiere es selbst aus!
+
+→ `game8Data.task.text`
+Treffe die Mitte der Zielscheibe. Du kannst verschiedene Parameter verändern, du weißt aber nicht, was die Parameter sind.
+
 → `game8Data.intro.title`
 Der Schießstand
 
@@ -2446,10 +2455,11 @@ Startscreen (Figma 31:83) – im Modal von `Game1TokenGame` eingebettet, im Pano
 
 ### components/games/Game8BlackboxGame.vue
 
-- [Z. 221 · Icon] `🏹`
-- [Z. 222 · Überschrift] `{game8Data.intro.title}` (**stammt aus Teil A (Spiel-Daten)** — aktuell „Der Schießstand“)
-- [Z. 224 · Intro-Text] `{game8Data.intro.text}` (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 226–230 · Button] `Weiter spielen — Level {unlocked}` / `Level 1 starten` (unlocked)
+- [Startscreen · Überschrift] `{game8Data.title}` (**stammt aus Teil A (Spiel-Daten)** — „Der Schießstand“, Figma-Frame)
+- [Startscreen · Illustration] `Game8StartArt` (SVG mit Pfeil-Flug-Animation — der Pfeil startet unter der Zielscheibe, fliegt wie im Spiel mit konstantem Tempo in die Scheiben-Mitte und steckt dort; die Scheibe wackelt kurz beim Aufprall, danach erscheint der Pfeil wieder unten für den nächsten Schuss — rein visuell, kein Text)
+- [Startscreen · Aufgaben-Label] `{game8Data.task.label}` (**stammt aus Teil A (Spiel-Daten)**)
+- [Startscreen · Aufgaben-Text] `{game8Data.task.text}` (**stammt aus Teil A (Spiel-Daten)**)
+- [Startscreen · Button] `Los geht’s`
 - [Z. 252 · Level-Chip] `Level {level.id}` (level.id; `🔒` wenn gesperrt)
 - [Z. 255 · Versuche] `Versuche: {attemptsThisLevel} · Insgesamt: {attemptsTotal}` (attemptsThisLevel, attemptsTotal)
 - [Z. 258 · Button] `← Intro`
@@ -2479,6 +2489,8 @@ Startscreen (Figma 31:83) – im Modal von `Game1TokenGame` eingebettet, im Pano
 - [Z. 486 · Button] `Abschließen ✅`
 
 (Removed: die Versuche-Zeile „Aufklärung · {attemptsTotal} Versuche insgesamt" im Aufklärungs-Kopf – auf Nutzer-Wunsch entfernt. Der Pfeil am Bogen rotiert nicht mehr mit dem Winkel-Regler – der Regler ist nicht als Winkelsteuerung erkennbar. Steckende und fliegende Pfeile sind an der Pfeilspitze verankert statt am Schaft. Die px-Angaben in den Ring-/Daneben-Feedbacks sind entfallen – `result.distance` wird nicht mehr angezeigt. Die Regel-Texte erscheinen nicht mehr nach jedem Level in der Level-geschafft-Box; der Regel-Rückblick-Kasten in der Aufklärung ist durch eine kompakte Liste unter der Lernbox ersetzt (ohne „Rückblick"-Überschrift), `rulesHeading` ist aus game8.js gelöscht.)
+
+(Removed: der alte Intro-Screen mit 🏹-Icon, Intro-Absatz „Treffe die Mitte …“ und dynamischem „Weiter spielen — Level {unlocked}“/„Level 1 starten“-Button – ersetzt durch den 1:1-Startscreen aus Figma („Der Schießstand“) mit Game8StartArt-Animation, Aufgabenbox („Probiere es selbst aus!“) und „Los geht’s“-CTA. `startGame` startet weiterhin das höchste freigeschaltete Level; das Intro-Icon 🏹 ist entfallen.)
 
 ### components/games/Game9HumanWorkGame.vue
 

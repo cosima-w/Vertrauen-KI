@@ -3,6 +3,15 @@
 // (Trefferposition) — die Ablenkungsregel im Inneren bleibt verborgen und muss
 // durch Beobachten und Probieren entdeckt werden.
 export const game8Data = {
+    title: "Der Schießstand",
+
+    // Startscreen-Aufgabenbox (Figma-Frame „Der Schießstand“);
+    // Label-Baustein wie in Game 1–7 („Probiere es selbst aus!“).
+    task: {
+        label: "Probiere es selbst aus!",
+        text: "Treffe die Mitte der Zielscheibe. Du kannst verschiedene Parameter verändern, du weißt aber nicht, was die Parameter sind.",
+    },
+
     intro: {
         title: "Der Schießstand",
         text: "Treffe die Mitte der Zielscheibe. Du kannst verschiedene Parameter verändern, du weißt aber nicht, was die Parameter sind.",

@@ -2,6 +2,7 @@
 import { ref, computed, onMounted, onBeforeUnmount } from "vue"
 import "@/assets/game-shared.css"
 import BaseButton from "@/components/ui/BaseButton.vue"
+import Game8StartArt from "./Game8StartArt.vue"
 import { game8Data } from "@/data/games/game8"
 
 // Mini-Game 8 „Blackbox" (Technik 3): Erste-Person-Schießbahn. Der Spieler
@@ -217,19 +218,21 @@ onBeforeUnmount(() => {
 
 <template>
     <div class="game8-root mini-game-box game-root">
-        <!-- ══ Intro ══ -->
-        <div v-if="view === 'intro'" class="game-screen game8-intro">
-            <div class="game-icon">🏹</div>
-            <h2>{{ game8Data.intro.title }}</h2>
+        <!-- ══ Startscreen („Der Schießstand“) ══ -->
+        <div v-if="view === 'intro'" class="game8-overview">
+            <h2 class="game8-title">{{ game8Data.title }}</h2>
 
-            <p class="game8-intro-text">{{ game8Data.intro.text }}</p>
+            <Game8StartArt class="game8-art" />
 
-            <BaseButton class="game8-cta" variant="primary" size="md" @click="startGame">
-                {{
-                    unlocked > 1
-                        ? `Weiter spielen — Level ${unlocked}`
-                        : `Level 1 starten`
-                }}
+            <div class="game8-task-box">
+                <div class="game8-task-inner">
+                    <span class="game8-task-label">{{ game8Data.task.label }}</span>
+                    <p class="game8-task-text">{{ game8Data.task.text }}</p>
+                </div>
+            </div>
+
+            <BaseButton class="game8-start-cta" variant="primary" size="md" @click="startGame">
+                Los geht’s
             </BaseButton>
         </div>
 
@@ -505,15 +508,110 @@ onBeforeUnmount(() => {
     letter-spacing: -0.3px;
 }
 
-.game8-cta {
-    margin-top: 14px;
+/* 1:1-Bühne wie bei Game 2/3/4/6/7: Alle Positionen sind Prozentwerte
+   des Figma-Frames (1920×1080), Maße und Typografie hängen an cqh
+   (1 cqh = 1 % der Bühnenhöhe = 10,8 Frame-px). Die Obergrenze folgt
+   dem Game-8-Root (.game-root, zoom 1.12), damit nichts scrollt. */
+.game8-overview {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1920 / 1502;
+    max-height: calc(calc(100vh - 28px) / 1.12);
+    container-type: size;
+    text-align: center;
 }
 
-.game8-intro-text {
-    max-width: 640px;
+/* Titel: Cabinet Grotesk Bold 54, orange, zentriert (Frame-Farbe
+   #e56837) */
+.game8-overview .game8-title {
+    position: absolute;
+    top: 7.037%; /* 76/1080 */
+    left: 0;
+    right: 0;
+    margin: 0;
+    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
+    font-size: 5cqh; /* 54/10,8 */
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.1cqh; /* -1,08/10,8 */
+    color: #e56837;
+}
+
+/* Illustration: 276×448, top 178/1080, exakt mittig — aus dem
+   Frame-PNG vermessen und gegen die SVG-Ebenen (Scheibe/Pfeil)
+   abgeglichen */
+.game8-overview .game8-art {
+    position: absolute;
+    top: 16.481%; /* 178/1080 */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 25.556cqh; /* 276/10,8 */
+    height: 41.481cqh; /* 448/10,8 */
+}
+
+/* Aufgabe-Box („Zielsatz“): 1243×254, Creme, Radius 32 */
+.game8-overview .game8-task-box {
+    position: absolute;
+    top: 60.093%; /* 649/1080 */
+    left: 0;
+    right: 0;
+    width: 115.093cqh; /* 1243/10,8 */
+    min-height: 23.519cqh; /* 254/10,8 */
     margin: 0 auto;
-    line-height: 1.6;
-    color: #4a382e;
+    padding: 2.963cqh; /* 32/10,8 */
+    border-radius: 2.963cqh;
+    background: #fff5ef;
+    display: flex;
+    justify-content: center;
+    text-align: left;
+}
+
+/* Textblock: 1074 Frame-px breit, horizontal im Box-Zentrum */
+.game8-task-inner {
+    width: 99.444cqh; /* 1074/10,8 */
+}
+
+/* „Probiere es selbst aus!“ + Fließtext: Lora 27, einheitliche
+   42-px-Zeilenhöhe */
+.game8-overview .game8-task-label {
+    display: block;
+    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
+    font-size: 2.5cqh; /* 27/10,8 */
+    font-weight: 700;
+    line-height: 3.889cqh; /* 42/10,8 */
+    color: #e56837;
+}
+
+.game8-overview .game8-task-text {
+    margin: 0;
+    font-size: 2.5cqh;
+    font-weight: 600;
+    line-height: 3.889cqh;
+    color: #2b2b2b;
+}
+
+/* CTA „Los geht’s“: Orange-Pill, Text 28 Extrabold (eigene Klasse —
+   .game8-cta bringt einen Fließtext-Margin mit) */
+.game8-overview .game8-start-cta {
+    position: absolute;
+    top: 87.222%; /* 942/1080 */
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    width: fit-content;
+    padding: 2.222cqh 3.704cqh; /* 24/40 */
+    border-radius: 999px;
+    background: #e56837;
+    box-shadow: none;
+    font-size: 2.593cqh; /* 28/10,8 */
+    font-weight: 800;
+    line-height: 2.87cqh; /* 31/10,8 */
+    letter-spacing: normal;
+}
+
+/* CTA-Buttons (BaseButton variant="primary") im Spielverlauf */
+.game8-cta {
+    margin-top: 14px;
 }
 
 .game8-header-row {
