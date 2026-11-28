@@ -4,7 +4,7 @@ export const game3Data = {
 
     // Startscreen-Aufgabenbox (Figma 29:75, „Zielsatz“)
     task: {
-        label: "Aufgabe",
+        label: "Probiere es selbst aus!",
         text: "Du prüfst eine KI für eine Personalabteilung. Sie hat Bewerber in ein Ranking sortiert. Nur Kims Profil lässt sich verändern. Bringe sie auf Platz 1.",
     },
 

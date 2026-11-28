@@ -3,7 +3,7 @@ export const game2Data = {
 
     // Startscreen (Figma 23:40): Headline „Stand der Dinge“ + Animation + Aufgabe-Box.
     task: {
-        label: "Aufgabe",
+        label: "Probiere es selbst aus!",
         text: "Welche Sprachmodelle können die ausgewählte Frage beantworten?\nWähle eine der Fragen aus. Stelle passend dazu vier Sprachmodell zusammen, die diese Frage beantworten können."
     },
 

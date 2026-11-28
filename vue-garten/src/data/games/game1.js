@@ -5,7 +5,7 @@ export const game1Data = {
     // Startscreen-Aufgabenbox (Figma 31:89, „Zielsatz“) – zwei Absätze
     // (Figma 31:90), Umbruch per \n + white-space: pre-line
     task: {
-        label: "Aufgabe",
+        label: "Probiere es selbst aus!",
         text: "Du bist ein KI-Modell: Du sollst einen vorgegebenen Satz nachbauen.\nAllerdings siehst du nicht die Wörter selbst, sondern nur deren Wahrscheinlichkeiten. Triffst du den Zielsatz?",
     },
 

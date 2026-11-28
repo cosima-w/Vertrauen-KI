@@ -10,7 +10,7 @@ export const game4Data = {
 
     // Startscreen-Aufgabenbox (Figma 27:62, „Zielsatz“)
     task: {
-        label: "Aufgabe",
+        label: "Probiere es selbst aus!",
         text: "Dir werden verschiedene Szenarien gezeigt. Du kannst eine KI dazu konsultieren. Wähle dazu eine der beiden vorgegebenen Fragestellungen.",
     },
 

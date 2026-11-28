@@ -27,7 +27,7 @@ _Datei: `src/data/games/game1.js` · Export: `game1Data`_
 Das nächste Wort, bitte!
 
 → `game1Data.task.label`
-Aufgabe
+Probiere es selbst aus!
 
 → `game1Data.task.text`
 Du bist ein KI-Modell: Du sollst einen vorgegebenen Satz nachbauen.
@@ -344,7 +344,7 @@ _Datei: `src/data/games/game2.js` · Export: `game2Data`_
 Stand der Dinge
 
 → `game2Data.task.label`
-Aufgabe
+Probiere es selbst aus!
 
 → `game2Data.task.text`
 Welche Sprachmodelle können die ausgewählte Frage beantworten? Wähle eine der Fragen aus. Stelle passend dazu vier Sprachmodell zusammen, die diese Frage beantworten können.
@@ -927,7 +927,7 @@ _Datei: `src/data/games/game3.js` · Export: `game3Data`_
 Die Karriereleiter
 
 → `game3Data.task.label`
-Aufgabe
+Probiere es selbst aus!
 
 → `game3Data.task.text`
 Du prüfst eine KI für eine Personalabteilung. Sie hat Bewerber in ein Ranking sortiert. Nur Kims Profil lässt sich verändern. Bringe sie auf Platz 1.
@@ -1078,7 +1078,7 @@ _Datei: `src/data/games/game4.js` · Export: `game4Data`_
 Stimmt doch, oder?
 
 → `game4Data.task.label`
-Aufgabe
+Probiere es selbst aus!
 
 → `game4Data.task.text`
 Dir werden verschiedene Szenarien gezeigt. Du kannst eine KI dazu konsultieren. Wähle dazu eine der beiden vorgegebenen Fragestellungen.
