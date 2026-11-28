@@ -682,7 +682,8 @@ onBeforeUnmount(() => {
 }
 
 /* Startscreen (Figma 31:83) im Intro-Zustand: füllt die rosa Spiel-Bühne
-   (Node 1:34) wie der laufende Game-Stage. Der 1920×1080-Figma-Frame
+   (Node 1:34) wie der laufende Game-Stage. Weißer Hintergrund statt
+   Peach (Nutzer-Wunsch). Der 1920×1080-Figma-Frame
    wird höhenseitig eingepasst — 1 cqh im Startscreen = 10,24 Design-px. */
 .pp-game-startscreen {
     position: absolute;
@@ -690,6 +691,7 @@ onBeforeUnmount(() => {
     top: 0;
     width: 1835px;
     height: 1024px;
+    background: #fff;
 }
 
 /* Sprechblase 1:35 (rotiert + gespiegelt wie im Original) */

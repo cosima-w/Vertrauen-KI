@@ -16,8 +16,9 @@
 //
 // Animation: Der Cursor wandert der Reihe nach über die vier Kacheln
 // (60 % → 22 % → 12 % → 6 %), als wäge er ab, welches Token er einsetzt –
-// über jeder Kachel wipebt er sanft auf und ab. Bei prefers-reduced-motion
-// bleibt die statische Figma-Ruheposition stehen.
+// er schwebt ruhig von Kachel zu Kachel, ganz ohne Auf/Ab (soll nicht
+// nach Klicken aussehen). Bei prefers-reduced-motion bleibt die
+// statische Figma-Ruheposition stehen.
 import { onBeforeUnmount, onMounted, ref } from "vue"
 
 const SVG_URL = "/images/game1/game1-startscreen.svg"
@@ -92,24 +93,6 @@ function setCursor(x, y, transition) {
     cursor.style.transform = `translate(${x - TIP_REST.x}px, ${y - TIP_REST.y}px)`
 }
 
-// Sanftes Schweben über einer Kachel: genau eine Sinus-Welle (bis 4
-// Einheiten auf und ab), endet wieder auf der Ausgangshöhe – der Wechsel
-// zur nächsten Fahrt beginnt ohne Sprung.
-async function hover(x, y, duration) {
-    const amplitude = 4
-    const period = 1500
-    const steps = Math.max(1, Math.round(duration / 75)) // 75-ms-Raster
-    const baseX = x - TIP_REST.x
-    const baseY = y - TIP_REST.y
-    cursor.style.transition = "none"
-    for (let i = 0; i < steps; i++) {
-        if (cancelled) return
-        const dy = amplitude * Math.sin((2 * Math.PI * (i * 75)) / period)
-        cursor.style.transform = `translate(${baseX}px, ${baseY + dy}px)`
-        await sleep(75)
-    }
-}
-
 async function runLoop() {
     await sleep(800) // Ruhe: Cursor in der Figma-Startposition
     if (cancelled) return
@@ -117,9 +100,9 @@ async function runLoop() {
     while (!cancelled) {
         const tile = TILES[index]
         setCursor(tile.x, tile.y, "transform 0.9s ease-in-out")
-        await sleep(950)
+        await sleep(950) // Fahrt + kurzer Halt über der Kachel
         if (cancelled) return
-        await hover(tile.x, tile.y, 1200) // über der Kachel abwägen
+        await sleep(600) // über der Kachel verweilen – ohne Auf/Ab
         if (cancelled) return
         index = (index + 1) % TILES.length
     }
