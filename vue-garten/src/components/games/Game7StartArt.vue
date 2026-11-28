@@ -19,14 +19,14 @@
 // der Skalierung, der Style wird verworfen und die Illustration rendert
 // nur ~47 % groß (der „zu klein“-Bug aus dem ersten Wurf).
 //
-// Animation (Nutzerwunsch): Der Cursor steht wie im Figma-Frame rechts
-// NEBEN dem Button und bleibt dort — er fährt nicht auf den Button. Pro
-// Klick dippt er nach unten (Hoch/Runter), die „klick“-Ebene wird
-// mitbewegt und eingeblendet, und der Hintergrund hinter dem Schaf
-// wechselt: Scheune → Wiese → Schnee → Scheune → … Die Scheune ist
-// dabei wie Wiese und Schnee ein Hintergrund und wird mit ausge- und
-// eingeblendet. Bei prefers-reduced-motion bleibt der statische
-// Figma-Ruhezustand stehen.
+// Animation (Nutzerwunsch, wie Game 2): Der Cursor steht wie im
+// Figma-Frame rechts neben dem Button, fährt auf den Button und klickt
+// ihn dort — beim Klicken dippt er ein paar Pixel nach unten
+// (Hoch/Runter), die „klick“-Ebene wird mitbewegt und eingeblendet.
+// Pro Klick wechselt der Hintergrund hinter dem Schaf: Scheune →
+// Wiese → Schnee → Scheune → … Die Scheune ist dabei wie Wiese und
+// Schnee ein Hintergrund und wird mit ausge- und eingeblendet. Bei
+// prefers-reduced-motion bleibt der statische Figma-Ruhezustand stehen.
 import { onBeforeUnmount, onMounted, ref } from "vue"
 
 const SVG_URL = "/images/game7/game7-startscreen.svg"
@@ -43,6 +43,7 @@ let wiese = null
 let schnee = null
 let cancelled = false
 let restShift = { x: 0, y: 0 }
+let cursorTravel = { x: 0, y: 0 }
 const timers = new Set()
 let motionQuery = null
 let onMotionChange = null
@@ -165,10 +166,9 @@ function fitToHost() {
     svg.style.top = offsetY - minY * scale + "px"
 }
 
-// „Klick-Dip“ (Hoch/Runter): Der Cursor bleibt auf seiner Ruheposition
-// rechts neben dem Button und taucht beim Drücken nur ein paar Bild-
-// schirm-Pixel nach unten ab, beim Loslassen wieder zurück. Er fährt
-// bewusst NICHT auf den Button (wie im Figma-Frame).
+// „Klick-Dip“ (Hoch/Runter): Der Cursor steht auf dem Button und taucht
+// beim Drücken ein paar Bildschirm-Pixel nach unten ab, beim Loslassen
+// wieder zurück – der Button selbst bleibt unverändert.
 function dipCursor(down) {
     const svgRect = svg.getBoundingClientRect()
     const viewBoxWidth = svg.viewBox?.baseVal?.width || 1246
@@ -177,7 +177,34 @@ function dipCursor(down) {
     const dy = (down ? DIP_PX : 0) / scale
     for (const layer of [cursor, clickLayer]) {
         layer.style.transition = "transform 140ms ease-out"
-        layer.style.transform = `translate(${restShift.x}px, ${restShift.y + dy}px)`
+        layer.style.transform = `translate(${cursorTravel.x}px, ${cursorTravel.y + dy}px)`
+    }
+}
+
+// Cursor (Normal- UND „klick“-Ebene gehören zu einer Illustration und
+// wandern gemeinsam) von der Ruheposition rechts neben dem Button auf
+// die Button-Mitte fahren. Der Weg wird rein in Benutzer-Koordinaten
+// gerechnet (Spitze → Button-Zentrum) und wirkt dadurch bei jeder
+// Panelbreite und jedem zoom identisch.
+function moveCursorToButton() {
+    const box = button.getBBox()
+    const cursorBox = cursor.getBBox()
+    // Spitze des Cursors sitzt links oben am Pfeil
+    const tipRest = {
+        x: cursorBox.x + cursorBox.width * 0.1,
+        y: cursorBox.y + cursorBox.height * 0.08,
+    }
+    const target = {
+        x: box.x + box.width * 0.5,
+        y: box.y + box.height * 0.55,
+    }
+    cursorTravel = {
+        x: target.x - tipRest.x,
+        y: target.y - tipRest.y,
+    }
+    for (const layer of [cursor, clickLayer]) {
+        layer.style.transition = "transform 0.9s ease-in-out"
+        layer.style.transform = `translate(${cursorTravel.x}px, ${cursorTravel.y}px)`
     }
 }
 
@@ -193,6 +220,9 @@ function applyBackground(step) {
 async function runLoop() {
     let step = 0 // Start: Scheune (Poster-Zustand aus dem Frame)
     await sleep(900) // Ruhe: Cursor neben dem Button wie im Frame
+    if (cancelled) return
+    moveCursorToButton() // Anfahrt: Cursor fährt auf den Button
+    await sleep(950)
     while (!cancelled) {
         // Klick: die „klick“-Ebene wird eingeblendet und dippt mit,
         // der Hintergrund wechselt hinter dem Schaf.

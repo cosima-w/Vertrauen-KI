@@ -2396,7 +2396,7 @@ Startscreen (Figma 31:83) – im Modal von `Game1TokenGame` eingebettet, im Pano
 ### components/games/Game7SheepDetector.vue
 
 - [Startscreen · Überschrift] `{game7Data.title}` (**stammt aus Teil A (Spiel-Daten)** — „Der Schaf-Detektor“, Figma-Frame)
-- [Startscreen · Illustration] `Game7StartArt` (SVG mit Button-Klick-Animation — der Cursor bleibt rechts neben der „Hintergrund ändern“-Pill stehen und dippt beim Klicken Hoch/Runter, die klick-Ebene wird mitbewegt; je Klick wechselt der Hintergrund hinter dem Schaf: Scheune → Wiese → Schnee — rein visuell, kein Text)
+- [Startscreen · Illustration] `Game7StartArt` (SVG mit Button-Klick-Animation — der Cursor fährt von rechts neben die „Hintergrund ändern“-Pill auf den Button und klickt dort mit Hoch/Runter-Bewegung, die klick-Ebene wird mitbewegt; je Klick wechselt der Hintergrund hinter dem Schaf: Scheune → Wiese → Schnee — rein visuell, kein Text)
 - [Startscreen · Aufgaben-Label] `{game7Data.task.label}` (**stammt aus Teil A (Spiel-Daten)**)
 - [Startscreen · Aufgaben-Text] `{game7Data.task.text}` (**stammt aus Teil A (Spiel-Daten)**)
 - [Z. 153 · Button] `Detektor starten`
