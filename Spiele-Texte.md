@@ -2103,6 +2103,15 @@ CAPTCHA-Klicken, Bildbeschreibungen und Objekt-Markierungen sind reale Aufgaben,
 
 _Datei: `src/data/games/game10.js` · Export: `game10Data`_
 
+→ `game10Data.title`
+Licht ins Dunkel
+
+→ `game10Data.task.label`
+Probiere es selbst aus!
+
+→ `game10Data.task.text`
+Unter dem schwarzen Schleier verbirgt sich ein Bild. Bewege die Taschenlampe und finde die Stellen, an denen eine KI Merkmale erkennt.
+
 → `game10Data.intro.title`
 Bilderkennung
 
@@ -2545,25 +2554,30 @@ Startscreen (Figma 31:83) – im Modal von `Game1TokenGame` eingebettet, im Pano
 
 ### components/games/Game10FlashlightGame.vue
 
-- [Z. 266 · Icon] `🔦`
-- [Z. 272 · Button] `Licht an! 🔦`
-- [Z. 279 · Fortschrittsanzeige] `Gefunden: {foundCount} von {zones.length}` (foundCount, zones.length)
-- [Z. 281 · Button] `← Intro`
-- [Z. 285 · Überschrift] `Woran erkennt eine KI Objekte?`
-- [Z. 287–288 · Aufgaben-Text] `Bewege die drei Lichtkreise und decke die Bereiche auf, an denen eine KI wichtige Merkmale findet.`
-- [Z. 298 · aria-label] `Schwarz verdecktes Hundebild mit drei Lichtkreisen`
-- [Z. 525 · Lampen-Badge] `✓` / `{index + 1}` (index + 1)
-- [Z. 547 · SVG-Häkchen] `✓`
-- [Z. 560 · Checklisten-Chip] `Geheimbereich {index + 1}` (index + 1; `✓` gefunden / `○` offen)
-- [Z. 566–568 · Statuszeile] `Noch dunkel — beweg die orange Taschenlampe!` / `{foundCount} von {zones.length} gefunden — weiter mit der nächsten Taschenlampe!` (foundCount, zones.length)
-- [Z. 573 · Erfolgs-Text] `✅ Alle {zones.length} Bereiche gefunden!` (zones.length)
-- [Z. 574 · Frage] `🔍 {scene.question}` (scene.question — **stammt aus Teil A (Spiel-Daten)**)
-- [Z. 578 · Button] `Zur Aufklärung →`
-- [Z. 586 · Fortschrittsanzeige] `Aufklärung · 3 Bereiche entdeckt`
-- [Z. 588 · Button] `🔦 Nochmal suchen`
-- [Z. 592 · Icon] `🔦`
-- [Z. 596 · Lernbox-Titel] `⚠️ Das Wichtigste`
-- [Z. 601 · Rückblick-Überschrift] `Deine Fundstellen im Rückblick:`
-- [Z. 602 · Listen-Item] `✓ {zone.label}` (zone.label — **stammt aus Teil A (Spiel-Daten)**)
-- [Z. 607 · Button] `Nochmal spielen`
-- [Z. 610 · Button] `Abschließen ✅`
+- [Startscreen · Überschrift] `{game10Data.title}` (**stammt aus Teil A (Spiel-Daten)** — „Licht ins Dunkel“, Figma-Frame)
+- [Startscreen · Illustration] `Game10StartArt` (SVG mit Taschenlampen-Animation — die Taschenlampe fährt nacheinander zu drei Stellen auf der schwarzen Fläche; an jeder Stelle blüht ein weich randverlaufender Lichtkreis auf, der die Fläche dort freigibt und offen bleibt; am Ende blenden alle Lichtkreise aus, die Lampe fährt zurück und der Loop startet neu — rein visuell, kein Text)
+- [Startscreen · Aufgaben-Label] `{game10Data.task.label}` (**stammt aus Teil A (Spiel-Daten)**)
+- [Startscreen · Aufgaben-Text] `{game10Data.task.text}` (**stammt aus Teil A (Spiel-Daten)**)
+- [Startscreen · Button] `Los geht’s`
+- [Z. 268 · Fortschrittsanzeige] `Gefunden: {foundCount} von {zones.length}` (foundCount, zones.length)
+- [Z. 270 · Button] `← Intro`
+- [Z. 274 · Überschrift] `Woran erkennt eine KI Objekte?`
+- [Z. 276–277 · Aufgaben-Text] `Bewege die drei Lichtkreise und decke die Bereiche auf, an denen eine KI wichtige Merkmale findet.`
+- [Z. 287 · aria-label] `Schwarz verdecktes Hundebild mit drei Lichtkreisen`
+- [Z. 514 · Lampen-Badge] `✓` / `{index + 1}` (index + 1)
+- [Z. 536 · SVG-Häkchen] `✓`
+- [Z. 549 · Checklisten-Chip] `Geheimbereich {index + 1}` (index + 1; `✓` gefunden / `○` offen)
+- [Z. 554–557 · Statuszeile] `Noch dunkel — beweg die orange Taschenlampe!` / `{foundCount} von {zones.length} gefunden — weiter mit der nächsten Taschenlampe!` (foundCount, zones.length)
+- [Z. 562 · Erfolgs-Text] `✅ Alle {zones.length} Bereiche gefunden!` (zones.length)
+- [Z. 563 · Frage] `🔍 {scene.question}` (scene.question — **stammt aus Teil A (Spiel-Daten)**)
+- [Z. 567 · Button] `Zur Aufklärung →`
+- [Z. 575 · Fortschrittsanzeige] `Aufklärung · 3 Bereiche entdeckt`
+- [Z. 577 · Button] `🔦 Nochmal suchen`
+- [Z. 581 · Icon] `🔦`
+- [Z. 585 · Lernbox-Titel] `⚠️ Das Wichtigste`
+- [Z. 590 · Rückblick-Überschrift] `Deine Fundstellen im Rückblick:`
+- [Z. 591 · Listen-Item] `✓ {zone.label}` (zone.label — **stammt aus Teil A (Spiel-Daten)**)
+- [Z. 596 · Button] `Nochmal spielen`
+- [Z. 599 · Button] `Abschließen ✅`
+
+(Removed: der alte Intro-Screen mit 🔦-Icon, Intro-Absatz „Unter dem schwarzen Schleier verbirgt sich ein Bild …“ und „Licht an! 🔦“-Button – ersetzt durch den 1:1-Startscreen aus Figma („Licht ins Dunkel“) mit Game10StartArt-Animation (Taschenlampe gibt Teile der schwarzen Fläche frei, wie im Spiel), Aufgabenbox („Probiere es selbst aus!“) und „Los geht’s“-CTA. Die Intro-Texte bleiben in game10.js liegen; das Intro-Icon 🔦 ist entfallen.)

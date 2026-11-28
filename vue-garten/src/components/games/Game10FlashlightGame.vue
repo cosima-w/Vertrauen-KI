@@ -2,6 +2,7 @@
 import { ref, computed, onMounted, onBeforeUnmount } from "vue"
 import "@/assets/game-shared.css"
 import BaseButton from "@/components/ui/BaseButton.vue"
+import Game10StartArt from "./Game10StartArt.vue"
 import { game10Data } from "@/data/games/game10"
 
 // Mini-Game 10 „Bilderkennung": Ein Hundebild ist vollständig schwarz
@@ -243,15 +244,21 @@ onBeforeUnmount(detachPointerListeners)
 
 <template>
     <div class="game10-root mini-game-box">
-        <!-- ══ Intro ══ -->
-        <div v-if="view === 'intro'" class="game-screen game10-intro">
-            <div class="game-icon">🔦</div>
-            <h2>{{ game10Data.intro.title }}</h2>
+        <!-- ══ Startscreen („Licht ins Dunkel“) ══ -->
+        <div v-if="view === 'intro'" class="game10-overview">
+            <h2 class="game10-title">{{ game10Data.title }}</h2>
 
-            <p class="game10-intro-text" v-html="game10Data.intro.text"></p>
+            <Game10StartArt class="game10-art" />
 
-            <BaseButton class="game10-cta" variant="primary" size="md" @click="startGame">
-                Licht an! 🔦
+            <div class="game10-task-box">
+                <div class="game10-task-inner">
+                    <span class="game10-task-label">{{ game10Data.task.label }}</span>
+                    <p class="game10-task-text">{{ game10Data.task.text }}</p>
+                </div>
+            </div>
+
+            <BaseButton class="game10-start-cta" variant="primary" size="md" @click="startGame">
+                Los geht’s
             </BaseButton>
         </div>
 
@@ -623,6 +630,108 @@ onBeforeUnmount(detachPointerListeners)
 
 .game10-cta {
     margin-top: 14px;
+}
+
+/* ── Startscreen: 1:1-Bühne wie bei Game 2/3/4/6/7/8/9 ──
+   Alle Positionen sind Prozentwerte des Figma-Frames (1920×1080),
+   Maße und Typografie hängen an cqh (1 cqh = 1 % der Bühnenhöhe =
+   10,8 Frame-px). Die Obergrenze folgt dem Game-10-Root (zoom 1.05),
+   damit nichts scrollt. */
+.game10-overview {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1920 / 1502;
+    max-height: calc(calc(100vh - 28px) / 1.05);
+    container-type: size;
+    text-align: center;
+}
+
+/* Titel: Cabinet Grotesk Bold 54, orange, zentriert (Frame-Farbe
+   #e56837) */
+.game10-overview .game10-title {
+    position: absolute;
+    top: 7.037%; /* 76/1080 */
+    left: 0;
+    right: 0;
+    margin: 0;
+    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
+    font-size: 5cqh; /* 54/10,8 */
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.1cqh; /* -1,08/10,8 */
+    color: #e56837;
+}
+
+/* Illustration: Artboard 1246×400 des Nutzer-SVGs, im Frame 1:1
+   (top 197, exakt mittig — Frame-PNG-Vermessung: schwarze Fläche
+   x 614..1301 / y 197..592, Taschenlampe x 348..595) */
+.game10-overview .game10-art {
+    position: absolute;
+    top: 18.241%; /* 197/1080 */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 115.37cqh; /* 1246/10,8 */
+    height: 37.037cqh; /* 400/10,8 */
+}
+
+/* Aufgabe-Box: 1243×254, Creme, Radius 32 */
+.game10-overview .game10-task-box {
+    position: absolute;
+    top: 60.093%; /* 649/1080 */
+    left: 0;
+    right: 0;
+    width: 115.093cqh; /* 1243/10,8 */
+    min-height: 23.519cqh; /* 254/10,8 */
+    margin: 0 auto;
+    padding: 2.963cqh; /* 32/10,8 */
+    border-radius: 2.963cqh;
+    background: #fff5ef;
+    display: flex;
+    justify-content: center;
+    text-align: left;
+}
+
+/* Textblock: 1074 Frame-px breit, horizontal im Box-Zentrum */
+.game10-task-inner {
+    width: 99.444cqh; /* 1074/10,8 */
+}
+
+/* „Probiere es selbst aus!“ + Fließtext: Lora 27, einheitliche
+   42-px-Zeilenhöhe */
+.game10-overview .game10-task-label {
+    display: block;
+    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
+    font-size: 2.5cqh; /* 27/10,8 */
+    font-weight: 700;
+    line-height: 3.889cqh; /* 42/10,8 */
+    color: #e56837;
+}
+
+.game10-overview .game10-task-text {
+    margin: 0;
+    font-size: 2.5cqh;
+    font-weight: 600;
+    line-height: 3.889cqh;
+    color: #2b2b2b;
+}
+
+/* CTA „Los geht’s“: Orange-Pill, Text 28 Extrabold (eigene Klasse —
+   .game10-cta bringt einen Fließtext-Margin mit) */
+.game10-overview .game10-start-cta {
+    position: absolute;
+    top: 87.222%; /* 942/1080 */
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    width: fit-content;
+    padding: 2.222cqh 3.704cqh; /* 24/40 */
+    border-radius: 999px;
+    background: #e56837;
+    box-shadow: none;
+    font-size: 2.593cqh; /* 28/10,8 */
+    font-weight: 800;
+    line-height: 2.87cqh; /* 31/10,8 */
+    letter-spacing: normal;
 }
 
 .game10-intro-text {

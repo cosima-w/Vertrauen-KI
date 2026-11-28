@@ -9,6 +9,16 @@
 // sind als Anteile an Breite/Höhe (0..1) angegeben und bei eigenem Bild
 // hier anpassbar.
 export const game10Data = {
+    title: "Licht ins Dunkel",
+
+    // Startscreen-Aufgabenbox (Text nach Nutzer-Freigabe, 28.11.2026 —
+    // der Figma-Frame enthielt den falschen Aufgaben-Text aus Game 2);
+    // Label-Baustein wie in Game 1–9 („Probiere es selbst aus!“).
+    task: {
+        label: "Probiere es selbst aus!",
+        text: "Unter dem schwarzen Schleier verbirgt sich ein Bild. Bewege die Taschenlampe und finde die Stellen, an denen eine KI Merkmale erkennt.",
+    },
+
     intro: {
         title: "Bilderkennung",
         text: `Unter dem schwarzen Schleier verbirgt sich ein Bild. Mit drei Taschenlampen suchst du die Stellen, an denen eine KI ein Objekt erkennt. Welche drei Stellen sind es? Finde es heraus!`,
