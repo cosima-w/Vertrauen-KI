@@ -14,13 +14,14 @@
 // (width/height 100 %) — die Animation rechnet in User-Koordinaten und
 // skaliert automatisch mit.
 //
-// Animation (Nutzerwunsch „wie im Game"): Die Taschenlampe fährt
-// nacheinander zu drei Stellen auf der schwarzen Fläche. An jeder Stelle
-// blüht ein weich randverlaufender Lichtkreis auf, der die Fläche dort
-// freigibt — exakt die Lichtkreis-Mechanik aus dem Spiel (SVG-Maske mit
-// radialem Gradient wie game10-lamp-hole, plus dezenter warmer Schein).
-// Sind alle drei Stellen freigegeben, blenden die Lichtkreise aus, die
-// Lampe fährt zurück und der Loop beginnt von vorn. Bei
+// Animation („wie im Game“, nach Nutzerkorrektur): Es gibt nur EINEN
+// Lichtkreis — genau dort, wo der Lampenkopf hinleuchtet. Die Lampe
+// fährt lichtlos auf die schwarze Fläche (bleibt während der ganzen
+// Leuchtphase mit Körper und Lichtkreis komplett ÜBER der Fläche), das
+// Licht geht an, die Lampe streicht in Zickzack über die Fläche — der
+// weich randverlaufende Lichtkreis folgt dem Lampenkopf und gibt die
+// Fläche nur dort frei. Danach geht das Licht aus (nichts bleibt
+// stehen), die Lampe fährt zurück und der Loop beginnt von vorn. Bei
 // prefers-reduced-motion bleibt der statische Figma-Ruhezustand stehen.
 import { onBeforeUnmount, onMounted, ref } from "vue"
 
@@ -32,10 +33,8 @@ const artHost = ref(null)
 let svg = null
 let lamp = null
 let blackRect = null
-let overlay = null
-let holeCircles = []
-let glowCircles = []
-let spots = []
+let holeCircle = null
+let glowCircle = null
 let cancelled = false
 const timers = new Set()
 let motionQuery = null
@@ -48,19 +47,30 @@ let restTip = { x: 260.7, y: 186.9 }
 
 // Lichtkreis: Radius und Abstand der Kreismitte VOR der Lampenspitze —
 // wie im Spiel (dort liegt die Kreismitte etwa einen Lampenradius vor
-// dem Lampenkopf). Der Kreis bleibt komplett auf der schwarzen Fläche
-// (x 279.5..966.6, y 0..396).
+// dem Lampenkopf).
 const HOLE_R = 62
 const HOLE_AHEAD = 68
 
-// Zeiten des Loops (Bildschirm-Zeiten): Ruhe wie im Frame → pro Stelle
-// fahren/Licht aufblühen lassen → alle freigegeben halten → ausblenden,
+// Scanpfad der Lampenspitze (Anteile an der schwarzen Fläche) — so
+// gewählt, dass während der ganzen Leuchtphase Lampe (B=247, H=105)
+// und Lichtkreis (r=62, 68 vor der Spitze) vollständig AUF der Fläche
+// bleiben. Zickzack: oben links → oben rechts → Mitte links → unten
+// rechts.
+const SCAN_PATH = [
+    { x: 0.41, y: 0.3 },
+    { x: 0.79, y: 0.4 },
+    { x: 0.43, y: 0.63 },
+    { x: 0.79, y: 0.81 },
+]
+
+// Zeiten des Loops (Bildschirm-Zeiten): Ruhe wie im Frame → auf die
+// Fläche fahren → Licht an → über die Fläche streichen → Licht aus →
 // zurückfahren, neu.
 const REST_MS = 1000
 const TRAVEL_MS = 700
 const BLOOM_MS = 380
-const HOLD_MS = 240
-const ALL_DONE_MS = 1600
+const SCAN_MS = 2700 // 3 Segmente à 900 ms
+const HOLD_LIT_MS = 400
 const FADE_MS = 400
 const RETURN_MS = 600
 
@@ -95,10 +105,11 @@ function rectBounds() {
     }
 }
 
-// Szene aufbauen: radialer Gradient für die Löcher (schwarze Mitte =
+// Szene aufbauen: radialer Gradient für das Lichtloch (schwarze Mitte =
 // Fläche frei → weißer Rand = Fläche bleibt, exakt wie game10-lamp-hole
 // im Spiel), warmer Schein-Gradient, Maske auf der schwarzen Fläche und
-// das Schein-Overlay zwischen Fläche und Lampe.
+// der Schein als Overlay zwischen Fläche und Lampe. Beide Kreise sind
+// positionslos (r 0) und folgen im Scan dem Lampenkopf.
 function setupScene() {
     const defs = el("defs", {})
 
@@ -122,37 +133,31 @@ function setupScene() {
         height: "400",
     })
     mask.appendChild(el("rect", { x: "0", y: "0", width: "1246", height: "400", fill: "#fff" }))
-    holeCircles = spots.map((spot) => {
-        const circle = el("circle", {
-            cx: String(spot.x + HOLE_AHEAD),
-            cy: String(spot.y),
-            r: "0",
-            fill: "url(#game10-start-hole-grad)",
-        })
-        mask.appendChild(circle)
-        return circle
+    holeCircle = el("circle", {
+        cx: "0",
+        cy: "0",
+        r: "0",
+        fill: "url(#game10-start-hole-grad)",
+        "fill-opacity": "1",
     })
+    mask.appendChild(holeCircle)
     defs.appendChild(mask)
     svg.appendChild(defs)
 
-    // Maske auf die schwarze Fläche — die Lichtkreis-Löcher „löschen"
-    // die Deckschicht dort und geben die Fläche frei.
+    // Maske auf die schwarze Fläche — das Lichtloch „löscht" die
+    // Deckschicht dort und gibt die Fläche frei.
     blackRect.setAttribute("mask", "url(#game10-start-holes)")
 
-    // Warmer Schein je Lichtkreis — liegt ÜBER der Fläche, aber UNTER
-    // der Lampe, damit die Lampe immer oben liegt.
-    overlay = el("g", {})
-    glowCircles = spots.map((spot) => {
-        const circle = el("circle", {
-            cx: String(spot.x + HOLE_AHEAD),
-            cy: String(spot.y),
-            r: "0",
-            fill: "url(#game10-start-glow-grad)",
-            opacity: "0",
-        })
-        overlay.appendChild(circle)
-        return circle
+    // Warmer Schein — liegt ÜBER der Fläche, aber UNTER der Lampe.
+    glowCircle = el("circle", {
+        cx: "0",
+        cy: "0",
+        r: "0",
+        fill: "url(#game10-start-glow-grad)",
+        opacity: "0",
     })
+    const overlay = el("g", {})
+    overlay.appendChild(glowCircle)
     svg.insertBefore(overlay, lamp)
 }
 
@@ -162,11 +167,37 @@ function moveLamp(x, y) {
     lamp.style.transform = `translate(${x - restTip.x}px, ${y - restTip.y}px)`
 }
 
+// Lichtkreis (Loch in der Deckschicht + warmer Schein) an die Position
+// setzen, auf die der Lampenkopf leuchtet.
+function setLightPosition(x, y) {
+    const cx = String(x + HOLE_AHEAD)
+    const cy = String(y)
+    holeCircle.setAttribute("cx", cx)
+    holeCircle.setAttribute("cy", cy)
+    glowCircle.setAttribute("cx", cx)
+    glowCircle.setAttribute("cy", cy)
+}
+
+// Position auf dem Zickzack-Scanpfad bei t (0..1) — pro Segment
+// Smoothstep, damit die Lampe an den Ecken kurz „verweilt".
+function scanPoint(t, path) {
+    const segments = path.length - 1
+    const s = Math.min(t, 1) * segments
+    let index = Math.floor(s)
+    if (index >= segments) index = segments - 1
+    const f = s - index
+    const ease = f * f * (3 - 2 * f)
+    const from = path[index]
+    const to = path[index + 1]
+    return {
+        x: from.x + (to.x - from.x) * ease,
+        y: from.y + (to.y - from.y) * ease,
+    }
+}
+
 // Licht an: Loch und Schein blühen gemeinsam auf (ease-out, per RAF —
 // Radius-Attribute sind nicht überall als CSS animierbar).
-function bloom(index, ms) {
-    const hole = holeCircles[index]
-    const glow = glowCircles[index]
+function bloom(ms) {
     return new Promise((resolve) => {
         const start = performance.now()
         function frame(now) {
@@ -177,9 +208,9 @@ function bloom(index, ms) {
             const t = Math.min(1, (now - start) / ms)
             const ease = 1 - (1 - t) * (1 - t)
             const r = String(HOLE_R * ease)
-            hole.setAttribute("r", r)
-            glow.setAttribute("r", r)
-            glow.setAttribute("opacity", String(ease))
+            holeCircle.setAttribute("r", r)
+            glowCircle.setAttribute("r", r)
+            glowCircle.setAttribute("opacity", String(ease))
             if (t < 1) requestAnimationFrame(frame)
             else resolve()
         }
@@ -187,8 +218,30 @@ function bloom(index, ms) {
     })
 }
 
-// Alle Lichtkreise weich ausblenden (Loch-Füllalpha + Schein-Opacity).
-function fadeAll(ms) {
+// Über die Fläche streichen: Lampe UND Lichtkreis werden pro Frame
+// zusammen bewegt (CSS-Transition wäre hier nicht synchron zum Loch).
+function sweep(path, ms) {
+    return new Promise((resolve) => {
+        const start = performance.now()
+        function frame(now) {
+            if (cancelled || !svg) {
+                resolve()
+                return
+            }
+            const t = Math.min(1, (now - start) / ms)
+            const pos = scanPoint(t, path)
+            moveLamp(pos.x, pos.y)
+            setLightPosition(pos.x, pos.y)
+            if (t < 1) requestAnimationFrame(frame)
+            else resolve()
+        }
+        requestAnimationFrame(frame)
+    })
+}
+
+// Licht aus: Loch-Füllalpha und Schein-Opacity weich zurück auf 0 —
+// nichts bleibt stehen.
+function fadeLight(ms) {
     return new Promise((resolve) => {
         const start = performance.now()
         function frame(now) {
@@ -198,8 +251,8 @@ function fadeAll(ms) {
             }
             const t = Math.min(1, (now - start) / ms)
             const factor = String(1 - t)
-            for (const hole of holeCircles) hole.setAttribute("fill-opacity", factor)
-            for (const glow of glowCircles) glow.setAttribute("opacity", factor)
+            holeCircle.setAttribute("fill-opacity", factor)
+            glowCircle.setAttribute("opacity", factor)
             if (t < 1) requestAnimationFrame(frame)
             else resolve()
         }
@@ -207,46 +260,49 @@ function fadeAll(ms) {
     })
 }
 
-// Ruhe-Zustand: Löcher zu, Schein aus (wie im Frame).
-function resetHoles() {
-    for (const hole of holeCircles) {
-        hole.setAttribute("r", "0")
-        hole.setAttribute("fill-opacity", "1")
-    }
-    for (const glow of glowCircles) {
-        glow.setAttribute("r", "0")
-        glow.setAttribute("opacity", "0")
-    }
+// Ruhe-Zustand des Lichts: aus (wie im Frame).
+function resetLight() {
+    holeCircle.setAttribute("r", "0")
+    holeCircle.setAttribute("fill-opacity", "1")
+    glowCircle.setAttribute("r", "0")
+    glowCircle.setAttribute("opacity", "0")
 }
 
 async function runLoop() {
     await sleep(REST_MS) // Ruhe wie im Frame: Lampe links neben der Fläche
     while (!cancelled) {
-        for (let index = 0; index < spots.length; index++) {
-            const spot = spots[index]
-            // 1) Zur Stelle fahren (Licht aus)
-            lamp.style.transition = `transform ${TRAVEL_MS}ms ease-in-out`
-            moveLamp(spot.x, spot.y)
-            await sleep(TRAVEL_MS)
-            if (cancelled) return
-            // 2) Licht an — der Lichtkreis blüht auf und gibt die
-            //    Fläche an dieser Stelle frei (bleibt offen)
-            await bloom(index, BLOOM_MS)
-            if (cancelled) return
-            await sleep(HOLD_MS)
-            if (cancelled) return
-        }
-        // 3) Alle drei Stellen freigegeben — Ergebnis halten
-        await sleep(ALL_DONE_MS)
+        const bounds = rectBounds()
+        const path = SCAN_PATH.map((point) => ({
+            x: bounds.x + bounds.width * point.x,
+            y: bounds.y + bounds.height * point.y,
+        }))
+        const entry = path[0]
+        // 1) Auf die Fläche fahren (lichtlos)
+        lamp.style.transition = `transform ${TRAVEL_MS}ms ease-in-out`
+        moveLamp(entry.x, entry.y)
+        await sleep(TRAVEL_MS)
         if (cancelled) return
-        // 4) Lichtkreise ausblenden, Lampe fährt zurück (parallel)
-        const fadeDone = fadeAll(FADE_MS)
+        // 2) Licht an — der Lichtkreis blüht vor dem Lampenkopf auf
+        setLightPosition(entry.x, entry.y)
+        await bloom(BLOOM_MS)
+        if (cancelled) return
+        // 3) Über die Fläche streichen — das Licht folgt dem Kopf und
+        //    gibt nur dort die Fläche frei, wo hingeleuchtet wird
+        lamp.style.transition = "none"
+        await sweep(path, SCAN_MS)
+        if (cancelled) return
+        await sleep(HOLD_LIT_MS)
+        if (cancelled) return
+        // 4) Licht aus — nichts bleibt stehen
+        await fadeLight(FADE_MS)
+        if (cancelled) return
+        // 5) Zurück zur Ruheposition (lichtlos)
         lamp.style.transition = `transform ${RETURN_MS}ms ease-in-out`
         moveLamp(restTip.x, restTip.y)
-        await Promise.all([fadeDone, sleep(RETURN_MS)])
+        await sleep(RETURN_MS)
         if (cancelled) return
-        // 5) Reset: Löcher schließen, nächste Runde
-        resetHoles()
+        // 6) Reset: nächste Runde
+        resetLight()
         void svg.getBoundingClientRect() // Reflow: Reset committen
         await sleep(REST_MS)
         if (cancelled) return
@@ -254,11 +310,11 @@ async function runLoop() {
 }
 
 // Statischer Zustand (reduced motion / Umschalten während der Laufzeit):
-// Poster-Zustand aus Figma — Lampe in Ruheposition, keine Lichtkreise.
+// Poster-Zustand aus Figma — Lampe in Ruheposition, kein Licht.
 function staticState() {
     lamp.style.transition = "none"
     lamp.style.transform = "none"
-    resetHoles()
+    resetLight()
 }
 
 onMounted(async () => {
@@ -273,16 +329,6 @@ onMounted(async () => {
         lamp = svg?.querySelector("#Taschenlampe")
         blackRect = ebene?.querySelector("rect") || null
         if (!svg || !lamp || !blackRect) return
-
-        // Drei Zielpunkte der Lampenspitze, proportional auf der
-        // schwarzen Fläche verteilt (wie die drei Geheimbereiche im
-        // Spiel: oben, mitte-rechts, unten).
-        const bounds = rectBounds()
-        spots = [
-            { x: bounds.x + bounds.width * 0.18, y: bounds.y + bounds.height * 0.28 },
-            { x: bounds.x + bounds.width * 0.72, y: bounds.y + bounds.height * 0.55 },
-            { x: bounds.x + bounds.width * 0.34, y: bounds.y + bounds.height * 0.8 },
-        ]
 
         setupScene()
 
