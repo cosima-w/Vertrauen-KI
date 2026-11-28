@@ -10,21 +10,23 @@
 // wird per fetch lazy geladen und injiziert, damit sie nicht im
 // JS-Bundle landet.
 //
-// Größe: Anders als bei Game 1–6 liegt der Cursor im SVG-Export unter
-// dem Button, im Figma-Frame aber rechts daneben — die übrigen Ebenen
-// (Scheune/Schaf/Button) sind relativ zueinander identisch (PNG-Abgleich:
-// Frame-Illustration 343×359 bei top 224, Mittelpunkt 49,5 Frame-px
-// rechts der Mitte). Der Cursor und die „klick“-Ebene werden deshalb
-// per Ruhe-Versatz auf die Figma-Position gebracht; fitToHost misst nur
-// das Poster-Set — die Hintergründe erscheinen erst beim Klick und
-// überstehen die Stage symmetrisch (overflow bleibt sichtbar).
+// Größe: fitToHost misst das Poster-Set (Scheune, Schaf, Button, Cursor
+// in Ruheposition) und skaliert es exakt in die Figma-Stage (343×359
+// Frame-Pixel) — der Cluster füllt die Stage 1:1 wie im Frame-PNG.
+// WICHTIG: getBBox() liefert DOMRect-Objekte; deren width/height sind
+// Prototype-Getter und gehen bei einem {…spread} verloren. Alle Boxen
+// werden deshalb sofort als Plain-Objects kopiert — sonst landet NaN in
+// der Skalierung, der Style wird verworfen und die Illustration rendert
+// nur ~47 % groß (der „zu klein“-Bug aus dem ersten Wurf).
 //
-// Animation (Nutzerwunsch, wie Game 2): Der Cursor erscheint rechts
-// neben dem Button, fährt auf den Button und klickt ihn — beim Klicken
-// taucht er ein paar Pixel nach unten (Hoch/Runter), die „klick“-Ebene
-// wird mitbewegt und eingeblendet. Pro Klick wechselt der Hintergrund
-// hinter der Scheune: nichts → Wiese → Schnee → nichts → … Bei
-// prefers-reduced-motion bleibt der statische Figma-Ruhezustand stehen.
+// Animation (Nutzerwunsch): Der Cursor steht wie im Figma-Frame rechts
+// NEBEN dem Button und bleibt dort — er fährt nicht auf den Button. Pro
+// Klick dippt er nach unten (Hoch/Runter), die „klick“-Ebene wird
+// mitbewegt und eingeblendet, und der Hintergrund hinter dem Schaf
+// wechselt: Scheune → Wiese → Schnee → Scheune → … Die Scheune ist
+// dabei wie Wiese und Schnee ein Hintergrund und wird mit ausge- und
+// eingeblendet. Bei prefers-reduced-motion bleibt der statische
+// Figma-Ruhezustand stehen.
 import { onBeforeUnmount, onMounted, ref } from "vue"
 
 const SVG_URL = "/images/game7/game7-startscreen.svg"
@@ -41,22 +43,26 @@ let wiese = null
 let schnee = null
 let cancelled = false
 let restShift = { x: 0, y: 0 }
-let cursorTravelX = 0
-let cursorTravelY = 0
-let rafId = 0
 const timers = new Set()
 let motionQuery = null
 let onMotionChange = null
 
-// Ruheposition des Cursors relativ zur Button-BBox (aus dem Figma-Frame
-// gemessen: Cursor-Spitze ≈ Button-Zentrum + 0,76 × Button-Breite nach
-// rechts und + 0,19 × Button-Höhe nach unten). Skalierungsunabhängig,
-// weil beide Größen aus derselben BBox kommen.
-const REST_DX_RATIO = 0.7586
-const REST_DY_RATIO = 0.1935
+// Ruheposition des Cursors relativ zur Button-BBox (aus dem Frame-PNG
+// gemessen: Cursor-Spitze ≈ Button-Zentrum + 0,74 × Button-Breite nach
+// rechts und + 0,25 × Button-Höhe nach unten — die Spitze zeigt Richtung
+// Button- Kante, der Pfeil bleibt aber daneben stehen). Skalierungs-
+// unabhängig, weil beide Größen aus derselben BBox kommen.
+const REST_DX_RATIO = 0.74
+const REST_DY_RATIO = 0.248
 
-// Hintergrund-Zyklus pro Klick: 0 = Wiese, 1 = Schnee, 2 = nichts
-// (Startzustand des Posters). Danach wieder von vorn.
+// Klick-Dip in Bildschirm-Pixeln (wird über den SVG-Skalierungsfaktor in
+// Benutzer-Koordinaten zurückgerechnet und wirkt daher bei jeder
+// Panelbreite und jedem zoom gleich).
+const DIP_PX = 4
+
+// Hintergrund-Zyklus pro Klick: 0 = Scheune (Poster-Zustand aus dem
+// Frame), 1 = Wiese, 2 = Schnee. Die Scheune ist wie Wiese und Schnee
+// ein Hintergrund und wird mit ein-/ausgeblendet.
 const BG_STEPS = 3
 
 function sleep(ms) {
@@ -102,15 +108,21 @@ function applyRestShift(transition) {
 // Misst die gemeinsame BBox des Poster-Sets (Scheune, Schaf, Button,
 // Cursor + „klick“ in Ruheposition) und skaliert das SVG so, dass der
 // Cluster exakt in den (per CSS vorgegebenen) Container passt. Die
-// Hintergründe (Wiese/Schnee) zählen bewusst nicht mit — sie erscheinen
-// erst beim Klicken. Freie Ränder der 1246×768-Leinwand bleiben
-// transparent.
+// Hintergründe Wiese/Schnee zählen bewusst nicht mit — sie erscheinen
+// erst beim Klicken und überstehen die Stage symmetrisch.
 function fitToHost() {
     clickLayer.style.display = "inline"
     const boxes = []
     for (const layer of [scheune, schaf, button, cursor, clickLayer]) {
         const box = layer.getBBox()
-        boxes.push(box)
+        // DOMRect → Plain-Object: Der Spread auf einem DOMRect würde
+        // width/height (Prototype-Getter) verlieren und NaN produzieren.
+        boxes.push({
+            x: box.x,
+            y: box.y,
+            width: box.width,
+            height: box.height,
+        })
     }
     clickLayer.style.display = "none"
     // Cursor + „klick“ sitzen in Ruheposition rechts neben dem Button —
@@ -153,84 +165,58 @@ function fitToHost() {
     svg.style.top = offsetY - minY * scale + "px"
 }
 
-// Cursor (Normal- UND „klick“-Ebene gehören zu einer Illustration und
-// wandern gemeinsam) von der Ruheposition auf die Button-Mitte fahren.
-// Der Weg wird am Bildschirm gemessen und über den Skalierungsfaktor des
-// SVG in Benutzer-Koordinaten zurückgerechnet – funktioniert dadurch
-// unabhängig von Panelbreite und zoom.
-function moveCursorToButton() {
-    const svgRect = svg.getBoundingClientRect()
-    const viewBoxWidth = svg.viewBox?.baseVal?.width || 1246
-    const scale = svgRect.width / viewBoxWidth
-    if (!scale) return
-    const cursorRect = cursor.getBoundingClientRect()
-    const buttonRect = button.getBoundingClientRect()
-    // Spitze des Cursors sitzt links oben am Pfeil
-    const tipX = cursorRect.left + cursorRect.width * 0.1
-    const tipY = cursorRect.top + cursorRect.height * 0.08
-    const targetX = buttonRect.left + buttonRect.width * 0.5
-    const targetY = buttonRect.top + buttonRect.height * 0.55
-    cursorTravelX = (targetX - tipX) / scale
-    cursorTravelY = (targetY - tipY) / scale
-    for (const layer of [cursor, clickLayer]) {
-        layer.style.transition = "transform 0.9s ease-in-out"
-        layer.style.transform = `translate(${cursorTravelX}px, ${cursorTravelY}px)`
-    }
-}
-
-// Minimaler „Klick-Dip“ (Hoch/Runter): Beim Drücken taucht der Cursor
-// (mit der „klick“-Ebene gemeinsam) ein paar Bildschirm-Pixel nach
-// unten, beim Loslassen wieder zurück – der Button selbst bleibt
-// unverändert.
+// „Klick-Dip“ (Hoch/Runter): Der Cursor bleibt auf seiner Ruheposition
+// rechts neben dem Button und taucht beim Drücken nur ein paar Bild-
+// schirm-Pixel nach unten ab, beim Loslassen wieder zurück. Er fährt
+// bewusst NICHT auf den Button (wie im Figma-Frame).
 function dipCursor(down) {
     const svgRect = svg.getBoundingClientRect()
     const viewBoxWidth = svg.viewBox?.baseVal?.width || 1246
     const scale = svgRect.width / viewBoxWidth
     if (!scale) return
-    const dy = (down ? 4 : 0) / scale
+    const dy = (down ? DIP_PX : 0) / scale
     for (const layer of [cursor, clickLayer]) {
         layer.style.transition = "transform 140ms ease-out"
-        layer.style.transform = `translate(${cursorTravelX}px, ${cursorTravelY + dy}px)`
+        layer.style.transform = `translate(${restShift.x}px, ${restShift.y + dy}px)`
     }
 }
 
+// Hintergrundwechsel hinter dem Schaf: Die drei Hintergründe liegen
+// alle übereinander und werden nur über opacity ein-/ausgeblendet
+// (weicher Überblend); „Scheune“ entspricht dem Poster-Zustand.
 function applyBackground(step) {
-    // Weicher Überblendung des Hintergrunds hinter der Scheune;
-    // „nichts“ entspricht dem Poster-Zustand.
-    wiese.style.opacity = step === 0 ? "1" : "0"
-    schnee.style.opacity = step === 1 ? "1" : "0"
+    scheune.style.opacity = step === 0 ? "1" : "0"
+    wiese.style.opacity = step === 1 ? "1" : "0"
+    schnee.style.opacity = step === 2 ? "1" : "0"
 }
 
 async function runLoop() {
-    let step = 0 // Start: kein Hintergrund (Poster)
-    await sleep(650) // Ruhe: Cursor neben dem Button
-    if (cancelled) return
-    moveCursorToButton()
-    await sleep(950)
+    let step = 0 // Start: Scheune (Poster-Zustand aus dem Frame)
+    await sleep(900) // Ruhe: Cursor neben dem Button wie im Frame
     while (!cancelled) {
         // Klick: die „klick“-Ebene wird eingeblendet und dippt mit,
-        // der Hintergrund wechselt hinter der Scheune.
+        // der Hintergrund wechselt hinter dem Schaf.
         show(clickLayer, true)
         dipCursor(true)
-        applyBackground(step)
         step = (step + 1) % BG_STEPS
-        await sleep(500)
+        applyBackground(step)
+        await sleep(550)
         if (cancelled) return
         show(clickLayer, false)
         dipCursor(false) // Cursor kommt wieder hoch
-        await sleep(1700) // neuen Hintergrund halten
+        await sleep(1750) // neuen Hintergrund halten
         if (cancelled) return
     }
 }
 
 // Statischer Zustand (reduced motion / Umschalten während der Laufzeit):
-// Poster-Zustand aus Figma – Cursor rechts neben dem Button, kein
-// Hintergrund, „klick“-Ebene aus.
+// Poster-Zustand aus Figma – Scheune sichtbar, Cursor rechts neben dem
+// Button, „klick“-Ebene aus.
 function staticState() {
-    for (const layer of [wiese, schnee]) {
+    for (const layer of [scheune, wiese, schnee]) {
         layer.style.transition = "none"
-        layer.style.opacity = "0"
     }
+    applyBackground(0)
     show(clickLayer, false)
     applyRestShift("none")
 }
@@ -264,13 +250,13 @@ onMounted(async () => {
         computeRestShift()
         applyRestShift("none")
 
-        // Hintergründe: eingeschaltet, aber transparent — gesteuert wird
-        // nur über opacity (weicher Wechsel beim Klicken).
-        for (const layer of [wiese, schnee]) {
+        // Alle drei Hintergründe: eingeschaltet, aber transparent —
+        // gesteuert wird nur über opacity (weicher Wechsel beim Klicken).
+        for (const layer of [scheune, wiese, schnee]) {
             layer.style.display = "inline"
             layer.style.transition = "opacity 0.35s ease"
-            layer.style.opacity = "0"
         }
+        applyBackground(0)
 
         fitToHost()
         window.addEventListener("resize", fitToHost)
@@ -282,7 +268,6 @@ onMounted(async () => {
             cancelled = true
             for (const id of timers) clearTimeout(id)
             timers.clear()
-            cancelAnimationFrame(rafId)
             staticState()
         }
         motionQuery.addEventListener("change", onMotionChange)
@@ -297,7 +282,6 @@ onBeforeUnmount(() => {
     cancelled = true
     for (const id of timers) clearTimeout(id)
     timers.clear()
-    cancelAnimationFrame(rafId)
     window.removeEventListener("resize", fitToHost)
     if (motionQuery && onMotionChange) {
         motionQuery.removeEventListener("change", onMotionChange)
