@@ -1,11 +1,12 @@
 export const game1Data = {
-    title: "Token für Token",
+    // Startscreen-Titel (Figma 31:87)
+    title: "Das nächste Wort, bitte!",
 
-    intro: {
-        title: "Baue den vorgegebenen Satz Wort für Wort nach",
-        text: `
-            Du bist ein KI-Modell: Dein Auftrag ist es, einen vorgegebenen Satz nachzubauen. Du siehst nur die Wahrscheinlichkeiten der Optionen, nicht die Wörter selbst. Wie genau triffst du den Zielsatz?
-        `
+    // Startscreen-Aufgabenbox (Figma 31:89, „Zielsatz“) – zwei Absätze
+    // (Figma 31:90), Umbruch per \n + white-space: pre-line
+    task: {
+        label: "Aufgabe",
+        text: "Du bist ein KI-Modell: Du sollst einen vorgegebenen Satz nachbauen.\nAllerdings siehst du nicht die Wörter selbst, sondern nur deren Wahrscheinlichkeiten. Triffst du den Zielsatz?",
     },
 
     rounds: [

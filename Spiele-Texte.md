@@ -24,13 +24,14 @@ _Stand: 20.11.2026 · Ausgelagert aus `Website-Texte.md`. Themen & allgemeine Ob
 _Datei: `src/data/games/game1.js` · Export: `game1Data`_
 
 → `game1Data.title`
-Token für Token
+Das nächste Wort, bitte!
 
-→ `game1Data.intro.title`
-Baue den vorgegebenen Satz Wort für Wort nach
+→ `game1Data.task.label`
+Aufgabe
 
-→ `game1Data.intro.text`
-Du bist ein KI-Modell: Dein Auftrag ist es, einen vorgegebenen Satz nachzubauen. Du siehst nur die Wahrscheinlichkeiten der Optionen, nicht die Wörter selbst. Wie genau triffst du den Zielsatz?
+→ `game1Data.task.text`
+Du bist ein KI-Modell: Du sollst einen vorgegebenen Satz nachbauen.
+Allerdings siehst du nicht die Wörter selbst, sondern nur deren Wahrscheinlichkeiten. Triffst du den Zielsatz?
 
 → `game1Data.rounds[0].icon`
 🧳
@@ -2118,12 +2119,15 @@ Diese Texte stehen direkt im Code der Spiel-Komponenten (nicht in den Daten-Date
 
 ### components/games/Game1TokenGame.vue
 
+- [Startscreen · Überschrift] `{game1Data.title}` (**stammt aus Teil A (Spiel-Daten)** — „Das nächste Wort, bitte!“, Figma 31:87)
+- [Startscreen · Illustration] `Game1StartArt` (SVG mit Kachel-Wander-Animation, Figma image 267 — rein visuell, kein Text)
+- [Startscreen · Aufgaben-Label] `{game1Data.task.label}` (**stammt aus Teil A (Spiel-Daten)**)
+- [Startscreen · Aufgaben-Text] `{game1Data.task.text}` (**stammt aus Teil A (Spiel-Daten)** — zwei Absätze)
+- [Startscreen · Button] `Los geht’s`
 - [Z. 18 · Options-Label] `A`, `B`, `C`, `D`, `E`
 - [Z. 42 · Abschluss-Text (Treffer-Variante)] `Du bist eng am Zielsatz entlanggehangelt: Fast alle deine Tokens waren Ziel-Tokens – auch dort, wo das wahrscheinlichste Wort nicht das richtige war.`
 - [Z. 45 · Abschluss-Text (Mix-Variante)] `Ein Mix: Teils hältst du dich an die wahrscheinlichste Fortsetzung, teils weichst du ab – schon kleine Abweichungen lenken den Satz in andere Richtungen.`
 - [Z. 47 · Abschluss-Text (Abweichler-Variante)] `Du hast oft gegen die Wahrscheinlichkeit gebastelt: Deine Sätze weichen teils deutlich vom Zielsatz ab – jede einzelne Wahl verschiebt die Verteilung der nächsten Token.`
-- [Z. 139 · Icon] `🤖`
-- [Z. 142 · Button] `Starten`
 - [Z. 147 · Karten-Label] `Zielsatz – bastle ihn nach`
 - [Z. 152 · Karten-Label] `Dein Nachbau`
 - [Z. 170 · Frage (aufgelöst)] `Auflösung – dein gewähltes Token wurde in die Antwort eingesetzt.`

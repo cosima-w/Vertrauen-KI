@@ -2,6 +2,7 @@
 import { ref, computed } from "vue"
 import "@/assets/game-shared.css"
 import BaseButton from "@/components/ui/BaseButton.vue"
+import Game1StartArt from "./Game1StartArt.vue"
 import { game1Data } from "@/data/games/game1"
 
 const emit = defineEmits(["completed"])
@@ -134,12 +135,23 @@ function roundMatches(roundIndex) {
 </script>
 
 <template>
-    <div class="game1-root mini-game-box">
-        <div v-if="view === 'intro'" class="game-screen game1-intro">
-            <div class="game-icon">🤖</div>
-            <h2>{{ game1Data.intro.title }}</h2>
-            <p class="game1-intro-text">{{ game1Data.intro.text }}</p>
-            <BaseButton class="game1-cta" variant="primary" size="md" @click="startRounds">Starten</BaseButton>
+    <div class="game1-root mini-game-box game-root">
+        <!-- ══ Startscreen (Figma 31:83) ══ -->
+        <div v-if="view === 'intro'" class="game1-overview">
+            <h2 class="game1-title">{{ game1Data.title }}</h2>
+
+            <Game1StartArt class="game1-art" />
+
+            <div class="game1-task-box">
+                <div class="game1-task-inner">
+                    <span class="game1-task-label">{{ game1Data.task.label }}</span>
+                    <p class="game1-task-text">{{ game1Data.task.text }}</p>
+                </div>
+            </div>
+
+            <BaseButton class="game1-cta" variant="primary" size="md" @click="startRounds">
+                Los geht’s
+            </BaseButton>
         </div>
 
         <div v-else-if="view === 'step'" class="game-screen game1-step">
@@ -280,25 +292,116 @@ function roundMatches(roundIndex) {
 
 <style scoped>
 .game1-root {
-    width: 100%;
-    max-width: none;
-    box-sizing: border-box;
-    background: transparent;
-    box-shadow: none;
-    border-radius: 0;
-    padding: 0;
-    padding-right: 6px;
-    zoom: 1.12;
-    max-height: calc(calc(100vh - 28px) / 1.12);
-    overflow-y: auto;
-    touch-action: pan-y;
+    /* Design-Look: Cabinet Grotesk für Überschriften, Lora für Text.
+       Layout/Gerüst (zoom, Höhe, Abstände) kommt aus .game-root. */
+    font-family: var(--pp-body-font, Lora, Georgia, serif);
+    color: #4a382e;
 }
 
-.game1-intro-text {
-    max-width: 720px;
+.game1-root h2 {
+    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
+    color: #e56837;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+}
+
+/* ── Startscreen (Figma 31:83) ────────────────────────────── */
+/* 1:1-Bühne wie bei Game 2/3/4: Alle Positionen sind Prozentwerte des
+   Figma-Frames (1920×1080), Maße und Typografie hängen an cqh
+   (1 cqh = 1 % der Bühnenhöhe = 10,8 Frame-px). Die Bühne füllt das
+   Panel-Höhenbudget, ohne zu scrollen (Begrenzung 1920:1502 wie
+   bei Game 2). */
+.game1-overview {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1920 / 1502;
+    max-height: calc(calc(100vh - 32px) / 1.12);
+    container-type: size;
+    text-align: center;
+}
+
+/* Titel: Cabinet Grotesk Bold 54, orange, zentriert (31:87) */
+.game1-overview .game1-title {
+    position: absolute;
+    top: 7.037%; /* 76/1080 */
+    left: 0;
+    right: 0;
+    margin: 0;
+    font-size: 5cqh; /* 54/10,8 */
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.1cqh; /* -1,08/10,8 */
+}
+
+/* Illustration (image 267): 725×301, top 253/1080, Mittelpunkt
+   86,5 Frame-px rechts der Frame-Mitte (31:91) */
+.game1-overview .game1-art {
+    position: absolute;
+    top: 23.426%; /* 253/1080 */
+    left: calc(50% + 8.009cqh); /* +86,5/10,8 */
+    transform: translateX(-50%);
+    width: 67.13cqh; /* 725/10,8 */
+    height: 27.87cqh; /* 301/10,8 */
+}
+
+/* Aufgabe-Box („Zielsatz“): 1243×254, Creme, Radius 32 (31:89) */
+.game1-overview .game1-task-box {
+    position: absolute;
+    top: 60.093%; /* 649/1080 */
+    left: 0;
+    right: 0;
+    width: 115.093cqh; /* 1243/10,8 */
+    min-height: 23.519cqh; /* 254/10,8 */
     margin: 0 auto;
-    line-height: 1.5;
-    color: #444;
+    padding: 2.963cqh; /* 32/10,8 */
+    border-radius: 2.963cqh;
+    background: #fff5ef;
+    display: flex;
+    justify-content: center;
+    text-align: left;
+}
+
+/* Textblock: 1074 Frame-px breit, horizontal im Box-Zentrum */
+.game1-task-inner {
+    width: 99.444cqh; /* 1074/10,8 */
+}
+
+/* „Aufgabe“ + Fließtext: Lora, einheitliche 42-px-Zeilenhöhe;
+   Text hier 26 px (Figma 31:90) mit Absatzumbruch per \n */
+.game1-overview .game1-task-label {
+    display: block;
+    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
+    font-size: 2.5cqh; /* 27/10,8 */
+    font-weight: 700;
+    line-height: 3.889cqh; /* 42/10,8 */
+    color: #e56837;
+}
+
+.game1-overview .game1-task-text {
+    margin: 0;
+    font-size: 2.407cqh; /* 26/10,8 */
+    font-weight: 600;
+    line-height: 3.889cqh;
+    color: #2b2b2b;
+    white-space: pre-line;
+}
+
+/* CTA „Los geht’s“: Orange-Pill, Text 28 Extrabold (31:85) */
+.game1-overview .game1-cta {
+    position: absolute;
+    top: 87.222%; /* 942/1080 */
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    width: fit-content;
+    padding: 2.222cqh 3.704cqh; /* 24/40 */
+    border-radius: 999px;
+    background: #e56837;
+    box-shadow: none;
+    font-size: 2.593cqh; /* 28/10,8 */
+    font-weight: 800;
+    line-height: 2.87cqh; /* 31/10,8 */
+    letter-spacing: normal;
 }
 
 .token-prompt-card {
