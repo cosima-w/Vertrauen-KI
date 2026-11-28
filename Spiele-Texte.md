@@ -2117,13 +2117,19 @@ Diese Texte stehen direkt im Code der Spiel-Komponenten (nicht in den Daten-Date
 - Einträge mit dem Vermerk „stammt aus …“ sind nur der Vollständigkeit halber aufgeführt — bitte nur an der angegebenen Stelle ändern.
 - Zeilennummern können sich verschieben, wenn ich Texte einpflege — sie dienen nur der Orientierung.
 
+### components/games/Game1StartScreen.vue
+
+Startscreen (Figma 31:83) – im Modal von `Game1TokenGame` eingebettet, im Panorama-Modus von `Game1Panorama` (dort ersetzt er die alte „Mini Game / Probiere es selbst aus!“-Karte).
+
+- [Überschrift] `{game1Data.title}` (**stammt aus Teil A (Spiel-Daten)** — „Das nächste Wort, bitte!“, Figma 31:87)
+- [Illustration] `Game1StartArt` (SVG mit Kachel-Wander-Animation, Figma image 267 — rein visuell, kein Text)
+- [Aufgaben-Label] `{game1Data.task.label}` (**stammt aus Teil A (Spiel-Daten)**)
+- [Aufgaben-Text] `{game1Data.task.text}` (**stammt aus Teil A (Spiel-Daten)** — zwei Absätze)
+- [Button] `Los geht’s`
+
 ### components/games/Game1TokenGame.vue
 
-- [Startscreen · Überschrift] `{game1Data.title}` (**stammt aus Teil A (Spiel-Daten)** — „Das nächste Wort, bitte!“, Figma 31:87)
-- [Startscreen · Illustration] `Game1StartArt` (SVG mit Kachel-Wander-Animation, Figma image 267 — rein visuell, kein Text)
-- [Startscreen · Aufgaben-Label] `{game1Data.task.label}` (**stammt aus Teil A (Spiel-Daten)**)
-- [Startscreen · Aufgaben-Text] `{game1Data.task.text}` (**stammt aus Teil A (Spiel-Daten)** — zwei Absätze)
-- [Startscreen · Button] `Los geht’s`
+- [Startscreen (Modal-Pfad)] eingebettet als `Game1StartScreen` – alle Texte siehe Abschnitt `components/games/Game1StartScreen.vue`; „Los geht’s“ startet die Runden. Im Panorama-Modus zeigt `Game1Panorama` denselben Startscreen und startet das Spiel per `skipIntro` direkt in Runde 1.
 - [Z. 18 · Options-Label] `A`, `B`, `C`, `D`, `E`
 - [Z. 42 · Abschluss-Text (Treffer-Variante)] `Du bist eng am Zielsatz entlanggehangelt: Fast alle deine Tokens waren Ziel-Tokens – auch dort, wo das wahrscheinlichste Wort nicht das richtige war.`
 - [Z. 45 · Abschluss-Text (Mix-Variante)] `Ein Mix: Teils hältst du dich an die wahrscheinlichste Fortsetzung, teils weichst du ab – schon kleine Abweichungen lenken den Satz in andere Richtungen.`
@@ -2156,7 +2162,6 @@ Diese Texte stehen direkt im Code der Spiel-Komponenten (nicht in den Daten-Date
 - [Z. 238 · Überschrift] `Halluzinationen`
 - [Z. 246 · Überschrift] `Hier gibt’s noch mehr zu entdecken`
 - [Z. 254 · Überschrift] `Beispiel`
-- [Z. 263 · Überschrift] `Mini Game`
 - [Z. 271 · Absatz] `KI erfindet unter anderem: Personen, Zahlen, Links, Dokumente Ereignisse`
 - [Z. 279 · Absatz] `Bei Halluzinationen handelt es sich um faktisch falsche Informationen, die überzeugend und selbstsicher formuliert sind.`
 - [Z. 287 · Absatz (hervorgehoben)] `Wenn dem Modell Informationen fehlen oder es unsicher ist, kann es diese Lücken mit plausibel klingenden, aber falschen Informationen füllen. Dabei können auch Quellen oder Fakten vom LLM erfunden werden.`
@@ -2168,10 +2173,7 @@ Diese Texte stehen direkt im Code der Spiel-Komponenten (nicht in den Daten-Date
 - [Z. 337 · Pill-Button] `Tokens →`
 - [Z. 347 · Pill-Button] `Daten`
 - [Z. 357 · Pill-Button] `Training`
-- [Z. 373 · Mini-Game-Titel] `Probiere es selbst aus!`
-- [Z. 375 · Absatz] `So geht’s:`
-- [Z. 377–379 · Absatz] `Ein Zielsatz ist vorgegeben. Bastle ihn Token für Token nach: Wähle jeweils eine Wahrscheinlichkeit – das Wort dahinter erscheint erst nach deiner Auswahl.`
-- [Z. 392 · Button] `Starten`
+- [Startscreen · `Game1StartScreen`] Figma 31:83 („Das nächste Wort, bitte!“) – ersetzt die alte „Mini Game / Probiere es selbst aus!“-Karte (1:41, 1:54–1:56); Texte siehe Abschnitt `components/games/Game1StartScreen.vue`
 - [Z. 405 · alt-Text] `Illustration`
 - [Z. 423–424 · Absatz] `Es kann auch korrekte Fakten kombinieren, so dass etwas Falsches dabei rauskommt.`
 - [Z. 427 · Absatz] `Beispiel: Menschen waren auf dem Mars`

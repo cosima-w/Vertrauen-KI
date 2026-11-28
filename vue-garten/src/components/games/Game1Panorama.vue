@@ -1,6 +1,7 @@
 <script setup>
 import { ref, computed, nextTick, onMounted, onBeforeUnmount } from "vue"
 import Game1TokenGame from "./Game1TokenGame.vue"
+import Game1StartScreen from "./Game1StartScreen.vue"
 import BaseButton from "@/components/ui/BaseButton.vue"
 
 // Code-to-Design-Umsetzung des Figma-Frames „Desktop - 54" (Node 1:24,
@@ -253,15 +254,6 @@ onBeforeUnmount(() => {
                 >
                     Beispiel
                 </h1>
-                <!-- 1:41 Titel: Mini Game (verschwindet während des Spiels) -->
-                <h1
-                    v-if="!playing"
-                    class="abs pp-heading"
-                    style="left: 6559px; top: 85px"
-                    data-node-id="1:41"
-                >
-                    Mini Game
-                </h1>
                 <!-- 1:42 KI erfindet ... -->
                 <p
                     class="abs pp-body"
@@ -356,45 +348,21 @@ onBeforeUnmount(() => {
                 >
                     Training
                 </BaseButton>
-                <!-- Rosa Spiel-Bühne (Node 1:34): Karte/Text/Start nur im Intro-Zustand -->
+                <!-- Rosa Spiel-Bühne (Node 1:34): Startscreen (Figma 31:83) im
+                     Intro-Zustand – er ersetzt die alte Karte/Text/Start-Kombi
+                     (1:54–1:56); „Los geht’s“ rollt die Spiel-Bühne ins Sichtfeld -->
                 <template v-if="!playing">
-                    <!-- 1:54 Mini-Game-Karte (weißer Hintergrund für den Intro-Zustand) -->
                     <div
-                        class="abs rect"
-                        style="left: 6553px; top: 251px; width: 1183px; height: 677px; background: #fff"
-                        data-node-id="1:54"
-                    ></div>
-                    <!-- 1:55 Mini-Game-Text -->
-                    <div
-                        class="abs"
-                        style="left: 6665px; top: 355px; width: 632px"
-                        data-node-id="1:55"
+                        class="pp-game-startscreen"
+                        data-node-id="31:83"
+                        data-name="Startscreen – Das nächste Wort, bitte!"
                     >
-                        <p class="pp-mini-title">Probiere es selbst aus!</p>
-                        <p class="pp-body">&#8203;</p>
-                        <p class="pp-body">So geht’s:</p>
-                        <p class="pp-body">
-                            Ein Zielsatz ist vorgegeben. Bastle ihn Token für Token nach:
-                            Wähle jeweils eine Wahrscheinlichkeit – das Wort dahinter
-                            erscheint erst nach deiner Auswahl.
-                        </p>
-                        <p class="pp-body">&#8203;</p>
+                        <Game1StartScreen @start="startGame" />
                     </div>
-                    <!-- 1:56 Starten-Button -->
-                    <BaseButton
-                        class="abs"
-                        variant="primary"
-                        size="xl"
-                        style="left: 6673.75px; top: 756px"
-                        data-node-id="1:56"
-                        @click="startGame"
-                    >
-                        Starten
-                    </BaseButton>
                 </template>
                 <div v-else class="pp-game-stage" data-name="Mini Game läuft">
                     <div class="pp-game-stage-inner">
-                        <Game1TokenGame @completed="onGameCompleted" />
+                        <Game1TokenGame skip-intro @completed="onGameCompleted" />
                     </div>
                 </div>
                 <!-- 1:60 image 40 -->
@@ -713,14 +681,15 @@ onBeforeUnmount(() => {
     margin: 0;
 }
 
-.pp-mini-title {
-    margin: 0;
-    font-family: var(--pp-body-font);
-    font-weight: 700;
-    font-size: 40px;
-    color: #e0673c;
-    letter-spacing: -0.44px;
-    line-height: 1.5;
+/* Startscreen (Figma 31:83) im Intro-Zustand: füllt die rosa Spiel-Bühne
+   (Node 1:34) wie der laufende Game-Stage. Der 1920×1080-Figma-Frame
+   wird höhenseitig eingepasst — 1 cqh im Startscreen = 10,24 Design-px. */
+.pp-game-startscreen {
+    position: absolute;
+    left: 6381px;
+    top: 0;
+    width: 1835px;
+    height: 1024px;
 }
 
 /* Sprechblase 1:35 (rotiert + gespiegelt wie im Original) */
