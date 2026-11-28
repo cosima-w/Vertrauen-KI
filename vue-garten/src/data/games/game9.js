@@ -6,11 +6,12 @@
 export const game9Data = {
     title: "Unsichtbare Arbeit",
 
-    // Startscreen-Aufgabenbox (Figma-Frame „Unsichtbare Arbeit");
-    // Label-Baustein wie in Game 1–8 („Probiere es selbst aus!").
+    // Startscreen-Aufgabenbox (Text nach Nutzerkorrektur, 28.11.2026 —
+    // der Figma-Frame enthielt den falschen Aufgaben-Text);
+    // Label-Baustein wie in Game 1–8 („Probiere es selbst aus!“).
     task: {
         label: "Probiere es selbst aus!",
-        text: "Welche Sprachmodelle können die ausgewählte Frage beantworten? Wähle eine der Fragen aus. Stelle vier Sprachmodell zusammen, die diese Frage beantworten können.",
+        text: "Hinter KI steckt unsichtbare menschliche Arbeit. In 3 Leveln machst du diese Arbeit nach, auf der KI basiert.",
     },
 
     intro: {

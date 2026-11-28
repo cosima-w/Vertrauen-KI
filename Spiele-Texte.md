@@ -1961,7 +1961,7 @@ Unsichtbare Arbeit
 Probiere es selbst aus!
 
 → `game9Data.task.text`
-Welche Sprachmodelle können die ausgewählte Frage beantworten? Wähle eine der Fragen aus. Stelle vier Sprachmodell zusammen, die diese Frage beantworten können.
+Hinter KI steckt unsichtbare menschliche Arbeit. In 3 Leveln machst du diese Arbeit nach, auf der KI basiert.
 
 → `game9Data.intro.title`
 Menschliche Arbeit
