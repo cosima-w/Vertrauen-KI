@@ -2,6 +2,7 @@
 import { ref, computed, watch } from "vue"
 import "@/assets/game-shared.css"
 import BaseButton from "@/components/ui/BaseButton.vue"
+import Game7StartArt from "./Game7StartArt.vue"
 import { game7Data } from "@/data/games/game7"
 
 const emit = defineEmits(["completed"])
@@ -135,17 +136,20 @@ function finish() {
 
 <template>
     <div class="game7-root mini-game-box">
-        <div v-if="view === 'intro'" class="game-screen game7-intro">
-            <div class="game-icon">🐑</div>
-            <h2>{{ game7Data.intro.title }}</h2>
+        <!-- ══ Startscreen („Der Schaf-Detektor“) ══ -->
+        <div v-if="view === 'intro'" class="game7-overview">
+            <h2 class="game7-title">{{ game7Data.title }}</h2>
 
-            <p class="game7-intro-text">
-                Baue drei verschiedene Bilder, dass die KI auf allen Bildern
-                „Schaf erkannt“ meldet. Du kannst den Hintergrund und das Tier
-                ändern. Die Bilder müssen alle verschieden aussehen.
-            </p>
+            <Game7StartArt class="game7-art" />
 
-            <BaseButton class="game7-cta" variant="primary" size="md" @click="view = 'lab'">
+            <div class="game7-task-box">
+                <div class="game7-task-inner">
+                    <span class="game7-task-label">{{ game7Data.task.label }}</span>
+                    <p class="game7-task-text">{{ game7Data.task.text }}</p>
+                </div>
+            </div>
+
+            <BaseButton class="game7-start-cta" variant="primary" size="md" @click="view = 'lab'">
                 Detektor starten
             </BaseButton>
         </div>
@@ -282,6 +286,108 @@ function finish() {
     color: #4a382e;
 }
 
+/* ── Startscreen („Der Schaf-Detektor“) ───────────────────── */
+/* 1:1-Bühne wie bei Game 2/3/4/6: Alle Positionen sind Prozentwerte
+   des Figma-Frames (1920×1080), Maße und Typografie hängen an cqh
+   (1 cqh = 1 % der Bühnenhöhe = 10,8 Frame-px). Die Obergrenze folgt
+   dem Game-7-Root (zoom 1.08), damit nichts scrollt. */
+.game7-overview {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1920 / 1502;
+    max-height: calc(calc(100vh - 28px) / 1.08);
+    container-type: size;
+    text-align: center;
+}
+
+/* Titel: Cabinet Grotesk Bold 54, orange, zentriert (Frame-Farbe
+   #e56837, im Gegensatz zum übrigen Game-7-Look #e0673c) */
+.game7-overview .game7-title {
+    position: absolute;
+    top: 7.037%; /* 76/1080 */
+    left: 0;
+    right: 0;
+    margin: 0;
+    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
+    font-size: 5cqh; /* 54/10,8 */
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.1cqh; /* -1,08/10,8 */
+    color: #e56837;
+}
+
+/* Illustration: 343×359, top 224/1080, Mittelpunkt 49,5 Frame-px rechts
+   der Frame-Mitte — aus dem Frame-PNG vermessen und gegen die
+   SVG-Ebenen (Scheune/Schaf/Button/Cursor) abgeglichen */
+.game7-overview .game7-art {
+    position: absolute;
+    top: 20.741%; /* 224/1080 */
+    left: calc(50% + 4.583cqh); /* +49,5/10,8 */
+    transform: translateX(-50%);
+    width: 31.759cqh; /* 343/10,8 */
+    height: 33.241cqh; /* 359/10,8 */
+}
+
+/* Aufgabe-Box („Zielsatz“): 1243×254, Creme, Radius 32 */
+.game7-overview .game7-task-box {
+    position: absolute;
+    top: 60.093%; /* 649/1080 */
+    left: 0;
+    right: 0;
+    width: 115.093cqh; /* 1243/10,8 */
+    min-height: 23.519cqh; /* 254/10,8 */
+    margin: 0 auto;
+    padding: 2.963cqh; /* 32/10,8 */
+    border-radius: 2.963cqh;
+    background: #fff5ef;
+    display: flex;
+    justify-content: center;
+    text-align: left;
+}
+
+/* Textblock: 1074 Frame-px breit, horizontal im Box-Zentrum */
+.game7-task-inner {
+    width: 99.444cqh; /* 1074/10,8 */
+}
+
+/* „Probiere es selbst aus!“ + Fließtext: Lora 27, einheitliche
+   42-px-Zeilenhöhe */
+.game7-overview .game7-task-label {
+    display: block;
+    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
+    font-size: 2.5cqh; /* 27/10,8 */
+    font-weight: 700;
+    line-height: 3.889cqh; /* 42/10,8 */
+    color: #e56837;
+}
+
+.game7-overview .game7-task-text {
+    margin: 0;
+    font-size: 2.5cqh;
+    font-weight: 600;
+    line-height: 3.889cqh;
+    color: #2b2b2b;
+}
+
+/* CTA „Detektor starten“: Orange-Pill, Text 28 Extrabold
+   (eigene Klasse — .game7-cta bringt einen Fließtext-Margin mit) */
+.game7-overview .game7-start-cta {
+    position: absolute;
+    top: 87.222%; /* 942/1080 */
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    width: fit-content;
+    padding: 2.222cqh 3.704cqh; /* 24/40 */
+    border-radius: 999px;
+    background: #e56837;
+    box-shadow: none;
+    font-size: 2.593cqh; /* 28/10,8 */
+    font-weight: 800;
+    line-height: 2.87cqh; /* 31/10,8 */
+    letter-spacing: normal;
+}
+
 /* Überschriften im Design: Cabinet Grotesk, Orange */
 .game7-root h2 {
     font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
@@ -328,15 +434,6 @@ function finish() {
     border-radius: 10px;
     font-size: 12.5px;
     color: #a3543a;
-}
-
-.game7-intro-text {
-    max-width: 640px;
-    margin: 0 auto;
-}
-
-.game7-intro-text strong {
-    color: #e0673c;
 }
 
 .game7-intro-hint {

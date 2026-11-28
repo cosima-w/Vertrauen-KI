@@ -1799,6 +1799,12 @@ _Datei: `src/data/games/game7.js` · Export: `game7Data`_
 → `game7Data.title`
 Der Schaf-Detektor
 
+→ `game7Data.task.label`
+Probiere es selbst aus!
+
+→ `game7Data.task.text`
+Du siehst gleich 3 Bilder. Auf allen Bildern soll die KI Schaf erkannt melden. Du kannst dafür den Hintergrund und das Tier ändern. Bitte beachte: Die Bilder müssen alle verschieden aussehen.
+
 → `game7Data.intro.title`
 Der Schaf-Detektor
 
@@ -2389,23 +2395,27 @@ Startscreen (Figma 31:83) – im Modal von `Game1TokenGame` eingebettet, im Pano
 
 ### components/games/Game7SheepDetector.vue
 
-- [Z. 139 · Icon] `🐑`
-- [Z. 142–146 · Intro-Absatz] `Baue drei verschiedene Bilder, dass die KI auf allen Bildern „Schaf erkannt“ meldet. Du kannst den Hintergrund und das Tier ändern. Die Bilder müssen alle verschieden aussehen.`
-- [Z. 149 · Button] `Detektor starten`
-- [Z. 156 · Button] `← Intro`
-- [Z. 160 · Icon] `🧪`
-- [Z. 161 · Überschrift] `Bild-Labor`
-- [Z. 163–167 · Aufgaben-Text] `Aufgabe: Stelle drei verschiedene Bilder ein und bringe KI dazu, auf allen dreien „Schaf erkannt“ anzuzeigen. Probiere aus, worauf sie anspringt.`
-- [Z. 192 · KI-Meldung (Pill unter dem Bild)] `Schaf erkannt` / `Kein Schaf erkannt`
-- [Z. 197 · Formular-Label] `Tier`
-- [Z. 212 · Formular-Label] `Hintergrund`
-- [Z. 231 · Statuszeile] `Alle drei Zielbilder stehen! 🎉` / `Zielbilder gefunden: {targetCount} von 3` (targetCount)
-- [Z. 233 · Warnhinweis] `⚠️ Zwei Bilder zeigen dieselbe Kombination auch Tier und Hintergrund. Jedes Bild braucht eine eigene Kombination.`
-- [Z. 239 · Debrief-Überschrift] `⚠️ Aufklärung – die Trainingsdaten-Falle`
-- [Z. 241–245 · Debrief-Absatz] `Auch auf dem Pferde-Foto und auf dem leeren Foto meldet die KI „Schaf erkannt“, obwohl dort kein Schaf zu sehen ist. Das KI-Modell hat nicht gelernt, Schafe zu erkennen, sondern den Hintergrund. Das liegt daran, dass die Trainingsdaten schlecht und einseitig waren. Sie hat gelernt: „Wiese = Schaf“.`
-- [Z. 248–250 · Debrief-Ergänzung] `Umgekehrt übersieht sie Schafe auf Stall oder Schnee komplett. Ausgewogene Trainingsdaten helfen hier, nämlich Schafe auf möglichst vielen verschiedenen Hintergründen.`
-- [Z. 255 · Button] `Nochmal spielen`
-- [Z. 258 · Button] `Abschließen ✅`
+- [Startscreen · Überschrift] `{game7Data.title}` (**stammt aus Teil A (Spiel-Daten)** — „Der Schaf-Detektor“, Figma-Frame)
+- [Startscreen · Illustration] `Game7StartArt` (SVG mit Button-Klick-Animation — Cursor fährt auf die „Hintergrund ändern“-Pill, klickt mit Hoch/Runter-Bewegung, beim Klick wechselt der Hintergrund Wiese → Schnee — rein visuell, kein Text)
+- [Startscreen · Aufgaben-Label] `{game7Data.task.label}` (**stammt aus Teil A (Spiel-Daten)**)
+- [Startscreen · Aufgaben-Text] `{game7Data.task.text}` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 153 · Button] `Detektor starten`
+- [Z. 160 · Button] `← Intro`
+- [Z. 164 · Icon] `🧪`
+- [Z. 165 · Überschrift] `Bild-Labor`
+- [Z. 167–171 · Aufgaben-Text] `Aufgabe: Stelle drei verschiedene Bilder ein und bringe KI dazu, auf allen dreien „Schaf erkannt“ anzuzeigen. Probiere aus, worauf sie anspringt.`
+- [Z. 196 · KI-Meldung (Pill unter dem Bild)] `Schaf erkannt` / `Kein Schaf erkannt`
+- [Z. 201 · Formular-Label] `Tier`
+- [Z. 216 · Formular-Label] `Hintergrund`
+- [Z. 235 · Statuszeile] `Alle drei Zielbilder stehen! 🎉` / `Zielbilder gefunden: {targetCount} von 3` (targetCount)
+- [Z. 237 · Warnhinweis] `⚠️ Zwei Bilder zeigen dieselbe Kombination auch Tier und Hintergrund. Jedes Bild braucht eine eigene Kombination.`
+- [Z. 243 · Debrief-Überschrift] `⚠️ Aufklärung – die Trainingsdaten-Falle`
+- [Z. 245–249 · Debrief-Absatz] `Auch auf dem Pferde-Foto und auf dem leeren Foto meldet die KI „Schaf erkannt“, obwohl dort kein Schaf zu sehen ist. Das KI-Modell hat nicht gelernt, Schafe zu erkennen, sondern den Hintergrund. Das liegt daran, dass die Trainingsdaten schlecht und einseitig waren. Sie hat gelernt: „Wiese = Schaf“.`
+- [Z. 252–254 · Debrief-Ergänzung] `Umgekehrt übersieht sie Schafe auf Stall oder Schnee komplett. Ausgewogene Trainingsdaten helfen hier, nämlich Schafe auf möglichst vielen verschiedenen Hintergründen.`
+- [Z. 259 · Button] `Nochmal spielen`
+- [Z. 262 · Button] `Abschließen ✅`
+
+(Removed: der alte Intro-Screen mit 🐑-Icon, Intro-Absatz „Baue drei verschiedene Bilder …“ und „Detektor starten“-Button – ersetzt durch den 1:1-Startscreen aus Figma („Der Schaf-Detektor“) mit Game7StartArt-Animation, Aufgabenbox und „Detektor starten“-CTA.)
 
 (Removed: die Status-Unterseile „KI meldet „Schaf erkannt“ auf {n} von 3 Bildern“ – auf Nutzer-Wunsch entfernt; das zugehörige `detectedCount` ist mitgelöscht.)
 
