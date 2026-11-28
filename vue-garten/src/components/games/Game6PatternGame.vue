@@ -470,6 +470,8 @@ function finish() {
     max-height: calc(calc(100vh - 28px) / 1.12);
     container-type: size;
     text-align: center;
+    font-family: var(--pp-body-font, Lora, Georgia, serif);
+    color: #4a382e;
 }
 
 /* Titel: Cabinet Grotesk Bold 54, orange, zentriert */

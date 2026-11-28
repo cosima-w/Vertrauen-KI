@@ -49,6 +49,10 @@ const TIP_REST = { x: 1107.7, y: 167.6 }
 const TILE = { x: 180.2, y: 72.9 }
 const BOX = { x: 364.6, y: 319.8 }
 const GRAB = { x: 20, y: 24 }
+// Ablegepunkt des Cursors: GRAB vor dem Kasten-Zentrum zurück — die
+// Kachel hängt GRAB an der Spitze und liegt damit exakt in der
+// Kasten-Fläche statt darunter hinausragend.
+const DROP = { x: BOX.x - GRAB.x, y: BOX.y - GRAB.y }
 
 function sleep(ms) {
     return new Promise((resolve) => {
@@ -179,7 +183,7 @@ async function runLoop() {
         if (cancelled) return
         tileFollow() // Kachel heben: sie klebt ab jetzt an der Spitze
         if (cancelled) return
-        await dragTo(BOX, 1300) // in den linken Kasten ziehen
+        await dragTo(DROP, 1300) // in den linken Kasten ziehen
         if (cancelled) return
         await sleep(600) // ablegen: Kachel bleibt im Kasten liegen
         if (cancelled) return
