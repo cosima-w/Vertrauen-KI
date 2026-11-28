@@ -2555,7 +2555,7 @@ Startscreen (Figma 31:83) – im Modal von `Game1TokenGame` eingebettet, im Pano
 ### components/games/Game10FlashlightGame.vue
 
 - [Startscreen · Überschrift] `{game10Data.title}` (**stammt aus Teil A (Spiel-Daten)** — „Licht ins Dunkel“, Figma-Frame)
-- [Startscreen · Illustration] `Game10StartArt` (SVG mit Taschenlampen-Animation — die Taschenlampe fährt lichtlos auf die schwarze Fläche und bleibt während der Leuchtphase komplett auf ihr; das Licht geht an und die Lampe streicht im Zickzack über die Fläche; ein Lichtkegel verbindet den Lampenkopf nahtlos mit dem weich randverlaufenden Lichtkreis, der ihm folgt und nur dort die Fläche freigibt, wo hingeleuchtet wird; danach geht das Licht aus, die Lampe fährt zurück und der Loop startet neu — rein visuell, kein Text)
+- [Startscreen · Illustration] `Game10StartArt` (SVG mit Taschenlampen-Animation — die Taschenlampe fährt lichtlos auf die schwarze Fläche und bleibt während der Leuchtphase komplett auf ihr; das Licht geht an und die Lampe streicht im Zickzack über die Fläche; ein Lichtkegel in Breite der Lampen-Öffnung verbindet den Lampenkopf nahtlos mit dem weich randverlaufenden Lichtkreis, der ihm folgt und nur dort die Fläche freigibt, wo hingeleuchtet wird; danach geht das Licht aus, die Lampe fährt zurück und der Loop startet neu — rein visuell, kein Text)
 - [Startscreen · Aufgaben-Label] `{game10Data.task.label}` (**stammt aus Teil A (Spiel-Daten)**)
 - [Startscreen · Aufgaben-Text] `{game10Data.task.text}` (**stammt aus Teil A (Spiel-Daten)**)
 - [Startscreen · Button] `Los geht’s`

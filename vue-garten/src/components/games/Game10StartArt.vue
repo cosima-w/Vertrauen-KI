@@ -19,9 +19,9 @@
 // fährt lichtlos auf die schwarze Fläche (bleibt während der ganzen
 // Leuchtphase mit Körper und Lichtkreis komplett ÜBER der Fläche), das
 // Licht geht an, die Lampe streicht in Zickzack über die Fläche — ein
-// Lichtkegel verbindet den Lampenkopf nahtlos mit dem weich
-// randverlaufenden Lichtkreis, der ihm folgt und die Fläche nur dort
-// freigibt. Danach geht das Licht aus (nichts bleibt
+// Lichtkegel in Breite der Lampen-Öffnung verbindet den Lampenkopf
+// nahtlos mit dem weich randverlaufenden Lichtkreis, der ihm folgt und
+// die Fläche nur dort freigibt. Danach geht das Licht aus (nichts bleibt
 // stehen), die Lampe fährt zurück und der Loop beginnt von vorn. Bei
 // prefers-reduced-motion bleibt der statische Figma-Ruhezustand stehen.
 import { onBeforeUnmount, onMounted, ref } from "vue"
@@ -53,23 +53,25 @@ let restTip = { x: 260.7, y: 186.9 }
 const HOLE_R = 62
 const HOLE_AHEAD = 68
 
-// Lichtkegel: Geometrie wie im Spiel aus dem Kreisradius abgeleitet —
-// er beginnt am Lampenkopf (halb so hoch wie dort ±8) und läuft so
+// Lichtkegel: startet in voller Breite der Lampen-Öffnung und läuft so
 // lang und breit in den Leuchtkreis hinein, dass beide nahtlos
 // ineinander übergehen (Ende bei 30 % des Radius vor der Kreismitte,
-// fast so breit wie der Kreis).
-const CONE_HALF_HEAD = 8
+// fast so breit wie der Kreis). Öffnungshöhe gemessen: ±48 um die
+// Lampenachse am Front-Rand (x ≈ Spitze − 10).
+const CONE_HALF_HEAD = 48
+const CONE_BEHIND = 10 // Kegel beginnt hinter der Front (von der Lampe verdeckt)
 const CONE_END_SHARE = 0.3
 const CONE_HALF_END_SHARE = 0.92
 
-// Kegel-Polygon (horizontale Richtung: Spitze → Kreismitte).
+// Kegel-Polygon (horizontale Richtung: Front → Kreismitte).
 function conePoints(x, y, halfEnd) {
+    const headX = x - CONE_BEHIND
     const endX = x + HOLE_AHEAD - HOLE_R * CONE_END_SHARE
     const pts = [
-        [x, y - CONE_HALF_HEAD],
+        [headX, y - CONE_HALF_HEAD],
         [endX, y - halfEnd],
         [endX, y + halfEnd],
-        [x, y + CONE_HALF_HEAD],
+        [headX, y + CONE_HALF_HEAD],
     ]
     return pts.map((point) => point.map((value) => value.toFixed(1)).join(",")).join(" ")
 }
