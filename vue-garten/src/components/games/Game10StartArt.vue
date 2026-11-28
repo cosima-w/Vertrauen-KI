@@ -18,9 +18,10 @@
 // Lichtkreis — genau dort, wo der Lampenkopf hinleuchtet. Die Lampe
 // fährt lichtlos auf die schwarze Fläche (bleibt während der ganzen
 // Leuchtphase mit Körper und Lichtkreis komplett ÜBER der Fläche), das
-// Licht geht an, die Lampe streicht in Zickzack über die Fläche — der
-// weich randverlaufende Lichtkreis folgt dem Lampenkopf und gibt die
-// Fläche nur dort frei. Danach geht das Licht aus (nichts bleibt
+// Licht geht an, die Lampe streicht in Zickzack über die Fläche — ein
+// Lichtkegel verbindet den Lampenkopf nahtlos mit dem weich
+// randverlaufenden Lichtkreis, der ihm folgt und die Fläche nur dort
+// freigibt. Danach geht das Licht aus (nichts bleibt
 // stehen), die Lampe fährt zurück und der Loop beginnt von vorn. Bei
 // prefers-reduced-motion bleibt der statische Figma-Ruhezustand stehen.
 import { onBeforeUnmount, onMounted, ref } from "vue"
@@ -35,6 +36,7 @@ let lamp = null
 let blackRect = null
 let holeCircle = null
 let glowCircle = null
+let cone = null
 let cancelled = false
 const timers = new Set()
 let motionQuery = null
@@ -50,6 +52,27 @@ let restTip = { x: 260.7, y: 186.9 }
 // dem Lampenkopf).
 const HOLE_R = 62
 const HOLE_AHEAD = 68
+
+// Lichtkegel: Geometrie wie im Spiel aus dem Kreisradius abgeleitet —
+// er beginnt am Lampenkopf (halb so hoch wie dort ±8) und läuft so
+// lang und breit in den Leuchtkreis hinein, dass beide nahtlos
+// ineinander übergehen (Ende bei 30 % des Radius vor der Kreismitte,
+// fast so breit wie der Kreis).
+const CONE_HALF_HEAD = 8
+const CONE_END_SHARE = 0.3
+const CONE_HALF_END_SHARE = 0.92
+
+// Kegel-Polygon (horizontale Richtung: Spitze → Kreismitte).
+function conePoints(x, y, halfEnd) {
+    const endX = x + HOLE_AHEAD - HOLE_R * CONE_END_SHARE
+    const pts = [
+        [x, y - CONE_HALF_HEAD],
+        [endX, y - halfEnd],
+        [endX, y + halfEnd],
+        [x, y + CONE_HALF_HEAD],
+    ]
+    return pts.map((point) => point.map((value) => value.toFixed(1)).join(",")).join(" ")
+}
 
 // Scanpfad der Lampenspitze (Anteile an der schwarzen Fläche) — so
 // gewählt, dass während der ganzen Leuchtphase Lampe (B=247, H=105)
@@ -124,6 +147,14 @@ function setupScene() {
     glowGrad.appendChild(el("stop", { offset: "1", "stop-color": "#fff2dc", "stop-opacity": "0" }))
     defs.appendChild(glowGrad)
 
+    // Kegel-Gradient: 1:1 die Stops aus dem Spiel (game10-cone-grad),
+    // horizontal über die Kegel-BBox (objectBoundingBox-Default).
+    const coneGrad = el("linearGradient", { id: "game10-start-cone-grad" })
+    coneGrad.appendChild(el("stop", { offset: "0", "stop-color": "#fff2dc", "stop-opacity": "0.55" }))
+    coneGrad.appendChild(el("stop", { offset: "0.6", "stop-color": "#fff2dc", "stop-opacity": "0.3" }))
+    coneGrad.appendChild(el("stop", { offset: "1", "stop-color": "#fff2dc", "stop-opacity": "0" }))
+    defs.appendChild(coneGrad)
+
     const mask = el("mask", {
         id: "game10-start-holes",
         maskUnits: "userSpaceOnUse",
@@ -156,7 +187,15 @@ function setupScene() {
         fill: "url(#game10-start-glow-grad)",
         opacity: "0",
     })
+    // Lichtkegel: verbindet den Lampenkopf mit dem Lichtkreis — liegt
+    // unter dem Schein und unter der Lampe.
+    cone = el("polygon", {
+        points: conePoints(0, 0, 0),
+        fill: "url(#game10-start-cone-grad)",
+        opacity: "0",
+    })
     const overlay = el("g", {})
+    overlay.appendChild(cone)
     overlay.appendChild(glowCircle)
     svg.insertBefore(overlay, lamp)
 }
@@ -167,8 +206,8 @@ function moveLamp(x, y) {
     lamp.style.transform = `translate(${x - restTip.x}px, ${y - restTip.y}px)`
 }
 
-// Lichtkreis (Loch in der Deckschicht + warmer Schein) an die Position
-// setzen, auf die der Lampenkopf leuchtet.
+// Lichtkreis (Loch in der Deckschicht + warmer Schein) und Lichtkegel
+// an die Position setzen, auf die der Lampenkopf leuchtet.
 function setLightPosition(x, y) {
     const cx = String(x + HOLE_AHEAD)
     const cy = String(y)
@@ -176,6 +215,7 @@ function setLightPosition(x, y) {
     holeCircle.setAttribute("cy", cy)
     glowCircle.setAttribute("cx", cx)
     glowCircle.setAttribute("cy", cy)
+    cone.setAttribute("points", conePoints(x, y, HOLE_R * CONE_HALF_END_SHARE))
 }
 
 // Position auf dem Zickzack-Scanpfad bei t (0..1) — pro Segment
@@ -195,9 +235,9 @@ function scanPoint(t, path) {
     }
 }
 
-// Licht an: Loch und Schein blühen gemeinsam auf (ease-out, per RAF —
-// Radius-Attribute sind nicht überall als CSS animierbar).
-function bloom(ms) {
+// Licht an: Loch, Schein und Kegel blühen gemeinsam auf (ease-out, per
+// RAF — Radius-Attribute sind nicht überall als CSS animierbar).
+function bloom(x, y, ms) {
     return new Promise((resolve) => {
         const start = performance.now()
         function frame(now) {
@@ -211,6 +251,8 @@ function bloom(ms) {
             holeCircle.setAttribute("r", r)
             glowCircle.setAttribute("r", r)
             glowCircle.setAttribute("opacity", String(ease))
+            cone.setAttribute("opacity", String(ease))
+            cone.setAttribute("points", conePoints(x, y, HOLE_R * CONE_HALF_END_SHARE * ease))
             if (t < 1) requestAnimationFrame(frame)
             else resolve()
         }
@@ -239,7 +281,7 @@ function sweep(path, ms) {
     })
 }
 
-// Licht aus: Loch-Füllalpha und Schein-Opacity weich zurück auf 0 —
+// Licht aus: Loch-Füllalpha, Schein und Kegel weich zurück auf 0 —
 // nichts bleibt stehen.
 function fadeLight(ms) {
     return new Promise((resolve) => {
@@ -253,6 +295,7 @@ function fadeLight(ms) {
             const factor = String(1 - t)
             holeCircle.setAttribute("fill-opacity", factor)
             glowCircle.setAttribute("opacity", factor)
+            cone.setAttribute("opacity", factor)
             if (t < 1) requestAnimationFrame(frame)
             else resolve()
         }
@@ -266,6 +309,7 @@ function resetLight() {
     holeCircle.setAttribute("fill-opacity", "1")
     glowCircle.setAttribute("r", "0")
     glowCircle.setAttribute("opacity", "0")
+    cone.setAttribute("opacity", "0")
 }
 
 async function runLoop() {
@@ -282,9 +326,10 @@ async function runLoop() {
         moveLamp(entry.x, entry.y)
         await sleep(TRAVEL_MS)
         if (cancelled) return
-        // 2) Licht an — der Lichtkreis blüht vor dem Lampenkopf auf
+        // 2) Licht an — der Lichtkegel und der Lichtkreis blühen vor dem
+        //    Lampenkopf auf
         setLightPosition(entry.x, entry.y)
-        await bloom(BLOOM_MS)
+        await bloom(entry.x, entry.y, BLOOM_MS)
         if (cancelled) return
         // 3) Über die Fläche streichen — das Licht folgt dem Kopf und
         //    gibt nur dort die Fläche frei, wo hingeleuchtet wird
