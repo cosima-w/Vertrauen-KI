@@ -18,12 +18,14 @@
 //
 // Animation (Nutzerwunsch: „wie im Game" — Rahmen ziehen): Der Cursor
 // fährt nacheinander vor jedes Auto, drückt die Maustaste und zieht ein
-// Rechteck auf, bis das Auto komplett umrahmt ist; die Cursor-Spitze
-// wandert dabei mit der rechten unteren Rahmen-Ecke mit. Beim Loslassen
-// wird der Rahmen blau und bekommt das ✓-Badge — exakt die Annotation-
-// Mechanik aus dem Spiel (Level 3). Sind alle drei Autos markiert,
-// blenden die Rahmen aus und der Loop beginnt von vorn. Bei
-// prefers-reduced-motion bleibt der statische Figma-Ruhezustand stehen.
+// Rechteck auf, bis das Auto komplett umrahmt ist. Die Cursor-Spitze
+// steht dabei auf der linken oberen AUTO-Ecke und läuft beim Aufziehen
+// über das Auto zur rechten unteren Ecke; der Rahmen wächst außen mit
+// Luft herum. Beim Loslassen wird der Rahmen blau und bekommt das ✓-Badge
+// — exakt die Annotation-Mechanik aus dem Spiel (Level 3). Sind alle
+// drei Autos markiert, blenden die Rahmen aus und der Loop beginnt von
+// vorn. Bei prefers-reduced-motion bleibt der statische Figma-Ruhezustand
+// stehen.
 import { onBeforeUnmount, onMounted, ref } from "vue"
 
 const SVG_URL = "/images/game9/game9-startscreen.svg"
@@ -214,9 +216,11 @@ function makeDoneBox(box) {
 }
 
 // Der Rahmen wächst von der oberen linken Ecke diagonal auf; die Cursor-
-// Spitze wandert synchron zur rechten unteren Ecke mit (per RAF — SVG-
-// Geometrie-Attribute sind nicht überall als CSS animierbar).
-function drawGrow(rect, box, ms) {
+// Spitze läuft dabei ÜBER das Auto (Diagonale von der linken oberen zur
+// rechten unteren Auto-Ecke), der Rahmen wächst außen mit Luft herum
+// (per RAF — SVG-Geometrie-Attribute sind nicht überall als CSS
+// animierbar).
+function drawGrow(rect, car, box, ms) {
     return new Promise((resolve) => {
         const start = performance.now()
         function frame(now) {
@@ -228,7 +232,7 @@ function drawGrow(rect, box, ms) {
             const w = box.width * t
             const h = box.height * t
             maus.style.transform =
-                `translate(${box.x + w - restTip.x}px, ${box.y + h - restTip.y}px) scale(0.9)`
+                `translate(${car.x + car.width * t - restTip.x}px, ${car.y + car.height * t - restTip.y}px) scale(0.9)`
             rect.setAttribute("width", String(w))
             rect.setAttribute("height", String(h))
             if (t < 1) requestAnimationFrame(frame)
@@ -251,25 +255,27 @@ async function runLoop() {
                 width: car.width + BOX_PAD * 2,
                 height: car.height + BOX_PAD * 2,
             }
-            // 1) Cursor zur oberen linken Rahmen-Ecke fahren
+            // 1) Cursor auf die obere linke AUTO-Ecke fahren — die Spitze
+            //    steht beim Aufziehen über dem Auto, der Rahmen wächst
+            //    außen mit Luft herum
             maus.style.transition = `transform ${TRAVEL_MS}ms ease-in-out`
-            setCursor(box.x, box.y, false)
+            setCursor(car.x, car.y, false)
             await sleep(TRAVEL_MS)
             if (cancelled) return
             // 2) Maustaste drücken (Spitze bleibt, nur „Dip")
             maus.style.transition = `transform ${PRESS_MS}ms ease-in-out`
-            setCursor(box.x, box.y, true)
+            setCursor(car.x, car.y, true)
             await sleep(PRESS_MS)
             if (cancelled) return
-            // 3) Rahmen aufziehen — Cursor-Spitze zieht die Ecke mit
+            // 3) Rahmen aufziehen — die Spitze läuft über das Auto
             maus.style.transition = "none"
             const drawRect = makeDrawRect(box)
             overlay.appendChild(drawRect)
-            await drawGrow(drawRect, box, DRAW_MS)
+            await drawGrow(drawRect, car, box, DRAW_MS)
             if (cancelled) return
             // 4) Loslassen: Rahmen wird blau + ✓-Badge (wie im Spiel)
             maus.style.transition = `transform ${PRESS_MS}ms ease-out`
-            setCursor(box.x + box.width, box.y + box.height, false)
+            setCursor(car.x + car.width, car.y + car.height, false)
             drawRect.remove()
             overlay.appendChild(makeDoneBox(box))
             await sleep(HOLD_BOX_MS)

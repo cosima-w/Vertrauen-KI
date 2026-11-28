@@ -2504,7 +2504,7 @@ Startscreen (Figma 31:83) – im Modal von `Game1TokenGame` eingebettet, im Pano
 ### components/games/Game9HumanWorkGame.vue
 
 - [Startscreen · Überschrift] `{game9Data.title}` (**stammt aus Teil A (Spiel-Daten)** — „Unsichtbare Arbeit", Figma-Frame)
-- [Startscreen · Illustration] `Game9StartArt` (SVG mit Rahmen-Zieh-Animation — der Cursor fährt nacheinander vor die drei Autos, drückt die Maustaste und zieht wie in Level 3 ein Rechteck auf, dessen rechte untere Ecke die Cursor-Spitze mitnimmt; beim Loslassen wird der Rahmen blau und bekommt das ✓-Badge; am Ende blenden alle Rahmen aus und der Loop startet neu — rein visuell, kein Text)
+- [Startscreen · Illustration] `Game9StartArt` (SVG mit Rahmen-Zieh-Animation — der Cursor fährt nacheinander auf die linke obere Ecke jedes der drei Autos, drückt die Maustaste und zieht ein Rechteck um das Auto (mit Luft), wobei die Cursor-Spitze über das Auto zur rechten unteren Ecke läuft; beim Loslassen wird der Rahmen blau und bekommt das ✓-Badge; am Ende blenden alle Rahmen aus und der Loop startet neu — rein visuell, kein Text. Illustration etwas größer als im Frame, auf Nutzerwunsch)
 - [Startscreen · Aufgaben-Label] `{game9Data.task.label}` (**stammt aus Teil A (Spiel-Daten)**)
 - [Startscreen · Aufgaben-Text] `{game9Data.task.text}` (**stammt aus Teil A (Spiel-Daten)**)
 - [Startscreen · Button] `Los geht’s`

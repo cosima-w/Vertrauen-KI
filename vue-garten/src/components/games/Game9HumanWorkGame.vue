@@ -734,16 +734,16 @@ onBeforeUnmount(() => {
     color: #e56837;
 }
 
-/* Illustration: 840×366, top 224/1080, exakt mittig — aus dem
-   Frame-PNG vermessen und gegen die SVG-Ebenen (Autos-Strasse/Maus)
-   abgeglichen */
+/* Illustration: 966×421 (Frame 840×366 × 1,15 — „Animation etwas
+   größer“, Nutzerwunsch), top 184/1080, exakt mittig — vermessen gegen
+   die SVG-Ebenen (Autos-Strasse/Maus) */
 .game9-overview .game9-art {
     position: absolute;
-    top: 20.741%; /* 224/1080 */
+    top: 17.037%; /* 184/1080 */
     left: 50%;
     transform: translateX(-50%);
-    width: 77.778cqh; /* 840/10,8 */
-    height: 33.889cqh; /* 366/10,8 */
+    width: 89.444cqh; /* 966/10,8 */
+    height: 38.981cqh; /* 421/10,8 */
 }
 
 /* Aufgabe-Box: 1243×254, Creme, Radius 32 */
