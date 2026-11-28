@@ -62,7 +62,15 @@ const game6Rounds = [
 ];
 
 export const game6Data = {
-    title: "Finde das Muster",
+    title: "Finde das Muster!",
+
+    // Startscreen-Aufgabenbox (Figma-Frame „Finde das Muster!“);
+    // Label-Baustein wie in Game 1–4 („Probiere es selbst aus!“).
+    task: {
+        label: "Probiere es selbst aus!",
+        text: "Du siehst 8 Bilder. Sortiere sie in zwei Gruppen mit je 4 Bildern. Welche Regel dahintersteckt, musst du selbst herausfinden."
+    },
+
     rounds: game6Rounds,
 
     // --------------------------------------------------------

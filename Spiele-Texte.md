@@ -1640,7 +1640,13 @@ Du hast gerade nachempfunden, was eine KI mit jedem Text macht: zerlegen, einord
 _Datei: `src/data/games/game6.js` · Export: `game6Data`_
 
 → `game6Data.title`
-Finde das Muster
+Finde das Muster!
+
+→ `game6Data.task.label`
+Probiere es selbst aus!
+
+→ `game6Data.task.text`
+Du siehst 8 Bilder. Sortiere sie in zwei Gruppen mit je 4 Bildern. Welche Regel dahintersteckt, musst du selbst herausfinden.
 
 → `game6Data.rounds[0].headline`
 Runde 1
@@ -2348,40 +2354,38 @@ Startscreen (Figma 31:83) – im Modal von `Game1TokenGame` eingebettet, im Pano
 
 ### components/games/Game6PatternGame.vue
 
-- [Z. 241 · Icon] `🔍`
-- [Z. 242 · Überschrift] `Finde das Muster`
-- [Z. 244–246 · Intro-Absatz] `In jeder Runde siehst du 8 Bilder. Sortiere sie in zwei Gruppen mit je 4 Bildern. Welche Regel dahintersteckt, musst du selbst herausfinden.`
-- [Z. 250 · Howto] `🖱️ Ziehen: Bild mit der Maus in eine Gruppe ziehen`
-- [Z. 251 · Howto] `👆 Tippen: Bild antippen, dann Gruppe antippen (Touch)`
-- [Z. 252 · Howto] `🔁 Ändern: geht jederzeit – Bild einfach neu verschieben`
-- [Z. 261 · Button] `Zur Reflexion`
-- [Z. 264 · Button] `Runde {firstUnsolvedRound() + 1} starten` (firstUnsolvedRound() + 1)
-- [Z. 271 · Button] `← Intro`
-- [Z. 275 · Icon] `🗂️`
-- [Z. 276 · Überschrift] `{currentRound.headline}: Finde das Muster` (currentRound.headline — **stammt aus Teil A (Spiel-Daten)**)
-- [Z. 278–281 · Runden-Hinweis] `Runde {roundIndex + 1} von {game6Data.rounds.length}: Sortiere die {totalImages} Bilder in die zwei Gruppen – {totalImages / 2} Bilder gehören in jede Gruppe. Du weißt noch nicht, wonach sortiert wird.` (roundIndex + 1, game6Data.rounds.length, totalImages — gilt in allen 3 Runden)
-- [Z. 306/345 · alt-Text Bildkachel] `Bild {index + 1} (Runde {currentRound.id})` (index + 1, currentRound.id)
-- [Z. 311 · Hinweis leerer Pool] `Alle Bilder haben eine Gruppe ✔`
-- [Z. 350 · Hinweis leere Zone] `Bilder hierher ziehen`
-- [Z. 331 · Zonen-Titel] `✅ {round.groupA / round.groupB}` (**Gruppennamen stammen aus Abschnitt 2**)
-- [Z. 359 · Erfolgs-Feedback] `✅ Gelöst – {totalImages} von {totalImages} Bildern richtig!` (totalImages)
-- [Z. 360 · Regel-Auflösung] `🔑 Geheime Regel: {currentRound.rule}` (currentRound.rule — **stammt aus Teil A (Spiel-Daten)**)
-- [Z. 362 · Legende-Chip] `Gruppe A = {currentRound.groupA}` (currentRound.groupA — **stammt aus Teil A (Spiel-Daten)**)
-- [Z. 363 · Legende-Chip] `Gruppe B = {currentRound.groupB}` (currentRound.groupB — **stammt aus Teil A (Spiel-Daten)**)
-- [Z. 369 · Button] `Zur Reflexion` / `Zur nächsten Runde`
-- [Z. 381 · Button] `Lösung überprüfen`
-- [Z. 384 · Button] `↩︎ Alles zurücklegen`
-- [Z. 389–391 · Hinweis] `Noch {remaining} Bild/Bilder hat/haben keine Gruppe – ordne zuerst alle {totalImages} Bilder zu.` (remaining, totalImages)
-- [Z. 396 · Feedback falsch] `⚠️ {lastScore} von {totalImages} Bildern richtig zugeordnet.` (lastScore, totalImages)
-- [Z. 397–400 · Feedback-Text] `Nicht aufgeben: Tausche Bilder zwischen den Gruppen und prüfe erneut. Tipp: Welche Gemeinsamkeit teilen die Bilder innerhalb einer Gruppe – und was unterscheidet die andere Gruppe?`
-- [Z. 412 · Icon] `🧩`
-- [Z. 413 · Überschrift] `Reflexion`
-- [Z. 416 · Lernbox-Titel] `⚠️ Das Wichtigste`
-- [Z. 417–423 · Lernbox] `KI-Modelle lernen Muster aus Trainingsdaten – nicht aus Regeln, die jemand eintippt. Du hast es gerade selbst durchgespielt: Beispiele anschauen, Hypothese bilden, prüfen, bei Fehlern umsortieren, erneut prüfen. Genau so entsteht Vorhersage aus Daten: Das Muster steckt in den Beispielen – und das Modell findet es nur, wenn es in den Daten deutlich genug enthalten ist.`
-- [Z. 437 · Button] `Nochmal spielen`
-- [Z. 438 · Button] `Abschließen ✅`
+- [Startscreen · Überschrift] `{game6Data.title}` (**stammt aus Teil A (Spiel-Daten)** — „Finde das Muster!“, Figma-Frame)
+- [Startscreen · Illustration] `Game6StartArt` (SVG mit Kachel-In-den-Kasten-Zieh-Animation — rein visuell, kein Text)
+- [Startscreen · Aufgaben-Label] `{game6Data.task.label}` (**stammt aus Teil A (Spiel-Daten)**)
+- [Startscreen · Aufgaben-Text] `{game6Data.task.text}` (**stammt aus Teil A (Spiel-Daten)**)
+- [Startscreen · Button] `Zur Reflexion` (alle Runden gelöst) / `Los geht’s` (sonst — startet die erste ungelöste Runde)
+- [Z. 272 · Button] `← Intro`
+- [Z. 276 · Icon] `🗂️`
+- [Z. 277 · Überschrift] `{currentRound.headline}: Finde das Muster` (currentRound.headline — **stammt aus Teil A (Spiel-Daten)**)
+- [Z. 279–282 · Runden-Hinweis] `Runde {roundIndex + 1} von {game6Data.rounds.length}: Sortiere die {totalImages} Bilder in die zwei Gruppen – {totalImages / 2} Bilder gehören in jede Gruppe. Du weißt noch nicht, wonach sortiert wird.` (roundIndex + 1, game6Data.rounds.length, totalImages — gilt in allen 3 Runden)
+- [Z. 307/346 · alt-Text Bildkachel] `Bild {index + 1} (Runde {currentRound.id})` (index + 1, currentRound.id)
+- [Z. 312 · Hinweis leerer Pool] `Alle Bilder haben eine Gruppe ✔`
+- [Z. 351 · Hinweis leere Zone] `Bilder hierher ziehen`
+- [Z. 332 · Zonen-Titel] `✅ {round.groupA / round.groupB}` (**Gruppennamen stammen aus Abschnitt 2**)
+- [Z. 360 · Erfolgs-Feedback] `✅ Gelöst – {totalImages} von {totalImages} Bildern richtig!` (totalImages)
+- [Z. 361 · Regel-Auflösung] `🔑 Geheime Regel: {currentRound.rule}` (currentRound.rule — **stammt aus Teil A (Spiel-Daten)**)
+- [Z. 363 · Legende-Chip] `Gruppe A = {currentRound.groupA}` (currentRound.groupA — **stammt aus Teil A (Spiel-Daten)**)
+- [Z. 364 · Legende-Chip] `Gruppe B = {currentRound.groupB}` (currentRound.groupB — **stammt aus Teil A (Spiel-Daten)**)
+- [Z. 370 · Button] `Zur Reflexion` / `Zur nächsten Runde`
+- [Z. 382 · Button] `Lösung überprüfen`
+- [Z. 385 · Button] `↩︎ Alles zurücklegen`
+- [Z. 390–392 · Hinweis] `Noch {remaining} Bild/Bilder hat/haben keine Gruppe – ordne zuerst alle {totalImages} Bilder zu.` (remaining, totalImages)
+- [Z. 397 · Feedback falsch] `⚠️ {lastScore} von {totalImages} Bildern richtig zugeordnet.` (lastScore, totalImages)
+- [Z. 398–401 · Feedback-Text] `Nicht aufgeben: Tausche Bilder zwischen den Gruppen und prüfe erneut. Tipp: Welche Gemeinsamkeit teilen die Bilder innerhalb einer Gruppe – und was unterscheidet die andere Gruppe?`
+- [Z. 413 · Icon] `🧩`
+- [Z. 414 · Überschrift] `Reflexion`
+- [Z. 417 · Lernbox-Titel] `⚠️ Das Wichtigste`
+- [Z. 418–424 · Lernbox] `KI-Modelle lernen Muster aus Trainingsdaten – nicht aus Regeln, die jemand eintippt. Du hast es gerade selbst durchgespielt: Beispiele anschauen, Hypothese bilden, prüfen, bei Fehlern umsortieren, erneut prüfen. Genau so entsteht Vorhersage aus Daten: Das Muster steckt in den Beispielen – und das Modell findet es nur, wenn es in den Daten deutlich genug enthalten ist.`
+- [Z. 438 · Button] `Nochmal spielen`
+- [Z. 439 · Button] `Abschließen ✅`
 
 (Removed: die Reflexions-Impulse „Reichen 8 Beispiele?" und „Warum heißen sie Trainingsdaten?" – auf Nutzer-Wunsch aus game6.js gelöscht; verbleibend ist nur „Passt nicht manchmal mehr als eine Regel?".)
+(Removed: der alte Intro-Screen mit 🔍-Icon, Intro-Absatz, Ziehen/Tippen-Howto und „Runde {n} starten“-Button – ersetzt durch den 1:1-Startscreen aus Figma („Finde das Muster!“) mit Game6StartArt-Animation, Aufgabenbox und „Los geht’s“-CTA.)
 
 ### components/games/Game7SheepDetector.vue
 
