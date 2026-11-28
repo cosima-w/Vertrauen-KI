@@ -231,8 +231,6 @@ onBeforeUnmount(() => {
                         </section>
 
                         <section class="horizontal-section game">
-                            <span class="horizontal-number">03 / MINI GAME</span>
-
                             <component
                                 v-if="activeGame"
                                 :is="activeGame.component"
