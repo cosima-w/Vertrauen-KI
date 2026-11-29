@@ -203,7 +203,7 @@ defineExpose({ start })
 </script>
 
 <template>
-    <div class="game2-root mini-game-box game-root">
+    <div class="game2-root mini-game-box game-root" :class="{ 'is-l2': view === 'l2' }">
         <!-- ══ Startscreen (Figma 23:40) ══ -->
         <div v-if="view === 'overview'" class="game2-overview">
             <h2 class="game2-title">{{ game2Data.title }}</h2>
@@ -249,7 +249,10 @@ defineExpose({ start })
             <div class="game2-model-grid">
                 <div v-for="(slot, index) in l2Slots" :key="index" class="game2-model-slot">
                     <span class="game2-model-label">Modell {{ index + 1 }}</span>
-                    <div class="game2-select" :class="{ open: l2OpenSlot === index }">
+                    <div
+                        class="game2-select"
+                        :class="{ open: l2OpenSlot === index, 'drop-up': index >= 2 }"
+                    >
                         <button
                             type="button"
                             class="game2-select-control"
@@ -582,17 +585,29 @@ defineExpose({ start })
 
 /* ── Level 2 ──────────────────────────────────────────────── */
 /* 1:1-Bühne nach Figma-Mock (images/game2/Game2.png, 1920×1080):
-   Alle Positionen sind Prozentwerte des Frames, Maße und Typografie
-   hängen an cqh (1 cqh = 1 % der Bühnenhöhe = 10,8 Frame-px). Die
-   Bühne skaliert ins Panel-Höhenbudget — kein Scrollen. Palette aus
-   dem Mock: #fff5ef (Control), #ffe4d5 (gewähltes Item), #ffd8c8
-   (Frage-Pill), #e56837 (Orange), #2b2b2b (Text). */
+   Positionen sind Prozentwerte des Frames, Maße und Typografie
+   hängen an cqh (1 cqh = 1 % der Bühnenhöhe). Die Bühne füllt die
+   volle Panel-Höhe (Nutzer) und skaliert ohne Scrollen. Palette
+   aus dem Mock: #fff5ef (Control), #ffe4d5 (gewähltes Item),
+   #ffd8c8 (Frage-Pill), #e56837 (Orange), #2b2b2b (Text). */
+
+/* Der gemeinsame Game-Root zoomt (1.12) und begrenzt die Höhe über
+   vh-Formeln — genau daraus kamen Scrollen und eine zu kleine Bühne.
+   Für Level 2 heben wir den Zoom auf und geben dem Root die echte
+   Panel-Höhe: Die Bühne als Flex-Kind füllt sie exakt. */
+.game-root.is-l2 {
+    display: flex;
+    flex-direction: column;
+    zoom: 1;
+    height: calc(100vh - 28px);
+    max-height: calc(100vh - 28px);
+}
+
 .game2-l2 {
     position: relative;
-    width: min(100%, calc(calc(100vh - 32px) / 1.12 * 1.77778));
-    aspect-ratio: 1920 / 1080;
-    max-height: calc(calc(100vh - 32px) / 1.12);
-    margin: 0 auto;
+    flex: 1 1 auto;
+    min-height: 0;
+    width: 100%;
     container-type: size;
     text-align: center;
 }
@@ -630,18 +645,19 @@ defineExpose({ start })
     letter-spacing: -0.093cqh;
 }
 
-/* Anleitung: zweizeilig (task.text), Lora 27 mit 42er Zeilenhöhe
-   (Mock: BBox y 149..217, längste Zeile 1202 px breit) */
+/* Anleitung: zweizeilig (task.text). Lora ist ~25 % breiter als die
+   Mock-Serif — 2.2cqh (statt Mock-2.5) garantieren 2 Zeilen bei
+   jedem Fensterverhältnis, auch Vollbild (Bühne 1363×1052). */
 .game2-l2-instruction {
     position: absolute;
     top: 12.593cqh; /* 136/10,8 */
     left: 0;
     right: 0;
     margin: 0 auto;
-    max-width: 138cqh;
-    font-size: 2.5cqh; /* 27/10,8 */
+    max-width: min(142cqh, 97cqi);
+    font-size: 2.2cqh;
     font-weight: 600;
-    line-height: 3.889cqh; /* 42/10,8 */
+    line-height: 3.6cqh;
     color: #2b2b2b;
     white-space: pre-line;
 }
@@ -692,16 +708,17 @@ defineExpose({ start })
     background: #fff5ef;
 }
 
-/* 2×2-Raster (Mock: Spalten ab x 338/1031, Controls 560×88, Reihen
-   ab y 522/735; Label „Modell n“ je ~26 px über dem Control) */
+/* 2×2-Raster (Mock: Reihen ab y 472; Label „Modell n" je ~26 px über
+   dem Control). Spalten 57 cqh, damit Name + Cutoff ohne Auslassung
+   reinpassen (Nutzer); auf sehr schmalen Panels cappt cqi. */
 .game2-model-grid {
     position: absolute;
     top: 43.704cqh; /* 472/10,8 */
     left: 50%;
     transform: translateX(-50%);
     display: grid;
-    grid-template-columns: repeat(2, 51.852cqh); /* 560/10,8 */
-    column-gap: 12.407cqh; /* 134/10,8 */
+    grid-template-columns: repeat(2, min(57cqh, 44cqi));
+    column-gap: min(8cqh, 4cqi);
     row-gap: 7.5cqh; /* 81/10,8 */
     text-align: left;
 }
@@ -780,8 +797,9 @@ defineExpose({ start })
 }
 
 /* Offene Liste: schwebt über dem Raster (weißes Panel + weicher
-   Schatten, damit die Inhalte der Zeile darunter verdeckt werden);
-   bei Mock-Proportionen passt sie komplett in den 1080er-Frame */
+   Schatten). Reihe 2 (Modell 3/4) öffnet nach oben, damit die Liste
+   weder die Bühne unten verlässt noch mit dem Senden-Button
+   kollidiert; max-height fängt Font-Varianten ab. */
 .game2-select-list {
     position: absolute;
     top: calc(100% + 0.926cqh); /* 10/10,8 */
@@ -794,6 +812,13 @@ defineExpose({ start })
     background: #ffffff;
     border-radius: 1.852cqh; /* 20/10,8 */
     box-shadow: 0 0.926cqh 2.778cqh rgba(74, 56, 46, 0.16);
+    max-height: 31.5cqh;
+    overflow-y: auto;
+}
+
+.game2-select.drop-up .game2-select-list {
+    top: auto;
+    bottom: calc(100% + 0.926cqh);
 }
 
 .game2-option {
@@ -801,11 +826,13 @@ defineExpose({ start })
     align-items: center;
     gap: 1.296cqh; /* 14/10,8 */
     width: 100%;
-    padding: 1.204cqh 1.667cqh; /* 13/18 */
+    padding: 0.741cqh 1.667cqh; /* 8/18 — kompakt, damit 7 Optionen
+        zwischen Reihe 1 und dem Senden-Button Platz haben */
     border: none;
     border-radius: 1.296cqh; /* 14/10,8 */
     background: transparent;
     font-family: inherit;
+    line-height: 1.15;
     text-align: left;
     cursor: pointer;
 }
@@ -858,11 +885,13 @@ defineExpose({ start })
     color: #e56837;
 }
 
-/* Senden: Mock x 873..1047, y 938..1016 (175×79) — dieselbe
-   Pill-Höhe wie der Startscreen-CTA */
+/* Senden: unten auf der Bühne verankert (Nutzer: „weiter unten wie
+   vorher"), gleiche Pill-Höhe wie der Startscreen-CTA und wie
+   „andere Frage". Die untere Dropdown-Reihe öffnet nach oben, daher
+   kollidiert keine Liste mit dem Button. */
 .game2-send-cta {
     position: absolute;
-    top: 86.852cqh; /* 938/10,8 */
+    bottom: 1.852cqh; /* 20/10,8 */
     left: 0;
     right: 0;
     margin: 0 auto;

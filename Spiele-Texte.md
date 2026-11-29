@@ -2262,35 +2262,35 @@ Startscreen (Figma 31:83) – im Modal von `Game1TokenGame` eingebettet, im Pano
 - [Z. 412 · Button] `↩ Neue Frage`
 - [Z. 415 · Button] `Abschließen ✅`
 
-**Level 2 (1:1-Bühne nach Figma-Mock `images/game2/Game2.png`, 1920×1080, cqh-Muster — skaliert ohne Scrollen ins Panel: Titel, Anleitung, Frage-Pill + „andere Frage“, 2×2-Raster großer Modell-Dropdowns, Senden-CTA):**
+**Level 2 (1:1-Bühne nach Figma-Mock `images/game2/Game2.png`, 1920×1080, cqh-Muster — nutzt die volle Panel-Höhe ohne Scrollen: Titel, Anleitung, Frage-Pill + „andere Frage“, 2×2-Raster großer Modell-Dropdowns, Senden-CTA):**
 
 - [Z. 228–230 · Button] `← Start` (oben rechts, nicht Teil des Mocks)
 - [Z. 232 · Überschrift] `{game2Data.title}` = „Stand der Dinge“ (**stammt aus Teil A (Spiel-Daten)** — ersetzt die alte `level2.title`-Zeile)
-- [Z. 234 · Anleitung] `{game2Data.task.text}` (**stammt aus Teil A (Spiel-Daten)** — ersetzt den alten `level2.hint`; läuft auf der Bühnen-Breite in 2 Zeilen wie in der Referenz)
+- [Z. 234 · Anleitung] `{game2Data.task.text}` (**stammt aus Teil A (Spiel-Daten)** — ersetzt den alten `level2.hint`; läuft in 2 Zeilen wie in der Referenz — Lora ist breiter als die Mock-Serif, daher 2.2cqh statt Mock-2.5)
 - [Z. 237–245 · Frage-Pill] `{l2ActiveQuestion.question}` (**stammt aus Teil A (Spiel-Daten)** — ohne Icon, mittig wie im Mock)
 - [Z. 240–245 · Button in der Pill] `andere Frage` (hängt rechts aus der Pill heraus, gleiche Höhe wie der Senden-Button)
 - [Z. 251 · Slot-Label] `Modell {index + 1}` (index + 1)
-- [Z. 260–261 · Dropdown-Control] `{slot.model.name}` + `Cutoff {cutoffShort(model)}` (Kurzform „9/2021“; Chevron dreht sich beim Öffnen)
-- [Z. 279–286 · Dropdown-Option] `{model.name}` + `Cutoff {cutoffShort(model)}` (**stammt aus Teil A (Spiel-Daten)**; gewähltes Item mit `✓` auf `#ffe4d5`, in einem anderen Slot gewählte Modelle gesperrt/ausgegraut – immer 4 verschiedene)
-- [Z. 293–295 · Button] `Senden` (Mock-Position y 938/1080)
-- (Dropdown als Custom-Steuerelement nach `images/game2/Dropdown.png` statt nativem `<select>`: offene Liste schwebt über dem Raster, Schließen per Klick außerhalb oder Escape — `l2OpenSlot`, `toggleSlot`, `chooseModel`, `cutoffShort`.)
-- [Z. 302 · Fortschrittsanzeige] `Auflösung: {l2PickQuestion.icon} {l2PickQuestion.question}` (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 305 · Button] `← Zur Frage`
-- [Z. 308–310 · Treffer-Prüfung] `{l2VerdictText}` → `level2.success` / `level2.fail` (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 315 · Wahrheitsbox-Label] `Was stimmt? ({l2PickQuestion.truth.asOf})` (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 328–331 · Ergebnis-Markierung] Status-Icon (siehe Z. 116–121)
-- [Z. 335 · Modell-Name in der Auflösung] `Modell {index + 1} · {slot.model.name}` (index + 1, slot.model.name — Ergebnisliste zeigt alle vier Slots, damit nie eine Antwort fehlt)
-- [Z. 337/340 · Ergebnis-Status] Status-Label (siehe Z. 116–121)
-- [Z. 343 · Antworttext in der Auflösung] `„{l2PickQuestion.answers[slot.modelId].text}“` (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 350 · Zeitleisten-Titel] `Zeitleiste: Was konnte wer wissen?` (zeigt nur das aktuell zusammengestellte Team)
-- [Z. 357/368 · Zeitleisten-Label] `📅 Ereignis`
-- [Z. 371–372 · Hinweis außerhalb Zeitraum] `{l2PickQuestion.eventDate} – liegt außerhalb des gezeigten Zeitraums` (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 385 · Achsen-Label] `Zeitraum`
-- [Z. 400 · Lernbox-Titel] `💡 Merke dir`
-- [Z. 406 · Button] `↩ Neue Runde`
-- [Z. 409 · Button] `Abschließen ✅`
+- [Z. 258–261 · Dropdown-Control] `{slot.model.name}` + `Cutoff {cutoffShort(model)}` (Kurzform „9/2021“; Chevron dreht sich beim Öffnen; Spalten 57cqh, damit Name + Cutoff ohne Auslassung reinpassen)
+- [Z. 282–286 · Dropdown-Option] `{model.name}` + `Cutoff {cutoffShort(model)}` (**stammt aus Teil A (Spiel-Daten)**; gewähltes Item mit `✓` auf `#ffe4d5`, in einem anderen Slot gewählte Modelle gesperrt/ausgegraut – immer 4 verschiedene)
+- [Z. 296–298 · Button] `Senden` (unten auf der Bühne verankert statt Mock-Position y 938)
+- (Dropdown als Custom-Steuerelement nach `images/game2/Dropdown.png` statt nativem `<select>`: offene Liste schwebt über dem Raster — Reihe 1 öffnet nach unten, Reihe 2 nach oben, damit keine Liste mit dem Senden-Button kollidiert; Schließen per Klick außerhalb oder Escape — `l2OpenSlot`, `toggleSlot`, `chooseModel`, `cutoffShort`, `drop-up`.)
+- [Z. 305 · Fortschrittsanzeige] `Auflösung: {l2PickQuestion.icon} {l2PickQuestion.question}` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 308 · Button] `← Zur Frage`
+- [Z. 313 · Treffer-Prüfung] `{l2VerdictText}` → `level2.success` / `level2.fail` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 318 · Wahrheitsbox-Label] `Was stimmt? ({l2PickQuestion.truth.asOf})` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 331 · Ergebnis-Markierung] Status-Icon (siehe Z. 116–121)
+- [Z. 338 · Modell-Name in der Auflösung] `Modell {index + 1} · {slot.model.name}` (index + 1, slot.model.name — Ergebnisliste zeigt alle vier Slots, damit nie eine Antwort fehlt)
+- [Z. 340 · Ergebnis-Status] Status-Label (siehe Z. 116–121)
+- [Z. 346 · Antworttext in der Auflösung] `„{l2PickQuestion.answers[slot.modelId].text}“` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 353 · Zeitleisten-Titel] `Zeitleiste: Was konnte wer wissen?` (zeigt nur das aktuell zusammengestellte Team)
+- [Z. 360/371 · Zeitleisten-Label] `📅 Ereignis`
+- [Z. 374–375 · Hinweis außerhalb Zeitraum] `{l2PickQuestion.eventDate} – liegt außerhalb des gezeigten Zeitraums` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 388 · Achsen-Label] `Zeitraum`
+- [Z. 403 · Lernbox-Titel] `💡 Merke dir`
+- [Z. 409 · Button] `↩ Neue Runde`
+- [Z. 412 · Button] `Abschließen ✅`
 
-(Removed im Level-2-Screen: die Antwort-Kacheln mit Platzhalter „Antwort verborgen – zeigt dir die Auflösung.“, die alte Frage-Leiste mit Icon und der `level2.hint` — das Layout folgt jetzt 1:1 dem Figma-Mock als cqh-Bühne (1920×1080); `level2.title`/`level2.hint` liegen weiterhin ungenutzt in game2.js. Die Zeitleiste/die Buttons „Neue Runde“/„Abschließen“ sind unverändert.)
+(Removed im Level-2-Screen: die Antwort-Kacheln mit Platzhalter „Antwort verborgen – zeigt dir die Auflösung.“, die alte Frage-Leiste mit Icon und der `level2.hint` — das Layout folgt dem Figma-Mock als cqh-Bühne; die Bühne füllt die volle Panel-Höhe (Root hebt den gemeinsamen `zoom: 1.12` auf und ist als Flex-Spalte mit `height: 100vh − 28px` gesetzt), deshalb skaliert alles ohne Scrollen. `level2.title`/`level2.hint` liegen weiterhin ungenutzt in game2.js. Die Zeitleiste/die Buttons „Neue Runde“/„Abschließen“ sind unverändert.)
 
 (Removed: Reflexions-Screen mit Gedankenimpulsen und „Das Wichtigste“-Lernbox – auf Nutzer-Wunsch komplett entfernt; die Wikipedia-Quellenlinks in den Auflösungen sind ebenfalls entfernt, die `source`-Felder liegen weiterhin ungenutzt in game2.js. Die Level-2-Ergebnisliste zeigt alle vier Slots statt der bereinigten Modellliste – Doppel-Wahlen konnten vorher dazu führen, dass in der Auflösung eine Antwort fehlte.)
 
