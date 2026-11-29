@@ -2262,34 +2262,35 @@ Startscreen (Figma 31:83) – im Modal von `Game1TokenGame` eingebettet, im Pano
 - [Z. 412 · Button] `↩ Neue Frage`
 - [Z. 415 · Button] `Abschließen ✅`
 
-**Level 2 (gleiche Oberfläche wie Level 1: Frage-Leiste über vier Slots):**
+**Level 2 (Layout nach Figma-Mock `images/game2/Game2.png`: Titel, Anleitung, Frage-Pill + „andere Frage“, 2×2-Raster großer Modell-Dropdowns, Senden-CTA):**
 
-- [Z. 424 · Button] `← Übersicht`
-- [Z. 428 · Überschrift] `{game2Data.level2.title}` = „Welche Person können alle vier korrekt beantworten?“ (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 430 · Hinweistext] `{game2Data.level2.hint}` = „Stelle die vier Modelle per Dropdown ein und wähle dann die Person, die deiner Meinung nach alle vier Modelle korrekt beantworten. Was die Modelle geantwortet haben, siehst du erst in der Auflösung – zusammen mit der Frage, ob du richtig liegst.“ (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 432–443 · Frage-Leiste über den Kacheln] `{l2ActiveQuestion.icon}` + `{l2ActiveQuestion.question}` + Umschalt-Button (stand vorher UNTER den Kacheln)
-- [Z. 439 · aria-label] `Andere Frage anzeigen`
-- [Z. 441 · Button] `↻ andere Frage`
-- [Z. 449 · Slot-Label] `Modell {index + 1}` (index + 1)
-- [Z. 462 · Dropdown-Option] `{model.name} · Cutoff {model.cutoff}` (model.name, model.cutoff — **stammt aus Teil A (Spiel-Daten)**; `:disabled` sperrt Modelle, die in einem anderen Slot gewählt sind – immer 4 verschiedene)
-- [Z. 470 · Cutoff-Zeile] `Trainings-Cutoff: {slot.model.cutoff} · {slot.model.tag}` (slot.model.cutoff, slot.model.tag — **stammt aus Teil A (Spiel-Daten)**)
-- [Z. 471 · Antwort-Platzhalter] `Antwort verborgen – zeigt dir die Auflösung.`
-- [Z. 477 · Button] `Zur Auflösung →`
-- [Z. 485 · Fortschrittsanzeige] `Auflösung: {l2PickQuestion.icon} {l2PickQuestion.question}` (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 488 · Button] `← Zur Frage`
-- [Z. 493 · Treffer-Prüfung] `{l2VerdictText}` → `level2.success` / `level2.fail` (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 498 · Wahrheitsbox-Label] `Was stimmt? ({l2PickQuestion.truth.asOf})` (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 511 · Ergebnis-Markierung] Status-Icon (siehe Z. 116–121)
-- [Z. 518 · Modell-Name in der Auflösung] `Modell {index + 1} · {slot.model.name}` (index + 1, slot.model.name — Ergebnisliste zeigt alle vier Slots, damit nie eine Antwort fehlt)
-- [Z. 520 · Ergebnis-Status] Status-Label (siehe Z. 116–121)
-- [Z. 526 · Antworttext in der Auflösung] `„{l2PickQuestion.answers[slot.modelId].text}“` (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 533 · Zeitleisten-Titel] `Zeitleiste: Was konnte wer wissen?` (zeigt nur das aktuell zusammengestellte Team)
-- [Z. 540/551 · Zeitleisten-Label] `📅 Ereignis`
-- [Z. 554–555 · Hinweis außerhalb Zeitraum] `{revealQuestion.eventDate} – liegt außerhalb des gezeigten Zeitraums` (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 568 · Achsen-Label] `Zeitraum`
-- [Z. 583 · Lernbox-Titel] `💡 Merke dir`
-- [Z. 589 · Button] `↩ Neue Runde`
-- [Z. 592 · Button] `Abschließen ✅`
+- [Z. 230 · Button] `← Start`
+- [Z. 235 · Überschrift] `{game2Data.title}` = „Stand der Dinge“ (**stammt aus Teil A (Spiel-Daten)** — ersetzt die alte `level2.title`-Zeile)
+- [Z. 237 · Anleitung] `{game2Data.task.text}` (**stammt aus Teil A (Spiel-Daten)** — ersetzt den alten `level2.hint`)
+- [Z. 240 · Frage-Pill] `{l2ActiveQuestion.question}` (**stammt aus Teil A (Spiel-Daten)** — ohne Icon)
+- [Z. 246 · Button] `andere Frage`
+- [Z. 252 · Slot-Label] `Modell {index + 1}` (index + 1)
+- [Z. 261–262 · Dropdown-Control] `{slot.model.name}` + `Cutoff {cutoffShort(model)}` (Kurzform „9/2021“; Chevron dreht sich beim Öffnen)
+- [Z. 280–286 · Dropdown-Option] `{model.name}` + `Cutoff {cutoffShort(model)}` (**stammt aus Teil A (Spiel-Daten)**; gewähltes Item mit `✓` auf `#ffe4d5`, in einem anderen Slot gewählte Modelle gesperrt/ausgegraut – immer 4 verschiedene)
+- [Z. 296 · Button] `Senden`
+- (Dropdown als Custom-Steuerelement nach `images/game2/Dropdown.png` statt nativem `<select>`: offene Liste schwebt über dem Raster, Schließen per Klick außerhalb oder Escape — `l2OpenSlot`, `toggleSlot`, `chooseModel`, `cutoffShort`.)
+- [Z. 305 · Fortschrittsanzeige] `Auflösung: {l2PickQuestion.icon} {l2PickQuestion.question}` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 308 · Button] `← Zur Frage`
+- [Z. 312–314 · Treffer-Prüfung] `{l2VerdictText}` → `level2.success` / `level2.fail` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 318 · Wahrheitsbox-Label] `Was stimmt? ({l2PickQuestion.truth.asOf})` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 331/334 · Ergebnis-Markierung] Status-Icon (siehe Z. 116–121)
+- [Z. 338 · Modell-Name in der Auflösung] `Modell {index + 1} · {slot.model.name}` (index + 1, slot.model.name — Ergebnisliste zeigt alle vier Slots, damit nie eine Antwort fehlt)
+- [Z. 340/343 · Ergebnis-Status] Status-Label (siehe Z. 116–121)
+- [Z. 346 · Antworttext in der Auflösung] `„{l2PickQuestion.answers[slot.modelId].text}“` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 353 · Zeitleisten-Titel] `Zeitleiste: Was konnte wer wissen?` (zeigt nur das aktuell zusammengestellte Team)
+- [Z. 360/371 · Zeitleisten-Label] `📅 Ereignis`
+- [Z. 374–376 · Hinweis außerhalb Zeitraum] `{l2PickQuestion.eventDate} – liegt außerhalb des gezeigten Zeitraums` (**stammt aus Teil A (Spiel-Daten)**)
+- [Z. 388 · Achsen-Label] `Zeitraum`
+- [Z. 403 · Lernbox-Titel] `💡 Merke dir`
+- [Z. 409 · Button] `↩ Neue Runde`
+- [Z. 412 · Button] `Abschließen ✅`
+
+(Removed im Level-2-Screen: die Antwort-Kacheln mit Platzhalter „Antwort verborgen – zeigt dir die Auflösung.“, die alte Frage-Leiste mit Icon und der `level2.hint` — das Layout folgt jetzt dem Figma-Mock; `level2.title`/`level2.hint` liegen weiterhin ungenutzt in game2.js. Die Zeitleiste/die Buttons „Neue Runde“/„Abschließen“ sind unverändert.)
 
 (Removed: Reflexions-Screen mit Gedankenimpulsen und „Das Wichtigste“-Lernbox – auf Nutzer-Wunsch komplett entfernt; die Wikipedia-Quellenlinks in den Auflösungen sind ebenfalls entfernt, die `source`-Felder liegen weiterhin ungenutzt in game2.js. Die Level-2-Ergebnisliste zeigt alle vier Slots statt der bereinigten Modellliste – Doppel-Wahlen konnten vorher dazu führen, dass in der Auflösung eine Antwort fehlte.)
 

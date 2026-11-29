@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed } from "vue"
+import { ref, computed, onMounted, onBeforeUnmount } from "vue"
 import "@/assets/game-shared.css"
 import BaseButton from "@/components/ui/BaseButton.vue"
 import Game2StartArt from "@/components/games/Game2StartArt.vue"
@@ -102,6 +102,69 @@ function isModelTaken(ids, modelId, slotIndex) {
     return ids.some((id, index) => index !== slotIndex && id === modelId)
 }
 
+// ------------------------------------------------------------
+// Modell-Dropdown (Custom-Steuerelement nach Komponenten-Mock
+// images/game2/Dropdown.png): Offener Slot, Auswahl per Klick,
+// Schließen bei Klick außerhalb oder Escape. Native <select>-s
+// sind nicht gestaltbar (offene Liste), daher eigene Liste.
+// ------------------------------------------------------------
+const l2OpenSlot = ref(null)
+
+function toggleSlot(index) {
+    l2OpenSlot.value = l2OpenSlot.value === index ? null : index
+}
+
+function chooseModel(index, modelId) {
+    l2SelectedModelIds.value[index] = modelId
+    l2OpenSlot.value = null
+}
+
+function onDocumentClick(event) {
+    const target = event.target
+    if (target instanceof Node && typeof target.closest === "function" && target.closest(".game2-select")) {
+        return
+    }
+    l2OpenSlot.value = null
+}
+
+function onDocumentKeydown(event) {
+    if (event.key === "Escape") l2OpenSlot.value = null
+}
+
+onMounted(() => {
+    document.addEventListener("click", onDocumentClick)
+    document.addEventListener("keydown", onDocumentKeydown)
+})
+
+onBeforeUnmount(() => {
+    document.removeEventListener("click", onDocumentClick)
+    document.removeEventListener("keydown", onDocumentKeydown)
+})
+
+// Kurzer Cutoff „9/2021“ aus dem Datums-Text („September 2021“ bzw.
+// „ca. Oktober 2023“) – so wie im Layout-Mock (Game2.png).
+const MONTH_NUMBERS = {
+    januar: 1,
+    februar: 2,
+    märz: 3,
+    april: 4,
+    mai: 5,
+    juni: 6,
+    juli: 7,
+    august: 8,
+    september: 9,
+    oktober: 10,
+    november: 11,
+    dezember: 12,
+}
+
+function cutoffShort(model) {
+    const match = model.cutoff.toLowerCase().match(/([a-zäöü]+)\s+(\d{4})/)
+    if (!match) return model.cutoff
+    const month = MONTH_NUMBERS[match[1]]
+    return month ? `${month}/${match[2]}` : model.cutoff
+}
+
 // Einstieg (Startscreen mit Animation); „Los geht’s“ startet direkt Level 2.
 function start() {
     view.value = "overview"
@@ -159,7 +222,8 @@ defineExpose({ start })
             </BaseButton>
         </div>
 
-        <!-- ══ Level 2 – Team zusammenstellen & Person wählen ══ -->
+        <!-- ══ Level 2 – Team zusammenstellen & Frage wählen ══
+             Layout nach Figma-Mock (images/game2/Game2.png) ══ -->
         <div v-else-if="view === 'l2' && l2ActiveQuestion" class="game-screen game2-l2">
             <div class="game2-header-row">
                 <span></span>
@@ -168,56 +232,68 @@ defineExpose({ start })
                 </button>
             </div>
 
-            <h2>{{ game2Data.level2.title }}</h2>
+            <h2>{{ game2Data.title }}</h2>
 
-            <p class="kc-slot-hint">{{ game2Data.level2.hint }}</p>
+            <p class="game2-instruction">{{ game2Data.task.text }}</p>
 
-            <div class="kc-question-bar">
-                <span class="kc-question-icon">{{ l2ActiveQuestion.icon }}</span>
-                <strong class="kc-question-name">{{ l2ActiveQuestion.question }}</strong>
+            <div class="game2-question-row">
+                <div class="game2-question-pill">{{ l2ActiveQuestion.question }}</div>
                 <button
                     type="button"
-                    class="kc-question-cycle"
+                    class="game2-question-cycle"
                     @click="cycleL2Question"
-                    aria-label="Andere Frage anzeigen"
                 >
-                    ↻ andere Frage
+                    andere Frage
                 </button>
             </div>
 
-            <div class="kc-answer-grid">
-                <div v-for="(slot, index) in l2Slots" :key="index" class="kc-answer-card">
-                    <div class="kc-slot-row">
-                        <label :for="'kc-l2-select-' + index" class="kc-slot-label">
-                            Modell {{ index + 1 }}
-                        </label>
-                        <select
-                            :id="'kc-l2-select-' + index"
-                            v-model="l2SelectedModelIds[index]"
-                            class="kc-slot-select"
+            <div class="game2-model-grid">
+                <div v-for="(slot, index) in l2Slots" :key="index" class="game2-model-slot">
+                    <span class="game2-model-label">Modell {{ index + 1 }}</span>
+                    <div class="game2-select" :class="{ open: l2OpenSlot === index }">
+                        <button
+                            type="button"
+                            class="game2-select-control"
+                            :aria-expanded="l2OpenSlot === index"
+                            aria-label="Sprachmodell wählen"
+                            @click="toggleSlot(index)"
                         >
-                            <option
-                                v-for="model in game2Data.models"
-                                :key="model.id"
-                                :value="model.id"
-                                :disabled="isModelTaken(l2SelectedModelIds, model.id, index)"
-                            >
-                                {{ model.name }} · Cutoff {{ model.cutoff }}
-                            </option>
-                        </select>
+                            <span class="game2-select-name">{{ slot.model.name }}</span>
+                            <span class="game2-select-cutoff">Cutoff {{ cutoffShort(slot.model) }}</span>
+                            <svg class="game2-select-chevron" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M5 9l7 7 7-7" />
+                            </svg>
+                        </button>
+
+                        <ul v-if="l2OpenSlot === index" class="game2-select-list">
+                            <li v-for="model in game2Data.models" :key="model.id">
+                                <button
+                                    type="button"
+                                    class="game2-option"
+                                    :class="{
+                                        selected: model.id === slot.modelId,
+                                        taken: isModelTaken(l2SelectedModelIds, model.id, index),
+                                    }"
+                                    :disabled="isModelTaken(l2SelectedModelIds, model.id, index)"
+                                    @click="chooseModel(index, model.id)"
+                                >
+                                    <span class="game2-option-name">{{ model.name }}</span>
+                                    <span class="game2-option-cutoff">Cutoff {{ cutoffShort(model) }}</span>
+                                    <span
+                                        v-if="model.id === slot.modelId"
+                                        class="game2-option-check"
+                                        aria-hidden="true"
+                                    >✓</span>
+                                </button>
+                            </li>
+                        </ul>
                     </div>
-                    <div class="kc-answer-head">
-                        <span class="kc-answer-name">{{ slot.model.icon }} {{ slot.model.name }}</span>
-                        <span class="kc-answer-provider">{{ slot.model.provider }}</span>
-                    </div>
-                    <div class="kc-answer-cutoff">Trainings-Cutoff: {{ slot.model.cutoff }} · {{ slot.model.tag }}</div>
-                    <p class="kc-answer-text kc-answer-hidden">Antwort verborgen – zeigt dir die Auflösung.</p>
                 </div>
             </div>
 
             <div class="game2-actions">
-                <BaseButton variant="primary" size="md" @click="showL2Reveal">
-                    Zur Auflösung →
+                <BaseButton class="game2-send-cta" variant="primary" size="md" @click="showL2Reveal">
+                    Senden
                 </BaseButton>
             </div>
         </div>
@@ -508,155 +584,232 @@ defineExpose({ start })
 }
 
 /* ── Level 2 ──────────────────────────────────────────────── */
-/* Frage ueber den Kacheln */
-.kc-question-bar {
+/* Layout nach Figma-Mock (images/game2/Game2.png): Titel,
+   zweizeilige Anleitung, Frage-Pill + „andere Frage“, 2×2-Raster
+   großer Modell-Dropdowns, Senden-CTA. Palette aus dem Mock:
+   #fff5ef (Control), #ffe4d5 (gewähltes Item), #ffd8c8 (Frage-Pill),
+   #e56837 (Orange), #2b2b2b (Text). */
+.game2-l2 {
+    max-width: 1020px;
+}
+
+.game2-l2 h2 {
+    margin-top: 4px;
+    font-size: 40px;
+    text-align: center;
+}
+
+/* Anleitung: zweizeilig, zentriert (Text = game2Data.task.text) */
+.game2-instruction {
+    max-width: 860px;
+    margin: 6px auto 0;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.5;
+    color: #2b2b2b;
+    white-space: pre-line;
+}
+
+/* Frage-Pill + „andere Frage“ */
+.game2-question-row {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin: 26px 0 0;
+}
+
+.game2-question-pill {
     display: flex;
     align-items: center;
-    gap: 10px;
-    max-width: 820px;
-    margin: 2px auto 12px;
-    padding: 8px 14px;
-    border: 1px solid #dbe6d6;
-    border-radius: 14px;
-    background: #f4f7ef;
-    text-align: left;
+    padding: 16px 36px;
+    border-radius: 24px;
+    background: #ffd8c8;
+    font-size: 24px;
+    font-weight: 700;
+    color: #2b2b2b;
 }
 
-.kc-question-icon {
-    font-size: 20px;
-    flex: 0 0 auto;
-}
-
-.kc-question-name {
-    flex: 1;
-    font-weight: 600;
-    font-size: 15px;
-    color: #2f3a2c;
-}
-
-/* Umschalt-Button rechts in der Frage-Leiste */
-.kc-question-cycle {
-    flex: 0 0 auto;
-    padding: 6px 14px;
-    border: 1px solid #cfcfcf;
-    border-radius: 20px;
-    background: #fafafa;
-    color: #555;
-    font-size: 13.5px;
+.game2-question-cycle {
+    padding: 16px 32px;
+    border: 2px solid #e56837;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #e56837;
     font-family: inherit;
+    font-size: 22px;
     font-weight: 600;
     cursor: pointer;
 }
 
-.kc-question-cycle:hover {
-    background: #f0f0f0;
-    border-color: #4f7f45;
+.game2-question-cycle:hover {
+    background: #fff5ef;
 }
 
-/* Modell-Slots mit eigenem Dropdown */
-.kc-slot-hint {
-    max-width: 760px;
-    margin: 0 auto;
-    color: #666;
-    font-size: 13.5px;
-}
-
-.kc-slot-row {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 2px;
-}
-
-.kc-slot-label {
-    flex: 0 0 auto;
-    font-size: 12px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: #6a7a64;
-    white-space: nowrap;
-}
-
-.kc-slot-select {
-    flex: 1;
-    min-width: 0;
-    padding: 6px 8px;
-    border: 1px solid #cfcfcf;
-    border-radius: 10px;
-    background: #ffffff;
-    color: #333333;
-    font-family: inherit;
-    font-size: 13.5px;
-}
-
-/* Bereits in einem anderen Slot gewählte Modelle: deutlich heller grau */
-.kc-slot-select option:disabled {
-    color: #c8c8c8;
-}
-
-.kc-slot-select:focus {
-    outline: none;
-    border-color: #4f7f45;
-}
-
-.kc-answer-grid {
+/* 2×2-Raster der Modell-Slots */
+.game2-model-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 8px;
-    max-width: 820px;
-    margin: 8px auto 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 56px;
+    row-gap: 28px;
+    max-width: 1000px;
+    margin: 26px auto 0;
     text-align: left;
 }
 
-.kc-answer-card {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    padding: 8px 12px;
-    border: 1px solid #dbe6d6;
-    border-radius: 14px;
-    background: #ffffff;
-    /* Feste Höhe: Kachelgröße ändert sich nicht beim Antwortwechsel */
-    min-height: 205px;
-}
-
-.kc-answer-head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 8px;
-    margin-top: 4px;
-}
-
-.kc-answer-name {
+.game2-model-label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 20px;
     font-weight: 700;
-    font-size: 15px;
+    color: #e56837;
 }
 
-.kc-answer-provider {
-    color: #7a8a74;
-    font-size: 12.5px;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
+/* ── Modell-Dropdown (Komponenten-Mock images/game2/Dropdown.png):
+   Control #fff5ef mit 2 px #e56837-Rand; offene Liste mit gewähltem
+   Item (#ffe4d5 + oranes ✓) und schlichten übrigen Items. ── */
+.game2-select {
+    position: relative;
 }
 
-.kc-answer-cutoff {
-    color: #4f7f45;
-    font-size: 13px;
-    font-weight: 600;
+.game2-select-control {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    padding: 15px 22px;
+    border: 2px solid #e56837;
+    border-radius: 22px;
+    background: #fff5ef;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
 }
 
-.kc-answer-text {
+.game2-select-control:hover {
+    background: #ffe9dc;
+}
+
+.game2-select-name {
+    flex: 0 0 auto;
+    font-size: 23px;
+    font-weight: 700;
+    color: #2b2b2b;
+    white-space: nowrap;
+}
+
+.game2-select-cutoff {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 17px;
+    font-weight: 500;
+    color: #4a4441;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.game2-select-chevron {
+    flex: 0 0 auto;
+    width: 26px;
+    height: 26px;
+    margin-left: auto;
+    fill: none;
+    stroke: #e56837;
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.15s ease;
+}
+
+.game2-select.open .game2-select-chevron {
+    transform: rotate(180deg);
+}
+
+/* Offene Liste: schwebt über dem Raster (weißes Panel + weicher
+   Schatten, damit die Inhalte der Zeile darunter verdeckt werden) */
+.game2-select-list {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    right: 0;
+    z-index: 40;
     margin: 0;
-    font-size: 13.5px;
-    line-height: 1.5;
-    color: #333;
+    padding: 8px;
+    list-style: none;
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(74, 56, 46, 0.16);
 }
 
-.kc-answer-text.kc-answer-hidden {
-    font-style: italic;
-    color: #98a294;
+.game2-option {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    padding: 13px 18px;
+    border: none;
+    border-radius: 14px;
+    background: transparent;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.game2-option:hover:not(.selected):not(.taken) {
+    background: #fff5ef;
+}
+
+.game2-option.selected {
+    background: #ffe4d5;
+}
+
+.game2-option.taken {
+    cursor: default;
+}
+
+.game2-option-name {
+    flex: 0 0 auto;
+    font-size: 21px;
+    font-weight: 700;
+    color: #2b2b2b;
+    white-space: nowrap;
+}
+
+.game2-option-cutoff {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 16px;
+    font-weight: 500;
+    color: #4a4441;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.game2-option.taken .game2-option-name {
+    color: #c8c8c8;
+}
+
+.game2-option.taken .game2-option-cutoff {
+    color: #ddd4cf;
+}
+
+.game2-option-check {
+    flex: 0 0 auto;
+    margin-left: auto;
+    font-size: 22px;
+    font-weight: 700;
+    color: #e56837;
+}
+
+/* Senden (orange Pill wie im Mock) */
+.game2-send-cta {
+    margin-top: 30px;
+    padding: 14px 38px;
+    border-radius: 999px;
+    font-size: 19px;
 }
 
 /* Level 2 – Treffer-Prüfung */
@@ -898,7 +1051,7 @@ defineExpose({ start })
 }
 
 @media (max-width: 700px) {
-    .kc-answer-grid {
+    .game2-model-grid {
         grid-template-columns: 1fr;
     }
 
@@ -908,6 +1061,12 @@ defineExpose({ start })
 
     .kc-slot-row {
         flex-wrap: wrap;
+    }
+
+    .game2-question-pill,
+    .game2-question-cycle {
+        font-size: 19px;
+        padding: 13px 24px;
     }
 
     .kc-timeline-name {
