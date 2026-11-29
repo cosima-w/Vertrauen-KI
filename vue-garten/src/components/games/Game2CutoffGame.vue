@@ -223,28 +223,27 @@ defineExpose({ start })
         </div>
 
         <!-- ══ Level 2 – Team zusammenstellen & Frage wählen ══
-             Layout nach Figma-Mock (images/game2/Game2.png) ══ -->
-        <div v-else-if="view === 'l2' && l2ActiveQuestion" class="game-screen game2-l2">
-            <div class="game2-header-row">
-                <span></span>
-                <button class="game2-back-button" type="button" @click="showOverview">
-                    ← Start
-                </button>
-            </div>
+             1:1-Bühne nach Figma-Mock (images/game2/Game2.png, 1920×1080) ══ -->
+        <div v-else-if="view === 'l2' && l2ActiveQuestion" class="game2-stage game2-l2">
+            <button class="game2-l2-back" type="button" @click="showOverview">
+                ← Start
+            </button>
 
-            <h2>{{ game2Data.title }}</h2>
+            <h2 class="game2-l2-title">{{ game2Data.title }}</h2>
 
-            <p class="game2-instruction">{{ game2Data.task.text }}</p>
+            <p class="game2-l2-instruction">{{ game2Data.task.text }}</p>
 
-            <div class="game2-question-row">
-                <div class="game2-question-pill">{{ l2ActiveQuestion.question }}</div>
-                <button
-                    type="button"
-                    class="game2-question-cycle"
-                    @click="cycleL2Question"
-                >
-                    andere Frage
-                </button>
+            <div class="game2-l2-question">
+                <div class="game2-question-pill">
+                    {{ l2ActiveQuestion.question }}
+                    <button
+                        type="button"
+                        class="game2-question-cycle"
+                        @click="cycleL2Question"
+                    >
+                        andere Frage
+                    </button>
+                </div>
             </div>
 
             <div class="game2-model-grid">
@@ -291,11 +290,9 @@ defineExpose({ start })
                 </div>
             </div>
 
-            <div class="game2-actions">
-                <BaseButton class="game2-send-cta" variant="primary" size="md" @click="showL2Reveal">
-                    Senden
-                </BaseButton>
-            </div>
+            <BaseButton class="game2-send-cta" variant="primary" size="md" @click="showL2Reveal">
+                Senden
+            </BaseButton>
         </div>
 
         <!-- ══ Level 2 – Auflösung ══ -->
@@ -584,85 +581,138 @@ defineExpose({ start })
 }
 
 /* ── Level 2 ──────────────────────────────────────────────── */
-/* Layout nach Figma-Mock (images/game2/Game2.png): Titel,
-   zweizeilige Anleitung, Frage-Pill + „andere Frage“, 2×2-Raster
-   großer Modell-Dropdowns, Senden-CTA. Palette aus dem Mock:
-   #fff5ef (Control), #ffe4d5 (gewähltes Item), #ffd8c8 (Frage-Pill),
-   #e56837 (Orange), #2b2b2b (Text). */
+/* 1:1-Bühne nach Figma-Mock (images/game2/Game2.png, 1920×1080):
+   Alle Positionen sind Prozentwerte des Frames, Maße und Typografie
+   hängen an cqh (1 cqh = 1 % der Bühnenhöhe = 10,8 Frame-px). Die
+   Bühne skaliert ins Panel-Höhenbudget — kein Scrollen. Palette aus
+   dem Mock: #fff5ef (Control), #ffe4d5 (gewähltes Item), #ffd8c8
+   (Frage-Pill), #e56837 (Orange), #2b2b2b (Text). */
 .game2-l2 {
-    max-width: 1020px;
-}
-
-.game2-l2 h2 {
-    margin-top: 4px;
-    font-size: 40px;
+    position: relative;
+    width: min(100%, calc(calc(100vh - 32px) / 1.12 * 1.77778));
+    aspect-ratio: 1920 / 1080;
+    max-height: calc(calc(100vh - 32px) / 1.12);
+    margin: 0 auto;
+    container-type: size;
     text-align: center;
 }
 
-/* Anleitung: zweizeilig, zentriert (Text = game2Data.task.text) */
-.game2-instruction {
-    max-width: 860px;
-    margin: 6px auto 0;
-    font-size: 20px;
+/* Zurück oben rechts (nicht Teil des Mocks) */
+.game2-l2-back {
+    position: absolute;
+    top: 2.778cqh; /* 30/10,8 */
+    right: 3.148cqh; /* 34/10,8 */
+    z-index: 50;
+    padding: 0.648cqh 1.296cqh;
+    border: 1px solid #cfcfcf;
+    border-radius: 1.852cqh;
+    background: #fafafa;
+    color: #555;
+    font-size: 1.389cqh; /* 15/10,8 */
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.game2-l2-back:hover {
+    background: #f0f0f0;
+}
+
+/* Titel: Mock-BBox y 79..125, mittig (Cabinet Grotesk Bold ~50) */
+.game2-l2-title {
+    position: absolute;
+    top: 5.926cqh; /* 64/10,8 */
+    left: 0;
+    right: 0;
+    margin: 0;
+    font-size: 4.63cqh; /* 50/10,8 */
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.093cqh;
+}
+
+/* Anleitung: zweizeilig (task.text), Lora 27 mit 42er Zeilenhöhe
+   (Mock: BBox y 149..217, längste Zeile 1202 px breit) */
+.game2-l2-instruction {
+    position: absolute;
+    top: 12.593cqh; /* 136/10,8 */
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    max-width: 138cqh;
+    font-size: 2.5cqh; /* 27/10,8 */
     font-weight: 600;
-    line-height: 1.5;
+    line-height: 3.889cqh; /* 42/10,8 */
     color: #2b2b2b;
     white-space: pre-line;
 }
 
-/* Frage-Pill + „andere Frage“ */
-.game2-question-row {
+/* Frage-Pill zentriert (Mock: x 681..1238, y 325..410); „andere
+   Frage“ hängt rechts heraus — auf Senden-Höhe gebracht (Nutzer) */
+.game2-l2-question {
+    position: absolute;
+    top: 30.093cqh; /* 325/10,8 */
+    left: 0;
+    right: 0;
     display: flex;
     justify-content: center;
-    align-items: stretch;
-    flex-wrap: wrap;
-    gap: 20px;
-    margin: 26px 0 0;
 }
 
 .game2-question-pill {
+    position: relative;
     display: flex;
     align-items: center;
-    padding: 16px 36px;
-    border-radius: 24px;
+    height: 7.963cqh; /* 86/10,8 */
+    padding: 0 4.167cqh; /* 45/10,8 */
+    border-radius: 2.222cqh; /* 24/10,8 */
     background: #ffd8c8;
-    font-size: 24px;
+    font-size: 2.778cqh; /* 30/10,8 */
     font-weight: 700;
     color: #2b2b2b;
 }
 
 .game2-question-cycle {
-    padding: 16px 32px;
+    position: absolute;
+    left: calc(100% + 2.222cqh); /* 24/10,8 Lücke im Mock */
+    top: 50%;
+    transform: translateY(-50%);
+    height: 7.315cqh; /* wie Senden: 79/10,8 */
+    padding: 0 3.148cqh; /* 34/10,8 */
     border: 2px solid #e56837;
     border-radius: 999px;
     background: #ffffff;
     color: #e56837;
     font-family: inherit;
-    font-size: 22px;
+    font-size: 2.407cqh; /* 26/10,8 */
     font-weight: 600;
     cursor: pointer;
+    white-space: nowrap;
 }
 
 .game2-question-cycle:hover {
     background: #fff5ef;
 }
 
-/* 2×2-Raster der Modell-Slots */
+/* 2×2-Raster (Mock: Spalten ab x 338/1031, Controls 560×88, Reihen
+   ab y 522/735; Label „Modell n“ je ~26 px über dem Control) */
 .game2-model-grid {
+    position: absolute;
+    top: 43.704cqh; /* 472/10,8 */
+    left: 50%;
+    transform: translateX(-50%);
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 56px;
-    row-gap: 28px;
-    max-width: 1000px;
-    margin: 26px auto 0;
+    grid-template-columns: repeat(2, 51.852cqh); /* 560/10,8 */
+    column-gap: 12.407cqh; /* 134/10,8 */
+    row-gap: 7.5cqh; /* 81/10,8 */
     text-align: left;
 }
 
 .game2-model-label {
     display: block;
-    margin-bottom: 10px;
-    font-size: 20px;
+    margin-bottom: 2.407cqh; /* 26/10,8 */
+    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
+    font-size: 2.222cqh; /* 24/10,8 */
     font-weight: 700;
+    line-height: 1;
     color: #e56837;
 }
 
@@ -676,11 +726,12 @@ defineExpose({ start })
 .game2-select-control {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 0.926cqh; /* 10/10,8 */
     width: 100%;
-    padding: 15px 22px;
+    height: 8.148cqh; /* 88/10,8 */
+    padding: 0 2.593cqh; /* 28/10,8 */
     border: 2px solid #e56837;
-    border-radius: 22px;
+    border-radius: 1.852cqh; /* 20/10,8 */
     background: #fff5ef;
     font-family: inherit;
     text-align: left;
@@ -693,7 +744,8 @@ defineExpose({ start })
 
 .game2-select-name {
     flex: 0 0 auto;
-    font-size: 23px;
+    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
+    font-size: 3.241cqh; /* 35/10,8 */
     font-weight: 700;
     color: #2b2b2b;
     white-space: nowrap;
@@ -702,7 +754,7 @@ defineExpose({ start })
 .game2-select-cutoff {
     flex: 1 1 auto;
     min-width: 0;
-    font-size: 17px;
+    font-size: 2.5cqh; /* 27/10,8 */
     font-weight: 500;
     color: #4a4441;
     white-space: nowrap;
@@ -712,8 +764,8 @@ defineExpose({ start })
 
 .game2-select-chevron {
     flex: 0 0 auto;
-    width: 26px;
-    height: 26px;
+    width: 2.407cqh; /* 26/10,8 */
+    height: 2.407cqh;
     margin-left: auto;
     fill: none;
     stroke: #e56837;
@@ -728,29 +780,30 @@ defineExpose({ start })
 }
 
 /* Offene Liste: schwebt über dem Raster (weißes Panel + weicher
-   Schatten, damit die Inhalte der Zeile darunter verdeckt werden) */
+   Schatten, damit die Inhalte der Zeile darunter verdeckt werden);
+   bei Mock-Proportionen passt sie komplett in den 1080er-Frame */
 .game2-select-list {
     position: absolute;
-    top: calc(100% + 10px);
+    top: calc(100% + 0.926cqh); /* 10/10,8 */
     left: 0;
     right: 0;
     z-index: 40;
     margin: 0;
-    padding: 8px;
+    padding: 0.741cqh; /* 8/10,8 */
     list-style: none;
     background: #ffffff;
-    border-radius: 20px;
-    box-shadow: 0 10px 30px rgba(74, 56, 46, 0.16);
+    border-radius: 1.852cqh; /* 20/10,8 */
+    box-shadow: 0 0.926cqh 2.778cqh rgba(74, 56, 46, 0.16);
 }
 
 .game2-option {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 1.296cqh; /* 14/10,8 */
     width: 100%;
-    padding: 13px 18px;
+    padding: 1.204cqh 1.667cqh; /* 13/18 */
     border: none;
-    border-radius: 14px;
+    border-radius: 1.296cqh; /* 14/10,8 */
     background: transparent;
     font-family: inherit;
     text-align: left;
@@ -771,7 +824,8 @@ defineExpose({ start })
 
 .game2-option-name {
     flex: 0 0 auto;
-    font-size: 21px;
+    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
+    font-size: 2.407cqh; /* 26/10,8 */
     font-weight: 700;
     color: #2b2b2b;
     white-space: nowrap;
@@ -780,7 +834,7 @@ defineExpose({ start })
 .game2-option-cutoff {
     flex: 1 1 auto;
     min-width: 0;
-    font-size: 16px;
+    font-size: 2.037cqh; /* 22/10,8 */
     font-weight: 500;
     color: #4a4441;
     white-space: nowrap;
@@ -799,17 +853,25 @@ defineExpose({ start })
 .game2-option-check {
     flex: 0 0 auto;
     margin-left: auto;
-    font-size: 22px;
+    font-size: 2.407cqh; /* 26/10,8 */
     font-weight: 700;
     color: #e56837;
 }
 
-/* Senden (orange Pill wie im Mock) */
+/* Senden: Mock x 873..1047, y 938..1016 (175×79) — dieselbe
+   Pill-Höhe wie der Startscreen-CTA */
 .game2-send-cta {
-    margin-top: 30px;
-    padding: 14px 38px;
+    position: absolute;
+    top: 86.852cqh; /* 938/10,8 */
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    width: fit-content;
+    height: 7.315cqh; /* 79/10,8 */
+    padding: 0 3.704cqh; /* 40/10,8 */
     border-radius: 999px;
-    font-size: 19px;
+    font-size: 2.593cqh; /* 28/10,8 */
+    font-weight: 800;
 }
 
 /* Level 2 – Treffer-Prüfung */
@@ -1051,22 +1113,12 @@ defineExpose({ start })
 }
 
 @media (max-width: 700px) {
-    .game2-model-grid {
-        grid-template-columns: 1fr;
-    }
-
     .kc-result-list {
         grid-template-columns: 1fr;
     }
 
     .kc-slot-row {
         flex-wrap: wrap;
-    }
-
-    .game2-question-pill,
-    .game2-question-cycle {
-        font-size: 19px;
-        padding: 13px 24px;
     }
 
     .kc-timeline-name {
