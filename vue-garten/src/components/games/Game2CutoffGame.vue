@@ -3,6 +3,9 @@ import { ref, computed, onMounted, onBeforeUnmount } from "vue"
 import "@/assets/game-shared.css"
 import BaseButton from "@/components/ui/BaseButton.vue"
 import TipBox from "@/components/ui/TipBox.vue"
+import StartTitle from "@/components/ui/StartTitle.vue"
+import TaskBox from "@/components/ui/TaskBox.vue"
+import StartButton from "@/components/ui/StartButton.vue"
 import Game2StartArt from "@/components/games/Game2StartArt.vue"
 import { game2Data } from "@/data/games/game2"
 
@@ -241,20 +244,15 @@ defineExpose({ start })
     <div class="game2-root mini-game-box game-root" :class="{ 'is-l2': view === 'l2' }">
         <!-- ══ Startscreen (Figma 23:40) ══ -->
         <div v-if="view === 'overview'" class="game2-overview">
-            <h2 class="game2-title">{{ game2Data.title }}</h2>
+            <StartTitle :text="game2Data.title" />
 
             <Game2StartArt class="game2-art" />
 
-            <div class="game2-task-box">
-                <div class="game2-task-inner">
-                    <span class="game2-task-label">{{ game2Data.task.label }}</span>
-                    <p class="game2-task-text">{{ game2Data.task.text }}</p>
-                </div>
-            </div>
+            <TaskBox :label="game2Data.task.label" :text="game2Data.task.text" />
 
-            <BaseButton class="game2-cta" variant="primary" size="md" @click="showL2">
+            <StartButton @click="showL2">
                 Los geht’s
-            </BaseButton>
+            </StartButton>
         </div>
 
         <!-- ══ Level 2 – Team zusammenstellen & Frage wählen ══
@@ -478,7 +476,9 @@ defineExpose({ start })
     color: #4a382e;
 }
 
-.game2-root h2 {
+/* h2-Look für Spielinhalte — der Startscreen-Titel kommt als
+   ui/StartTitle mit eigenen cqh-Werten und ist ausgenommen. */
+.game2-root h2:not(.start-title) {
     font-family: var(--pp-heading-font);
     color: var(--pp-accent);
     font-weight: 700;
@@ -502,18 +502,10 @@ defineExpose({ start })
     text-align: center;
 }
 
-/* Titel: Cabinet Grotesk Bold 54, orange, zentriert (Text 23:45) */
-.game2-overview .game2-title {
-    position: absolute;
-    top: 6.25%; /* 67,5/1080 */
-    left: 0;
-    right: 0;
-    margin: 0;
-    font-size: 5cqh; /* 54/10,8 */
-    font-weight: 700;
-    line-height: 1.2;
-    letter-spacing: -0.1cqh; /* -1,08/10,8 */
-}
+/* Titel, Aufgabenkasten und Start-CTA: ui/StartTitle, ui/TaskBox,
+   ui/StartButton. Das Mock wich minimal ab (Titel top 6,25 %,
+   CTA top 86,852 %) — seit 11/2026 bewusst auf die Kanon-Positionen
+   7,037 %/87,222 % normiert (Einheitlichkeit über alle Games). */
 
 /* Illustration (image 264): 462×231, horizontal zentriert (23:47) */
 .game2-overview .game2-art {
@@ -526,64 +518,6 @@ defineExpose({ start })
     margin: 0 auto;
 }
 
-/* Aufgabe-Box („Zielsatz“): 1243×254, Creme, Radius 32 (1297:438) */
-.game2-overview .game2-task-box {
-    position: absolute;
-    top: 60.093%; /* 649/1080 */
-    left: 0;
-    right: 0;
-    width: 115.093cqh; /* 1243/10,8 */
-    min-height: 23.519cqh; /* 254/10,8 */
-    margin: 0 auto;
-    padding: 2.963cqh; /* 32/10,8 */
-    border-radius: 2.963cqh;
-    background: var(--pp-cream);
-    display: flex;
-    justify-content: center;
-    text-align: left;
-}
-
-/* Textblock: 1074 Frame-px breit, horizontal im Box-Zentrum */
-.game2-task-inner {
-    width: 99.444cqh; /* 1074/10,8 */
-}
-
-/* „Aufgabe“ + Fließtext: Lora 27/26, einheitliche 42-px-Zeilenhöhe */
-.game2-overview .game2-task-label {
-    display: block;
-    font-family: var(--pp-heading-font);
-    font-size: 2.5cqh; /* 27/10,8 */
-    font-weight: 700;
-    line-height: 3.889cqh; /* 42/10,8 */
-    color: var(--pp-accent);
-}
-
-.game2-overview .game2-task-text {
-    margin: 0;
-    font-size: 2.5cqh;
-    font-weight: 600;
-    line-height: 3.889cqh;
-    color: var(--pp-ink);
-    white-space: pre-line;
-}
-
-/* CTA „Los geht’s“: Orange-Pill 205×79, Text 28 Extrabold (23:42) */
-.game2-overview .game2-cta {
-    position: absolute;
-    top: 86.852%; /* 938/1080 */
-    left: 0;
-    right: 0;
-    margin: 0 auto;
-    width: fit-content;
-    padding: 2.222cqh 3.704cqh; /* 24/40 */
-    border-radius: 999px;
-    background: var(--pp-accent);
-    box-shadow: none;
-    font-size: 2.593cqh; /* 28/10,8 */
-    font-weight: 800;
-    line-height: 2.87cqh; /* 31/10,8 */
-    letter-spacing: normal;
-}
 
 /* ── Kopfzeilen / Navigation ──────────────────────────────── */
 .game2-header-row {

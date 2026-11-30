@@ -2,6 +2,9 @@
 import { ref, computed, onMounted, onBeforeUnmount } from "vue"
 import "@/assets/game-shared.css"
 import BaseButton from "@/components/ui/BaseButton.vue"
+import StartTitle from "@/components/ui/StartTitle.vue"
+import TaskBox from "@/components/ui/TaskBox.vue"
+import StartButton from "@/components/ui/StartButton.vue"
 import Game10StartArt from "./Game10StartArt.vue"
 import { game10Data } from "@/data/games/game10"
 
@@ -246,20 +249,15 @@ onBeforeUnmount(detachPointerListeners)
     <div class="game10-root mini-game-box">
         <!-- ══ Startscreen („Licht ins Dunkel“) ══ -->
         <div v-if="view === 'intro'" class="game10-overview">
-            <h2 class="game10-title">{{ game10Data.title }}</h2>
+            <StartTitle :text="game10Data.title" />
 
             <Game10StartArt class="game10-art" />
 
-            <div class="game10-task-box">
-                <div class="game10-task-inner">
-                    <span class="game10-task-label">{{ game10Data.task.label }}</span>
-                    <p class="game10-task-text">{{ game10Data.task.text }}</p>
-                </div>
-            </div>
+            <TaskBox :label="game10Data.task.label" :text="game10Data.task.text" />
 
-            <BaseButton class="game10-start-cta" variant="primary" size="md" @click="startGame">
+            <StartButton @click="startGame">
                 Los geht’s
-            </BaseButton>
+            </StartButton>
         </div>
 
         <!-- ══ Spiel ══ -->
@@ -621,7 +619,10 @@ onBeforeUnmount(detachPointerListeners)
     color: #4a382e;
 }
 
-.game10-root h2 {
+/* Design-Look: Cabinet Grotesk für Überschriften, Lora für Text.
+   Der Startscreen-Titel kommt als ui/StartTitle mit eigenen
+   cqh-Werten (700/-0.1cqh) und ist ausgenommen. */
+.game10-root h2:not(.start-title) {
     font-family: var(--pp-heading-font);
     color: var(--pp-accent);
     font-weight: 600;
@@ -646,21 +647,8 @@ onBeforeUnmount(detachPointerListeners)
     text-align: center;
 }
 
-/* Titel: Cabinet Grotesk Bold 54, orange, zentriert (Frame-Farbe
-   var(--pp-accent)) */
-.game10-overview .game10-title {
-    position: absolute;
-    top: 7.037%; /* 76/1080 */
-    left: 0;
-    right: 0;
-    margin: 0;
-    font-family: var(--pp-heading-font);
-    font-size: 5cqh; /* 54/10,8 */
-    font-weight: 700;
-    line-height: 1.2;
-    letter-spacing: -0.1cqh; /* -1,08/10,8 */
-    color: var(--pp-accent);
-}
+/* Titel, Aufgabenkasten und Start-CTA: ui/StartTitle, ui/TaskBox,
+   ui/StartButton (Kanon-Positionen wie in allen Games). */
 
 /* Illustration: Artboard 1246×400 des Nutzer-SVGs, im Frame 1:1
    (top 197, exakt mittig — Frame-PNG-Vermessung: schwarze Fläche
@@ -674,65 +662,7 @@ onBeforeUnmount(detachPointerListeners)
     height: 37.037cqh; /* 400/10,8 */
 }
 
-/* Aufgabe-Box: 1243×254, Creme, Radius 32 */
-.game10-overview .game10-task-box {
-    position: absolute;
-    top: 60.093%; /* 649/1080 */
-    left: 0;
-    right: 0;
-    width: 115.093cqh; /* 1243/10,8 */
-    min-height: 23.519cqh; /* 254/10,8 */
-    margin: 0 auto;
-    padding: 2.963cqh; /* 32/10,8 */
-    border-radius: 2.963cqh;
-    background: var(--pp-cream);
-    display: flex;
-    justify-content: center;
-    text-align: left;
-}
 
-/* Textblock: 1074 Frame-px breit, horizontal im Box-Zentrum */
-.game10-task-inner {
-    width: 99.444cqh; /* 1074/10,8 */
-}
-
-/* „Probiere es selbst aus!“ + Fließtext: Lora 27, einheitliche
-   42-px-Zeilenhöhe */
-.game10-overview .game10-task-label {
-    display: block;
-    font-family: var(--pp-heading-font);
-    font-size: 2.5cqh; /* 27/10,8 */
-    font-weight: 700;
-    line-height: 3.889cqh; /* 42/10,8 */
-    color: var(--pp-accent);
-}
-
-.game10-overview .game10-task-text {
-    margin: 0;
-    font-size: 2.5cqh;
-    font-weight: 600;
-    line-height: 3.889cqh;
-    color: var(--pp-ink);
-}
-
-/* CTA „Los geht’s“: Orange-Pill, Text 28 Extrabold (eigene Klasse —
-   .game10-cta bringt einen Fließtext-Margin mit) */
-.game10-overview .game10-start-cta {
-    position: absolute;
-    top: 87.222%; /* 942/1080 */
-    left: 0;
-    right: 0;
-    margin: 0 auto;
-    width: fit-content;
-    padding: 2.222cqh 3.704cqh; /* 24/40 */
-    border-radius: 999px;
-    background: var(--pp-accent);
-    box-shadow: none;
-    font-size: 2.593cqh; /* 28/10,8 */
-    font-weight: 800;
-    line-height: 2.87cqh; /* 31/10,8 */
-    letter-spacing: normal;
-}
 
 .game10-intro-text {
     max-width: 640px;

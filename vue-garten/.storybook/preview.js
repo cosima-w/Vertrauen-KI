@@ -1,4 +1,24 @@
 /** @type { import('@storybook/vue3-vite').Preview } */
+
+// Design-Tokens + Fonts global in die Werkstatt laden, damit alle
+// Stories so aussehen wie in der App (--pp-* Farben, --pp-*-Fonts).
+// main.css zielt auch auf body/#app (App-Layout-Grid) — für die
+// Storybook-Preview neutralisieren, damit Storys frei liegen.
+import "../src/assets/main.css"
+
+const neutralize = document.createElement("style")
+neutralize.textContent = `
+    body { display: block !important; place-items: initial !important; }
+    #app {
+        display: block !important;
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        grid-template-columns: none !important;
+    }
+`
+document.head.appendChild(neutralize)
+
 const preview = {
   parameters: {
     controls: {

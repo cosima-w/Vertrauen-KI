@@ -12,7 +12,9 @@
 //   Probiere es selbst aus!“-Karte.
 // „Los geht’s“ emitiert `start` – der Einbauort entscheidet, was
 // gestartet wird (Runden im Modal, Spiel-Bühne im Panorama).
-import BaseButton from "@/components/ui/BaseButton.vue"
+import StartTitle from "@/components/ui/StartTitle.vue"
+import TaskBox from "@/components/ui/TaskBox.vue"
+import StartButton from "@/components/ui/StartButton.vue"
 import Game1StartArt from "./Game1StartArt.vue"
 import { game1Data } from "@/data/games/game1"
 
@@ -21,20 +23,15 @@ const emit = defineEmits(["start"])
 
 <template>
     <div class="game1-start-screen">
-        <h2 class="game1-title">{{ game1Data.title }}</h2>
+        <StartTitle :text="game1Data.title" />
 
         <Game1StartArt class="game1-art" />
 
-        <div class="game1-task-box">
-            <div class="game1-task-inner">
-                <span class="game1-task-label">{{ game1Data.task.label }}</span>
-                <p class="game1-task-text">{{ game1Data.task.text }}</p>
-            </div>
-        </div>
+        <TaskBox :label="game1Data.task.label" :text="game1Data.task.text" />
 
-        <BaseButton class="game1-cta" variant="primary" size="md" @click="emit('start')">
+        <StartButton @click="emit('start')">
             Los geht’s
-        </BaseButton>
+        </StartButton>
     </div>
 </template>
 
@@ -52,20 +49,9 @@ const emit = defineEmits(["start"])
     color: #4a382e;
 }
 
-/* Titel: Cabinet Grotesk Bold 54, orange, zentriert (31:87) */
-.game1-start-screen .game1-title {
-    position: absolute;
-    top: 7.037%; /* 76/1080 */
-    left: 0;
-    right: 0;
-    margin: 0;
-    font-family: var(--pp-heading-font);
-    font-size: 5cqh; /* 54/10,8 */
-    font-weight: 700;
-    line-height: 1.2;
-    letter-spacing: -0.1cqh; /* -1,08/10,8 */
-    color: var(--pp-accent);
-}
+/* Titel, Aufgabenkasten und Start-CTA: ui/StartTitle, ui/TaskBox,
+   ui/StartButton (Kanon-Positionen wie in allen Games; der Task-Text
+   ging von 26 px auf die einheitlichen 27 px über). */
 
 /* Illustration (image 267): 725×301, top 253/1080, Mittelpunkt
    86,5 Frame-px rechts der Frame-Mitte (31:91) */
@@ -78,63 +64,4 @@ const emit = defineEmits(["start"])
     height: 27.87cqh; /* 301/10,8 */
 }
 
-/* Aufgabe-Box („Zielsatz“): 1243×254, Creme, Radius 32 (31:89) */
-.game1-start-screen .game1-task-box {
-    position: absolute;
-    top: 60.093%; /* 649/1080 */
-    left: 0;
-    right: 0;
-    width: 115.093cqh; /* 1243/10,8 */
-    min-height: 23.519cqh; /* 254/10,8 */
-    margin: 0 auto;
-    padding: 2.963cqh; /* 32/10,8 */
-    border-radius: 2.963cqh;
-    background: var(--pp-cream);
-    display: flex;
-    justify-content: center;
-    text-align: left;
-}
-
-/* Textblock: 1074 Frame-px breit, horizontal im Box-Zentrum */
-.game1-task-inner {
-    width: 99.444cqh; /* 1074/10,8 */
-}
-
-/* „Aufgabe“ + Fließtext: Lora, einheitliche 42-px-Zeilenhöhe;
-   Text hier 26 px (Figma 31:90) mit Absatzumbruch per \n */
-.game1-start-screen .game1-task-label {
-    display: block;
-    font-family: var(--pp-heading-font);
-    font-size: 2.5cqh; /* 27/10,8 */
-    font-weight: 700;
-    line-height: 3.889cqh; /* 42/10,8 */
-    color: var(--pp-accent);
-}
-
-.game1-start-screen .game1-task-text {
-    margin: 0;
-    font-size: 2.407cqh; /* 26/10,8 */
-    font-weight: 600;
-    line-height: 3.889cqh;
-    color: var(--pp-ink);
-    white-space: pre-line;
-}
-
-/* CTA „Los geht’s“: Orange-Pill, Text 28 Extrabold (31:85) */
-.game1-start-screen .game1-cta {
-    position: absolute;
-    top: 87.222%; /* 942/1080 */
-    left: 0;
-    right: 0;
-    margin: 0 auto;
-    width: fit-content;
-    padding: 2.222cqh 3.704cqh; /* 24/40 */
-    border-radius: 999px;
-    background: var(--pp-accent);
-    box-shadow: none;
-    font-size: 2.593cqh; /* 28/10,8 */
-    font-weight: 800;
-    line-height: 2.87cqh; /* 31/10,8 */
-    letter-spacing: normal;
-}
 </style>

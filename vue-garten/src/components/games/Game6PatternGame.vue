@@ -1,7 +1,9 @@
 <script setup>
 import { ref, computed } from "vue"
 import "@/assets/game-shared.css"
-import BaseButton from "@/components/ui/BaseButton.vue"
+import StartTitle from "@/components/ui/StartTitle.vue"
+import TaskBox from "@/components/ui/TaskBox.vue"
+import StartButton from "@/components/ui/StartButton.vue"
 import Game6StartArt from "./Game6StartArt.vue"
 import { game6Data } from "@/data/games/game6"
 
@@ -241,29 +243,21 @@ function finish() {
     <div class="game6-root mini-game-box">
         <!-- ══ Startscreen („Finde das Muster!“) ══ -->
         <div v-if="view === 'intro'" class="game6-overview">
-            <h2 class="game6-title">{{ game6Data.title }}</h2>
+            <StartTitle :text="game6Data.title" />
 
             <Game6StartArt class="game6-art" />
 
-            <div class="game6-task-box">
-                <div class="game6-task-inner">
-                    <span class="game6-task-label">{{ game6Data.task.label }}</span>
-                    <p class="game6-task-text">{{ game6Data.task.text }}</p>
-                </div>
-            </div>
+            <TaskBox :label="game6Data.task.label" :text="game6Data.task.text" />
 
-            <BaseButton
+            <StartButton
                 v-if="solved.length > 0 && solved.every((done) => done)"
-                class="game6-cta"
-                variant="primary"
-                size="md"
                 @click="view = 'reflection'"
             >
                 Zur Reflexion
-            </BaseButton>
-            <BaseButton v-else class="game6-cta" variant="primary" size="md" @click="resumeOrEnterRound">
+            </StartButton>
+            <StartButton v-else @click="resumeOrEnterRound">
                 Los geht’s
-            </BaseButton>
+            </StartButton>
         </div>
 
         <div v-else-if="view === 'round'" class="game-screen game6-round">
@@ -474,20 +468,8 @@ function finish() {
     color: #4a382e;
 }
 
-/* Titel: Cabinet Grotesk Bold 54, orange, zentriert */
-.game6-overview .game6-title {
-    position: absolute;
-    top: 7.037%; /* 76/1080 */
-    left: 0;
-    right: 0;
-    margin: 0;
-    font-family: var(--pp-heading-font);
-    font-size: 5cqh; /* 54/10,8 */
-    font-weight: 700;
-    line-height: 1.2;
-    letter-spacing: -0.1cqh; /* -1,08/10,8 */
-    color: var(--pp-accent);
-}
+/* Titel, Aufgabenkasten und Start-CTA: ui/StartTitle, ui/TaskBox,
+   ui/StartButton (Kanon-Positionen wie in allen Games). */
 
 /* Illustration: 1076×376, top 212/1080, Mittelpunkt 14 Frame-px rechts
    der Frame-Mitte — aus dem Frame-PNG vermessen und per SVG-Union
@@ -501,64 +483,6 @@ function finish() {
     height: 34.815cqh; /* 376/10,8 */
 }
 
-/* Aufgabe-Box („Zielsatz“): 1243×254, Creme, Radius 32 */
-.game6-overview .game6-task-box {
-    position: absolute;
-    top: 60.093%; /* 649/1080 */
-    left: 0;
-    right: 0;
-    width: 115.093cqh; /* 1243/10,8 */
-    min-height: 23.519cqh; /* 254/10,8 */
-    margin: 0 auto;
-    padding: 2.963cqh; /* 32/10,8 */
-    border-radius: 2.963cqh;
-    background: var(--pp-cream);
-    display: flex;
-    justify-content: center;
-    text-align: left;
-}
-
-/* Textblock: 1074 Frame-px breit, horizontal im Box-Zentrum */
-.game6-task-inner {
-    width: 99.444cqh; /* 1074/10,8 */
-}
-
-/* „Probiere es selbst aus!“ + Fließtext: Lora 27, einheitliche
-   42-px-Zeilenhöhe */
-.game6-overview .game6-task-label {
-    display: block;
-    font-family: var(--pp-heading-font);
-    font-size: 2.5cqh; /* 27/10,8 */
-    font-weight: 700;
-    line-height: 3.889cqh; /* 42/10,8 */
-    color: var(--pp-accent);
-}
-
-.game6-overview .game6-task-text {
-    margin: 0;
-    font-size: 2.5cqh;
-    font-weight: 600;
-    line-height: 3.889cqh;
-    color: var(--pp-ink);
-}
-
-/* CTA „Los geht’s“: Orange-Pill, Text 28 Extrabold */
-.game6-overview .game6-cta {
-    position: absolute;
-    top: 87.222%; /* 942/1080 */
-    left: 0;
-    right: 0;
-    margin: 0 auto;
-    width: fit-content;
-    padding: 2.222cqh 3.704cqh; /* 24/40 */
-    border-radius: 999px;
-    background: var(--pp-accent);
-    box-shadow: none;
-    font-size: 2.593cqh; /* 28/10,8 */
-    font-weight: 800;
-    line-height: 2.87cqh; /* 31/10,8 */
-    letter-spacing: normal;
-}
 
 .ptn-header-row {
     display: flex;

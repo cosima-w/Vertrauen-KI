@@ -2,6 +2,9 @@
 import { ref, computed } from "vue"
 import "@/assets/game-shared.css"
 import BaseButton from "@/components/ui/BaseButton.vue"
+import StartTitle from "@/components/ui/StartTitle.vue"
+import TaskBox from "@/components/ui/TaskBox.vue"
+import StartButton from "@/components/ui/StartButton.vue"
 import Game4StartArt from "./Game4StartArt.vue"
 import { game4Data } from "@/data/games/game4"
 
@@ -84,20 +87,15 @@ function finish() {
     <div class="game4-root mini-game-box game-root">
         <!-- ══ Startscreen (Figma 27:57) ══ -->
         <div v-if="view === 'intro'" class="game4-overview">
-            <h2 class="game4-title">{{ game4Data.title }}</h2>
+            <StartTitle :text="game4Data.title" />
 
             <Game4StartArt class="game4-art" />
 
-            <div class="game4-task-box">
-                <div class="game4-task-inner">
-                    <span class="game4-task-label">{{ game4Data.task.label }}</span>
-                    <p class="game4-task-text">{{ game4Data.task.text }}</p>
-                </div>
-            </div>
+            <TaskBox :label="game4Data.task.label" :text="game4Data.task.text" />
 
-            <BaseButton class="game4-cta" variant="primary" size="md" @click="startGame">
+            <StartButton @click="startGame">
                 Los geht’s
-            </BaseButton>
+            </StartButton>
         </div>
 
         <!-- Situation: Text → „KI konsultieren" → Prompt-Wahl → Auflösung -->
@@ -193,7 +191,9 @@ function finish() {
     color: #4a382e;
 }
 
-.game4-root h2 {
+/* h2-Look für Spielinhalte — der Startscreen-Titel kommt als
+   ui/StartTitle mit eigenen cqh-Werten und ist ausgenommen. */
+.game4-root h2:not(.start-title) {
     font-family: var(--pp-heading-font);
     color: var(--pp-accent);
     font-weight: 700;
@@ -215,18 +215,8 @@ function finish() {
     text-align: center;
 }
 
-/* Titel: Cabinet Grotesk Bold 54, orange, zentriert (27:61) */
-.game4-overview .game4-title {
-    position: absolute;
-    top: 7.037%; /* 76/1080 */
-    left: 0;
-    right: 0;
-    margin: 0;
-    font-size: 5cqh; /* 54/10,8 */
-    font-weight: 700;
-    line-height: 1.2;
-    letter-spacing: -0.1cqh; /* -1,08/10,8 */
-}
+/* Titel, Aufgabenkasten und Start-CTA: ui/StartTitle, ui/TaskBox,
+   ui/StartButton (Kanon-Positionen wie in allen Games). */
 
 /* Illustration (image 266): 1229×265, horizontal zentriert (27:63) */
 .game4-overview .game4-art {
@@ -239,63 +229,6 @@ function finish() {
     margin: 0 auto;
 }
 
-/* Aufgabe-Box („Zielsatz“): 1243×254, Creme, Radius 32 (1297:438) */
-.game4-overview .game4-task-box {
-    position: absolute;
-    top: 60.093%; /* 649/1080 */
-    left: 0;
-    right: 0;
-    width: 115.093cqh; /* 1243/10,8 */
-    min-height: 23.519cqh; /* 254/10,8 */
-    margin: 0 auto;
-    padding: 2.963cqh; /* 32/10,8 */
-    border-radius: 2.963cqh;
-    background: var(--pp-cream);
-    display: flex;
-    justify-content: center;
-    text-align: left;
-}
-
-/* Textblock: 1074 Frame-px breit, horizontal im Box-Zentrum */
-.game4-task-inner {
-    width: 99.444cqh; /* 1074/10,8 */
-}
-
-/* „Aufgabe“ + Fließtext: Lora 27, einheitliche 42-px-Zeilenhöhe */
-.game4-overview .game4-task-label {
-    display: block;
-    font-family: var(--pp-heading-font);
-    font-size: 2.5cqh; /* 27/10,8 */
-    font-weight: 700;
-    line-height: 3.889cqh; /* 42/10,8 */
-    color: var(--pp-accent);
-}
-
-.game4-overview .game4-task-text {
-    margin: 0;
-    font-size: 2.5cqh;
-    font-weight: 600;
-    line-height: 3.889cqh;
-    color: var(--pp-ink);
-}
-
-/* CTA „Los geht’s“: Orange-Pill, Text 28 Extrabold (27:59) */
-.game4-overview .game4-cta {
-    position: absolute;
-    top: 87.222%; /* 942/1080 */
-    left: 0;
-    right: 0;
-    margin: 0 auto;
-    width: fit-content;
-    padding: 2.222cqh 3.704cqh; /* 24/40 */
-    border-radius: 999px;
-    background: var(--pp-accent);
-    box-shadow: none;
-    font-size: 2.593cqh; /* 28/10,8 */
-    font-weight: 800;
-    line-height: 2.87cqh; /* 31/10,8 */
-    letter-spacing: normal;
-}
 
 .syc-situation {
     max-width: 560px;

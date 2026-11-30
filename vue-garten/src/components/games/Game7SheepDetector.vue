@@ -2,6 +2,9 @@
 import { ref, computed, watch } from "vue"
 import "@/assets/game-shared.css"
 import BaseButton from "@/components/ui/BaseButton.vue"
+import StartTitle from "@/components/ui/StartTitle.vue"
+import TaskBox from "@/components/ui/TaskBox.vue"
+import StartButton from "@/components/ui/StartButton.vue"
 import Game7StartArt from "./Game7StartArt.vue"
 import { game7Data } from "@/data/games/game7"
 
@@ -138,20 +141,15 @@ function finish() {
     <div class="game7-root mini-game-box">
         <!-- ══ Startscreen („Der Schaf-Detektor“) ══ -->
         <div v-if="view === 'intro'" class="game7-overview">
-            <h2 class="game7-title">{{ game7Data.title }}</h2>
+            <StartTitle :text="game7Data.title" />
 
             <Game7StartArt class="game7-art" />
 
-            <div class="game7-task-box">
-                <div class="game7-task-inner">
-                    <span class="game7-task-label">{{ game7Data.task.label }}</span>
-                    <p class="game7-task-text">{{ game7Data.task.text }}</p>
-                </div>
-            </div>
+            <TaskBox :label="game7Data.task.label" :text="game7Data.task.text" />
 
-            <BaseButton class="game7-start-cta" variant="primary" size="md" @click="view = 'lab'">
+            <StartButton @click="view = 'lab'">
                 Detektor starten
-            </BaseButton>
+            </StartButton>
         </div>
 
         <div v-else-if="view === 'lab'" class="game-screen game7-lab">
@@ -300,21 +298,8 @@ function finish() {
     text-align: center;
 }
 
-/* Titel: Cabinet Grotesk Bold 54, orange, zentriert (Frame-Farbe im
-   Mock #e56837 — seit 11/2026 als --pp-accent #e0673c vereinheitlicht) */
-.game7-overview .game7-title {
-    position: absolute;
-    top: 7.037%; /* 76/1080 */
-    left: 0;
-    right: 0;
-    margin: 0;
-    font-family: var(--pp-heading-font);
-    font-size: 5cqh; /* 54/10,8 */
-    font-weight: 700;
-    line-height: 1.2;
-    letter-spacing: -0.1cqh; /* -1,08/10,8 */
-    color: var(--pp-accent);
-}
+/* Titel, Aufgabenkasten und Start-CTA: ui/StartTitle, ui/TaskBox,
+   ui/StartButton (Kanon-Positionen wie in allen Games). */
 
 /* Illustration: 343×359, top 224/1080, Mittelpunkt 49,5 Frame-px rechts
    der Frame-Mitte — aus dem Frame-PNG vermessen und gegen die
@@ -328,68 +313,12 @@ function finish() {
     height: 33.241cqh; /* 359/10,8 */
 }
 
-/* Aufgabe-Box („Zielsatz“): 1243×254, Creme, Radius 32 */
-.game7-overview .game7-task-box {
-    position: absolute;
-    top: 60.093%; /* 649/1080 */
-    left: 0;
-    right: 0;
-    width: 115.093cqh; /* 1243/10,8 */
-    min-height: 23.519cqh; /* 254/10,8 */
-    margin: 0 auto;
-    padding: 2.963cqh; /* 32/10,8 */
-    border-radius: 2.963cqh;
-    background: var(--pp-cream);
-    display: flex;
-    justify-content: center;
-    text-align: left;
-}
 
-/* Textblock: 1074 Frame-px breit, horizontal im Box-Zentrum */
-.game7-task-inner {
-    width: 99.444cqh; /* 1074/10,8 */
-}
 
-/* „Probiere es selbst aus!“ + Fließtext: Lora 27, einheitliche
-   42-px-Zeilenhöhe */
-.game7-overview .game7-task-label {
-    display: block;
-    font-family: var(--pp-heading-font);
-    font-size: 2.5cqh; /* 27/10,8 */
-    font-weight: 700;
-    line-height: 3.889cqh; /* 42/10,8 */
-    color: var(--pp-accent);
-}
-
-.game7-overview .game7-task-text {
-    margin: 0;
-    font-size: 2.5cqh;
-    font-weight: 600;
-    line-height: 3.889cqh;
-    color: var(--pp-ink);
-}
-
-/* CTA „Detektor starten“: Orange-Pill, Text 28 Extrabold
-   (eigene Klasse — .game7-cta bringt einen Fließtext-Margin mit) */
-.game7-overview .game7-start-cta {
-    position: absolute;
-    top: 87.222%; /* 942/1080 */
-    left: 0;
-    right: 0;
-    margin: 0 auto;
-    width: fit-content;
-    padding: 2.222cqh 3.704cqh; /* 24/40 */
-    border-radius: 999px;
-    background: var(--pp-accent);
-    box-shadow: none;
-    font-size: 2.593cqh; /* 28/10,8 */
-    font-weight: 800;
-    line-height: 2.87cqh; /* 31/10,8 */
-    letter-spacing: normal;
-}
-
-/* Überschriften im Design: Cabinet Grotesk, Orange */
-.game7-root h2 {
+/* Überschriften im Design: Cabinet Grotesk, Orange. Der Startscreen-
+   Titel kommt als ui/StartTitle mit eigenen cqh-Werten (700/-0.1cqh)
+   und ist ausgenommen. */
+.game7-root h2:not(.start-title) {
     font-family: var(--pp-heading-font);
     color: var(--pp-accent);
     font-weight: 600;
