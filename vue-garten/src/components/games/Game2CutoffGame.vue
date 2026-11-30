@@ -278,7 +278,7 @@ defineExpose({ start })
                         :aria-expanded="l2TipOpen"
                         @click="toggleTip"
                     >
-                        🤖 KI-Tipp
+                        KI-Tipp
                     </button>
                     <button
                         type="button"
