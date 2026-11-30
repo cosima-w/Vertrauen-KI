@@ -189,13 +189,13 @@ function finish() {
 .game4-root {
     /* Design-Look: Cabinet Grotesk für Überschriften, Lora für Text.
        Layout/Gerüst (zoom, Höhe, Abstände) kommt aus .game-root. */
-    font-family: var(--pp-body-font, Lora, Georgia, serif);
+    font-family: var(--pp-body-font);
     color: #4a382e;
 }
 
 .game4-root h2 {
-    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
-    color: #e56837;
+    font-family: var(--pp-heading-font);
+    color: var(--pp-accent);
     font-weight: 700;
     letter-spacing: -0.3px;
 }
@@ -250,7 +250,7 @@ function finish() {
     margin: 0 auto;
     padding: 2.963cqh; /* 32/10,8 */
     border-radius: 2.963cqh;
-    background: #fff5ef;
+    background: var(--pp-cream);
     display: flex;
     justify-content: center;
     text-align: left;
@@ -264,11 +264,11 @@ function finish() {
 /* „Aufgabe“ + Fließtext: Lora 27, einheitliche 42-px-Zeilenhöhe */
 .game4-overview .game4-task-label {
     display: block;
-    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
+    font-family: var(--pp-heading-font);
     font-size: 2.5cqh; /* 27/10,8 */
     font-weight: 700;
     line-height: 3.889cqh; /* 42/10,8 */
-    color: #e56837;
+    color: var(--pp-accent);
 }
 
 .game4-overview .game4-task-text {
@@ -276,7 +276,7 @@ function finish() {
     font-size: 2.5cqh;
     font-weight: 600;
     line-height: 3.889cqh;
-    color: #2b2b2b;
+    color: var(--pp-ink);
 }
 
 /* CTA „Los geht’s“: Orange-Pill, Text 28 Extrabold (27:59) */
@@ -289,7 +289,7 @@ function finish() {
     width: fit-content;
     padding: 2.222cqh 3.704cqh; /* 24/40 */
     border-radius: 999px;
-    background: #e56837;
+    background: var(--pp-accent);
     box-shadow: none;
     font-size: 2.593cqh; /* 28/10,8 */
     font-weight: 800;
@@ -350,7 +350,7 @@ function finish() {
 }
 
 .syc-prompt-card:hover {
-    border-color: #4f7f45;
+    border-color: var(--pp-green);
     transform: translateY(-1px);
 }
 
@@ -407,7 +407,7 @@ function finish() {
 }
 
 .syc-resolve-card.good {
-    border-color: #4f7f45;
+    border-color: var(--pp-green);
     background: rgba(224, 240, 227, 0.94);
 }
 
@@ -427,7 +427,7 @@ function finish() {
 }
 
 .syc-resolve-card.good .syc-resolve-tag {
-    background: #4f7f45;
+    background: var(--pp-green);
 }
 
 .syc-resolve-card.bad .syc-resolve-tag {
@@ -466,7 +466,7 @@ function finish() {
 }
 
 .syc-recap-row.good {
-    border-color: #4f7f45;
+    border-color: var(--pp-green);
     background: #e0f0e3;
 }
 

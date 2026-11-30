@@ -289,13 +289,13 @@ function roundMatches(roundIndex) {
 .game1-root {
     /* Design-Look: Cabinet Grotesk für Überschriften, Lora für Text.
        Layout/Gerüst (zoom, Höhe, Abstände) kommt aus .game-root. */
-    font-family: var(--pp-body-font, Lora, Georgia, serif);
+    font-family: var(--pp-body-font);
     color: #4a382e;
 }
 
 .game1-root h2 {
-    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
-    color: #e56837;
+    font-family: var(--pp-heading-font);
+    color: var(--pp-accent);
     font-weight: 700;
     letter-spacing: -0.3px;
 }
@@ -393,7 +393,7 @@ function roundMatches(roundIndex) {
     width: 10px;
     height: 22px;
     border-radius: 3px;
-    background: #4f7f45;
+    background: var(--pp-green);
     animation: token-blink 1s steps(2) infinite;
 }
 
@@ -473,7 +473,7 @@ function roundMatches(roundIndex) {
 }
 
 .token-prob {
-    color: #222;
+    color: var(--pp-ink);
     font-size: 16px;
     font-weight: 700;
 }
@@ -500,7 +500,7 @@ function roundMatches(roundIndex) {
 }
 
 .token-word {
-    color: #222;
+    color: var(--pp-ink);
     font-size: 15.5px;
     font-weight: 600;
     line-height: 1.4;
@@ -514,7 +514,7 @@ function roundMatches(roundIndex) {
 }
 
 .token-option.selected {
-    border-color: #4f7f45;
+    border-color: var(--pp-green);
     background: #e0f0e3;
 }
 
@@ -587,7 +587,7 @@ function roundMatches(roundIndex) {
 }
 
 .token-summary-p {
-    color: #4f7f45;
+    color: var(--pp-green);
     font-weight: 700;
 }
 
@@ -623,7 +623,7 @@ function roundMatches(roundIndex) {
 }
 
 .token-final-text {
-    color: #222;
+    color: var(--pp-ink);
     font-size: 15.5px;
     font-weight: 600;
     line-height: 1.5;
@@ -653,15 +653,15 @@ function roundMatches(roundIndex) {
    game-shared.css bleibt unberührt — Spiele 2-7 behalten ihr Aussehen. */
 
 .game-screen h2 {
-    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, "Segoe UI", Roboto, sans-serif);
+    font-family: var(--pp-heading-font);
     font-weight: 500;
-    color: #e0673c;
+    color: var(--pp-accent-warm);
     font-size: 26px;
     letter-spacing: -0.3px;
 }
 
 .game-screen p {
-    font-family: var(--pp-body-font, Lora, Georgia, "Times New Roman", serif);
+    font-family: var(--pp-body-font);
 }
 
 .game-icon {
@@ -678,8 +678,8 @@ function roundMatches(roundIndex) {
 }
 
 .token-prompt-card {
-    background: #fff5ef;
-    border: 1px solid #ffe2d4;
+    background: var(--pp-cream);
+    border: 1px solid var(--pp-pill-selected);
 }
 
 .token-prompt-text {
@@ -697,7 +697,7 @@ function roundMatches(roundIndex) {
 }
 
 .token-chip {
-    border-color: #ffd8c9;
+    border-color: var(--pp-pill);
     background: #ffefe8;
     color: #b3552e;
 }
@@ -710,12 +710,12 @@ function roundMatches(roundIndex) {
 
 .token-chip.token-chip-new {
     border-color: #ffc4ab;
-    background: #ffe3d4;
+    background: var(--pp-pill-selected);
     color: #c4552e;
 }
 
 .token-cursor {
-    background: #e0673c;
+    background: var(--pp-accent-warm);
 }
 
 .token-choice-question {
@@ -729,7 +729,7 @@ function roundMatches(roundIndex) {
 
 .token-letter {
     background: #fff1ea;
-    color: #e0673c;
+    color: var(--pp-accent-warm);
 }
 
 .token-prob {
@@ -737,7 +737,7 @@ function roundMatches(roundIndex) {
 }
 
 .token-prob-fill {
-    background: #e0673c;
+    background: var(--pp-accent-warm);
 }
 
 .token-word {
@@ -745,7 +745,7 @@ function roundMatches(roundIndex) {
 }
 
 .token-option.selected {
-    border-color: #e0673c;
+    border-color: var(--pp-accent-warm);
     background: #fff3ec;
 }
 
@@ -754,7 +754,7 @@ function roundMatches(roundIndex) {
 }
 
 .token-option.top:not(.selected) {
-    box-shadow: inset 0 0 0 2px #ffd8c9;
+    box-shadow: inset 0 0 0 2px var(--pp-pill);
 }
 
 .token-rare-hint {
@@ -763,7 +763,7 @@ function roundMatches(roundIndex) {
 }
 
 .token-learn-box {
-    border-color: #ffd8c9;
+    border-color: var(--pp-pill);
     background: #fff6f0;
     color: #7a4a33;
 }
@@ -777,7 +777,7 @@ function roundMatches(roundIndex) {
 }
 
 .token-summary-p {
-    color: #e0673c;
+    color: var(--pp-accent-warm);
 }
 
 .token-summary-alt {

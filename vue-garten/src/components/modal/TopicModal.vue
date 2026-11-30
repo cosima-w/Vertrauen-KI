@@ -368,7 +368,7 @@ onBeforeUnmount(() => {
     border: 1px solid #ffd8c9;
     border-radius: 999px;
     cursor: pointer;
-    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, "Segoe UI", Roboto, sans-serif);
+    font-family: var(--pp-heading-font);
     font-weight: 700;
     font-size: 13px;
     box-shadow: 0 3px 12px rgba(224, 103, 60, 0.16);

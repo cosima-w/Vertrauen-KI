@@ -817,13 +817,13 @@ onBeforeUnmount(() => {
     max-height: calc(calc(100vh - 28px) / 1.05);
     overflow-y: auto;
     touch-action: pan-y;
-    font-family: var(--pp-body-font, Lora, Georgia, serif);
+    font-family: var(--pp-body-font);
     color: #4a382e;
 }
 
 .game5-root h2 {
-    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
-    color: #e0673c;
+    font-family: var(--pp-heading-font);
+    color: var(--pp-accent-warm);
     font-weight: 600;
     letter-spacing: -0.3px;
 }
@@ -838,7 +838,7 @@ onBeforeUnmount(() => {
 }
 
 .game5-intro-text :deep(strong) {
-    color: #e0673c;
+    color: var(--pp-accent-warm);
 }
 
 .game5-howto {
@@ -848,7 +848,7 @@ onBeforeUnmount(() => {
     max-width: 480px;
     margin: 12px auto 0;
     padding: 10px 14px;
-    border: 1px solid #ffd8c9;
+    border: 1px solid var(--pp-pill);
     border-radius: 12px;
     background: #ffece3;
     text-align: left;
@@ -878,11 +878,11 @@ onBeforeUnmount(() => {
 
 .game5-chip {
     padding: 5px 12px;
-    border: 1.5px solid #ffd8c9;
+    border: 1.5px solid var(--pp-pill);
     border-radius: 999px;
     background: #fff;
     color: #b45a33;
-    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
+    font-family: var(--pp-heading-font);
     font-weight: 700;
     font-size: 12.5px;
     cursor: pointer;
@@ -893,8 +893,8 @@ onBeforeUnmount(() => {
 }
 
 .game5-chip.current {
-    border-color: #e0673c;
-    background: #e0673c;
+    border-color: var(--pp-accent-warm);
+    background: var(--pp-accent-warm);
     color: #fff;
 }
 
@@ -904,7 +904,7 @@ onBeforeUnmount(() => {
 }
 
 .game5-attempts {
-    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
+    font-family: var(--pp-heading-font);
     font-weight: 700;
     font-size: 12.5px;
     color: #8a7a70;
@@ -912,12 +912,12 @@ onBeforeUnmount(() => {
 }
 
 .game5-back-button {
-    border: 1px solid #ffd8c9;
+    border: 1px solid var(--pp-pill);
     background: #fff;
-    color: #e0673c;
+    color: var(--pp-accent-warm);
     border-radius: 999px;
     padding: 5px 12px;
-    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
+    font-family: var(--pp-heading-font);
     font-weight: 700;
     font-size: 12.5px;
     cursor: pointer;
@@ -946,13 +946,13 @@ onBeforeUnmount(() => {
     flex: 1;
     min-width: 230px;
     padding: 10px 12px 12px;
-    border: 1px solid #ffd8c9;
+    border: 1px solid var(--pp-pill);
     border-radius: 16px;
     background: #fdf8f3;
 }
 
 .game5-tray-title {
-    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
+    font-family: var(--pp-heading-font);
     font-weight: 700;
     font-size: 12px;
     letter-spacing: 0.6px;
@@ -994,7 +994,7 @@ onBeforeUnmount(() => {
 }
 
 .game5-piece:hover {
-    border-color: #e0673c;
+    border-color: var(--pp-accent-warm);
 }
 
 .game5-piece img {
@@ -1011,7 +1011,7 @@ onBeforeUnmount(() => {
 }
 
 .game5-piece-label {
-    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
+    font-family: var(--pp-heading-font);
     font-weight: 700;
     font-size: 10px;
     color: #b45a33;
@@ -1065,7 +1065,7 @@ onBeforeUnmount(() => {
 .game5-box {
     position: relative;
     padding: 8px 9px 10px;
-    border: 2px solid #e0673c;
+    border: 2px solid var(--pp-accent-warm);
     border-radius: 14px;
     background: #ffece3;
     cursor: pointer;
@@ -1087,14 +1087,14 @@ onBeforeUnmount(() => {
 }
 
 .game5-box-label {
-    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
+    font-family: var(--pp-heading-font);
     font-weight: 700;
     font-size: 11.5px;
     color: #c4552e;
 }
 
 .game5-box-capacity {
-    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
+    font-family: var(--pp-heading-font);
     font-weight: 700;
     font-size: 11px;
     color: #8a7a70;
@@ -1132,12 +1132,12 @@ onBeforeUnmount(() => {
     width: 9px;
     height: 9px;
     border-radius: 50%;
-    border: 1.5px solid #e0673c;
+    border: 1.5px solid var(--pp-accent-warm);
     background: transparent;
 }
 
 .game5-dot.filled {
-    background: #e0673c;
+    background: var(--pp-accent-warm);
 }
 
 .game5-box.shake {
@@ -1182,12 +1182,12 @@ onBeforeUnmount(() => {
 }
 
 .game5-mini-button {
-    border: 1px solid #ffd8c9;
+    border: 1px solid var(--pp-pill);
     background: #fff;
     color: #b45a33;
     border-radius: 999px;
     padding: 9px 16px;
-    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
+    font-family: var(--pp-heading-font);
     font-weight: 700;
     font-size: 12.5px;
     cursor: pointer;
@@ -1213,7 +1213,7 @@ onBeforeUnmount(() => {
 }
 
 .game5-feedback.is-fail {
-    border: 1.5px solid #e0673c;
+    border: 1.5px solid var(--pp-accent-warm);
     background: #ffece3;
     color: #c4552e;
 }
@@ -1223,8 +1223,8 @@ onBeforeUnmount(() => {
     width: min(680px, 100%);
     margin: 12px auto 0;
     padding: 12px 16px;
-    border: 1px solid #ffd8c9;
-    border-left: 4px solid #e0673c;
+    border: 1px solid var(--pp-pill);
+    border-left: 4px solid var(--pp-accent-warm);
     border-radius: 14px;
     background: #ffece3;
     text-align: left;
@@ -1234,7 +1234,7 @@ onBeforeUnmount(() => {
     display: block;
     margin-bottom: 4px;
     color: #c4552e;
-    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
+    font-family: var(--pp-heading-font);
     font-weight: 700;
 }
 
@@ -1249,7 +1249,7 @@ onBeforeUnmount(() => {
 .game5-bpe-round {
     max-width: 900px;
     margin: 0 auto 8px;
-    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
+    font-family: var(--pp-heading-font);
     font-weight: 700;
     font-size: 13px;
     color: #0b27c6;
@@ -1343,13 +1343,13 @@ onBeforeUnmount(() => {
     max-width: 900px;
     margin: 12px auto 0;
     padding: 10px 12px;
-    border: 1px solid #ffd8c9;
+    border: 1px solid var(--pp-pill);
     border-radius: 16px;
     background: #fdf8f3;
 }
 
 .game5-shelf-title {
-    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
+    font-family: var(--pp-heading-font);
     font-weight: 700;
     font-size: 12px;
     color: #b45a33;
@@ -1398,7 +1398,7 @@ onBeforeUnmount(() => {
     width: 64px;
     height: 64px;
     border-radius: 14px;
-    border: 2px solid #e0673c;
+    border: 2px solid var(--pp-accent-warm);
     background: #fff;
     box-shadow: 0 6px 18px rgba(74, 56, 46, 0.25);
     font-size: 36px;
@@ -1415,8 +1415,8 @@ onBeforeUnmount(() => {
     max-width: 700px;
     margin: 6px auto 0;
     padding: 10px 14px;
-    border: 1px solid #ffd8c9;
-    border-left: 4px solid #e0673c;
+    border: 1px solid var(--pp-pill);
+    border-left: 4px solid var(--pp-accent-warm);
     border-radius: 12px;
     background: #ffece3;
     text-align: left;
@@ -1428,7 +1428,7 @@ onBeforeUnmount(() => {
     display: block;
     margin-bottom: 4px;
     color: #c4552e;
-    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
+    font-family: var(--pp-heading-font);
     font-weight: 700;
 }
 

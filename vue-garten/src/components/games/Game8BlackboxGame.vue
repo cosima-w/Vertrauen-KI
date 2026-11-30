@@ -497,13 +497,13 @@ onBeforeUnmount(() => {
 .game8-root {
     /* Design-Look: Cabinet Grotesk für Überschriften, Lora für Text.
        Layout/Gerüst (zoom, Höhe, Abstände) kommt aus .game-root. */
-    font-family: var(--pp-body-font, Lora, Georgia, serif);
+    font-family: var(--pp-body-font);
     color: #4a382e;
 }
 
 .game8-root h2 {
-    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
-    color: #e0673c;
+    font-family: var(--pp-heading-font);
+    color: var(--pp-accent-warm);
     font-weight: 600;
     letter-spacing: -0.3px;
 }
@@ -522,19 +522,19 @@ onBeforeUnmount(() => {
 }
 
 /* Titel: Cabinet Grotesk Bold 54, orange, zentriert (Frame-Farbe
-   #e56837) */
+   var(--pp-accent)) */
 .game8-overview .game8-title {
     position: absolute;
     top: 7.037%; /* 76/1080 */
     left: 0;
     right: 0;
     margin: 0;
-    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
+    font-family: var(--pp-heading-font);
     font-size: 5cqh; /* 54/10,8 */
     font-weight: 700;
     line-height: 1.2;
     letter-spacing: -0.1cqh; /* -1,08/10,8 */
-    color: #e56837;
+    color: var(--pp-accent);
 }
 
 /* Illustration: 276×448, top 178/1080, exakt mittig — aus dem
@@ -560,7 +560,7 @@ onBeforeUnmount(() => {
     margin: 0 auto;
     padding: 2.963cqh; /* 32/10,8 */
     border-radius: 2.963cqh;
-    background: #fff5ef;
+    background: var(--pp-cream);
     display: flex;
     justify-content: center;
     text-align: left;
@@ -575,11 +575,11 @@ onBeforeUnmount(() => {
    42-px-Zeilenhöhe */
 .game8-overview .game8-task-label {
     display: block;
-    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
+    font-family: var(--pp-heading-font);
     font-size: 2.5cqh; /* 27/10,8 */
     font-weight: 700;
     line-height: 3.889cqh; /* 42/10,8 */
-    color: #e56837;
+    color: var(--pp-accent);
 }
 
 .game8-overview .game8-task-text {
@@ -587,7 +587,7 @@ onBeforeUnmount(() => {
     font-size: 2.5cqh;
     font-weight: 600;
     line-height: 3.889cqh;
-    color: #2b2b2b;
+    color: var(--pp-ink);
 }
 
 /* CTA „Los geht’s“: Orange-Pill, Text 28 Extrabold (eigene Klasse —
@@ -601,7 +601,7 @@ onBeforeUnmount(() => {
     width: fit-content;
     padding: 2.222cqh 3.704cqh; /* 24/40 */
     border-radius: 999px;
-    background: #e56837;
+    background: var(--pp-accent);
     box-shadow: none;
     font-size: 2.593cqh; /* 28/10,8 */
     font-weight: 800;
@@ -630,11 +630,11 @@ onBeforeUnmount(() => {
 
 .game8-chip {
     padding: 5px 12px;
-    border: 1.5px solid #ffd8c9;
+    border: 1.5px solid var(--pp-pill);
     border-radius: 999px;
     background: #fff;
     color: #b45a33;
-    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
+    font-family: var(--pp-heading-font);
     font-weight: 700;
     font-size: var(--game-chip);
     cursor: pointer;
@@ -645,8 +645,8 @@ onBeforeUnmount(() => {
 }
 
 .game8-chip.current {
-    border-color: #e0673c;
-    background: #e0673c;
+    border-color: var(--pp-accent-warm);
+    background: var(--pp-accent-warm);
     color: #fff;
 }
 
@@ -656,7 +656,7 @@ onBeforeUnmount(() => {
 }
 
 .game8-attempts {
-    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
+    font-family: var(--pp-heading-font);
     font-weight: 700;
     font-size: var(--game-chip);
     color: #8a7a70;
@@ -664,12 +664,12 @@ onBeforeUnmount(() => {
 }
 
 .game8-back-button {
-    border: 1px solid #ffd8c9;
+    border: 1px solid var(--pp-pill);
     background: #fff;
-    color: #e0673c;
+    color: var(--pp-accent-warm);
     border-radius: 999px;
     padding: 5px 12px;
-    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
+    font-family: var(--pp-heading-font);
     font-weight: 700;
     font-size: var(--game-chip);
     cursor: pointer;
@@ -684,7 +684,7 @@ onBeforeUnmount(() => {
     position: relative;
     max-width: 850px;
     margin: 0 auto;
-    border: 1px solid #ffd8c9;
+    border: 1px solid var(--pp-pill);
     border-radius: 18px;
     background:
         radial-gradient(ellipse at 50% 30%, #fdf8f3 0%, #f6ede4 70%, #f0e3d6 100%);
@@ -716,7 +716,7 @@ onBeforeUnmount(() => {
     padding: 6px 14px;
     border-radius: 999px;
     background: rgba(255, 255, 255, 0.94);
-    border: 1.5px solid #ffd8c9;
+    border: 1.5px solid var(--pp-pill);
     font-size: var(--game-chip);
     white-space: nowrap;
     overflow: hidden;
@@ -724,7 +724,7 @@ onBeforeUnmount(() => {
 }
 
 .game8-result strong {
-    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
+    font-family: var(--pp-heading-font);
     font-weight: 700;
 }
 
@@ -734,7 +734,7 @@ onBeforeUnmount(() => {
 }
 
 .game8-result.is-ring {
-    border-color: #e0673c;
+    border-color: var(--pp-accent-warm);
     color: #b45a33;
 }
 
@@ -750,8 +750,8 @@ onBeforeUnmount(() => {
     transform: translateX(-50%);
     width: min(520px, calc(100% - 32px));
     padding: 12px 16px;
-    border: 1px solid #ffd8c9;
-    border-left: 4px solid #e0673c;
+    border: 1px solid var(--pp-pill);
+    border-left: 4px solid var(--pp-accent-warm);
     border-radius: 14px;
     background: #ffece3;
     text-align: left;
@@ -761,7 +761,7 @@ onBeforeUnmount(() => {
     display: block;
     margin-bottom: 4px;
     color: #c4552e;
-    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
+    font-family: var(--pp-heading-font);
     font-weight: 700;
 }
 
@@ -797,7 +797,7 @@ onBeforeUnmount(() => {
     border-radius: 999px;
     background: #fff;
     color: #4a382e;
-    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
+    font-family: var(--pp-heading-font);
     font-weight: 700;
     font-size: var(--game-text);
     cursor: pointer;
@@ -837,7 +837,7 @@ onBeforeUnmount(() => {
 
 .game8-aim-row input[type="range"] {
     width: min(320px, 55vw);
-    accent-color: #e0673c;
+    accent-color: var(--pp-accent-warm);
     cursor: pointer;
 }
 
@@ -851,8 +851,8 @@ onBeforeUnmount(() => {
     max-width: 700px;
     margin: 6px auto 0;
     padding: 10px 14px;
-    border: 1px solid #ffd8c9;
-    border-left: 4px solid #e0673c;
+    border: 1px solid var(--pp-pill);
+    border-left: 4px solid var(--pp-accent-warm);
     border-radius: 12px;
     background: #ffece3;
     text-align: left;
@@ -864,7 +864,7 @@ onBeforeUnmount(() => {
     display: block;
     margin-bottom: 4px;
     color: #c4552e;
-    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
+    font-family: var(--pp-heading-font);
     font-weight: 700;
 }
 
@@ -873,7 +873,7 @@ onBeforeUnmount(() => {
     margin: 10px auto 0;
     text-align: left;
     font-size: var(--game-text);
-    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
+    font-family: var(--pp-heading-font);
     font-weight: 700;
     color: #b45a33;
 }

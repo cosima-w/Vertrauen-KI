@@ -28,7 +28,7 @@ defineEmits(["click"])
     align-items: center;
     justify-content: center;
     border: none;
-    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, "Segoe UI", Roboto, sans-serif);
+    font-family: var(--pp-heading-font);
     font-weight: 700;
     cursor: pointer;
     transition:
@@ -52,7 +52,7 @@ defineEmits(["click"])
 /* ── variant: primary (Game-Button) ── */
 .variant-primary {
     border-radius: 30px;
-    background: #e0673c;
+    background: var(--pp-accent-warm);
     color: #fff;
     box-shadow: 0 3px 10px rgba(224, 103, 60, 0.25);
 }
@@ -70,7 +70,7 @@ defineEmits(["click"])
 }
 
 .variant-primary.size-xl {
-    border: 3.25px solid #e0673c;
+    border: 3.25px solid var(--pp-accent-warm);
     border-radius: 162.5px;
     padding: 16px 26px;
     font-size: 39px;

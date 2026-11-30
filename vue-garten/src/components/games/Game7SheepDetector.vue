@@ -282,7 +282,7 @@ function finish() {
     overflow-y: auto;
     touch-action: pan-y;
     /* Design-Look (Figma „Desktop - 58“): Lora als Fließtext-Schrift */
-    font-family: var(--pp-body-font, Lora, Georgia, serif);
+    font-family: var(--pp-body-font);
     color: #4a382e;
 }
 
@@ -301,19 +301,19 @@ function finish() {
 }
 
 /* Titel: Cabinet Grotesk Bold 54, orange, zentriert (Frame-Farbe
-   #e56837, im Gegensatz zum übrigen Game-7-Look #e0673c) */
+   var(--pp-accent), im Gegensatz zum übrigen Game-7-Look var(--pp-accent-warm)) */
 .game7-overview .game7-title {
     position: absolute;
     top: 7.037%; /* 76/1080 */
     left: 0;
     right: 0;
     margin: 0;
-    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
+    font-family: var(--pp-heading-font);
     font-size: 5cqh; /* 54/10,8 */
     font-weight: 700;
     line-height: 1.2;
     letter-spacing: -0.1cqh; /* -1,08/10,8 */
-    color: #e56837;
+    color: var(--pp-accent);
 }
 
 /* Illustration: 343×359, top 224/1080, Mittelpunkt 49,5 Frame-px rechts
@@ -339,7 +339,7 @@ function finish() {
     margin: 0 auto;
     padding: 2.963cqh; /* 32/10,8 */
     border-radius: 2.963cqh;
-    background: #fff5ef;
+    background: var(--pp-cream);
     display: flex;
     justify-content: center;
     text-align: left;
@@ -354,11 +354,11 @@ function finish() {
    42-px-Zeilenhöhe */
 .game7-overview .game7-task-label {
     display: block;
-    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
+    font-family: var(--pp-heading-font);
     font-size: 2.5cqh; /* 27/10,8 */
     font-weight: 700;
     line-height: 3.889cqh; /* 42/10,8 */
-    color: #e56837;
+    color: var(--pp-accent);
 }
 
 .game7-overview .game7-task-text {
@@ -366,7 +366,7 @@ function finish() {
     font-size: 2.5cqh;
     font-weight: 600;
     line-height: 3.889cqh;
-    color: #2b2b2b;
+    color: var(--pp-ink);
 }
 
 /* CTA „Detektor starten“: Orange-Pill, Text 28 Extrabold
@@ -380,7 +380,7 @@ function finish() {
     width: fit-content;
     padding: 2.222cqh 3.704cqh; /* 24/40 */
     border-radius: 999px;
-    background: #e56837;
+    background: var(--pp-accent);
     box-shadow: none;
     font-size: 2.593cqh; /* 28/10,8 */
     font-weight: 800;
@@ -390,8 +390,8 @@ function finish() {
 
 /* Überschriften im Design: Cabinet Grotesk, Orange */
 .game7-root h2 {
-    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
-    color: #e0673c;
+    font-family: var(--pp-heading-font);
+    color: var(--pp-accent-warm);
     font-weight: 600;
     letter-spacing: -0.3px;
 }
@@ -410,12 +410,12 @@ function finish() {
 }
 
 .td-back-button {
-    border: 1px solid #ffd8c9;
+    border: 1px solid var(--pp-pill);
     background: #fff;
-    color: #e0673c;
+    color: var(--pp-accent-warm);
     border-radius: 999px;
     padding: 5px 12px;
-    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
+    font-family: var(--pp-heading-font);
     font-weight: 700;
     font-size: 12.5px;
     cursor: pointer;
@@ -430,7 +430,7 @@ function finish() {
     margin: 0 auto 14px;
     padding: 8px 12px;
     background: #ffece3;
-    border: 1px solid #ffd8c9;
+    border: 1px solid var(--pp-pill);
     border-radius: 10px;
     font-size: 12.5px;
     color: #a3543a;
@@ -450,7 +450,7 @@ function finish() {
 }
 
 .td-task strong {
-    color: #e0673c;
+    color: var(--pp-accent-warm);
 }
 
 .td-lab {
@@ -470,7 +470,7 @@ function finish() {
 .td-stage {
     position: relative;
     aspect-ratio: 16 / 10;
-    border: 1px solid #ffd8c9;
+    border: 1px solid var(--pp-pill);
     border-radius: 16px;
     overflow: hidden;
     background-size: cover;
@@ -500,7 +500,7 @@ function finish() {
     background: #fff;
     box-shadow: 0 1px 4px rgba(74, 56, 46, 0.14);
     color: #8a7a70;
-    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
+    font-family: var(--pp-heading-font);
     font-size: 12.5px;
     font-weight: 700;
     text-align: center;
@@ -548,7 +548,7 @@ function finish() {
     display: flex;
     flex-direction: column;
     gap: 3px;
-    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
+    font-family: var(--pp-heading-font);
     font-size: 11.5px;
     font-weight: 700;
     color: #b45a33;
@@ -559,10 +559,10 @@ function finish() {
 .td-controls select {
     width: 100%;
     padding: 6px;
-    border: 2px solid #ffd8c9;
+    border: 2px solid var(--pp-pill);
     border-radius: 10px;
     background: #fff;
-    font-family: var(--pp-body-font, Lora, Georgia, serif);
+    font-family: var(--pp-body-font);
     font-size: 13.5px;
     color: #4a382e;
     cursor: pointer;
@@ -581,7 +581,7 @@ function finish() {
 }
 
 .td-status.td-all {
-    border-color: #e0673c;
+    border-color: var(--pp-accent-warm);
     background: #ffece3;
     color: #c4552e;
 }
@@ -600,8 +600,8 @@ function finish() {
 
 .td-debrief-box {
     padding: 7px 11px;
-    border: 1px solid #ffd8c9;
-    border-left: 4px solid #e0673c;
+    border: 1px solid var(--pp-pill);
+    border-left: 4px solid var(--pp-accent-warm);
     border-radius: 10px;
     background: #ffece3;
     text-align: left;
@@ -611,7 +611,7 @@ function finish() {
     display: block;
     margin-bottom: 3px;
     color: #c4552e;
-    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
+    font-family: var(--pp-heading-font);
     font-weight: 700;
 }
 

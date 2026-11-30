@@ -474,13 +474,13 @@ defineExpose({ start })
 .game2-root {
     /* Design-Look: Cabinet Grotesk für Überschriften, Lora für Text.
        Layout/Gerüst (zoom, Höhe, Abstände) kommt aus .game-root. */
-    font-family: var(--pp-body-font, Lora, Georgia, serif);
+    font-family: var(--pp-body-font);
     color: #4a382e;
 }
 
 .game2-root h2 {
-    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
-    color: #e56837;
+    font-family: var(--pp-heading-font);
+    color: var(--pp-accent);
     font-weight: 700;
     letter-spacing: -0.3px;
 }
@@ -537,7 +537,7 @@ defineExpose({ start })
     margin: 0 auto;
     padding: 2.963cqh; /* 32/10,8 */
     border-radius: 2.963cqh;
-    background: #fff5ef;
+    background: var(--pp-cream);
     display: flex;
     justify-content: center;
     text-align: left;
@@ -551,11 +551,11 @@ defineExpose({ start })
 /* „Aufgabe“ + Fließtext: Lora 27/26, einheitliche 42-px-Zeilenhöhe */
 .game2-overview .game2-task-label {
     display: block;
-    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
+    font-family: var(--pp-heading-font);
     font-size: 2.5cqh; /* 27/10,8 */
     font-weight: 700;
     line-height: 3.889cqh; /* 42/10,8 */
-    color: #e56837;
+    color: var(--pp-accent);
 }
 
 .game2-overview .game2-task-text {
@@ -563,7 +563,7 @@ defineExpose({ start })
     font-size: 2.5cqh;
     font-weight: 600;
     line-height: 3.889cqh;
-    color: #2b2b2b;
+    color: var(--pp-ink);
     white-space: pre-line;
 }
 
@@ -577,7 +577,7 @@ defineExpose({ start })
     width: fit-content;
     padding: 2.222cqh 3.704cqh; /* 24/40 */
     border-radius: 999px;
-    background: #e56837;
+    background: var(--pp-accent);
     box-shadow: none;
     font-size: 2.593cqh; /* 28/10,8 */
     font-weight: 800;
@@ -644,8 +644,8 @@ defineExpose({ start })
     margin: 10px auto 0;
     max-width: 780px;
     padding: 9px 14px;
-    background: #fff5ef;
-    border: 1.5px solid #ffd8c8;
+    background: var(--pp-cream);
+    border: 1.5px solid var(--pp-pill);
     border-radius: 14px;
     font-size: 13px;
     line-height: 1.55;
@@ -654,7 +654,7 @@ defineExpose({ start })
 }
 
 .game2-tip-reveal strong {
-    color: #e56837;
+    color: var(--pp-accent);
 }
 
 .game2-tip-reveal p {
@@ -666,8 +666,8 @@ defineExpose({ start })
    Positionen sind Prozentwerte des Frames, Maße und Typografie
    hängen an cqh (1 cqh = 1 % der Bühnenhöhe). Die Bühne füllt die
    volle Panel-Höhe (Nutzer) und skaliert ohne Scrollen. Palette
-   aus dem Mock: #fff5ef (Control), #ffe4d5 (gewähltes Item),
-   #ffd8c8 (Frage-Pill), #e56837 (Orange), #2b2b2b (Text). */
+   aus dem Mock: var(--pp-cream) (Control), var(--pp-pill-selected) (gewähltes Item),
+   var(--pp-pill) (Frage-Pill), var(--pp-accent) (Orange), var(--pp-ink) (Text). */
 
 /* Der gemeinsame Game-Root zoomt (1.12) und begrenzt die Höhe über
    vh-Formeln — genau daraus kamen Scrollen und eine zu kleine Bühne.
@@ -736,7 +736,7 @@ defineExpose({ start })
     font-size: 2.2cqh;
     font-weight: 600;
     line-height: 3.6cqh;
-    color: #2b2b2b;
+    color: var(--pp-ink);
     white-space: pre-line;
 }
 
@@ -764,10 +764,10 @@ defineExpose({ start })
     height: 7.963cqh; /* 86/10,8 */
     padding: 0 4.167cqh; /* 45/10,8 */
     border-radius: 2.222cqh; /* 24/10,8 */
-    background: #ffd8c8;
+    background: var(--pp-pill);
     font-size: 2.778cqh; /* 30/10,8 */
     font-weight: 700;
-    color: #2b2b2b;
+    color: var(--pp-ink);
 }
 
 /* Beide Pill-Buttons nebeneinander (KI-Tipp neben „andere Frage“,
@@ -781,10 +781,10 @@ defineExpose({ start })
 .game2-question-cycle {
     height: 7.315cqh; /* wie Senden: 79/10,8 */
     padding: 0 3.148cqh; /* 34/10,8 */
-    border: 2px solid #e56837;
+    border: 2px solid var(--pp-accent);
     border-radius: 999px;
     background: #ffffff;
-    color: #e56837;
+    color: var(--pp-accent);
     font-family: inherit;
     font-size: 2.407cqh; /* 26/10,8 */
     font-weight: 600;
@@ -793,7 +793,7 @@ defineExpose({ start })
 }
 
 .game2-question-cycle:hover {
-    background: #fff5ef;
+    background: var(--pp-cream);
 }
 
 /* Der KI-Tipp im selben Pill-Look wie „andere Frage“ — bewusst nicht
@@ -802,10 +802,10 @@ defineExpose({ start })
 .game2-tip-toggle {
     height: 7.315cqh; /* wie Senden: 79/10,8 */
     padding: 0 3.148cqh; /* 34/10,8 */
-    border: 2px solid #e56837;
+    border: 2px solid var(--pp-accent);
     border-radius: 999px;
     background: #ffffff;
-    color: #e56837;
+    color: var(--pp-accent);
     font-family: inherit;
     font-size: 2.407cqh; /* 26/10,8 */
     font-weight: 600;
@@ -815,7 +815,7 @@ defineExpose({ start })
 
 .game2-tip-toggle:hover,
 .game2-tip-toggle.open {
-    background: #fff5ef;
+    background: var(--pp-cream);
 }
 
 /* Tipp-Bubble: schwebt unter der Pill-Reihe über dem Raster — wie die
@@ -848,16 +848,16 @@ defineExpose({ start })
 .game2-model-label {
     display: block;
     margin-bottom: 2.407cqh; /* 26/10,8 */
-    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
+    font-family: var(--pp-heading-font);
     font-size: 2.222cqh; /* 24/10,8 */
     font-weight: 700;
     line-height: 1;
-    color: #e56837;
+    color: var(--pp-accent);
 }
 
 /* ── Modell-Dropdown (Komponenten-Mock images/game2/Dropdown.png):
-   Control #fff5ef mit 2 px #e56837-Rand; offene Liste mit gewähltem
-   Item (#ffe4d5 + oranes ✓) und schlichten übrigen Items. ── */
+   Control var(--pp-cream) mit 2 px var(--pp-accent)-Rand; offene Liste mit gewähltem
+   Item (var(--pp-pill-selected) + oranes ✓) und schlichten übrigen Items. ── */
 .game2-select {
     position: relative;
 }
@@ -869,9 +869,9 @@ defineExpose({ start })
     width: 100%;
     height: 8.148cqh; /* 88/10,8 */
     padding: 0 2.593cqh; /* 28/10,8 */
-    border: 2px solid #e56837;
+    border: 2px solid var(--pp-accent);
     border-radius: 1.852cqh; /* 20/10,8 */
-    background: #fff5ef;
+    background: var(--pp-cream);
     font-family: inherit;
     text-align: left;
     cursor: pointer;
@@ -883,10 +883,10 @@ defineExpose({ start })
 
 .game2-select-name {
     flex: 0 0 auto;
-    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
+    font-family: var(--pp-heading-font);
     font-size: 3.241cqh; /* 35/10,8 */
     font-weight: 700;
-    color: #2b2b2b;
+    color: var(--pp-ink);
     white-space: nowrap;
 }
 
@@ -907,7 +907,7 @@ defineExpose({ start })
     height: 2.407cqh;
     margin-left: auto;
     fill: none;
-    stroke: #e56837;
+    stroke: var(--pp-accent);
     stroke-width: 2.6;
     stroke-linecap: round;
     stroke-linejoin: round;
@@ -960,11 +960,11 @@ defineExpose({ start })
 }
 
 .game2-option:hover:not(.selected):not(.taken) {
-    background: #fff5ef;
+    background: var(--pp-cream);
 }
 
 .game2-option.selected {
-    background: #ffe4d5;
+    background: var(--pp-pill-selected);
 }
 
 .game2-option.taken {
@@ -973,10 +973,10 @@ defineExpose({ start })
 
 .game2-option-name {
     flex: 0 0 auto;
-    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
+    font-family: var(--pp-heading-font);
     font-size: 2.407cqh; /* 26/10,8 */
     font-weight: 700;
-    color: #2b2b2b;
+    color: var(--pp-ink);
     white-space: nowrap;
 }
 
@@ -1004,7 +1004,7 @@ defineExpose({ start })
     margin-left: auto;
     font-size: 2.407cqh; /* 26/10,8 */
     font-weight: 700;
-    color: #e56837;
+    color: var(--pp-accent);
 }
 
 /* Senden: unten auf der Bühne verankert (Nutzer: „weiter unten wie
@@ -1036,7 +1036,7 @@ defineExpose({ start })
 }
 
 .kc-verdict.ok {
-    border: 2px solid #4f7f45;
+    border: 2px solid var(--pp-green);
     background: #f4f7ef;
     color: #2f3a2c;
 }
@@ -1051,7 +1051,7 @@ defineExpose({ start })
     max-width: 900px;
     margin: 6px auto 0;
     padding: 7px 12px;
-    border: 2px solid #4f7f45;
+    border: 2px solid var(--pp-green);
     border-radius: 14px;
     background: #f4f7ef;
     text-align: left;
@@ -1062,7 +1062,7 @@ defineExpose({ start })
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    color: #4f7f45;
+    color: var(--pp-green);
     margin-bottom: 4px;
 }
 

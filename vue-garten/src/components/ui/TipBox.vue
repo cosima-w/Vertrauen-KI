@@ -24,7 +24,7 @@ defineProps({
     gap: 1.296cqh; /* 14/10,8 */
     padding: 1.667cqh 2.222cqh; /* 18/24 */
     background: #ffffff;
-    border: 2px solid #ffd8c8;
+    border: 2px solid var(--pp-pill);
     border-radius: 2.222cqh; /* 24/10,8 */
     box-shadow: 0 0.926cqh 2.778cqh rgba(74, 56, 46, 0.16);
     text-align: left;
@@ -39,6 +39,6 @@ defineProps({
     margin: 0;
     font-size: 2.2cqh; /* wie die L2-Anleitung (Lora) */
     line-height: 1.5;
-    color: #2b2b2b;
+    color: var(--pp-ink);
 }
 </style>

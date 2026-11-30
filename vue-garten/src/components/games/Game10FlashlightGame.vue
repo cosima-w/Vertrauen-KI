@@ -617,13 +617,13 @@ onBeforeUnmount(detachPointerListeners)
     max-height: calc(calc(100vh - 28px) / 1.05);
     overflow-y: auto;
     touch-action: pan-y;
-    font-family: var(--pp-body-font, Lora, Georgia, serif);
+    font-family: var(--pp-body-font);
     color: #4a382e;
 }
 
 .game10-root h2 {
-    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
-    color: #e0673c;
+    font-family: var(--pp-heading-font);
+    color: var(--pp-accent-warm);
     font-weight: 600;
     letter-spacing: -0.3px;
 }
@@ -647,19 +647,19 @@ onBeforeUnmount(detachPointerListeners)
 }
 
 /* Titel: Cabinet Grotesk Bold 54, orange, zentriert (Frame-Farbe
-   #e56837) */
+   var(--pp-accent)) */
 .game10-overview .game10-title {
     position: absolute;
     top: 7.037%; /* 76/1080 */
     left: 0;
     right: 0;
     margin: 0;
-    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
+    font-family: var(--pp-heading-font);
     font-size: 5cqh; /* 54/10,8 */
     font-weight: 700;
     line-height: 1.2;
     letter-spacing: -0.1cqh; /* -1,08/10,8 */
-    color: #e56837;
+    color: var(--pp-accent);
 }
 
 /* Illustration: Artboard 1246×400 des Nutzer-SVGs, im Frame 1:1
@@ -685,7 +685,7 @@ onBeforeUnmount(detachPointerListeners)
     margin: 0 auto;
     padding: 2.963cqh; /* 32/10,8 */
     border-radius: 2.963cqh;
-    background: #fff5ef;
+    background: var(--pp-cream);
     display: flex;
     justify-content: center;
     text-align: left;
@@ -700,11 +700,11 @@ onBeforeUnmount(detachPointerListeners)
    42-px-Zeilenhöhe */
 .game10-overview .game10-task-label {
     display: block;
-    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
+    font-family: var(--pp-heading-font);
     font-size: 2.5cqh; /* 27/10,8 */
     font-weight: 700;
     line-height: 3.889cqh; /* 42/10,8 */
-    color: #e56837;
+    color: var(--pp-accent);
 }
 
 .game10-overview .game10-task-text {
@@ -712,7 +712,7 @@ onBeforeUnmount(detachPointerListeners)
     font-size: 2.5cqh;
     font-weight: 600;
     line-height: 3.889cqh;
-    color: #2b2b2b;
+    color: var(--pp-ink);
 }
 
 /* CTA „Los geht’s“: Orange-Pill, Text 28 Extrabold (eigene Klasse —
@@ -726,7 +726,7 @@ onBeforeUnmount(detachPointerListeners)
     width: fit-content;
     padding: 2.222cqh 3.704cqh; /* 24/40 */
     border-radius: 999px;
-    background: #e56837;
+    background: var(--pp-accent);
     box-shadow: none;
     font-size: 2.593cqh; /* 28/10,8 */
     font-weight: 800;
@@ -740,7 +740,7 @@ onBeforeUnmount(detachPointerListeners)
 }
 
 .game10-intro-text :deep(strong) {
-    color: #e0673c;
+    color: var(--pp-accent-warm);
 }
 
 .game10-howto {
@@ -750,7 +750,7 @@ onBeforeUnmount(detachPointerListeners)
     max-width: 520px;
     margin: 12px auto 0;
     padding: 10px 14px;
-    border: 1px solid #ffd8c9;
+    border: 1px solid var(--pp-pill);
     border-radius: 12px;
     background: #ffece3;
     text-align: left;
@@ -773,7 +773,7 @@ onBeforeUnmount(detachPointerListeners)
 }
 
 .game10-found {
-    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
+    font-family: var(--pp-heading-font);
     font-weight: 700;
     font-size: 12.5px;
     color: #8a7a70;
@@ -781,12 +781,12 @@ onBeforeUnmount(detachPointerListeners)
 }
 
 .game10-back-button {
-    border: 1px solid #ffd8c9;
+    border: 1px solid var(--pp-pill);
     background: #fff;
-    color: #e0673c;
+    color: var(--pp-accent-warm);
     border-radius: 999px;
     padding: 5px 12px;
-    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
+    font-family: var(--pp-heading-font);
     font-weight: 700;
     font-size: 12.5px;
     cursor: pointer;
@@ -806,7 +806,7 @@ onBeforeUnmount(detachPointerListeners)
 .game10-stage {
     max-width: 850px;
     margin: 0 auto;
-    border: 1px solid #ffd8c9;
+    border: 1px solid var(--pp-pill);
     border-radius: 18px;
     background: #0a0705;
     overflow: hidden;
@@ -865,11 +865,11 @@ onBeforeUnmount(detachPointerListeners)
 
 .game10-zone-chip {
     padding: 5px 12px;
-    border: 1.5px solid #ffd8c9;
+    border: 1.5px solid var(--pp-pill);
     border-radius: 999px;
     background: #fff;
     color: #8a7a70;
-    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
+    font-family: var(--pp-heading-font);
     font-weight: 700;
     font-size: 12px;
 }
@@ -913,8 +913,8 @@ onBeforeUnmount(detachPointerListeners)
     width: min(680px, 100%);
     margin: 12px auto 0;
     padding: 12px 16px;
-    border: 1px solid #ffd8c9;
-    border-left: 4px solid #e0673c;
+    border: 1px solid var(--pp-pill);
+    border-left: 4px solid var(--pp-accent-warm);
     border-radius: 14px;
     background: #ffece3;
     text-align: left;
@@ -924,7 +924,7 @@ onBeforeUnmount(detachPointerListeners)
     display: block;
     margin-bottom: 4px;
     color: #c4552e;
-    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
+    font-family: var(--pp-heading-font);
     font-weight: 700;
 }
 
@@ -937,7 +937,7 @@ onBeforeUnmount(detachPointerListeners)
 
 .game10-question {
     color: #c4552e !important;
-    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
+    font-family: var(--pp-heading-font);
     font-weight: 700;
     font-size: 14px !important;
     margin-bottom: 4px !important;
@@ -945,7 +945,7 @@ onBeforeUnmount(detachPointerListeners)
 
 .game10-answer {
     color: #0b27c6;
-    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
+    font-family: var(--pp-heading-font);
 }
 
 /* ── Aufklärung ── */
@@ -953,8 +953,8 @@ onBeforeUnmount(detachPointerListeners)
     max-width: 700px;
     margin: 6px auto 0;
     padding: 10px 14px;
-    border: 1px solid #ffd8c9;
-    border-left: 4px solid #e0673c;
+    border: 1px solid var(--pp-pill);
+    border-left: 4px solid var(--pp-accent-warm);
     border-radius: 12px;
     background: #ffece3;
     text-align: left;
@@ -966,7 +966,7 @@ onBeforeUnmount(detachPointerListeners)
     display: block;
     margin-bottom: 4px;
     color: #c4552e;
-    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
+    font-family: var(--pp-heading-font);
     font-weight: 700;
 }
 
@@ -984,7 +984,7 @@ onBeforeUnmount(detachPointerListeners)
 .game10-rules-box strong {
     display: block;
     margin-bottom: 4px;
-    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
+    font-family: var(--pp-heading-font);
     color: #b45a33;
 }
 

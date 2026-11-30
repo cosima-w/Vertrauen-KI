@@ -52,7 +52,7 @@
     padding: 11px 26px;
     border: none;
     border-radius: 12px;
-    background: #4f7f45;
+    background: var(--pp-green);
     color: white;
     font-size: 15.5px;
     font-weight: 600;

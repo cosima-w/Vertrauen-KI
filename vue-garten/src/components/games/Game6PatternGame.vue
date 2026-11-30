@@ -470,7 +470,7 @@ function finish() {
     max-height: calc(calc(100vh - 28px) / 1.12);
     container-type: size;
     text-align: center;
-    font-family: var(--pp-body-font, Lora, Georgia, serif);
+    font-family: var(--pp-body-font);
     color: #4a382e;
 }
 
@@ -481,12 +481,12 @@ function finish() {
     left: 0;
     right: 0;
     margin: 0;
-    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
+    font-family: var(--pp-heading-font);
     font-size: 5cqh; /* 54/10,8 */
     font-weight: 700;
     line-height: 1.2;
     letter-spacing: -0.1cqh; /* -1,08/10,8 */
-    color: #e56837;
+    color: var(--pp-accent);
 }
 
 /* Illustration: 1076×376, top 212/1080, Mittelpunkt 14 Frame-px rechts
@@ -512,7 +512,7 @@ function finish() {
     margin: 0 auto;
     padding: 2.963cqh; /* 32/10,8 */
     border-radius: 2.963cqh;
-    background: #fff5ef;
+    background: var(--pp-cream);
     display: flex;
     justify-content: center;
     text-align: left;
@@ -527,11 +527,11 @@ function finish() {
    42-px-Zeilenhöhe */
 .game6-overview .game6-task-label {
     display: block;
-    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
+    font-family: var(--pp-heading-font);
     font-size: 2.5cqh; /* 27/10,8 */
     font-weight: 700;
     line-height: 3.889cqh; /* 42/10,8 */
-    color: #e56837;
+    color: var(--pp-accent);
 }
 
 .game6-overview .game6-task-text {
@@ -539,7 +539,7 @@ function finish() {
     font-size: 2.5cqh;
     font-weight: 600;
     line-height: 3.889cqh;
-    color: #2b2b2b;
+    color: var(--pp-ink);
 }
 
 /* CTA „Los geht’s“: Orange-Pill, Text 28 Extrabold */
@@ -552,7 +552,7 @@ function finish() {
     width: fit-content;
     padding: 2.222cqh 3.704cqh; /* 24/40 */
     border-radius: 999px;
-    background: #e56837;
+    background: var(--pp-accent);
     box-shadow: none;
     font-size: 2.593cqh; /* 28/10,8 */
     font-weight: 800;
@@ -641,7 +641,7 @@ function finish() {
 }
 
 .ptn-tile.selected {
-    border-color: #4f7f45;
+    border-color: var(--pp-green);
     box-shadow: 0 0 0 3px rgba(79, 127, 69, 0.25);
 }
 
@@ -668,18 +668,18 @@ function finish() {
 }
 
 .ptn-zone.armed {
-    border-color: #4f7f45;
+    border-color: var(--pp-green);
     background: #f3f8f3;
 }
 
 .ptn-zone.drag-over {
-    border-color: #4f7f45;
+    border-color: var(--pp-green);
     background: #eaf4ea;
 }
 
 .ptn-zone.revealed {
     border-style: solid;
-    border-color: #4f7f45;
+    border-color: var(--pp-green);
     background: #f0f7f0;
 }
 

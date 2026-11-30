@@ -597,7 +597,7 @@ onBeforeUnmount(() => {
     font-family: var(--pp-heading-font);
     font-weight: 500;
     font-size: 74px;
-    color: #e0673c;
+    color: var(--pp-accent-warm);
     letter-spacing: -0.814px;
     line-height: 1.5;
     white-space: nowrap;
@@ -698,11 +698,11 @@ onBeforeUnmount(() => {
     top: 18px;
     z-index: 20;
     padding: 9px 16px;
-    border: 1px solid #ffd8c9;
+    border: 1px solid var(--pp-pill);
     border-radius: 10px;
     background: #fff;
-    color: #e0673c;
-    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, "Segoe UI", Roboto, sans-serif);
+    color: var(--pp-accent-warm);
+    font-family: var(--pp-heading-font);
     font-weight: 700;
     font-size: 13px;
     cursor: pointer;

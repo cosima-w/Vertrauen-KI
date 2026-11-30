@@ -7,6 +7,17 @@
 :root {
     --pp-heading-font: 'Cabinet Grotesk', Inter, 'Segoe UI', Roboto, sans-serif;
     --pp-body-font: Lora, Georgia, 'Times New Roman', serif;
+
+    /* Farbwelt — konsolidiert aus dem Farb-Audit (11/2026), Werte aus
+       den Mock-PNGs. Nahe-Duplikate (#ffd8c9, #ffe3d4/#ffe2d4, #222)
+       sind im Game-Code auf diese Werte zusammengeführt. */
+    --pp-accent: #e56837;        /* Orange aus den Mocks: Überschriften, CTAs, Startscreens */
+    --pp-accent-warm: #e0673c;   /* wärmeres Orange: BaseButton, Game-Bodies (Zusammenführung offen) */
+    --pp-pill: #ffd8c8;          /* Frage-Pill-Rosa (Game2.png) */
+    --pp-pill-selected: #ffe4d5; /* gewähltes Item (Game2.png) */
+    --pp-cream: #fff5ef;         /* heller Creme-Grund für Controls (Game2.png) */
+    --pp-ink: #2b2b2b;           /* primäre Textfarbe */
+    --pp-green: #4f7f45;         /* Game-Grün (game-button, Erfolg) */
 }
 
 #app {

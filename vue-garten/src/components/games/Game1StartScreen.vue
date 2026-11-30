@@ -48,7 +48,7 @@ const emit = defineEmits(["start"])
     height: 100%;
     container-type: size;
     text-align: center;
-    font-family: var(--pp-body-font, Lora, Georgia, serif);
+    font-family: var(--pp-body-font);
     color: #4a382e;
 }
 
@@ -59,12 +59,12 @@ const emit = defineEmits(["start"])
     left: 0;
     right: 0;
     margin: 0;
-    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
+    font-family: var(--pp-heading-font);
     font-size: 5cqh; /* 54/10,8 */
     font-weight: 700;
     line-height: 1.2;
     letter-spacing: -0.1cqh; /* -1,08/10,8 */
-    color: #e56837;
+    color: var(--pp-accent);
 }
 
 /* Illustration (image 267): 725×301, top 253/1080, Mittelpunkt
@@ -89,7 +89,7 @@ const emit = defineEmits(["start"])
     margin: 0 auto;
     padding: 2.963cqh; /* 32/10,8 */
     border-radius: 2.963cqh;
-    background: #fff5ef;
+    background: var(--pp-cream);
     display: flex;
     justify-content: center;
     text-align: left;
@@ -104,11 +104,11 @@ const emit = defineEmits(["start"])
    Text hier 26 px (Figma 31:90) mit Absatzumbruch per \n */
 .game1-start-screen .game1-task-label {
     display: block;
-    font-family: var(--pp-heading-font, "Cabinet Grotesk", Inter, sans-serif);
+    font-family: var(--pp-heading-font);
     font-size: 2.5cqh; /* 27/10,8 */
     font-weight: 700;
     line-height: 3.889cqh; /* 42/10,8 */
-    color: #e56837;
+    color: var(--pp-accent);
 }
 
 .game1-start-screen .game1-task-text {
@@ -116,7 +116,7 @@ const emit = defineEmits(["start"])
     font-size: 2.407cqh; /* 26/10,8 */
     font-weight: 600;
     line-height: 3.889cqh;
-    color: #2b2b2b;
+    color: var(--pp-ink);
     white-space: pre-line;
 }
 
@@ -130,7 +130,7 @@ const emit = defineEmits(["start"])
     width: fit-content;
     padding: 2.222cqh 3.704cqh; /* 24/40 */
     border-radius: 999px;
-    background: #e56837;
+    background: var(--pp-accent);
     box-shadow: none;
     font-size: 2.593cqh; /* 28/10,8 */
     font-weight: 800;
