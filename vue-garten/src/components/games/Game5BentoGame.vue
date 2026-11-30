@@ -2,6 +2,9 @@
 import { ref, computed, onMounted, onBeforeUnmount } from "vue"
 import "@/assets/game-shared.css"
 import BaseButton from "@/components/ui/BaseButton.vue"
+import StartTitle from "@/components/ui/StartTitle.vue"
+import TaskBox from "@/components/ui/TaskBox.vue"
+import StartButton from "@/components/ui/StartButton.vue"
 import { game5Data } from "@/data/games/game5"
 
 // Mini-Game 5 „Sushi-Bento" (Thema Token): Sushi-Stücke und Zutaten werden
@@ -21,6 +24,13 @@ const levelIndex = ref(0)
 const unlocked = ref(1)
 const levelDone = ref(false)
 const attempts = ref(0)
+
+// Startscreen-Text (Übergang bis der finale Inhalt kommt): Willkommens-
+// satz + Mechanik-Tipp aus den Daten. Die howto-Schritte (Emoji-Liste)
+// wandern mit dem finalen Inhalt zurück auf den Startscreen.
+const introTaskText = computed(
+    () => `${game5Data.intro.text}\n${game5Data.intro.hint}`,
+)
 
 // ── Bild-Probe: existiert die Datei, wird sie benutzt — sonst Emoji ──
 const imgOk = ref({})
@@ -435,22 +445,20 @@ onBeforeUnmount(() => {
 
 <template>
     <div class="game5-root mini-game-box">
-        <!-- ══ Intro ══ -->
-        <div v-if="view === 'intro'" class="game-screen game5-intro">
-            <div class="game-icon">🍱</div>
-            <h2>{{ game5Data.intro.title }}</h2>
+        <!-- ══ Startscreen (Einheits-Design wie Game 1–10;
+             finaler Aufgabentext + Illustrations-SVG folgen noch) ══ -->
+        <div v-if="view === 'intro'" class="game5-overview">
+            <StartTitle :text="game5Data.intro.title" />
 
-            <p class="game5-intro-text" v-html="game5Data.intro.text"></p>
+            <!-- Illustrations-Slot: Das Nutzer-SVG kommt hier hinein
+                 (dann als Game5StartArt wie in den anderen Games) -->
+            <div class="game5-art-placeholder">Illustration folgt</div>
 
-            <div class="game5-howto">
-                <span v-for="line in game5Data.intro.howto" :key="line">{{ line }}</span>
-            </div>
+            <TaskBox label="Aufgabe" :text="introTaskText" />
 
-            <p class="game5-intro-hint">{{ game5Data.intro.hint }}</p>
-
-            <BaseButton class="game5-cta" variant="primary" size="md" @click="startGame">
+            <StartButton @click="startGame">
                 {{ unlocked > 1 ? `Weiter spielen — Level ${unlocked}` : "Level 1 starten" }}
-            </BaseButton>
+            </StartButton>
         </div>
 
         <!-- ══ Spiel ══ -->
@@ -821,7 +829,10 @@ onBeforeUnmount(() => {
     color: #4a382e;
 }
 
-.game5-root h2 {
+/* Design-Look: Cabinet Grotesk für Überschriften, Lora für Text.
+   Der Startscreen-Titel kommt als ui/StartTitle mit eigenen
+   cqh-Werten (700/-0.1cqh) und ist ausgenommen. */
+.game5-root h2:not(.start-title) {
     font-family: var(--pp-heading-font);
     color: var(--pp-accent);
     font-weight: 600;
@@ -832,33 +843,36 @@ onBeforeUnmount(() => {
     margin-top: 14px;
 }
 
-.game5-intro-text {
-    max-width: 640px;
-    margin: 0 auto;
+/* ── Startscreen (Einheits-Design wie Game 1–10) ──────────── */
+/* 1:1-Bühne: Positionen als Prozentwerte des 1920×1080-Frames,
+   Maße/Typografie an cqh (1 cqh = 1 % der Bühnenhöhe). */
+.game5-overview {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1920 / 1502;
+    max-height: calc(calc(100vh - 28px) / 1.05);
+    container-type: size;
+    text-align: center;
 }
 
-.game5-intro-text :deep(strong) {
-    color: var(--pp-accent);
-}
-
-.game5-howto {
+/* Illustrations-Platzhalter: markiert den Slot, bis das Nutzer-SVG
+   kommt (dann als Game5StartArt wie in den anderen Games) */
+.game5-art-placeholder {
+    position: absolute;
+    top: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90cqh;
+    height: 34cqh;
+    border: 2px dashed rgba(43, 43, 43, 0.25);
+    border-radius: 2.963cqh;
     display: flex;
-    flex-direction: column;
-    gap: 5px;
-    max-width: 480px;
-    margin: 12px auto 0;
-    padding: 10px 14px;
-    border: 1px solid var(--pp-pill);
-    border-radius: 12px;
-    background: #ffece3;
-    text-align: left;
-    font-size: 13.5px;
-}
-
-.game5-intro-hint {
-    color: #8a7a70;
-    font-size: 13.5px;
-    margin: 10px auto 0;
+    align-items: center;
+    justify-content: center;
+    color: rgba(43, 43, 43, 0.45);
+    font-size: 2.2cqh;
+    font-weight: 600;
+    box-sizing: border-box;
 }
 
 .game5-header-row {

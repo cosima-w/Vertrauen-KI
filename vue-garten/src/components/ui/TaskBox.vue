@@ -18,15 +18,17 @@ defineProps({
 </template>
 
 <style scoped>
-/* Aufgabe-Box: 1243×254, Creme, Radius 32 — Werte aus den Mocks
-   (z. B. Figma 31:89), vorher in 9 Games dupliziert. */
+/* Aufgabe-Box: 1243 breit, Creme, Radius 32 — Werte aus den Mocks
+   (z. B. Figma 31:89), vorher in 9 Games dupliziert. Die Höhe wächst
+   mit dem Text — oben/unten je 32 px Abstand (bewusst ohne die
+   254-px-Mock-Höhe: Bei kurzem Text blieb sonst unten Leerraum,
+   Nutzer-Hinweis 11/2026). */
 .task-box {
     position: absolute;
     top: 60.093%; /* 649/1080 */
     left: 0;
     right: 0;
     width: 115.093cqh; /* 1243/10,8 */
-    min-height: 23.519cqh; /* 254/10,8 */
     margin: 0 auto;
     padding: 2.963cqh; /* 32/10,8 */
     border-radius: 2.963cqh;
