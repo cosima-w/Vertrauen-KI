@@ -597,7 +597,7 @@ onBeforeUnmount(() => {
     font-family: var(--pp-heading-font);
     font-weight: 500;
     font-size: 74px;
-    color: var(--pp-accent-warm);
+    color: var(--pp-accent);
     letter-spacing: -0.814px;
     line-height: 1.5;
     white-space: nowrap;
@@ -701,7 +701,7 @@ onBeforeUnmount(() => {
     border: 1px solid var(--pp-pill);
     border-radius: 10px;
     background: #fff;
-    color: var(--pp-accent-warm);
+    color: var(--pp-accent);
     font-family: var(--pp-heading-font);
     font-weight: 700;
     font-size: 13px;

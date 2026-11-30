@@ -938,7 +938,7 @@ function finish() {
     width: 100%;
     height: 18px;
     margin: 0;
-    accent-color: var(--pp-accent-warm);
+    accent-color: var(--pp-accent);
     cursor: pointer;
 }
 

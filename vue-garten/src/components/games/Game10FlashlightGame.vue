@@ -623,7 +623,7 @@ onBeforeUnmount(detachPointerListeners)
 
 .game10-root h2 {
     font-family: var(--pp-heading-font);
-    color: var(--pp-accent-warm);
+    color: var(--pp-accent);
     font-weight: 600;
     letter-spacing: -0.3px;
 }
@@ -740,7 +740,7 @@ onBeforeUnmount(detachPointerListeners)
 }
 
 .game10-intro-text :deep(strong) {
-    color: var(--pp-accent-warm);
+    color: var(--pp-accent);
 }
 
 .game10-howto {
@@ -783,7 +783,7 @@ onBeforeUnmount(detachPointerListeners)
 .game10-back-button {
     border: 1px solid var(--pp-pill);
     background: #fff;
-    color: var(--pp-accent-warm);
+    color: var(--pp-accent);
     border-radius: 999px;
     padding: 5px 12px;
     font-family: var(--pp-heading-font);
@@ -914,7 +914,7 @@ onBeforeUnmount(detachPointerListeners)
     margin: 12px auto 0;
     padding: 12px 16px;
     border: 1px solid var(--pp-pill);
-    border-left: 4px solid var(--pp-accent-warm);
+    border-left: 4px solid var(--pp-accent);
     border-radius: 14px;
     background: #ffece3;
     text-align: left;
@@ -954,7 +954,7 @@ onBeforeUnmount(detachPointerListeners)
     margin: 6px auto 0;
     padding: 10px 14px;
     border: 1px solid var(--pp-pill);
-    border-left: 4px solid var(--pp-accent-warm);
+    border-left: 4px solid var(--pp-accent);
     border-radius: 12px;
     background: #ffece3;
     text-align: left;

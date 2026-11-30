@@ -695,7 +695,7 @@ onBeforeUnmount(() => {
 
 .game9-root h2 {
     font-family: var(--pp-heading-font);
-    color: var(--pp-accent-warm);
+    color: var(--pp-accent);
     font-weight: 600;
     letter-spacing: -0.3px;
 }
@@ -837,8 +837,8 @@ onBeforeUnmount(() => {
 }
 
 .game9-chip.current {
-    border-color: var(--pp-accent-warm);
-    background: var(--pp-accent-warm);
+    border-color: var(--pp-accent);
+    background: var(--pp-accent);
     color: #fff;
 }
 
@@ -858,7 +858,7 @@ onBeforeUnmount(() => {
 .game9-back-button {
     border: 1px solid var(--pp-pill);
     background: #fff;
-    color: var(--pp-accent-warm);
+    color: var(--pp-accent);
     border-radius: 999px;
     padding: 5px 12px;
     font-family: var(--pp-heading-font);
@@ -942,7 +942,7 @@ onBeforeUnmount(() => {
 }
 
 .game9-tile.wrong {
-    border-color: var(--pp-accent-warm);
+    border-color: var(--pp-accent);
     background: #ffece3;
     animation: game9-shake 0.3px ease;
 }
@@ -987,7 +987,7 @@ onBeforeUnmount(() => {
 }
 
 .game9-feedback.is-fail {
-    border: 1.5px solid var(--pp-accent-warm);
+    border: 1.5px solid var(--pp-accent);
     background: #ffece3;
     color: #c4552e;
 }
@@ -1158,7 +1158,7 @@ onBeforeUnmount(() => {
     width: min(520px, calc(100% - 32px));
     padding: 12px 16px;
     border: 1px solid var(--pp-pill);
-    border-left: 4px solid var(--pp-accent-warm);
+    border-left: 4px solid var(--pp-accent);
     border-radius: 14px;
     background: #ffece3;
     text-align: left;
@@ -1194,7 +1194,7 @@ onBeforeUnmount(() => {
     margin: 6px auto 0;
     padding: 10px 14px;
     border: 1px solid var(--pp-pill);
-    border-left: 4px solid var(--pp-accent-warm);
+    border-left: 4px solid var(--pp-accent);
     border-radius: 12px;
     background: #ffece3;
     text-align: left;

@@ -823,7 +823,7 @@ onBeforeUnmount(() => {
 
 .game5-root h2 {
     font-family: var(--pp-heading-font);
-    color: var(--pp-accent-warm);
+    color: var(--pp-accent);
     font-weight: 600;
     letter-spacing: -0.3px;
 }
@@ -838,7 +838,7 @@ onBeforeUnmount(() => {
 }
 
 .game5-intro-text :deep(strong) {
-    color: var(--pp-accent-warm);
+    color: var(--pp-accent);
 }
 
 .game5-howto {
@@ -893,8 +893,8 @@ onBeforeUnmount(() => {
 }
 
 .game5-chip.current {
-    border-color: var(--pp-accent-warm);
-    background: var(--pp-accent-warm);
+    border-color: var(--pp-accent);
+    background: var(--pp-accent);
     color: #fff;
 }
 
@@ -914,7 +914,7 @@ onBeforeUnmount(() => {
 .game5-back-button {
     border: 1px solid var(--pp-pill);
     background: #fff;
-    color: var(--pp-accent-warm);
+    color: var(--pp-accent);
     border-radius: 999px;
     padding: 5px 12px;
     font-family: var(--pp-heading-font);
@@ -994,7 +994,7 @@ onBeforeUnmount(() => {
 }
 
 .game5-piece:hover {
-    border-color: var(--pp-accent-warm);
+    border-color: var(--pp-accent);
 }
 
 .game5-piece img {
@@ -1065,7 +1065,7 @@ onBeforeUnmount(() => {
 .game5-box {
     position: relative;
     padding: 8px 9px 10px;
-    border: 2px solid var(--pp-accent-warm);
+    border: 2px solid var(--pp-accent);
     border-radius: 14px;
     background: #ffece3;
     cursor: pointer;
@@ -1132,12 +1132,12 @@ onBeforeUnmount(() => {
     width: 9px;
     height: 9px;
     border-radius: 50%;
-    border: 1.5px solid var(--pp-accent-warm);
+    border: 1.5px solid var(--pp-accent);
     background: transparent;
 }
 
 .game5-dot.filled {
-    background: var(--pp-accent-warm);
+    background: var(--pp-accent);
 }
 
 .game5-box.shake {
@@ -1213,7 +1213,7 @@ onBeforeUnmount(() => {
 }
 
 .game5-feedback.is-fail {
-    border: 1.5px solid var(--pp-accent-warm);
+    border: 1.5px solid var(--pp-accent);
     background: #ffece3;
     color: #c4552e;
 }
@@ -1224,7 +1224,7 @@ onBeforeUnmount(() => {
     margin: 12px auto 0;
     padding: 12px 16px;
     border: 1px solid var(--pp-pill);
-    border-left: 4px solid var(--pp-accent-warm);
+    border-left: 4px solid var(--pp-accent);
     border-radius: 14px;
     background: #ffece3;
     text-align: left;
@@ -1398,7 +1398,7 @@ onBeforeUnmount(() => {
     width: 64px;
     height: 64px;
     border-radius: 14px;
-    border: 2px solid var(--pp-accent-warm);
+    border: 2px solid var(--pp-accent);
     background: #fff;
     box-shadow: 0 6px 18px rgba(74, 56, 46, 0.25);
     font-size: 36px;
@@ -1416,7 +1416,7 @@ onBeforeUnmount(() => {
     margin: 6px auto 0;
     padding: 10px 14px;
     border: 1px solid var(--pp-pill);
-    border-left: 4px solid var(--pp-accent-warm);
+    border-left: 4px solid var(--pp-accent);
     border-radius: 12px;
     background: #ffece3;
     text-align: left;

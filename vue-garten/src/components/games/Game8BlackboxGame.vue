@@ -503,7 +503,7 @@ onBeforeUnmount(() => {
 
 .game8-root h2 {
     font-family: var(--pp-heading-font);
-    color: var(--pp-accent-warm);
+    color: var(--pp-accent);
     font-weight: 600;
     letter-spacing: -0.3px;
 }
@@ -645,8 +645,8 @@ onBeforeUnmount(() => {
 }
 
 .game8-chip.current {
-    border-color: var(--pp-accent-warm);
-    background: var(--pp-accent-warm);
+    border-color: var(--pp-accent);
+    background: var(--pp-accent);
     color: #fff;
 }
 
@@ -666,7 +666,7 @@ onBeforeUnmount(() => {
 .game8-back-button {
     border: 1px solid var(--pp-pill);
     background: #fff;
-    color: var(--pp-accent-warm);
+    color: var(--pp-accent);
     border-radius: 999px;
     padding: 5px 12px;
     font-family: var(--pp-heading-font);
@@ -734,7 +734,7 @@ onBeforeUnmount(() => {
 }
 
 .game8-result.is-ring {
-    border-color: var(--pp-accent-warm);
+    border-color: var(--pp-accent);
     color: #b45a33;
 }
 
@@ -751,7 +751,7 @@ onBeforeUnmount(() => {
     width: min(520px, calc(100% - 32px));
     padding: 12px 16px;
     border: 1px solid var(--pp-pill);
-    border-left: 4px solid var(--pp-accent-warm);
+    border-left: 4px solid var(--pp-accent);
     border-radius: 14px;
     background: #ffece3;
     text-align: left;
@@ -837,7 +837,7 @@ onBeforeUnmount(() => {
 
 .game8-aim-row input[type="range"] {
     width: min(320px, 55vw);
-    accent-color: var(--pp-accent-warm);
+    accent-color: var(--pp-accent);
     cursor: pointer;
 }
 
@@ -852,7 +852,7 @@ onBeforeUnmount(() => {
     margin: 6px auto 0;
     padding: 10px 14px;
     border: 1px solid var(--pp-pill);
-    border-left: 4px solid var(--pp-accent-warm);
+    border-left: 4px solid var(--pp-accent);
     border-radius: 12px;
     background: #ffece3;
     text-align: left;

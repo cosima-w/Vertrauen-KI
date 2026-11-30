@@ -5,13 +5,8 @@
 const tokens = [
     {
         name: "--pp-accent",
-        hex: "#e56837",
-        note: "Orange aus den Mocks: Überschriften, CTAs, Startscreens",
-    },
-    {
-        name: "--pp-accent-warm",
         hex: "#e0673c",
-        note: "wärmeres Orange: BaseButton, Game-Bodies (Zusammenführung offen)",
+        note: "Haupt-Orange, vereinheitlicht (vorher #e56837 in den Mocks / #e0673c in Game-Bodies)",
     },
     {
         name: "--pp-pill",

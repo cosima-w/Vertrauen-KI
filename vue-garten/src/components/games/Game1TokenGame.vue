@@ -655,7 +655,7 @@ function roundMatches(roundIndex) {
 .game-screen h2 {
     font-family: var(--pp-heading-font);
     font-weight: 500;
-    color: var(--pp-accent-warm);
+    color: var(--pp-accent);
     font-size: 26px;
     letter-spacing: -0.3px;
 }
@@ -715,7 +715,7 @@ function roundMatches(roundIndex) {
 }
 
 .token-cursor {
-    background: var(--pp-accent-warm);
+    background: var(--pp-accent);
 }
 
 .token-choice-question {
@@ -729,7 +729,7 @@ function roundMatches(roundIndex) {
 
 .token-letter {
     background: #fff1ea;
-    color: var(--pp-accent-warm);
+    color: var(--pp-accent);
 }
 
 .token-prob {
@@ -737,7 +737,7 @@ function roundMatches(roundIndex) {
 }
 
 .token-prob-fill {
-    background: var(--pp-accent-warm);
+    background: var(--pp-accent);
 }
 
 .token-word {
@@ -745,7 +745,7 @@ function roundMatches(roundIndex) {
 }
 
 .token-option.selected {
-    border-color: var(--pp-accent-warm);
+    border-color: var(--pp-accent);
     background: #fff3ec;
 }
 
@@ -777,7 +777,7 @@ function roundMatches(roundIndex) {
 }
 
 .token-summary-p {
-    color: var(--pp-accent-warm);
+    color: var(--pp-accent);
 }
 
 .token-summary-alt {

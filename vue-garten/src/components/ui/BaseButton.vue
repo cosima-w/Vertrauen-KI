@@ -52,7 +52,7 @@ defineEmits(["click"])
 /* ── variant: primary (Game-Button) ── */
 .variant-primary {
     border-radius: 30px;
-    background: var(--pp-accent-warm);
+    background: var(--pp-accent);
     color: #fff;
     box-shadow: 0 3px 10px rgba(224, 103, 60, 0.25);
 }
@@ -70,7 +70,7 @@ defineEmits(["click"])
 }
 
 .variant-primary.size-xl {
-    border: 3.25px solid var(--pp-accent-warm);
+    border: 3.25px solid var(--pp-accent);
     border-radius: 162.5px;
     padding: 16px 26px;
     font-size: 39px;

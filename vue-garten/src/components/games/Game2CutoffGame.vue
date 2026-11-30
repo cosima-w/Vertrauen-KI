@@ -666,8 +666,10 @@ defineExpose({ start })
    Positionen sind Prozentwerte des Frames, Maße und Typografie
    hängen an cqh (1 cqh = 1 % der Bühnenhöhe). Die Bühne füllt die
    volle Panel-Höhe (Nutzer) und skaliert ohne Scrollen. Palette
-   aus dem Mock: var(--pp-cream) (Control), var(--pp-pill-selected) (gewähltes Item),
-   var(--pp-pill) (Frage-Pill), var(--pp-accent) (Orange), var(--pp-ink) (Text). */
+   aus dem Mock: #fff5ef (Control), #ffe4d5 (gewähltes Item),
+   #ffd8c8 (Frage-Pill), #e56837 (Orange), #2b2b2b (Text) — das
+   Orange ist seit 11/2026 als --pp-accent #e0673c vereinheitlicht
+   (Nutzer-Entscheid, absichtlich dunkler als im Mock). */
 
 /* Der gemeinsame Game-Root zoomt (1.12) und begrenzt die Höhe über
    vh-Formeln — genau daraus kamen Scrollen und eine zu kleine Bühne.

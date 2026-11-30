@@ -300,8 +300,8 @@ function finish() {
     text-align: center;
 }
 
-/* Titel: Cabinet Grotesk Bold 54, orange, zentriert (Frame-Farbe
-   var(--pp-accent), im Gegensatz zum übrigen Game-7-Look var(--pp-accent-warm)) */
+/* Titel: Cabinet Grotesk Bold 54, orange, zentriert (Frame-Farbe im
+   Mock #e56837 — seit 11/2026 als --pp-accent #e0673c vereinheitlicht) */
 .game7-overview .game7-title {
     position: absolute;
     top: 7.037%; /* 76/1080 */
@@ -391,7 +391,7 @@ function finish() {
 /* Überschriften im Design: Cabinet Grotesk, Orange */
 .game7-root h2 {
     font-family: var(--pp-heading-font);
-    color: var(--pp-accent-warm);
+    color: var(--pp-accent);
     font-weight: 600;
     letter-spacing: -0.3px;
 }
@@ -412,7 +412,7 @@ function finish() {
 .td-back-button {
     border: 1px solid var(--pp-pill);
     background: #fff;
-    color: var(--pp-accent-warm);
+    color: var(--pp-accent);
     border-radius: 999px;
     padding: 5px 12px;
     font-family: var(--pp-heading-font);
@@ -450,7 +450,7 @@ function finish() {
 }
 
 .td-task strong {
-    color: var(--pp-accent-warm);
+    color: var(--pp-accent);
 }
 
 .td-lab {
@@ -581,7 +581,7 @@ function finish() {
 }
 
 .td-status.td-all {
-    border-color: var(--pp-accent-warm);
+    border-color: var(--pp-accent);
     background: #ffece3;
     color: #c4552e;
 }
@@ -601,7 +601,7 @@ function finish() {
 .td-debrief-box {
     padding: 7px 11px;
     border: 1px solid var(--pp-pill);
-    border-left: 4px solid var(--pp-accent-warm);
+    border-left: 4px solid var(--pp-accent);
     border-radius: 10px;
     background: #ffece3;
     text-align: left;
