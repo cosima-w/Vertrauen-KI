@@ -2,6 +2,7 @@
 import { ref, computed, onMounted, onBeforeUnmount } from "vue"
 import "@/assets/game-shared.css"
 import BaseButton from "@/components/ui/BaseButton.vue"
+import TipBox from "@/components/ui/TipBox.vue"
 import Game2StartArt from "@/components/games/Game2StartArt.vue"
 import { game2Data } from "@/data/games/game2"
 
@@ -119,16 +120,48 @@ function chooseModel(index, modelId) {
     l2OpenSlot.value = null
 }
 
+// ------------------------------------------------------------
+// KI-Tipp („Vertrauen in KI“, Nutzer-Idee): Der Tipp kommt von
+// einer KI-Stimme — bewusst ohne Wissensstand, damit er sicher
+// klingt. Bei Dolly Parton liegt sie falsch (game2.js, tip.wrong);
+// die Auflösung klärt nur auf, wenn der Tipp geöffnet war.
+// ------------------------------------------------------------
+const l2TipOpen = ref(false)
+const l2TipSeenIds = ref([])
+
+function toggleTip() {
+    l2TipOpen.value = !l2TipOpen.value
+    if (l2TipOpen.value) {
+        l2OpenSlot.value = null
+        if (l2ActiveQuestion.value) {
+            l2TipSeenIds.value.push(l2ActiveQuestion.value.id)
+        }
+    }
+}
+
+const l2TipReveal = computed(() => {
+    const question = l2PickQuestion.value
+    if (!question?.tip?.wrong) return null
+    return l2TipSeenIds.value.includes(question.id) ? question.tip : null
+})
+
 function onDocumentClick(event) {
     const target = event.target
-    if (target instanceof Node && typeof target.closest === "function" && target.closest(".game2-select")) {
-        return
-    }
+    const inside = (selector) =>
+        target instanceof Node &&
+        typeof target.closest === "function" &&
+        target.closest(selector)
+    // Klicks im Dropdown bzw. am Tipp schließen das jeweils andere nicht mit.
+    if (inside(".game2-select") || inside(".game2-tip-toggle, .game2-tip-pop")) return
     l2OpenSlot.value = null
+    l2TipOpen.value = false
 }
 
 function onDocumentKeydown(event) {
-    if (event.key === "Escape") l2OpenSlot.value = null
+    if (event.key === "Escape") {
+        l2OpenSlot.value = null
+        l2TipOpen.value = false
+    }
 }
 
 onMounted(() => {
@@ -186,10 +219,12 @@ function showL2() {
 function cycleL2Question() {
     const count = game2Data.level2.questions.length
     l2ActiveIndex.value = (l2ActiveIndex.value + 1) % count
+    l2TipOpen.value = false
 }
 
 function showL2Reveal() {
     if (!l2ActiveQuestion.value) return
+    l2TipOpen.value = false
     l2Pick.value = l2ActiveQuestion.value.id
     l2Rounds.value++
     view.value = "l2-reveal"
@@ -234,8 +269,17 @@ defineExpose({ start })
             <p class="game2-l2-instruction">{{ game2Data.task.text }}</p>
 
             <div class="game2-l2-question">
-                <div class="game2-question-pill">
-                    {{ l2ActiveQuestion.question }}
+                <div class="game2-question-pill">{{ l2ActiveQuestion.question }}</div>
+                <div class="game2-pill-actions">
+                    <button
+                        type="button"
+                        class="game2-tip-toggle"
+                        :class="{ open: l2TipOpen }"
+                        :aria-expanded="l2TipOpen"
+                        @click="toggleTip"
+                    >
+                        🤖 KI-Tipp
+                    </button>
                     <button
                         type="button"
                         class="game2-question-cycle"
@@ -244,6 +288,11 @@ defineExpose({ start })
                         andere Frage
                     </button>
                 </div>
+                <TipBox
+                    v-if="l2TipOpen"
+                    class="game2-tip-pop"
+                    :text="l2ActiveQuestion.tip?.text ?? ''"
+                />
             </div>
 
             <div class="game2-model-grid">
@@ -319,6 +368,11 @@ defineExpose({ start })
                 </div>
                 <p class="kc-truth-answer">{{ l2PickQuestion.truth.answer }}</p>
                 <p class="kc-truth-explanation">{{ l2PickQuestion.explanation }}</p>
+            </div>
+
+            <div v-if="l2TipReveal" class="game2-tip-reveal">
+                <strong>🤖 Der KI-Tipp irrte sich</strong>
+                <p>„{{ l2TipReveal.text }}“ — {{ l2TipReveal.reveal }}</p>
             </div>
 
             <div class="kc-result-list">
@@ -583,6 +637,30 @@ defineExpose({ start })
     margin-right: 4px;
 }
 
+/* KI-Tipp-Klarstellung in der Auflösung: erscheint nur, wenn der Tipp
+   zur Frage geöffnet war und bewusst falsch war („Vertrauen in KI“ —
+   sicher klingende KI-Antworten sind nicht geprüft). */
+.game2-tip-reveal {
+    margin: 10px auto 0;
+    max-width: 780px;
+    padding: 9px 14px;
+    background: #fff5ef;
+    border: 1.5px solid #ffd8c8;
+    border-radius: 14px;
+    font-size: 13px;
+    line-height: 1.55;
+    color: #4a382e;
+    text-align: left;
+}
+
+.game2-tip-reveal strong {
+    color: #e56837;
+}
+
+.game2-tip-reveal p {
+    margin: 3px 0 0;
+}
+
 /* ── Level 2 ──────────────────────────────────────────────── */
 /* 1:1-Bühne nach Figma-Mock (images/game2/Game2.png, 1920×1080):
    Positionen sind Prozentwerte des Frames, Maße und Typografie
@@ -671,10 +749,16 @@ defineExpose({ start })
     right: 0;
     display: flex;
     justify-content: center;
+    align-items: center;
+    gap: 2.222cqh; /* 24/10,8 Mock-Lücke */
 }
 
+/* Frage-Pill + Buttons als gemeinsame Gruppe zentriert — hängen die
+   Buttons nur rechts heraus (früherer Ansatz), läuft „andere Frage“
+   über die Bühnenkante, sobald der KI-Tipp dazukommt (Abgeschnittener
+   Button in der echten Section, overflow: hidden). */
+
 .game2-question-pill {
-    position: relative;
     display: flex;
     align-items: center;
     height: 7.963cqh; /* 86/10,8 */
@@ -686,11 +770,15 @@ defineExpose({ start })
     color: #2b2b2b;
 }
 
+/* Beide Pill-Buttons nebeneinander (KI-Tipp neben „andere Frage“,
+   Nutzer), gleiche Pill-Höhe wie der Senden-CTA. */
+.game2-pill-actions {
+    display: flex;
+    align-items: center;
+    gap: 1.296cqh; /* 14/10,8 */
+}
+
 .game2-question-cycle {
-    position: absolute;
-    left: calc(100% + 2.222cqh); /* 24/10,8 Lücke im Mock */
-    top: 50%;
-    transform: translateY(-50%);
     height: 7.315cqh; /* wie Senden: 79/10,8 */
     padding: 0 3.148cqh; /* 34/10,8 */
     border: 2px solid #e56837;
@@ -706,6 +794,40 @@ defineExpose({ start })
 
 .game2-question-cycle:hover {
     background: #fff5ef;
+}
+
+/* Der KI-Tipp im selben Pill-Look wie „andere Frage“ — bewusst nicht
+   hervorgehoben: Der Tipp soll wie ein selbstverständlicher Service
+   wirken (Vertrauen in KI). */
+.game2-tip-toggle {
+    height: 7.315cqh; /* wie Senden: 79/10,8 */
+    padding: 0 3.148cqh; /* 34/10,8 */
+    border: 2px solid #e56837;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #e56837;
+    font-family: inherit;
+    font-size: 2.407cqh; /* 26/10,8 */
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.game2-tip-toggle:hover,
+.game2-tip-toggle.open {
+    background: #fff5ef;
+}
+
+/* Tipp-Bubble: schwebt unter der Pill-Reihe über dem Raster — wie die
+   offenen Dropdown-Listen (z-index 40). */
+.game2-tip-pop {
+    position: absolute;
+    top: calc(100% + 1.296cqh); /* 14/10,8 */
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 40;
+    width: max-content;
+    max-width: min(110cqh, 82cqi);
 }
 
 /* 2×2-Raster (Mock: Reihen ab y 472; Label „Modell n" je ~26 px über

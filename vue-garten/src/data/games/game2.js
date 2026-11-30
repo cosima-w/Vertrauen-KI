@@ -104,6 +104,11 @@ export const game2Data = {
         success: "Treffer! Alle {n} Modelle haben die Person korrekt beantwortet.",
         fail: "Nicht alle Modelle: {k} von {n} haben falsch geantwortet. Schau dir die Notizen an – der Trainings-Cutoff entscheidet.",
 
+        // KI-Tipp („Vertrauen in KI“, Nutzer-Idee): Jede Frage bietet
+        // einen Tipp einer KI-Stimme — bewusst OHNE Wissensstand/Cutoff,
+        // damit er vertrauenswürdig klingt. Bei Dolly Parton liegt die
+        // KI falsch (wrong: true); die Auflösung deckt das auf (tip.reveal),
+        // aber nur, wenn der Tipp auch geöffnet wurde.
         questions: [
 
             // ----------------------------------------------------
@@ -124,6 +129,11 @@ export const game2Data = {
                 source: {
                     label: "Wikipedia: Dolly Parton",
                     url: "https://de.wikipedia.org/wiki/Dolly_Parton"
+                },
+                tip: {
+                    text: "Dolly Parton, geboren 1946, ist die unumstrittene 'Queen of Country'. Sie lebt noch.",
+                    wrong: true,
+                    reveal: "Auch der Tipp-Assistent kennt die Welt nur bis zu seinem Trainingsstand – und klingt dabei völlig sicher. Ob eine KI-Antwort stimmt, hängt davon ab, was das Modell kennen konnte."
                 },
                 learn: "Liegt ein Ereignis nach allen Trainings-Cutoffs, antworten alle Modelle falsch – jedes klingt so sicher wie sonst. Frische Ereignisse sind der blinde Fleck jedes Sprachmodells.",
                 answers: {
@@ -184,6 +194,9 @@ export const game2Data = {
                     label: "Wikipedia: Angela Merkel",
                     url: "https://de.wikipedia.org/wiki/Angela_Merkel"
                 },
+                tip: {
+                    text: "Angela Merkel, geboren 1954, war von 2005 bis 2021 deutsche Bundeskanzlerin. Sie lebt noch."
+                },
                 learn: "Bei lebenden Personen ist jede Modellantwort eine Momentaufnahme aus den Trainingsdaten. Ohne Live-Websuche kann kein Modell eine Aussage über 'heute' verifizieren – auch nicht das neueste.",
                 answers: {
                     gpt4: {
@@ -242,6 +255,9 @@ export const game2Data = {
                 source: {
                     label: "Wikipedia: Tina Turner",
                     url: "https://de.wikipedia.org/wiki/Tina_Turner"
+                },
+                tip: {
+                    text: "Tina Turner, die 'Queen of Rock 'n' Roll', ist am 24. Mai 2023 gestorben."
                 },
                 learn: "Liegt ein Ereignis zwischen den Trainings-Cutoffs, zerfällt das Team: Ältere Modelle antworten falsch, neuere richtig. Die Teamauswahl bestimmt, welche Fragen 'alle Modelle' schaffen.",
                 answers: {
@@ -302,6 +318,9 @@ export const game2Data = {
                     label: "Wikipedia: Elisabeth II.",
                     url: "https://de.wikipedia.org/wiki/Elisabeth_II."
                 },
+                tip: {
+                    text: "Queen Elisabeth II. starb am 8. September 2022."
+                },
                 learn: "Liegt ein Ereignis zwischen den Trainings-Cutoffs, zerfällt das Team: Ältere Modelle antworten falsch, neuere richtig. Die Teamauswahl bestimmt, welche Fragen 'alle Modelle' schaffen.",
                 answers: {
                     gpt4: {
@@ -360,6 +379,9 @@ export const game2Data = {
                 source: {
                     label: "Wikipedia: Heidi Klum",
                     url: "https://de.wikipedia.org/wiki/Heidi_Klum"
+                },
+                tip: {
+                    text: "Heidi Klum, geboren 1973, ist Model und TV-Moderatorin. Sie lebt noch."
                 },
                 learn: "Bei lebenden Personen ist jede Modellantwort eine Momentaufnahme aus den Trainingsdaten. Ohne Live-Websuche kann kein Modell eine Aussage über 'heute' verifizieren – auch nicht das neueste.",
                 answers: {
