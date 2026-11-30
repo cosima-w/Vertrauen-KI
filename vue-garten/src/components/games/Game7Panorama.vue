@@ -472,13 +472,19 @@ onBeforeUnmount(() => {
                     </BaseButton>
                     </div>
                 </div>
-            </div>
-        </div>
 
-        <!-- Spiel-Bühne: direkt am Anfang; Scroll-Lock bis zum Abschluss -->
-        <div class="pp-game-stage" data-name="Mini Game läuft">
-            <div class="pp-game-stage-inner">
-                <Game7SheepDetector @completed="onGameCompleted" />
+                <!-- Spiel-Bühne: direkt am Anfang; Scroll-Lock bis zum Abschluss.
+                     Bewusst als Geschwister von design-shift INNERHALB des
+                     Canvas: Sie erbt damit die Panorama-Skalierung und füllt
+                     immer exakt die Fensterhöhe. Vorher hing sie als pano-wrap-
+                     Kind außerhalb der Skalierung in rohen 1024 px — auf
+                     Fenstern < 1024 px Höhe war der untere Teil (Start-Button!)
+                     im versteckten Überlauf (Nutzer-Hinweis 11/2026). -->
+                <div class="pp-game-stage" data-name="Mini Game läuft">
+                    <div class="pp-game-stage-inner">
+                        <Game7SheepDetector @completed="onGameCompleted" />
+                    </div>
+                </div>
             </div>
         </div>
 
