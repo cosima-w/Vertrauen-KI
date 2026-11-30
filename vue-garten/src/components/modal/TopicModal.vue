@@ -498,9 +498,20 @@ onBeforeUnmount(() => {
     background: #f5f5f5;
 }
 
+/* Spiel-Kachel (früher „03 / Mini Game"): voll flächig — sie füllt die
+   ganze expansierte Modal-Breite (beim Nutzer 1920×1080, Figma-Frame-
+   Format), sodass beim Hinscrollen keine Nachbar-Kachel hineinragt und
+   das Spiel mittig in der Fläche liegt. Elementgrößen bleiben nicht
+   angetastet: Die Startscreen-Bühnen skalieren höhenbasiert (cqh), der
+   In-Game-Inhalt hängt an px + max-width und rückt nur mit. Das 14-px-
+   Padding hält die vertikale 28-px-Rechnung der Game-Roots
+   (max-height (100vh − 28)/zoom) unverändert (Nutzer-Hinweis 11/2026). */
 .horizontal-section.game {
     background: #e8e8e8;
-    justify-content: flex-start;
+    flex: 0 0 100vw;
+    width: 100vw;
+    padding: 14px;
+    justify-content: center;
 }
 
 .horizontal-section.related {
