@@ -691,6 +691,16 @@ onBeforeUnmount(() => {
     touch-action: pan-y;
 }
 
+/* Startscreen-Bühne nachziehen: Ihr max-height ist auf den Modal-Kontext
+   getunt (zoom 1.08, 100vh) — hier zoomt der Root aber 1.25, die Bühne
+   renderte damit (100vh − 28)/1,08 × 1,25 ≈ 15,7 % höher als der
+   1024-px-Kasten und der Start-Button wurde unten abgeschnitten
+   (Nutzer-Hinweis 11/2026). Aufhebung an zoom 1.25 anpassen:
+   (1024 − 28)/1,25 = 796,8 → rendert exakt die 996 px des Kastens. */
+.pp-game-stage :deep(.game7-overview) {
+    max-height: calc(calc(1024px - 28px) / 1.25);
+}
+
 /* Abbruch-/Weiter-Button: außerhalb des skalierten Canvas viewport-fest */
 .pp-game-back {
     position: fixed;
