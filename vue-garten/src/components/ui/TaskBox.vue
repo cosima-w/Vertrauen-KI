@@ -25,7 +25,12 @@ defineProps({
    Nutzer-Hinweis 11/2026). */
 .task-box {
     position: absolute;
-    top: 60.093%; /* 649/1080 */
+    /* Unterkante statt Oberkante ankanoniert: Der Abstand Kasten →
+       Start-Button bleibt so in ALLEN Games gleich (Nutzer 11/2026,
+       Referenz Game 1/2). Rechnung: CTA-Oberkante 87,222 % = 138
+       Frame-px über der Bühnenunterkante, plus 61 Frame-px Spielraum
+       (Look von Game 1/2) = 199/10,8. */
+    bottom: 18.426cqh; /* 199/10,8 */
     left: 0;
     right: 0;
     width: 115.093cqh; /* 1243/10,8 */
