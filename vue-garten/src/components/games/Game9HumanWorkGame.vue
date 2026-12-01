@@ -1,6 +1,7 @@
 <script setup>
 import { ref, computed, onMounted, onBeforeUnmount } from "vue"
 import "@/assets/game-shared.css"
+import BackButton from "@/components/ui/BackButton.vue"
 import BaseButton from "@/components/ui/BaseButton.vue"
 import StartTitle from "@/components/ui/StartTitle.vue"
 import TaskBox from "@/components/ui/TaskBox.vue"
@@ -365,9 +366,7 @@ onBeforeUnmount(() => {
                     </button>
                 </div>
                 <span class="game9-attempts">Versuche: {{ attempts }}</span>
-                <button class="game9-back-button" type="button" @click="backToIntro">
-                    ← Intro
-                </button>
+                <BackButton label="Intro" @click="backToIntro" />
             </div>
 
             <!-- ── Level 1: CAPTCHA ── -->
@@ -643,13 +642,10 @@ onBeforeUnmount(() => {
         <!-- ══ Aufklärung ══ -->
         <div v-else class="game-screen game9-debrief">
             <div class="game9-header-row">
-                <button
-                    class="game9-back-button"
-                    type="button"
+                <BackButton
+                    label="Level 3"
                     @click="enterLevel(game9Data.levels.length - 1)"
-                >
-                    ← Level 3
-                </button>
+                />
             </div>
 
             <div class="game-icon">🧑‍💻</div>
@@ -783,22 +779,6 @@ onBeforeUnmount(() => {
     font-size: 12.5px;
     color: #8a7a70;
     white-space: nowrap;
-}
-
-.game9-back-button {
-    border: 1px solid var(--pp-pill);
-    background: #fff;
-    color: var(--pp-accent);
-    border-radius: 999px;
-    padding: 5px 12px;
-    font-family: var(--pp-heading-font);
-    font-weight: 700;
-    font-size: 12.5px;
-    cursor: pointer;
-}
-
-.game9-back-button:hover {
-    background: #ffece3;
 }
 
 .game9-task {

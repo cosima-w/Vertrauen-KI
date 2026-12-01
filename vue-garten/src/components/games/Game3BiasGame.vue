@@ -1,6 +1,7 @@
 <script setup>
 import { ref, computed, watch, TransitionGroup } from "vue"
 import "@/assets/game-shared.css"
+import BackButton from "@/components/ui/BackButton.vue"
 import BaseButton from "@/components/ui/BaseButton.vue"
 import StartTitle from "@/components/ui/StartTitle.vue"
 import TaskBox from "@/components/ui/TaskBox.vue"
@@ -139,9 +140,7 @@ function finish() {
 
         <div v-else-if="view === 'sliders'" class="game-screen game3-sliders">
             <div class="bias-header-row">
-                <button class="bias-back-button" type="button" @click="view = 'intro'">
-                    ← Intro
-                </button>
+                <BackButton class="bias-back" label="Intro" @click="view = 'intro'" />
             </div>
 
             <h2>Bring Kim auf Platz 1!</h2>
@@ -215,9 +214,7 @@ function finish() {
 
         <div v-else-if="view === 'biasMoment'" class="game-screen game3-bias-moment">
             <div class="bias-header-row">
-                <button class="bias-back-button" type="button" @click="view = 'sliders'">
-                    ← Ranking
-                </button>
+                <BackButton class="bias-back" label="Ranking" @click="view = 'sliders'" />
             </div>
 
             <div class="game-icon">⚖️</div>
@@ -342,21 +339,6 @@ function finish() {
     justify-content: space-between;
     gap: 12px;
     margin-bottom: 10px;
-}
-
-.bias-back-button {
-    padding: 7px 14px;
-    border: 1px solid #cfcfcf;
-    border-radius: 20px;
-    background: #fafafa;
-    color: #555;
-    font-size: 14px;
-    font-family: inherit;
-    cursor: pointer;
-}
-
-.bias-back-button:hover {
-    background: #f0f0f0;
 }
 
 .bias-demo-notice {
@@ -929,7 +911,7 @@ function finish() {
     }
 }
 
-.game3-sliders .bias-header-row .bias-back-button {
+.game3-sliders .bias-header-row .bias-back {
     margin-left: auto;
 }
 

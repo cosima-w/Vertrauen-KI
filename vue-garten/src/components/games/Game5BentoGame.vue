@@ -1,6 +1,7 @@
 <script setup>
 import { ref, computed, onMounted, onBeforeUnmount } from "vue"
 import "@/assets/game-shared.css"
+import BackButton from "@/components/ui/BackButton.vue"
 import BaseButton from "@/components/ui/BaseButton.vue"
 import StartTitle from "@/components/ui/StartTitle.vue"
 import TaskBox from "@/components/ui/TaskBox.vue"
@@ -478,9 +479,7 @@ onBeforeUnmount(() => {
                     </button>
                 </div>
                 <span class="game5-attempts">Versuche: {{ attempts }}</span>
-                <button class="game5-back-button" type="button" @click="backToIntro">
-                    ← Intro
-                </button>
+                <BackButton label="Intro" @click="backToIntro" />
             </div>
 
             <h2>{{ level.title }}</h2>
@@ -766,13 +765,10 @@ onBeforeUnmount(() => {
         <!-- ══ Aufklärung ══ -->
         <div v-else class="game-screen game5-debrief">
             <div class="game5-header-row">
-                <button
-                    class="game5-back-button"
-                    type="button"
+                <BackButton
+                    label="Level 6"
                     @click="enterLevel(game5Data.levels.length - 1)"
-                >
-                    ← Level 6
-                </button>
+                />
             </div>
 
             <div class="game-icon">🍱</div>
@@ -923,22 +919,6 @@ onBeforeUnmount(() => {
     font-size: 12.5px;
     color: #8a7a70;
     white-space: nowrap;
-}
-
-.game5-back-button {
-    border: 1px solid var(--pp-pill);
-    background: #fff;
-    color: var(--pp-accent);
-    border-radius: 999px;
-    padding: 5px 12px;
-    font-family: var(--pp-heading-font);
-    font-weight: 700;
-    font-size: 12.5px;
-    cursor: pointer;
-}
-
-.game5-back-button:hover {
-    background: #ffece3;
 }
 
 .game5-task {

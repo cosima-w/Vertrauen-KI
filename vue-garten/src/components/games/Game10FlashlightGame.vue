@@ -1,6 +1,7 @@
 <script setup>
 import { ref, computed, onMounted, onBeforeUnmount } from "vue"
 import "@/assets/game-shared.css"
+import BackButton from "@/components/ui/BackButton.vue"
 import BaseButton from "@/components/ui/BaseButton.vue"
 import StartTitle from "@/components/ui/StartTitle.vue"
 import TaskBox from "@/components/ui/TaskBox.vue"
@@ -264,9 +265,7 @@ onBeforeUnmount(detachPointerListeners)
         <div v-else-if="view === 'play'" class="game-screen game10-play">
             <div class="game10-header-row">
                 <span class="game10-found">Gefunden: {{ foundCount }} von {{ zones.length }}</span>
-                <button class="game10-back-button" type="button" @click="backToIntro">
-                    ← Intro
-                </button>
+                <BackButton label="Intro" @click="backToIntro" />
             </div>
 
             <h2>Woran erkennt eine KI Objekte?</h2>
@@ -571,9 +570,7 @@ onBeforeUnmount(detachPointerListeners)
         <div v-else class="game-screen game10-debrief">
             <div class="game10-header-row">
                 <span class="game-progress">Aufklärung · 3 Bereiche entdeckt</span>
-                <button class="game10-back-button" type="button" @click="restart">
-                    🔦 Nochmal suchen
-                </button>
+                <BackButton icon="🔦" label="Nochmal suchen" @click="restart" />
             </div>
 
             <div class="game-icon">🔦</div>
@@ -708,22 +705,6 @@ onBeforeUnmount(detachPointerListeners)
     font-size: 12.5px;
     color: #8a7a70;
     white-space: nowrap;
-}
-
-.game10-back-button {
-    border: 1px solid var(--pp-pill);
-    background: #fff;
-    color: var(--pp-accent);
-    border-radius: 999px;
-    padding: 5px 12px;
-    font-family: var(--pp-heading-font);
-    font-weight: 700;
-    font-size: 12.5px;
-    cursor: pointer;
-}
-
-.game10-back-button:hover {
-    background: #ffece3;
 }
 
 .game10-task {

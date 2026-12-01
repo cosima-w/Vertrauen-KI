@@ -1,6 +1,7 @@
 <script setup>
 import { ref, computed, onMounted, onBeforeUnmount } from "vue"
 import "@/assets/game-shared.css"
+import BackButton from "@/components/ui/BackButton.vue"
 import BaseButton from "@/components/ui/BaseButton.vue"
 import TipBox from "@/components/ui/TipBox.vue"
 import StartTitle from "@/components/ui/StartTitle.vue"
@@ -258,9 +259,7 @@ defineExpose({ start })
         <!-- ══ Level 2 – Team zusammenstellen & Frage wählen ══
              1:1-Bühne nach Figma-Mock (images/game2/Game2.png, 1920×1080) ══ -->
         <div v-else-if="view === 'l2' && l2ActiveQuestion" class="game2-stage game2-l2">
-            <button class="game2-l2-back" type="button" @click="showOverview">
-                ← Start
-            </button>
+            <BackButton variant="stage" label="Start" @click="showOverview" />
 
             <h2 class="game2-l2-title">{{ game2Data.title }}</h2>
 
@@ -351,9 +350,7 @@ defineExpose({ start })
                 <div class="game-progress">
                     Auflösung: {{ l2PickQuestion.icon }} {{ l2PickQuestion.question }}
                 </div>
-                <button class="game2-back-button" type="button" @click="showL2">
-                    ← Zur Frage
-                </button>
+                <BackButton label="Zur Frage" @click="showL2" />
             </div>
 
             <div class="kc-verdict" :class="l2AllCorrect ? 'ok' : 'fail'">
@@ -532,21 +529,6 @@ defineExpose({ start })
     margin-bottom: 0;
 }
 
-.game2-back-button {
-    padding: 7px 14px;
-    border: 1px solid #cfcfcf;
-    border-radius: 20px;
-    background: #fafafa;
-    color: #555;
-    font-size: 14px;
-    font-family: inherit;
-    cursor: pointer;
-}
-
-.game2-back-button:hover {
-    background: #f0f0f0;
-}
-
 .game2-actions {
     display: flex;
     justify-content: center;
@@ -627,25 +609,6 @@ defineExpose({ start })
 }
 
 /* Zurück oben rechts (nicht Teil des Mocks) */
-.game2-l2-back {
-    position: absolute;
-    top: 2.778cqh; /* 30/10,8 */
-    right: 3.148cqh; /* 34/10,8 */
-    z-index: 50;
-    padding: 0.648cqh 1.296cqh;
-    border: 1px solid #cfcfcf;
-    border-radius: 1.852cqh;
-    background: #fafafa;
-    color: #555;
-    font-size: 1.389cqh; /* 15/10,8 */
-    font-family: inherit;
-    cursor: pointer;
-}
-
-.game2-l2-back:hover {
-    background: #f0f0f0;
-}
-
 /* Titel: Mock-BBox y 79..125, mittig (Cabinet Grotesk Bold ~50) */
 .game2-l2-title {
     position: absolute;

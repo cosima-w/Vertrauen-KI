@@ -1,6 +1,7 @@
 <script setup>
 import { ref, computed } from "vue"
 import "@/assets/game-shared.css"
+import BackButton from "@/components/ui/BackButton.vue"
 import StartTitle from "@/components/ui/StartTitle.vue"
 import TaskBox from "@/components/ui/TaskBox.vue"
 import StartButton from "@/components/ui/StartButton.vue"
@@ -262,9 +263,7 @@ function finish() {
 
         <div v-else-if="view === 'round'" class="game-screen game6-round">
             <div class="ptn-header-row">
-                <button class="ptn-back-button" type="button" @click="view = 'intro'">
-                    ← Intro
-                </button>
+                <BackButton label="Intro" @click="view = 'intro'" />
             </div>
 
             <div class="game-icon">🗂️</div>
@@ -399,9 +398,7 @@ function finish() {
 
         <div v-else-if="view === 'reflection'" class="game-screen game6-reflection">
             <div class="ptn-header-row">
-                <button class="ptn-back-button" type="button" @click="backToLastRound">
-                    ← Runde 3
-                </button>
+                <BackButton label="Runde 3" @click="backToLastRound" />
             </div>
 
             <div class="game-icon">🧩</div>
@@ -490,20 +487,6 @@ function finish() {
     justify-content: space-between;
     gap: 12px;
     margin-bottom: 10px;
-}
-
-.ptn-back-button {
-    border: 1px solid #c9c9c9;
-    background: #f4f4f4;
-    color: #444;
-    border-radius: 999px;
-    padding: 5px 12px;
-    font-size: 12.5px;
-    cursor: pointer;
-}
-
-.ptn-back-button:hover {
-    background: #eaeaea;
 }
 
 .game6-intro-hint {

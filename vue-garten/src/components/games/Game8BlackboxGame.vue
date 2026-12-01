@@ -1,6 +1,7 @@
 <script setup>
 import { ref, computed, onMounted, onBeforeUnmount } from "vue"
 import "@/assets/game-shared.css"
+import BackButton from "@/components/ui/BackButton.vue"
 import BaseButton from "@/components/ui/BaseButton.vue"
 import StartTitle from "@/components/ui/StartTitle.vue"
 import TaskBox from "@/components/ui/TaskBox.vue"
@@ -256,9 +257,7 @@ onBeforeUnmount(() => {
                 <span class="game8-attempts">
                     Versuche: {{ attemptsThisLevel }} · Insgesamt: {{ attemptsTotal }}
                 </span>
-                <button class="game8-back-button" type="button" @click="backToIntro">
-                    ← Intro
-                </button>
+                <BackButton label="Intro" @click="backToIntro" />
             </div>
 
             <!-- Schießbahn: feste Zielscheibe, Bogen unten, Flugbahn -->
@@ -456,13 +455,10 @@ onBeforeUnmount(() => {
         <!-- ══ Aufklärung / Debrief ══ -->
         <div v-else class="game-screen game8-debrief">
             <div class="game8-header-row">
-                <button
-                    class="game8-back-button"
-                    type="button"
+                <BackButton
+                    label="Level 3"
                     @click="enterLevel(game8Data.levels.length - 1)"
-                >
-                    ← Level 3
-                </button>
+                />
             </div>
 
             <div class="game-icon">📦</div>
@@ -591,22 +587,6 @@ onBeforeUnmount(() => {
     font-size: var(--game-chip);
     color: #8a7a70;
     white-space: nowrap;
-}
-
-.game8-back-button {
-    border: 1px solid var(--pp-pill);
-    background: #fff;
-    color: var(--pp-accent);
-    border-radius: 999px;
-    padding: 5px 12px;
-    font-family: var(--pp-heading-font);
-    font-weight: 700;
-    font-size: var(--game-chip);
-    cursor: pointer;
-}
-
-.game8-back-button:hover {
-    background: #ffece3;
 }
 
 /* ── Schießbahn ── */

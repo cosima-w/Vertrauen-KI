@@ -1,6 +1,7 @@
 <script setup>
 import { ref, computed, onMounted, onBeforeUnmount } from "vue"
 import Game7SheepDetector from "./Game7SheepDetector.vue"
+import BackButton from "@/components/ui/BackButton.vue"
 import BaseButton from "@/components/ui/BaseButton.vue"
 
 // Code-to-Design-Umsetzung des Figma-Frames „Desktop - 58" (Node 13:11,
@@ -489,15 +490,14 @@ onBeforeUnmount(() => {
         </div>
 
         <!-- Spiel-Abbruch: viewport-fest platziert (neben Overlay-Steuerung), immer erreichbar -->
-        <button
+        <BackButton
             v-if="playing"
-            class="pp-game-back"
-            type="button"
+            variant="overlay"
+            icon="✕"
+            label="Spiel beenden"
             aria-label="Mini Game beenden und Panorama ansehen"
             @click="closeGame"
-        >
-            ✕ Spiel beenden
-        </button>
+        />
     </div>
 </template>
 
@@ -708,28 +708,4 @@ onBeforeUnmount(() => {
 }
 
 /* Abbruch-/Weiter-Button: außerhalb des skalierten Canvas viewport-fest */
-.pp-game-back {
-    position: fixed;
-    left: 74px;
-    top: 18px;
-    z-index: 20;
-    padding: 9px 16px;
-    border: 1px solid var(--pp-pill);
-    border-radius: 10px;
-    background: #fff;
-    color: var(--pp-accent);
-    font-family: var(--pp-heading-font);
-    font-weight: 700;
-    font-size: 13px;
-    cursor: pointer;
-    box-shadow: 0 3px 12px rgba(224, 103, 60, 0.18);
-    transition:
-        background 0.15s ease,
-        transform 0.15s ease;
-}
-
-.pp-game-back:hover {
-    background: #ffece3;
-    transform: scale(1.03);
-}
 </style>

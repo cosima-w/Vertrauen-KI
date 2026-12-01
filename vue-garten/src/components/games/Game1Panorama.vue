@@ -2,6 +2,7 @@
 import { ref, computed, nextTick, onMounted, onBeforeUnmount } from "vue"
 import Game1TokenGame from "./Game1TokenGame.vue"
 import Game1StartScreen from "./Game1StartScreen.vue"
+import BackButton from "@/components/ui/BackButton.vue"
 import BaseButton from "@/components/ui/BaseButton.vue"
 
 // Code-to-Design-Umsetzung des Figma-Frames „Desktop - 54" (Node 1:24,
@@ -527,15 +528,13 @@ onBeforeUnmount(() => {
             </div>
         </div>
         <!-- Spiel-Abbruch: viewport-fest platziert (neben Overlay-Steuerung), immer erreichbar -->
-        <button
+        <BackButton
             v-if="playing"
-            class="pp-game-back"
-            type="button"
+            variant="overlay"
+            label="Panorama"
             aria-label="Mini Game beenden"
             @click="closeGame"
-        >
-            ← Panorama
-        </button>
+        />
     </div>
 </template>
 
@@ -749,28 +748,4 @@ onBeforeUnmount(() => {
 }
 
 /* Abbruch-Button: außerhalb des skalierten Canvas viewport-fest (neben Overlay-Steuerung) */
-.pp-game-back {
-    position: fixed;
-    left: 74px;
-    top: 18px;
-    z-index: 20;
-    padding: 9px 16px;
-    border: 1px solid var(--pp-pill);
-    border-radius: 10px;
-    background: #fff;
-    color: var(--pp-accent);
-    font-family: var(--pp-heading-font);
-    font-weight: 700;
-    font-size: 13px;
-    cursor: pointer;
-    box-shadow: 0 3px 12px rgba(224, 103, 60, 0.18);
-    transition:
-        background 0.15s ease,
-        transform 0.15s ease;
-}
-
-.pp-game-back:hover {
-    background: #ffece3;
-    transform: scale(1.03);
-}
 </style>

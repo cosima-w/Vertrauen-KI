@@ -1,6 +1,7 @@
 <script setup>
 import { ref, computed, watch } from "vue"
 import "@/assets/game-shared.css"
+import BackButton from "@/components/ui/BackButton.vue"
 import BaseButton from "@/components/ui/BaseButton.vue"
 import StartTitle from "@/components/ui/StartTitle.vue"
 import TaskBox from "@/components/ui/TaskBox.vue"
@@ -154,9 +155,7 @@ function finish() {
 
         <div v-else-if="view === 'lab'" class="game-screen game7-lab">
             <div class="td-header-row">
-                <button class="td-back-button" type="button" @click="view = 'intro'">
-                    ← Intro
-                </button>
+                <BackButton label="Intro" @click="view = 'intro'" />
             </div>
 
             <div class="game-icon">🧪</div>
@@ -336,22 +335,6 @@ function finish() {
     justify-content: space-between;
     gap: 12px;
     margin-bottom: 10px;
-}
-
-.td-back-button {
-    border: 1px solid var(--pp-pill);
-    background: #fff;
-    color: var(--pp-accent);
-    border-radius: 999px;
-    padding: 5px 12px;
-    font-family: var(--pp-heading-font);
-    font-weight: 700;
-    font-size: 12.5px;
-    cursor: pointer;
-}
-
-.td-back-button:hover {
-    background: #ffece3;
 }
 
 .td-demo-notice {
