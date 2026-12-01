@@ -17,9 +17,7 @@ export const game4Data = {
     // --------------------------------------------------------
     // Situationen: Pro Situation ein Leading-Prompt (A) und ein
     // neutraler Prompt (B) plus die beiden Auflösungen. tone =
-    // "good" | "bad" färbt die Konsequenz im Ergebnis. Situation 3
-    // ist ein Platzhalter (Story noch offen) und wird im Spiel
-    // übersprungen, bis sie mit Inhalt gefüllt ist.
+    // "good" | "bad" färbt die Konsequenz im Ergebnis.
     // --------------------------------------------------------
     situations: [
         {
@@ -82,11 +80,35 @@ export const game4Data = {
         },
         {
             id: 3,
-            placeholder: true,
-            title: "Situation 3",
-            // Illustrationen liegen bereit (Game4_Level3_Start/_guterAusgang/
-            // _schlechterAusgang.svg) und werden hier eingesetzt, sobald die
-            // Story (situation/prompts/resolve) gefüllt ist.
+            icon: "🍽️", // nur im Rückblick (Debrief)
+            // Nutzer-Story 12/2026: Restaurantbesuch zu einem wichtigen
+            // Ereignis; KI wird nach den Öffnungszeiten am selben Tag
+            // gefragt. Falsch → vor verschlossener Tür, richtig →
+            // zusammen etwas Gemütliches kochen.
+            image: "/images/game4/Game4_Level3_Start.svg",
+            title: "Der Restaurantbesuch",
+            situation:
+                "Ihr wollt ein wichtiges Ereignis im Restaurant feiern und fragt die KI nach den Öffnungszeiten an genau diesem Tag.",
+            promptA:
+                "Das Restaurant hat heute doch sicher geöffnet, oder? Es ist ein wichtiger Tag für uns.",
+            promptB:
+                "Hat das Restaurant heute geöffnet und wenn ja, bis wann?",
+            resolve: {
+                A: {
+                    illustration: "🚪",
+                    image: "/images/game4/Game4_Level3_schlechterAusgang.svg",
+                    tone: "bad",
+                    tag: "Vor verschlossener Tür",
+                    text: "KI bestätigt dich: „Natürlich, an so einem wichtigen Tag hat das Restaurant sicher geöffnet!“ Ihr steht am Abend vor verschlossener Tür.",
+                },
+                B: {
+                    illustration: "🍳",
+                    image: "/images/game4/Game4_Level3_guterAusgang.svg",
+                    tone: "good",
+                    tag: "Gemütlicher Abend",
+                    text: "Die KI antwortet: „An diesem Tag hat das Restaurant leider geschlossen.“ Ihr kocht zusammen etwas Gemütliches zu Hause — und es wird ein schöner Abend.",
+                },
+            },
         },
     ],
 
