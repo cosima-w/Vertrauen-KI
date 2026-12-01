@@ -425,12 +425,17 @@ function finish() {
 }
 
 /* CTA (Mock: y 942–1020 = 79 px hoch, x 848–1072 = 224 px breit,
-   ≈28 px Schrift) */
+   ≈28 px Schrift). Zentrierung über left/right + margin statt
+   translateX — sonst überschreibt der Hover-Lift der BaseButton
+   (transform: translateY) die Zentrierung und der Button springt
+   zur Seite (Nutzer 12/2026). */
 .game4-stage :deep(.game4-stage-cta) {
     position: absolute;
     top: 87.2cqh;
-    left: 50%;
-    transform: translateX(-50%);
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    width: fit-content;
     height: 7.31cqh;
     padding: 0 3.5cqh;
     font-size: 2.593cqh;
