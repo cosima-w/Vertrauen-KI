@@ -2335,20 +2335,17 @@ Startscreen (Figma 31:83) – im Modal von `Game1TokenGame` eingebettet, im Pano
 - [Startscreen · Aufgaben-Text] `{game4Data.task.text}` (**stammt aus Teil A (Spiel-Daten)**)
 - [Startscreen · Button] `Los geht’s`
 - [Spielansicht · Button] `← Intro` (neu Ende 2026 — Zurück-Weg fehlte; ui/BackButton)
-- [Z. 96 · Icon] `{currentSituation.icon}` (**stammt aus Teil A (Spiel-Daten)**)
+- [Spielansicht · Illustration] `{currentSituation.image}` (**stammt aus Teil A (Spiel-Daten)** — Nutzer-SVG 12/2026, `public/images/game4/`; nur im Situations-Schritt, Mock PNG 2/3 zeigen sie nicht; Icon `{currentSituation.icon}` nur Fallback/Rückblick)
 - [Z. 97 · Überschrift] `{currentSituation.title}` (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 99–100 · Situationsbox-Label] `Situation: {currentSituation.situation}` (**stammt aus Teil A (Spiel-Daten)** — nur bis zur Entscheidung sichtbar, in der Auflösung ausgeblendet)
-- [Z. 105 · Button] `KI konsultieren`
-- [Z. 110 · Aufgaben-Hinweis] `Du schickst der KI einen Prompt. Welchen?`
-- [Z. 113 · Karten-Label] `Prompt A`
-- [Z. 114 · Karten-Text] `„{currentSituation.promptA}“` (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 117 · Karten-Label] `Prompt B`
-- [Z. 118 · Karten-Text] `„{currentSituation.promptB}“` (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 126–129 · Illustration (Bild)] `{resolution.image}` (**stammt aus Teil A (Spiel-Daten)** — Feld `image`, aktuell `null`; echte Illustrationen folgen)
-- [Z. 131–133 · Illustration (Emoji-Platzhalter)] `{resolution.illustration}` (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 135 · Ergebnis-Tag] `{resolution.tag}` (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 136 · Prompt-Zeile] `Dein Prompt: „{chosenPromptText}“` (chosenPromptText — **stammt aus Teil A (Spiel-Daten)**)
-- [Z. 137 · Auflösungstext] `{resolution.text}` (**stammt aus Teil A (Spiel-Daten)**)
+- [Situationsbox · Label] `Situation` (eigene Zeile, orange — Mock Game4-L1-1)
+- [Situationsbox · Text] `{currentSituation.situation}` (**stammt aus Teil A (Spiel-Daten)** — nur vor „KI fragen“ sichtbar, im Prompt-Schritt ausgeblendet wie im Mock)
+- [Button] `KI fragen` (Mock 12/2026; hieß bis dahin „KI konsultieren“)
+- [Prompt-Wahl · Karten] `Prompt A` / `Prompt B` (hell-orange Rahmen #facbba; Klick markiert die Wahl mit blauer Umrandung #0b27c6 — Nutzer 12/2026: „die blaue Umrandung zeigt den ausgewählten Prompt“)
+- [Prompt-Wahl · Karten-Text] `„{currentSituation.promptA}“` / `„{currentSituation.promptB}“` (**stammt aus Teil A (Spiel-Daten)**)
+- [Prompt-Wahl · Button] `Abschicken` (bestätigt die markierte Wahl, vorher deaktiviert — Mock Game4-L1-2; alter Hinweis „Du schickst der KI einen Prompt. Welchen?“ entfallen, Mock zeigt keinen)
+- [Auflösung · Illustration] `{resolution.image}` (**stammt aus Teil A (Spiel-Daten)** — Nutzer-SVGs 12/2026: guter/schlechter Ausgang je Level, `public/images/game4/`; Emoji `{resolution.illustration}` nur Fallback)
+- [Auflösungsbox · Label] `Auflösung` (eigene Zeile, orange — Mock Game4-L1-3)
+- [Auflösungsbox · Text] `{resolution.text}` (**stammt aus Teil A (Spiel-Daten)**; Ergebnis-Tag und Prompt-Zeile „Dein Prompt: …“ aus der Ansicht entfernt wie im Mock — der Tag erscheint weiter im Rückblick)
 - [Z. 141 · Button] `Zum Ergebnis` / `Nächste Situation` (isLastSituation)
 - [Z. 148 · Icon] `🧭`
 - [Z. 149 · Überschrift] `{game4Data.debrief.title}` (**stammt aus Teil A (Spiel-Daten)**)

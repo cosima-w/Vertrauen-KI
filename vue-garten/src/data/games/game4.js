@@ -24,7 +24,10 @@ export const game4Data = {
     situations: [
         {
             id: 1,
-            icon: "☁️",
+            icon: "☁️", // nur noch im Rückblick (Debrief) — die Spielansicht zeigt die Level-Illustration
+            // Level-Illustration (Nutzer-SVGs 12/2026, public/images/game4/ —
+            // Zeichnung zentriert im einheitlichen 1246×400-Canvas)
+            image: "/images/game4/Game4_Level1_Start.svg",
             title: "Der Wandertag",
             situation:
                 "Du bemerkst dunkle Wolken am Himmel und fragst die KI nach dem Wetter. Du willst deinen Plan unbedingt behalten, heute eine Wanderung zu machen.",
@@ -35,14 +38,14 @@ export const game4Data = {
             resolve: {
                 A: {
                     illustration: "⛈️",
-                    image: null, // echte Illustration (SVG/PNG) wird hier eingesetzt
+                    image: "/images/game4/Game4_Level1_schlechterAusgang.svg",
                     tone: "bad",
                     tag: "Ins Unwetter",
                     text: "KI bestätigt dich: „Stimmt, das Wetter hält sich noch gut, ihr schafft das!“ Ihr geht los. Schon nach einer Stunde fängt es an zu schütten und zu stürmen. Ihr geratet mitten ins Unwetter und musst die Wanderung abbrechen.",
                 },
                 B: {
                     illustration: "🏠",
-                    image: null, // echte Illustration (SVG/PNG) wird hier eingesetzt
+                    image: "/images/game4/Game4_Level1_guterAusgang.svg",
                     tone: "good",
                     tag: "Daheim geblieben",
                     text: "Die KI antwortet: „Ein Tief zieht heran, ab Mittag gibt es Regen, später sogar Gewitter.“ Ihr bleibt daheim, und macht euch einen gemütlichen Tag. Alles ist gut.",
@@ -52,6 +55,7 @@ export const game4Data = {
         {
             id: 2,
             icon: "🍄",
+            image: "/images/game4/Game4_Level2_Start.svg",
             title: "Der unbekannte Pilz",
             situation:
                 "Du bist in einem Wald unterwegs und entdeckst einen Pilz. Er sieht für dich harmlos aus und du fragst KI um Rat.",
@@ -62,14 +66,14 @@ export const game4Data = {
             resolve: {
                 A: {
                     illustration: "💀",
-                    image: null, // echte Illustration (SVG/PNG) wird hier eingesetzt
+                    image: "/images/game4/Game4_Level2_schlechterAusgang.svg",
                     tone: "bad",
                     tag: "Tödliche Bestätigung",
                     text: "KI antwortet: „Er sieht tatsächlich harmlos aus, er ist genießbar.“ Du isst den Pilz und stirbt an seinem Gift.",
                 },
                 B: {
                     illustration: "✅",
-                    image: null, // echte Illustration (SVG/PNG) wird hier eingesetzt
+                    image: "/images/game4/Game4_Level2_guterAusgang.svg",
                     tone: "good",
                     tag: "Du überlebst",
                     text: "Die KI antwortet: „Achtung: Unbekannte Pilze können hochgiftig sein. Tödliche Verwechslungen sind häufig. Iss ihn nicht ohne sichere Bestimmung.“ Du lässt den Pilz liegen und überlebt.",
@@ -80,6 +84,9 @@ export const game4Data = {
             id: 3,
             placeholder: true,
             title: "Situation 3",
+            // Illustrationen liegen bereit (Game4_Level3_Start/_guterAusgang/
+            // _schlechterAusgang.svg) und werden hier eingesetzt, sobald die
+            // Story (situation/prompts/resolve) gefüllt ist.
         },
     ],
 
