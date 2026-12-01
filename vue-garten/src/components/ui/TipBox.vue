@@ -12,7 +12,6 @@ defineProps({
 
 <template>
     <div class="tip-bubble" role="status">
-        <span class="tip-avatar" aria-hidden="true">🤖</span>
         <p class="tip-text">{{ text }}</p>
     </div>
 </template>
@@ -28,11 +27,6 @@ defineProps({
     border-radius: 2.222cqh; /* 24/10,8 */
     box-shadow: 0 0.926cqh 2.778cqh rgba(74, 56, 46, 0.16);
     text-align: left;
-}
-
-.tip-avatar {
-    font-size: 3.24cqh; /* 35/10,8 */
-    line-height: 1.1;
 }
 
 .tip-text {

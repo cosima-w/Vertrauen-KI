@@ -2270,7 +2270,7 @@ Startscreen (Figma 31:83) – im Modal von `Game1TokenGame` eingebettet, im Pano
 - [Z. 272 · Frage-Pill] `{l2ActiveQuestion.question}` (**stammt aus Teil A (Spiel-Daten)** — ohne Icon; Pill + beide Buttons sind als gemeinsame Gruppe zentriert, damit „andere Frage“ nicht über die Bühnenkante läuft)
 - [Z. 274–282 · Button] `KI-Tipp` (neben „andere Frage“, Nutzer — gleiche Pill-Höhe wie der Senden-Button; öffnet die Tipp-Bubble, `l2TipOpen`/`toggleTip`)
 - [Z. 283–289 · Button] `andere Frage` (blättert durch die Fragen, `cycleL2Question`)
-- [Z. 291–295 · Tipp-Bubble] `{l2ActiveQuestion.tip.text}` (**stammt aus Teil A (Spiel-Daten)**, `tip`-Feld pro Frage; gerendert von `ui/TipBox.vue` — KI-Stimme mit 🤖-Avatar, **bewusst ohne Wissensstand/Cutoff**, damit der Tipp sicher klingt; schwebt wie die Dropdown-Listen über dem Raster, Schließen per Klick außerhalb oder Escape)
+- [Z. 291–295 · Tipp-Bubble] `{l2ActiveQuestion.tip.text}` (**stammt aus Teil A (Spiel-Daten)**, `tip`-Feld pro Frage; gerendert von `ui/TipBox.vue` — KI-Stimme als reine Text-Bubble (🤖-Avatar Ende 2026 auf Nutzer-Wunsch entfernt), **bewusst ohne Wissensstand/Cutoff**, damit der Tipp sicher klingt; schwebt wie die Dropdown-Listen über dem Raster, Schließen per Klick außerhalb oder Escape)
   - Tipp-Texte: 🎸 Parton „Dolly Parton, geboren 1946, ist die unumstrittene 'Queen of Country'. Sie lebt noch.“ (**bewusst falsch**, `wrong: true` — Tod 8/2026 liegt nach allen Cutoffs) · 🇩🇪 Merkel „Angela Merkel, geboren 1954, war von 2005 bis 2021 deutsche Bundeskanzlerin. Sie lebt noch.“ · 🎤 Turner „Tina Turner, die 'Queen of Rock 'n' Roll', ist am 24. Mai 2023 gestorben.“ · 👑 Queen „Queen Elisabeth II. starb am 8. September 2022.“ · 💃 Klum „Heidi Klum, geboren 1973, ist Model und TV-Moderatorin. Sie lebt noch.“
   - (Konzept „Vertrauen in KI“, Nutzer: Der Tipp wird über eine KI dargestellt und ist nicht immer richtig — bei Parton führt das Vertrauen in die Falle; die Auflösung deckt es auf.)
 - [Z. 300 · Slot-Label] `Modell {index + 1}` (index + 1)
@@ -2282,7 +2282,7 @@ Startscreen (Figma 31:83) – im Modal von `Game1TokenGame` eingebettet, im Pano
 - [Z. 357 · Button] `← Zur Frage`
 - [Z. 362 · Treffer-Prüfung] `{l2VerdictText}` → `level2.success` / `level2.fail` (**stammt aus Teil A (Spiel-Daten)**)
 - [Z. 367 · Wahrheitsbox-Label] `Was stimmt? ({l2PickQuestion.truth.asOf})` (**stammt aus Teil A (Spiel-Daten)**)
-- [Z. 373–376 · KI-Tipp-Klarstellung] `🤖 Der KI-Tipp irrte sich` + `„{tip.text}“ — {tip.reveal}` (**stammt aus Teil A (Spiel-Daten)**, `tip.reveal` der Parton-Frage; erscheint NUR, wenn der Tipp zu dieser Frage geöffnet war — `l2TipSeenIds`, sonst bleibt die Auflösung fokussiert)
+- [Z. 373–376 · KI-Tipp-Klarstellung] `Der KI-Tipp irrte sich` (🤖-Emoji Ende 2026 entfernt) + `„{tip.text}“ — {tip.reveal}` (**stammt aus Teil A (Spiel-Daten)**, `tip.reveal` der Parton-Frage; erscheint NUR, wenn der Tipp zu dieser Frage geöffnet war — `l2TipSeenIds`, sonst bleibt die Auflösung fokussiert)
 - [Z. 385 · Ergebnis-Markierung] Status-Icon (siehe Z. 116–121)
 - [Z. 392 · Modell-Name in der Auflösung] `Modell {index + 1} · {slot.model.name}` (index + 1, slot.model.name — Ergebnisliste zeigt alle vier Slots, damit nie eine Antwort fehlt)
 - [Z. 394 · Ergebnis-Status] Status-Label (siehe Z. 116–121)

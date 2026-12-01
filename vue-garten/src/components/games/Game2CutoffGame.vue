@@ -369,7 +369,7 @@ defineExpose({ start })
             </div>
 
             <div v-if="l2TipReveal" class="game2-tip-reveal">
-                <strong>🤖 Der KI-Tipp irrte sich</strong>
+                <strong>Der KI-Tipp irrte sich</strong>
                 <p>„{{ l2TipReveal.text }}“ — {{ l2TipReveal.reveal }}</p>
             </div>
 
