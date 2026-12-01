@@ -1,6 +1,7 @@
 <script setup>
 import { ref, computed } from "vue"
 import "@/assets/game-shared.css"
+import BackButton from "@/components/ui/BackButton.vue"
 import BaseButton from "@/components/ui/BaseButton.vue"
 import StartTitle from "@/components/ui/StartTitle.vue"
 import TaskBox from "@/components/ui/TaskBox.vue"
@@ -100,6 +101,10 @@ function finish() {
 
         <!-- Situation: Text → „KI konsultieren" → Prompt-Wahl → Auflösung -->
         <div v-else-if="view === 'situation'" class="game-screen game4-situation">
+            <div class="game4-header-row">
+                <BackButton label="Intro" @click="view = 'intro'" />
+            </div>
+
             <div class="game-icon">{{ currentSituation.icon }}</div>
             <h2>{{ currentSituation.title }}</h2>
 
@@ -213,6 +218,13 @@ function finish() {
     max-height: calc(calc(100vh - 32px) / 1.12);
     container-type: size;
     text-align: center;
+}
+
+/* Kopfzeile der Spielansicht: Zurück-Weg wie in den anderen Games
+   (fehlte bis Ende 2026 — Nutzer-Hinweis) */
+.game4-header-row {
+    display: flex;
+    margin-bottom: 12px;
 }
 
 /* Titel, Aufgabenkasten und Start-CTA: ui/StartTitle, ui/TaskBox,

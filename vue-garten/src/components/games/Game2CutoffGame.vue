@@ -259,7 +259,7 @@ defineExpose({ start })
         <!-- ══ Level 2 – Team zusammenstellen & Frage wählen ══
              1:1-Bühne nach Figma-Mock (images/game2/Game2.png, 1920×1080) ══ -->
         <div v-else-if="view === 'l2' && l2ActiveQuestion" class="game2-stage game2-l2">
-            <BackButton variant="stage" label="Start" @click="showOverview" />
+            <BackButton variant="stage" label="Intro" @click="showOverview" />
 
             <h2 class="game2-l2-title">{{ game2Data.title }}</h2>
 

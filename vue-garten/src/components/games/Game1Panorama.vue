@@ -41,18 +41,27 @@ const wrap = ref(null)
 const scale = ref(1)
 const playing = ref(false)
 
-// Figma-Koordinaten der rosa Spiel-Bühne (Node 1:34)
-const STAGE = { left: 6381, width: 1835 }
+// Figma-Koordinaten der rosa Spiel-Bühne (Node 1:34). Die Breite ist
+// dynamisch (Nutzer-Wunsch „voll flächig“, 12/2026): Sie misst
+// Fensterbreite / Skalierung, damit die Bühne bündig das ganze Fenster
+// füllt — 1835 design-px sind nur der Figma-Node.
+const STAGE = { left: 6381 }
+const stageWidth = ref(1835)
 
-const spaceWidth = computed(() => Math.max(0, DESIGN_W * scale.value))
+const spaceWidth = computed(() =>
+    Math.max(0, Math.max(DESIGN_W, STAGE.left + stageWidth.value) * scale.value),
+)
 const canvasStyle = computed(() => ({
     transform: `scale(${scale.value})`,
 }))
+// Bühnenbreite in design-px: Fensterbreite / Skalierung → real exakt voll
+const stageStyle = computed(() => ({ width: stageWidth.value + "px" }))
 
 function updateScale() {
     const element = wrap.value
     if (!element) return
     scale.value = Math.max(0.2, element.clientHeight / DESIGN_H)
+    stageWidth.value = Math.ceil(element.clientWidth / scale.value)
 }
 
 function startGame() {
@@ -60,8 +69,9 @@ function startGame() {
     nextTick(() => {
         const element = wrap.value
         if (!element) return
-        // Rosa Spiel-Bühne ins Sichtfeld rollen; danach gilt der Scroll-Lock
-        element.scrollLeft = Math.max(0, STAGE.left * scale.value - 60)
+        // Rosa Spiel-Bühne bündig ins Sichtfeld rollen (voll flächig);
+        // danach gilt der Scroll-Lock
+        element.scrollLeft = Math.max(0, STAGE.left * scale.value)
     })
 }
 
@@ -215,10 +225,12 @@ onBeforeUnmount(() => {
                     style="left: 3905px; top: 191px; width: 99px; height: 25px; background: #ffcc73"
                     data-node-id="1:33"
                 ></div>
-                <!-- 1:34 Rectangle 27 (Peach-Block hinter Mini Game & More) -->
+                <!-- 1:34 Rectangle 27 (Peach-Block hinter Mini Game & More) —
+                     Breite dynamisch (voll flächig, siehe stageWidth) -->
                 <div
                     class="abs rect"
-                    style="left: 6381px; top: -3px; width: 1835px; height: 1027px; background: #ffd8c9"
+                    style="left: 6381px; top: -3px; height: 1027px; background: #ffd8c9"
+                    :style="{ width: stageWidth + 'px' }"
                     data-node-id="1:34"
                 ></div>
                 <!-- 1:35 Rectangle 24 (Sprechblase) -->
@@ -355,13 +367,14 @@ onBeforeUnmount(() => {
                 <template v-if="!playing">
                     <div
                         class="pp-game-startscreen"
+                        :style="stageStyle"
                         data-node-id="31:83"
                         data-name="Startscreen – Das nächste Wort, bitte!"
                     >
                         <Game1StartScreen @start="startGame" />
                     </div>
                 </template>
-                <div v-else class="pp-game-stage" data-name="Mini Game läuft">
+                <div v-else class="pp-game-stage" data-name="Mini Game läuft" :style="stageStyle">
                     <div class="pp-game-stage-inner">
                         <Game1TokenGame skip-intro @completed="onGameCompleted" />
                     </div>
@@ -683,7 +696,9 @@ onBeforeUnmount(() => {
 /* Startscreen (Figma 31:83) im Intro-Zustand: füllt die rosa Spiel-Bühne
    (Node 1:34) wie der laufende Game-Stage. Weißer Hintergrund statt
    Peach (Nutzer-Wunsch). Der 1920×1080-Figma-Frame
-   wird höhenseitig eingepasst — 1 cqh im Startscreen = 10,24 Design-px. */
+   wird höhenseitig eingepasst — 1 cqh im Startscreen = 10,24 Design-px.
+   Breite kommt dynamisch (:style stageStyle — voll flächig, 12/2026);
+   1835px ist nur der Erst-Paint-Fallback. */
 .pp-game-startscreen {
     position: absolute;
     left: 6381px;
@@ -712,7 +727,8 @@ onBeforeUnmount(() => {
     transform: scaleX(-1) rotate(-176.46deg);
 }
 
-/* Spiel-Bühne: füllt die rosa Fläche (Node 1:34) komplett aus — kein extra Fenster */
+/* Spiel-Bühne: füllt die rosa Fläche (Node 1:34) komplett aus — kein extra
+   Fenster. Breite dynamisch (:style stageStyle — voll flächig, 12/2026). */
 .pp-game-stage {
     position: absolute;
     left: 6381px;

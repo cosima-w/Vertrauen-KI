@@ -264,7 +264,6 @@ onBeforeUnmount(detachPointerListeners)
         <!-- ══ Spiel ══ -->
         <div v-else-if="view === 'play'" class="game-screen game10-play">
             <div class="game10-header-row">
-                <span class="game10-found">Gefunden: {{ foundCount }} von {{ zones.length }}</span>
                 <BackButton label="Intro" @click="backToIntro" />
             </div>
 
@@ -699,12 +698,10 @@ onBeforeUnmount(detachPointerListeners)
     margin-bottom: 10px;
 }
 
-.game10-found {
-    font-family: var(--pp-heading-font);
-    font-weight: 700;
-    font-size: 12.5px;
-    color: #8a7a70;
-    white-space: nowrap;
+/* Spiel-Ansicht ohne Zähler: Zurück-Pille bleibt rechts (stand vorher
+   neben „Gefunden …“) */
+.game10-header-row:last-child {
+    justify-content: flex-end;
 }
 
 .game10-task {

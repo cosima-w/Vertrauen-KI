@@ -2264,7 +2264,7 @@ Startscreen (Figma 31:83) – im Modal von `Game1TokenGame` eingebettet, im Pano
 
 **Level 2 (1:1-Bühne nach Figma-Mock `images/game2/Game2.png`, 1920×1080, cqh-Muster — nutzt die volle Panel-Höhe ohne Scrollen: Titel, Anleitung, Frage-Pill + KI-Tipp + „andere Frage“, 2×2-Raster großer Modell-Dropdowns, Senden-CTA):**
 
-- [Z. 262–264 · Button] `← Start` (oben rechts, nicht Teil des Mocks)
+- [Button] `← Intro` (oben rechts, nicht Teil des Mocks; hieß bis Ende 2026 „← Start“ — jetzt ui/BackButton)
 - [Z. 267 · Überschrift] `{game2Data.title}` = „Stand der Dinge“ (**stammt aus Teil A (Spiel-Daten)** — ersetzt die alte `level2.title`-Zeile)
 - [Z. 269 · Anleitung] `{game2Data.task.text}` (**stammt aus Teil A (Spiel-Daten)** — ersetzt den alten `level2.hint`; läuft in 2 Zeilen wie in der Referenz — Lora ist breiter als die Mock-Serif, daher 2.2cqh statt Mock-2.5)
 - [Z. 272 · Frage-Pill] `{l2ActiveQuestion.question}` (**stammt aus Teil A (Spiel-Daten)** — ohne Icon; Pill + beide Buttons sind als gemeinsame Gruppe zentriert, damit „andere Frage“ nicht über die Bühnenkante läuft)
@@ -2334,6 +2334,7 @@ Startscreen (Figma 31:83) – im Modal von `Game1TokenGame` eingebettet, im Pano
 - [Startscreen · Aufgaben-Label] `{game4Data.task.label}` (**stammt aus Teil A (Spiel-Daten)**)
 - [Startscreen · Aufgaben-Text] `{game4Data.task.text}` (**stammt aus Teil A (Spiel-Daten)**)
 - [Startscreen · Button] `Los geht’s`
+- [Spielansicht · Button] `← Intro` (neu Ende 2026 — Zurück-Weg fehlte; ui/BackButton)
 - [Z. 96 · Icon] `{currentSituation.icon}` (**stammt aus Teil A (Spiel-Daten)**)
 - [Z. 97 · Überschrift] `{currentSituation.title}` (**stammt aus Teil A (Spiel-Daten)**)
 - [Z. 99–100 · Situationsbox-Label] `Situation: {currentSituation.situation}` (**stammt aus Teil A (Spiel-Daten)** — nur bis zur Entscheidung sichtbar, in der Auflösung ausgeblendet)
@@ -2565,7 +2566,7 @@ Startscreen (Figma 31:83) – im Modal von `Game1TokenGame` eingebettet, im Pano
 - [Startscreen · Aufgaben-Label] `{game10Data.task.label}` (**stammt aus Teil A (Spiel-Daten)**)
 - [Startscreen · Aufgaben-Text] `{game10Data.task.text}` (**stammt aus Teil A (Spiel-Daten)**)
 - [Startscreen · Button] `Los geht’s`
-- [Z. 268 · Fortschrittsanzeige] `Gefunden: {foundCount} von {zones.length}` (foundCount, zones.length)
+- [Z. 268 · Fortschrittsanzeige] `Gefunden: {foundCount} von {zones.length}` (Ende 2026 auf Nutzer-Wunsch entfernt; foundCount/zones.length zählen intern weiter)
 - [Z. 270 · Button] `← Intro`
 - [Z. 274 · Überschrift] `Woran erkennt eine KI Objekte?`
 - [Z. 276–277 · Aufgaben-Text] `Bewege die drei Lichtkreise und decke die Bereiche auf, an denen eine KI wichtige Merkmale findet.`
