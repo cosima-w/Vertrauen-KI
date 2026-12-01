@@ -2334,7 +2334,8 @@ Startscreen (Figma 31:83) – im Modal von `Game1TokenGame` eingebettet, im Pano
 - [Startscreen · Aufgaben-Label] `{game4Data.task.label}` (**stammt aus Teil A (Spiel-Daten)**)
 - [Startscreen · Aufgaben-Text] `{game4Data.task.text}` (**stammt aus Teil A (Spiel-Daten)**)
 - [Startscreen · Button] `Los geht’s`
-- [Spielansicht · Button] `← Intro` (neu Ende 2026 — Zurück-Weg fehlte; ui/BackButton)
+- [Spielansicht · Button] `← Intro` (neu Ende 2026 — Zurück-Weg fehlte; ui/BackButton, Overlay oben links)
+- [Spielansicht · Bühne] 1:1-Bühne im Mock-Format 1920×1080 (Nutzer 12/2026: „du sollst das 1:1 umsetzen“): alle Positionen/Maße hängen an cqh (1 cqh = 1 % der Bühnenhöhe = 10,8 Mock-px) und sind aus den Mock-PNGs gepingt — Titel y 80 (≈51 px), Illustration y 187 (1246×400 1:1), Karten y 394–647 (253 px hoch, Gap 22 px, ungewählt #facbba 1 px, gewählt #0b27c6 4 px, Inhalt vertikal zentriert), Panel y 649–902 (253 px, Einsatz 97 px, Label 26 px, Text 30 px/42 px Zeilen), CTA y 942–1020 (79 px hoch, ≈224 px breit, 28 px). Zoom-Context `.game-root` (1.12) skaliert die Bühne; Wrap-Anzahl der Texte kann je Schrift minimal abweichen (Lora breiter als Mock-Schrift), Top-Positionen bleiben fix
 - [Spielansicht · Illustration] `{currentSituation.image}` (**stammt aus Teil A (Spiel-Daten)** — Nutzer-SVG 12/2026, `public/images/game4/`; nur im Situations-Schritt, Mock PNG 2/3 zeigen sie nicht; Icon `{currentSituation.icon}` nur Fallback/Rückblick)
 - [Z. 97 · Überschrift] `{currentSituation.title}` (**stammt aus Teil A (Spiel-Daten)**)
 - [Situationsbox · Label] `Situation` (eigene Zeile, orange — Mock Game4-L1-1)
