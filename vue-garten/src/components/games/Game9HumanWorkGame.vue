@@ -106,11 +106,16 @@ function submitCaptcha() {
     }, 600)
 }
 
-// ── Level 2: Bild ↔ Beschreibung ───────────────────────────────────────────
-const cards = ref([])
-const firstPick = ref(null)
-const matchedIds = ref([])
-const shakeIdx = ref([])
+// ── Level 2: Bild ↔ Beschreibung ziehen und prüfen ─────────────────────────
+// Nutzerwunsch (12/2026): Karten ziehen statt Klick-Memory — Bild und
+// zugehöriger Text stehen untereinander, geprüft wird erst über den
+// „Überprüfen“-Button. Beide Reihen sind mischbar; getauscht wird,
+// indem eine Karte auf eine andere in derselben Reihe gezogen wird.
+// Drag läuft über Pointer-Events (Maus + Touch), wie in Level 3.
+const imgOrder = ref([]) // pairId je Spalte — obere Reihe (Bilder)
+const txtOrder = ref([]) // pairId je Spalte — untere Reihe (Texte)
+const dragging = ref(null) // { type, col, dx, dy, startX, startY, moved }
+const checkedWrong = ref([]) // Spalten mit falschem Paar nach dem Check
 const pairFeedback = ref(null) // { kind: "fail", text }
 
 function shuffled(array) {
@@ -122,51 +127,105 @@ function shuffled(array) {
     return copy
 }
 
-function buildCards() {
-    const deck = []
-    game9Data.pairs.forEach((pair) => {
-        deck.push({ pairId: pair.id, type: "img" })
-        deck.push({ pairId: pair.id, type: "text" })
-    })
-    return shuffled(deck)
+const pairOf = (pairId) => game9Data.pairs.find((pair) => pair.id === pairId)
+
+function shuffledIds() {
+    return shuffled(game9Data.pairs.map((pair) => pair.id))
 }
 
-const pairOf = (card) => game9Data.pairs.find((pair) => pair.id === card.pairId)
-const isMatched = (card) => matchedIds.value.includes(card.pairId)
-const matchedCount = computed(() => matchedIds.value.length)
+function isDragging(type, col) {
+    const d = dragging.value
+    return !!d && d.type === type && d.col === col
+}
 
-let shakeTimer = null
+// Verschiebung erst sichtbar, nachdem die Schwelle zum „Ziehen“
+// überschritten ist — ein kurzer Tap soll nichts verrücken
+function dragStyle(type, col) {
+    const d = dragging.value
+    if (!isDragging(type, col) || !d.moved) return undefined
+    return { transform: `translate(${d.dx}px, ${d.dy}px)` }
+}
 
-function onCardClick(index) {
-    if (levelDone.value || isMatched(cards.value[index])) return
-    if (firstPick.value === null) {
-        firstPick.value = index
-        pairFeedback.value = null
-        return
+function onDragStart(event, type, col) {
+    if (levelDone.value || dragging.value) return
+    if (event.pointerType === "mouse" && event.button !== 0) return
+    // Jede neue Bewegung macht das letzte Prüfergebnis rückgängig
+    checkedWrong.value = []
+    pairFeedback.value = null
+    dragging.value = {
+        type,
+        col,
+        dx: 0,
+        dy: 0,
+        startX: event.clientX,
+        startY: event.clientY,
+        moved: false,
     }
-    if (firstPick.value === index) {
-        firstPick.value = null
-        return
+    window.addEventListener("pointermove", onDragMove)
+    window.addEventListener("pointerup", onDragEnd)
+    window.addEventListener("pointercancel", onDragCancel)
+}
+
+function onDragMove(event) {
+    const d = dragging.value
+    if (!d) return
+    d.dx = event.clientX - d.startX
+    d.dy = event.clientY - d.startY
+    if (!d.moved && Math.hypot(d.dx, d.dy) > 6) d.moved = true
+}
+
+function removeDragListeners() {
+    window.removeEventListener("pointermove", onDragMove)
+    window.removeEventListener("pointerup", onDragEnd)
+    window.removeEventListener("pointercancel", onDragCancel)
+}
+
+function onDragCancel() {
+    removeDragListeners()
+    dragging.value = null
+}
+
+function onDragEnd(event) {
+    removeDragListeners()
+    const d = dragging.value
+    dragging.value = null
+    if (!d || !d.moved) return
+    // Ziel: die Karte unter dem Finger/Cursor — die gezogene Karte
+    // selbst ist während des Zugs pointer-events: none
+    const under = document.elementFromPoint(event.clientX, event.clientY)
+    const card = under ? under.closest("[data-drop]") : null
+    if (!card) return
+    const targetRow = card.dataset.drop
+    const targetCol = Number(card.dataset.col)
+    if (targetRow !== d.type || targetCol === d.col) return
+    if (d.type === "img") {
+        const next = [...imgOrder.value]
+        ;[next[d.col], next[targetCol]] = [next[targetCol], next[d.col]]
+        imgOrder.value = next
+    } else {
+        const next = [...txtOrder.value]
+        ;[next[d.col], next[targetCol]] = [next[targetCol], next[d.col]]
+        txtOrder.value = next
     }
+}
+
+function checkPairs() {
+    if (levelDone.value || dragging.value) return
     attempts.value += 1
-    const cardA = cards.value[firstPick.value]
-    const cardB = cards.value[index]
-    firstPick.value = null
-    if (cardA.pairId === cardB.pairId && cardA.type !== cardB.type) {
-        matchedIds.value = [...matchedIds.value, cardA.pairId]
-        pairFeedback.value = null // kein Feedback bei richtigen Paaren — nur Karten bleiben offen
-        if (matchedCount.value === game9Data.pairs.length) completeLevel()
+    const wrong = game9Data.pairs
+        .map((_, col) => col)
+        .filter((col) => imgOrder.value[col] !== txtOrder.value[col])
+    if (wrong.length === 0) {
+        checkedWrong.value = []
+        pairFeedback.value = null
+        completeLevel()
         return
     }
+    checkedWrong.value = wrong
     pairFeedback.value = {
         kind: "fail",
-        text: "❌ Nicht zusammengehörig — probier es nochmal!",
+        text: `❌ Noch nicht ganz: ${wrong.length} ${wrong.length === 1 ? "Paar passt" : "Paare passen"} nicht. Tausche die Karten und prüfe erneut!`,
     }
-    shakeIdx.value = [index]
-    if (shakeTimer) clearTimeout(shakeTimer)
-    shakeTimer = setTimeout(() => {
-        shakeIdx.value = []
-    }, 500)
 }
 
 // ── Level 3: Objekte umranden (Annotation) ───────────────────────────────────
@@ -281,15 +340,15 @@ function enterLevel(index) {
     levelIndex.value = index
     levelDone.value = false
     attempts.value = 0
-    // Level-State RETURN: tiles ALLES neu mischen, aber sicher initialisieren
+    // Level-State RETURN: Kacheln und Karten neu mischen
     tiles.value = (game9Data.captcha && game9Data.captcha.tiles) ? shuffled(game9Data.captcha.tiles) : []
     selectedTiles.value = []
     captchaFeedback.value = null
     flashingWrong.value = []
-    cards.value = buildCards()
-    firstPick.value = null
-    matchedIds.value = []
-    shakeIdx.value = []
+    imgOrder.value = shuffledIds()
+    txtOrder.value = shuffledIds()
+    dragging.value = null
+    checkedWrong.value = []
     pairFeedback.value = null
     foundIds.value = []
     userBoxes.value = []
@@ -329,7 +388,7 @@ function backToIntro() {
 
 onBeforeUnmount(() => {
     if (wrongFlashTimer) clearTimeout(wrongFlashTimer)
-    if (shakeTimer) clearTimeout(shakeTimer)
+    removeDragListeners()
     if (wrongTimer) clearTimeout(wrongTimer)
 })
 </script>
@@ -442,50 +501,50 @@ onBeforeUnmount(() => {
                 </div>
             </template>
 
-            <!-- ── Level 2: Bild ↔ Beschreibung (Vollfläche in der Bühne) ── -->
+            <!-- ── Level 2: Bild ↔ Beschreibung ziehen & prüfen ── -->
             <template v-else-if="levelIndex === 1">
                 <div class="game9-l2l3-wrap">
-                <h2>Verbind jedes Bild mit der passenden Beschreibung.</h2>
+                <h2>Ordne jedes Bild über die passende Beschreibung.</h2>
                 <p class="game9-task">
-                    Klicke auf die Bilder, um sie auszuwählen.
+                    Ziehe eine Karte auf eine andere in derselben Reihe, um sie zu
+                    tauschen — Bild und Beschreibung gehören untereinander.
+                    Prüfe dann dein Ergebnis.
                 </p>
 
-                <div class="game9-cards">
-                    <button
-                        v-for="(card, index) in cards"
-                        :key="index"
-                        type="button"
-                        class="game9-card"
-                        :class="[
-                            card.type === 'img' ? 'is-img' : 'is-text',
-                            {
-                                selected: firstPick === index,
-                                matched: isMatched(card),
-                                shake: shakeIdx.includes(index),
-                            },
-                        ]"
-                        :disabled="isMatched(card) || levelDone"
-                        @click="onCardClick(index)"
-                    >
-                        <template v-if="card.type === 'img'">
+                <div class="game9-pairs-board" :class="{ done: levelDone }">
+                    <div v-for="(imgPairId, col) in imgOrder" :key="col" class="game9-pair-col">
+                        <!-- Bild-Karte (obere Reihe) -->
+                        <div
+                            class="game9-card game9-drag-card is-img"
+                            :class="{ dragging: isDragging('img', col), wrong: checkedWrong.includes(col) }"
+                            :style="dragStyle('img', col)"
+                            data-drop="img"
+                            :data-col="col"
+                            @pointerdown="onDragStart($event, 'img', col)"
+                        >
                             <img
-                                v-if="imgOk[pairOf(card).file]"
-                                :src="pairOf(card).file"
-                                :alt="pairOf(card).label"
+                                v-if="imgOk[pairOf(imgPairId).file]"
+                                :src="pairOf(imgPairId).file"
+                                :alt="pairOf(imgPairId).label"
                             />
                             <span v-else class="game9-card-fallback" aria-hidden="true">
-                                {{ pairOf(card).fallback }}
+                                {{ pairOf(imgPairId).fallback }}
                             </span>
-                        </template>
-                        <template v-else>
-                            <span class="game9-card-text">{{ pairOf(card).text }}</span>
-                        </template>
-                        <span v-if="isMatched(card)" class="game9-card-check" aria-hidden="true">✓</span>
-                    </button>
-                </div>
-
-                <div class="game9-status">
-                    Richtig zugeordnet: {{ matchedCount }} von {{ game9Data.pairs.length }}
+                            <span v-if="levelDone" class="game9-card-check" aria-hidden="true">✓</span>
+                        </div>
+                        <!-- Text-Karte (untere Reihe) -->
+                        <div
+                            class="game9-card game9-drag-card is-text"
+                            :class="{ dragging: isDragging('txt', col), wrong: checkedWrong.includes(col) }"
+                            :style="dragStyle('txt', col)"
+                            data-drop="txt"
+                            :data-col="col"
+                            @pointerdown="onDragStart($event, 'txt', col)"
+                        >
+                            <span class="game9-card-text">{{ pairOf(txtOrder[col]).text }}</span>
+                            <span v-if="levelDone" class="game9-card-check" aria-hidden="true">✓</span>
+                        </div>
+                    </div>
                 </div>
 
                 <div
@@ -495,6 +554,17 @@ onBeforeUnmount(() => {
                 >
                     {{ pairFeedback.text }}
                 </div>
+
+                <BaseButton
+                    v-if="!levelDone"
+                    class="game9-cta"
+                    variant="primary"
+                    size="md"
+                    :disabled="!!dragging"
+                    @click="checkPairs"
+                >
+                    Überprüfen
+                </BaseButton>
 
                 <!-- Level geschafft: Auflösung + Weiter -->
                 <div v-if="levelDone" class="game9-level-done game9-level-done--flow">
@@ -1066,13 +1136,50 @@ onBeforeUnmount(() => {
     color: #c4552e;
 }
 
-/* ── Level 2: Karten ── */
-.game9-cards {
+/* ── Level 2: Zuordnungs-Brett (Drag & Swap) ──
+   Fünf Spalten: oben Bild, unten Text — richtig ist die Spalte, deren
+   Bild und Text zusammengehören. Gezogen wird mit Pointer-Events; die
+   gezogene Karte bekommt pointer-events: none, damit elementFromPoint
+   das Ziel darunter findet. Tausch-Ziel ist immer eine Karte in
+   derselben Reihe. */
+.game9-pairs-board {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
     gap: 10px;
     max-width: 850px;
-    margin: 0 auto;
+    margin: 0 auto 14px;
+}
+
+.game9-pair-col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+}
+
+.game9-drag-card {
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.game9-drag-card.dragging {
+    position: relative;
+    z-index: 5;
+    pointer-events: none;
+    cursor: grabbing;
+    box-shadow: 0 8px 18px rgba(74, 56, 46, 0.25);
+}
+
+.game9-drag-card.wrong {
+    border-color: var(--pp-accent);
+    background: #ffece3;
+    animation: game9-shake 0.3s ease;
+}
+
+.game9-pairs-board.done .game9-drag-card {
+    cursor: default;
 }
 
 .game9-card {
@@ -1130,11 +1237,6 @@ onBeforeUnmount(() => {
 .game9-card:hover:not(:disabled) {
     transform: translateY(-3px);
     box-shadow: 0 4px 10px rgba(74, 56, 46, 0.12);
-}
-
-.game9-card.selected {
-    border-color: #0b27c6;
-    box-shadow: 0 0 0 3px rgba(11, 39, 198, 0.12);
 }
 
 .game9-card-check {
@@ -1292,7 +1394,7 @@ onBeforeUnmount(() => {
 }
 
 @media (max-width: 760px) {
-    .game9-cards {
+    .game9-pairs-board {
         grid-template-columns: repeat(2, 1fr);
     }
 

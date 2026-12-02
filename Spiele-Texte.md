@@ -2531,11 +2531,12 @@ Startscreen (Figma 31:83) – im Modal von `Game1TokenGame` eingebettet, im Pano
 - [Z. 423 · Button] `Absenden`
 - [Z. 430–432 · Erfolgs-Text] `✅ Level {currentLevel.id} geschafft — alle {correctCount} Zahlen-Kacheln gefunden!` (currentLevel.id, correctCount)
 - [Z. 435 · Button] `Weiter zu Level {currentLevel.id + 1}` (currentLevel.id + 1)
-- [Z. 442 · Überschrift Level 2] `Verbind jedes Bild mit der passenden Beschreibung.`
-- [Z. 444 · Aufgaben-Hinweis] `Klicke auf die Bilder, um sie auszuwählen.`
-- [Z. 477 · Karten-Häkchen] `✓`
-- [Z. 482–483 · Statuszeile] `Richtig zugeordnet: {matchedCount} von {game9Data.pairs.length}` (matchedCount, game9Data.pairs.length — „· Versuche“ auf Nutzer-Wunsch entfernt)
-- [Z. 159 · Feedback falsches Paar] `❌ Nicht zusammengehörig — probier es nochmal!`
+- [Z. 442 · Überschrift Level 2] `Ordne jedes Bild über die passende Beschreibung.` (seit 12/2026 — vorher „Verbind jedes Bild mit der passenden Beschreibung.“)
+- [Z. 444 · Aufgaben-Hinweis] `Ziehe eine Karte auf eine andere in derselben Reihe, um sie zu tauschen — Bild und Beschreibung gehören untereinander. Prüfe dann dein Ergebnis.`
+- [Z. 477 · Karten-Häkchen] `✓` (erscheint seit 12/2026 auf allen zehn Karten, wenn das Level gelöst ist)
+- [Z. 490 · Button] `Überprüfen` (Prüft Spalte für Spalte, ob Bild und Text zusammengehören)
+- [Z. 159 · Feedback falsche Prüfung] `❌ Noch nicht ganz: {n} {Paar passt/Paare passen} nicht. Tausche die Karten und prüfe erneut!` (n = falsche Spalten)
+(Removed: die Statuszeile „Richtig zugeordnet: {matchedCount} von 5“ — mit der neuen Drag-Mechanik entfallen; das alte Klick-Memory (Karte anklicken, Paar finden) ist ersetzt.)
 - [Z. 497–499 · Erfolgs-Text] `✅ Level {currentLevel.id} geschafft — alle {game9Data.pairs.length} Paare nach {attempts} Versuch/Versuchen!` (currentLevel.id, game9Data.pairs.length, attempts)
 - [Z. 503 · Button] `Zur Aufklärung →` / `Weiter zu Level {currentLevel.id + 1}` (currentLevel.id + 1)
 - [Z. 510 · Überschrift Level 3] `Umrande das Objekt!`
@@ -2558,6 +2559,8 @@ Startscreen (Figma 31:83) – im Modal von `Game1TokenGame` eingebettet, im Pano
 (Removed: die Versuche-Zeile „Aufklärung · {attempts} Versuche im letzten Level" im Aufklärungs-Kopf und die Rückblick-Box „Die drei Level im Rückblick:" – beides auf Nutzer-Wunsch entfernt. In Level 2 gibt es keinerlei Feedback bei richtigen Paaren mehr – die fünf Lob-Texte (praise) sind auf Nutzer-Wunsch komplett aus game9.js gelöscht; bei falschen Paaren erscheint weiterhin der Fehl-Hinweis.)
 
 (Level 1 ist seit 12/2026 eine 1:1-Bühne nach dem FigCraft-Node 29 „Game9“ (1920×1080): Aufgabensatz oben mittig (y 76–124, 30 px Medium, Kanon-Orange), 3×3-Fotoraster exakt mittig (y 177–824, Kacheln 204 px, Ecken r 9,4, Spaltenlücke ~16 px, Zeilenlücke ~17,5 px), „Absenden“ auf dem kanonischen CTA-Platz (y 942–1021, 205×79 — wie Game 4). Alle Maße hängen an cqh (1 cqh = 10,8 Mock-px). Die bisher doppelte Aufgaben-Zeile (fester h2-Satz + captcha.task-Absatz) ist zusammengeführt — der Satz steht einmal, gerendert als `{game9Data.captcha.task}`. Die ganze Spielfläche ist seit 12/2026 die Bühne (für alle drei Level, adaptiv 16:9: max-width = Höhenbudget × 16/9) — auf Nutzer-Wunsch („wie in der Vorlage, die ganze Fläche nutzen“) liegt die linke Navigationssäule IN der Bühne wie im Mock: „← Intro“-Pille bei x 208/y 76 (40 px hoch), Level-Chips als Textlabels darunter (x 208, y 193/253/311, 40 px Zeilenhöhe, 20 px Abstand; aktueller Level Orange, gesperrt Grau #A3A3A3). Raster und CTA bleiben dadurch exakt wie im Mock auf die volle Frame-Breite zentriert; die Mock-Elemente „→“ (x 20) und „x“ (rechts oben) sind weiterhin nicht übernommen. Level 2/3 laufen als intern scrollbare Vollfläche derselben Bühne (links freies Spatium für die Säule). Neu auf Nutzer-Wunsch: nach „Absenden“ mit falscher Auswahl erscheint im Spatium zwischen Raster und CTA (y ~883) die Fehlermeldung `{captcha.failText(missed, wrong)}` — sie verschwindet, sobald eine Kachel neu angeklickt wird; die Fehl-Kacheln blinken weiterhin orange. Auswahl-Rahmen bleibt Blau #0b27c6 mit ✓-Badge (Mock definiert keinen Auswahl-State).)
+
+(Level 2 ist seit 12/2026 ein Drag-&-Swap-Brett auf Nutzer-Wunsch („Karten bewegen, Bild + zugehöriger Text untereinander, dann Ergebnis prüfen“) statt Klick-Memory: Fünf Spalten, obere Reihe Bilder, untere Reihe Beschreibungen — beide Reihen werden beim Levelstart unabhängig gemischt. Gezogen wird mit Pointer-Events (Maus + Touch): Karte mit gedrücktem Zeiger auf eine andere Karte in derselben Reihe ziehen → die beiden tauschen die Plätze; ein Tap ohne Bewegung tut nichts, ein Abbruch (pointercancel) verwirft den Zug. Das Brett prüft nichts von selbst — erst „Überprüfen“ wertet Spalte für Spalte: falsche Spalten bekommen orange Rahmen + kurzen Shake und die Fehlermeldung nennt die Anzahl, richtige Spalten bleiben neutral; jede neue Zugbewegung macht das Prüfergebnis rückgängig. Sind alle fünf Spalten richtig, erscheinen ✓-Badges auf allen Karten plus der Erfolgs-Kasten. Eine Karte auf eine Karte der anderen Reihe zu ziehen ist bewusst kein Tausch — sortiert wird nur innerhalb der Reihe.)
 
 ### components/games/Game10FlashlightGame.vue
 
