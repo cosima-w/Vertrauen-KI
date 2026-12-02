@@ -2522,9 +2522,9 @@ Startscreen (Figma 31:83) – im Modal von `Game1TokenGame` eingebettet, im Pano
 - [Startscreen · Aufgaben-Label] `{game9Data.task.label}` (**stammt aus Teil A (Spiel-Daten)**)
 - [Startscreen · Aufgaben-Text] `{game9Data.task.text}` (**stammt aus Teil A (Spiel-Daten)**)
 - [Startscreen · Button] `Los geht’s`
-- [Z. 366 · Level-Chip] `Level {level.id}` (level.id; `🔒` wenn gesperrt)
-- [Z. 369 · Versuche] `Versuche: {attempts}` (attempts)
+- [Z. 366 · Level-Chips] `Level {level.id}` (level.id — seit 12/2026 als Mock-Textlabels in der linken Navigationssäule, ohne 🔒-Icon)
 - [Z. 371 · Button] `← Intro`
+(Removed: die Versuche-Anzeige „Versuche: {attempts}“ (Z. 369) — auf Nutzer-Wunsch gelöscht; `attempts` läuft intern weiter (Erfolgs-Text Level 2).)
 - [Z. 377 · Überschrift Level 1] `Wähle alle Bilder aus, auf denen eine Zahl zu sehen ist.`
 - [Z. 405 · Auswahl-Häkchen] `✓`
 - [Z. 410 · Fallback-Hinweis] `Keine Kacheln zum Spielen vorhanden.`
@@ -2534,7 +2534,7 @@ Startscreen (Figma 31:83) – im Modal von `Game1TokenGame` eingebettet, im Pano
 - [Z. 442 · Überschrift Level 2] `Verbind jedes Bild mit der passenden Beschreibung.`
 - [Z. 444 · Aufgaben-Hinweis] `Klicke auf die Bilder, um sie auszuwählen.`
 - [Z. 477 · Karten-Häkchen] `✓`
-- [Z. 482–483 · Statuszeile] `Richtig zugeordnet: {matchedCount} von {game9Data.pairs.length} · Versuche: {attempts}` (matchedCount, game9Data.pairs.length, attempts)
+- [Z. 482–483 · Statuszeile] `Richtig zugeordnet: {matchedCount} von {game9Data.pairs.length}` (matchedCount, game9Data.pairs.length — „· Versuche“ auf Nutzer-Wunsch entfernt)
 - [Z. 159 · Feedback falsches Paar] `❌ Nicht zusammengehörig — probier es nochmal!`
 - [Z. 497–499 · Erfolgs-Text] `✅ Level {currentLevel.id} geschafft — alle {game9Data.pairs.length} Paare nach {attempts} Versuch/Versuchen!` (currentLevel.id, game9Data.pairs.length, attempts)
 - [Z. 503 · Button] `Zur Aufklärung →` / `Weiter zu Level {currentLevel.id + 1}` (currentLevel.id + 1)
@@ -2544,7 +2544,7 @@ Startscreen (Figma 31:83) – im Modal von `Game1TokenGame` eingebettet, im Pano
 - [Z. 585 · SVG-Häkchen] `✓`
 - [Z. 620–622 · Erfolgs-Text] `✅ Level {currentLevel.id} geschafft — alle {pots.length} Blumentöpfe umrandet ({wrongClicks} Fehlversuch/e)!` (currentLevel.id, pots.length, wrongClicks)
 - [Z. 626 · Button] `Zur Aufklärung →` / `Weiter zu Level {currentLevel.id + 1}` (currentLevel.id + 1)
-- [Z. 632–634 · Statuszeile] `Umrandet: {foundIds.length} von {pots.length} · Fehlversuche: {wrongClicks} · Versuche: {attempts}` (foundIds.length, pots.length, wrongClicks, attempts)
+- [Z. 632–633 · Statuszeile] `Umrandet: {foundIds.length} von {pots.length} · Fehlversuche: {wrongClicks}` (foundIds.length, pots.length, wrongClicks — „· Versuche“ auf Nutzer-Wunsch entfernt)
 - [Z. 639 · Button] `💡 Lösung zeigen`
 - [Z. 653 · Button] `← Level 3`
 - [Z. 657 · Icon] `🧑‍💻`
@@ -2557,7 +2557,7 @@ Startscreen (Figma 31:83) – im Modal von `Game1TokenGame` eingebettet, im Pano
 
 (Removed: die Versuche-Zeile „Aufklärung · {attempts} Versuche im letzten Level" im Aufklärungs-Kopf und die Rückblick-Box „Die drei Level im Rückblick:" – beides auf Nutzer-Wunsch entfernt. In Level 2 gibt es keinerlei Feedback bei richtigen Paaren mehr – die fünf Lob-Texte (praise) sind auf Nutzer-Wunsch komplett aus game9.js gelöscht; bei falschen Paaren erscheint weiterhin der Fehl-Hinweis.)
 
-(Level 1 ist seit 12/2026 eine 1:1-Bühne nach dem FigCraft-Node 29 „Game9" (1920×1080): Aufgabensatz oben mittig (y 76–124, 30 px Medium, Kanon-Orange), 3×3-Fotoraster exakt mittig (y 177–824, Kacheln 204 px, Ecken r 9,4, Spaltenlücke ~16 px, Zeilenlücke ~17,5 px), „Absenden" auf dem kanonischen CTA-Platz (y 942–1021, 205×79 — wie Game 4). Alle Maße hängen an cqh (1 cqh = 10,8 Mock-px); die Bühne ist adaptiv 16:9 (max-width = Höhenbudget × 16/9). Die bisher doppelte Aufgaben-Zeile (fester h2-Satz + captcha.task-Absatz) ist zusammengeführt — der Satz steht einmal, gerendert als `{game9Data.captcha.task}`. Die Kopfzeile (Level-Chips, Versuche, ← Intro) bleibt App-Kanon über der Bühne; die Mock-Chips des Node (→, zurück, x, Level-Spalte links) sind bewusst nicht übernommen — App-Navigation gilt weiter. Auswahl-Rahmen bleibt Blau #0b27c6 mit ✓-Badge (Mock definiert keinen Auswahl-State); Fehl-Kacheln blinken orange.)
+(Level 1 ist seit 12/2026 eine 1:1-Bühne nach dem FigCraft-Node 29 „Game9“ (1920×1080): Aufgabensatz oben mittig (y 76–124, 30 px Medium, Kanon-Orange), 3×3-Fotoraster exakt mittig (y 177–824, Kacheln 204 px, Ecken r 9,4, Spaltenlücke ~16 px, Zeilenlücke ~17,5 px), „Absenden“ auf dem kanonischen CTA-Platz (y 942–1021, 205×79 — wie Game 4). Alle Maße hängen an cqh (1 cqh = 10,8 Mock-px). Die bisher doppelte Aufgaben-Zeile (fester h2-Satz + captcha.task-Absatz) ist zusammengeführt — der Satz steht einmal, gerendert als `{game9Data.captcha.task}`. Die ganze Spielfläche ist seit 12/2026 die Bühne (für alle drei Level, adaptiv 16:9: max-width = Höhenbudget × 16/9) — auf Nutzer-Wunsch („wie in der Vorlage, die ganze Fläche nutzen“) liegt die linke Navigationssäule IN der Bühne wie im Mock: „← Intro“-Pille bei x 208/y 76 (40 px hoch), Level-Chips als Textlabels darunter (x 208, y 193/253/311, 40 px Zeilenhöhe, 20 px Abstand; aktueller Level Orange, gesperrt Grau #A3A3A3). Raster und CTA bleiben dadurch exakt wie im Mock auf die volle Frame-Breite zentriert; die Mock-Elemente „→“ (x 20) und „x“ (rechts oben) sind weiterhin nicht übernommen. Level 2/3 laufen als intern scrollbare Vollfläche derselben Bühne (links freies Spatium für die Säule). Neu auf Nutzer-Wunsch: nach „Absenden“ mit falscher Auswahl erscheint im Spatium zwischen Raster und CTA (y ~883) die Fehlermeldung `{captcha.failText(missed, wrong)}` — sie verschwindet, sobald eine Kachel neu angeklickt wird; die Fehl-Kacheln blinken weiterhin orange. Auswahl-Rahmen bleibt Blau #0b27c6 mit ✓-Badge (Mock definiert keinen Auswahl-State).)
 
 ### components/games/Game10FlashlightGame.vue
 

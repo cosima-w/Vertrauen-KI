@@ -351,7 +351,10 @@ onBeforeUnmount(() => {
 
         <!-- ══ Spiel ══ -->
         <div v-else-if="view === 'play'" class="game-screen game9-play">
-            <div class="game9-header-row">
+            <!-- Linke Navigationssäule (Mock: zurück oben,
+                 Level 1–3 untereinander an der linken Kante) -->
+            <div class="game9-side">
+                <BackButton label="Intro" @click="backToIntro" />
                 <div class="game9-level-chips">
                     <button
                         v-for="(level, index) in game9Data.levels"
@@ -362,11 +365,9 @@ onBeforeUnmount(() => {
                         :disabled="index + 1 > unlocked"
                         @click="enterLevel(index)"
                     >
-                        {{ index + 1 > unlocked ? "🔒" : "" }} Level {{ level.id }}
+                        Level {{ level.id }}
                     </button>
                 </div>
-                <span class="game9-attempts">Versuche: {{ attempts }}</span>
-                <BackButton label="Intro" @click="backToIntro" />
             </div>
 
             <!-- ── Level 1: CAPTCHA (1:1-Bühne wie Game 4) ── -->
@@ -405,6 +406,17 @@ onBeforeUnmount(() => {
                     </div>
                     <p v-else class="game9-task">Keine Kacheln zum Spielen vorhanden.</p>
 
+                    <!-- Fehlermeldung nach „Absenden“ mit falscher Auswahl
+                         (captchaFeedback fail — toggleTile räumt beim nächsten
+                         Klick wieder auf) -->
+                    <p
+                        v-if="captchaFeedback && captchaFeedback.kind === 'fail'"
+                        class="game9-l1-error"
+                        role="alert"
+                    >
+                        {{ captchaFeedback.text }}
+                    </p>
+
                     <!-- Absenden (Mock: y 942–1021 — kanonischer CTA-Platz) -->
                     <BaseButton
                         v-if="tiles.length > 0"
@@ -430,8 +442,9 @@ onBeforeUnmount(() => {
                 </div>
             </template>
 
-            <!-- ── Level 2: Bild ↔ Beschreibung ── -->
+            <!-- ── Level 2: Bild ↔ Beschreibung (Vollfläche in der Bühne) ── -->
             <template v-else-if="levelIndex === 1">
+                <div class="game9-l2l3-wrap">
                 <h2>Verbind jedes Bild mit der passenden Beschreibung.</h2>
                 <p class="game9-task">
                     Klicke auf die Bilder, um sie auszuwählen.
@@ -472,8 +485,7 @@ onBeforeUnmount(() => {
                 </div>
 
                 <div class="game9-status">
-                    Richtig zugeordnet: {{ matchedCount }} von {{ game9Data.pairs.length }} ·
-                    Versuche: {{ attempts }}
+                    Richtig zugeordnet: {{ matchedCount }} von {{ game9Data.pairs.length }}
                 </div>
 
                 <div
@@ -496,10 +508,12 @@ onBeforeUnmount(() => {
                         {{ isLastLevel ? "Zur Aufklärung →" : `Weiter zu Level ${currentLevel.id + 1}` }}
                     </BaseButton>
                 </div>
+                </div>
             </template>
 
-            <!-- ── Level 3: Objekte umranden (Annotation) ── -->
+            <!-- ── Level 3: Objekte umranden (Vollfläche in der Bühne) ── -->
             <template v-else>
+                <div class="game9-l2l3-wrap">
                 <h2>Umrande das Objekt!</h2>
                 <p class="game9-task">{{ scene.task }}</p>
 
@@ -624,13 +638,13 @@ onBeforeUnmount(() => {
                 <div class="game9-status">
                     Umrandet: {{ foundIds.length }} von {{ pots.length }}
                     <template v-if="wrongClicks"> · Fehlversuche: {{ wrongClicks }}</template>
-                    · Versuche: {{ attempts }}
                 </div>
 
                 <div v-if="!levelDone" class="game9-check-row">
                     <button class="game9-mini-button" type="button" @click="revealSolution">
                         💡 Lösung zeigen
                     </button>
+                </div>
                 </div>
             </template>
         </div>
@@ -728,11 +742,22 @@ onBeforeUnmount(() => {
 
 
 
-/* Die Level-1-Bühne hängt wie die Game-4-Bühne in voller Breite —
-   nicht im 850-px-Spiel-Raster (.game-screen). Die Kopfzeile bleibt
-   im gewohnten 850-er Kanon. */
+/* Die Bühne ist das GANZE Spielfeld (Mock-Frame 1920×1080) — adaptive
+   16:9 wie Game 4: max-width folgt dem Höhenbudget × 16/9, bleibt das
+   Fenster schmal, klemmt die Breite und die Höhe folgt dem Verhältnis.
+   Die linke Navigationssäule liegt IN der Bühne (Mock: zurück x 208 /
+   y 76, Level-Chips x 208, y 193/253/311), damit Raster und CTA wie im
+   Mock auf die volle Frame-Breite zentriert bleiben. Level 2/3 laufen
+   als intern scrollbare Vollfläche derselben Bühne. Kein Header, kein
+   „Versuche“-Zähler mehr (Nutzerwunsch). */
 .game9-play {
-    max-width: none;
+    position: relative;
+    width: 100%;
+    max-width: calc((calc(100vh - 28px) / 1.05) * 1.77778);
+    aspect-ratio: 1920 / 1080;
+    container-type: size;
+    margin: 0 auto;
+    text-align: center;
 }
 
 .game9-header-row {
@@ -746,45 +771,59 @@ onBeforeUnmount(() => {
     margin-bottom: 10px;
 }
 
+/* Linke Navigationssäule — Mock-Maße (Frame-px ÷ 10,8 = cqh):
+   „zurück“-Pille 106×40 bei x 208 / y 76 (gleiche Zeile wie der
+   Task-Satz), Level-Chips darunter mit 20 px Abstand, Label 20 px.
+   Aktueller Level = Orange (Mock #D93B0B → --pp-accent), gesperrte
+   Grau #A3A3A3 — beides Textlabels ohne Pillenrahmen wie im Mock. */
+.game9-side {
+    position: absolute;
+    top: 7.037cqh; /* 76/10,8 */
+    left: 19.259cqh; /* 208/10,8 */
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7.13cqh; /* 77 px zwischen zurück und Level 1 */
+    z-index: 3;
+    text-align: left;
+}
+
+.game9-side :deep(.back-btn) {
+    font-size: 1.852cqh; /* 20 px Mock-Label */
+    padding: 0.741cqh 1.667cqh; /* Mock-Pille 40 px hoch */
+}
+
 .game9-level-chips {
     display: flex;
-    gap: 6px;
-    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.852cqh; /* 20 px Mock-Abstand */
 }
 
 .game9-chip {
-    padding: 5px 12px;
-    border: 1.5px solid var(--pp-pill);
-    border-radius: 999px;
-    background: #fff;
+    padding: 0;
+    border: none;
+    background: none;
     color: #b45a33;
     font-family: var(--pp-heading-font);
-    font-weight: 700;
-    font-size: 12.5px;
+    font-weight: 600;
+    font-size: 1.852cqh; /* 20 px */
+    line-height: 3.704cqh; /* Mock-Zeilenhöhe 40 px */
     cursor: pointer;
 }
 
 .game9-chip:hover:not(:disabled) {
-    background: #ffece3;
+    color: var(--pp-accent);
 }
 
 .game9-chip.current {
-    border-color: var(--pp-accent);
-    background: var(--pp-accent);
-    color: #fff;
+    color: var(--pp-accent);
+    font-weight: 700;
 }
 
 .game9-chip.locked {
-    opacity: 0.55;
+    color: #a3a3a3;
     cursor: not-allowed;
-}
-
-.game9-attempts {
-    font-family: var(--pp-heading-font);
-    font-weight: 700;
-    font-size: 12.5px;
-    color: #8a7a70;
-    white-space: nowrap;
 }
 
 .game9-task {
@@ -800,17 +839,12 @@ onBeforeUnmount(() => {
    mittig (Kachel 204 px, Ecken r 9,4, Spaltenlücke ~16 px,
    Zeilenlücke ~17,5 px), Absenden y 942–1021 (79 px hoch — kanoni-
    scher CTA-Platz wie Game 4). Das Node-Hintergrundbild „image 174“
-   ist ein Schraffur-Platzhalter → weißes Bühnen-Background. Die Bühne
-   ist adaptiv 16:9: max-width folgt dem Höhenbudget × 16/9 — bleibt
-   das Fenster schmal, klemmt die Breite und die Höhe folgt dem
-   Verhältnis. So bleibt der Mock in beiden Fällen exakt 1:1. */
+   ist ein Schraffur-Platzhalter → weißes Bühnen-Background. Die
+   16:9-Bühne selbst ist .game9-play (oben) — dieses Layer füllt sie
+   komplett, alle cqh-Werte bleiben unverändert gültig. */
 .game9-l1-stage {
-    position: relative;
-    width: 100%;
-    max-width: calc((calc(100vh - 28px) / 1.05 - 66px) * 1.77778);
-    aspect-ratio: 1920 / 1080;
-    container-type: size;
-    margin: 0 auto;
+    position: absolute;
+    inset: 0;
 }
 
 /* Aufgabe (Mock: „Satz mit Bildsymbol“, y 76–124, 30 px Medium,
@@ -955,6 +989,36 @@ onBeforeUnmount(() => {
     font-size: 12.5px;
     line-height: 1.45;
     color: #6b4a3a;
+}
+
+/* Fehlermeldung nach „Absenden“ bei falscher Auswahl (nicht im Mock —
+   App-Stil im Mock-Spatium zwischen Raster-Ende y 824 und CTA y 942).
+   Verschwindet, sobald eine Kachel neu angeklickt wird (toggleTile). */
+.game9-l1-error {
+    position: absolute;
+    top: 81.5cqh; /* Mock-Lücke Raster → CTA: y ~883 */
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    width: fit-content;
+    max-width: 70%;
+    font-family: var(--pp-heading-font);
+    font-weight: 600;
+    font-size: 1.852cqh; /* 20 px */
+    line-height: 1.3;
+    color: #c4552e;
+    z-index: 2;
+}
+
+/* Level 2/3: Vollfläche rechts der Navigationssäule, intern scrollbar —
+   links bleibt das Mock-Spatium der Säule frei (Level-3-Label endet
+   bei ~x 315 = 29,2 cqh) */
+.game9-l2l3-wrap {
+    position: absolute;
+    inset: 0;
+    box-sizing: border-box;
+    overflow-y: auto;
+    padding: 2.778cqh 2cqh 2cqh 31.481cqh;
 }
 
 .game9-check-row {
