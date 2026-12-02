@@ -2557,6 +2557,8 @@ Startscreen (Figma 31:83) – im Modal von `Game1TokenGame` eingebettet, im Pano
 
 (Removed: die Versuche-Zeile „Aufklärung · {attempts} Versuche im letzten Level" im Aufklärungs-Kopf und die Rückblick-Box „Die drei Level im Rückblick:" – beides auf Nutzer-Wunsch entfernt. In Level 2 gibt es keinerlei Feedback bei richtigen Paaren mehr – die fünf Lob-Texte (praise) sind auf Nutzer-Wunsch komplett aus game9.js gelöscht; bei falschen Paaren erscheint weiterhin der Fehl-Hinweis.)
 
+(Level 1 ist seit 12/2026 eine 1:1-Bühne nach dem FigCraft-Node 29 „Game9" (1920×1080): Aufgabensatz oben mittig (y 76–124, 30 px Medium, Kanon-Orange), 3×3-Fotoraster exakt mittig (y 177–824, Kacheln 204 px, Ecken r 9,4, Spaltenlücke ~16 px, Zeilenlücke ~17,5 px), „Absenden" auf dem kanonischen CTA-Platz (y 942–1021, 205×79 — wie Game 4). Alle Maße hängen an cqh (1 cqh = 10,8 Mock-px); die Bühne ist adaptiv 16:9 (max-width = Höhenbudget × 16/9). Die bisher doppelte Aufgaben-Zeile (fester h2-Satz + captcha.task-Absatz) ist zusammengeführt — der Satz steht einmal, gerendert als `{game9Data.captcha.task}`. Die Kopfzeile (Level-Chips, Versuche, ← Intro) bleibt App-Kanon über der Bühne; die Mock-Chips des Node (→, zurück, x, Level-Spalte links) sind bewusst nicht übernommen — App-Navigation gilt weiter. Auswahl-Rahmen bleibt Blau #0b27c6 mit ✓-Badge (Mock definiert keinen Auswahl-State); Fehl-Kacheln blinken orange.)
+
 ### components/games/Game10FlashlightGame.vue
 
 - [Startscreen · Überschrift] `{game10Data.title}` (**stammt aus Teil A (Spiel-Daten)** — „Licht ins Dunkel“, Figma-Frame)

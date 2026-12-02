@@ -369,14 +369,14 @@ onBeforeUnmount(() => {
                 <BackButton label="Intro" @click="backToIntro" />
             </div>
 
-            <!-- ── Level 1: CAPTCHA ── -->
+            <!-- ── Level 1: CAPTCHA (1:1-Bühne wie Game 4) ── -->
             <template v-if="levelIndex === 0">
-                <h2>Wähle alle Bilder aus, auf denen eine Zahl zu sehen ist.</h2>
-                <p class="game9-task">{{ game9Data.captcha.task }}</p>
+                <div class="game9-l1-stage">
+                    <!-- Aufgabe (Mock: Satz oben mittig, y 76–124) -->
+                    <h2 class="game9-l1-task">{{ game9Data.captcha.task }}</h2>
 
-                <div class="game9-captcha-grid">
-                    <!-- Kacheln nur anzeigen, wenn da welche sind -->
-                    <template v-if="tiles.length > 0">
+                    <!-- 3×3-Fotoraster (Mock: 204-px-Kacheln, y 177–824) -->
+                    <div v-if="tiles.length > 0" class="game9-captcha-grid">
                         <button
                             v-for="tile in tiles"
                             :key="tile.id"
@@ -402,35 +402,31 @@ onBeforeUnmount(() => {
                                 ✓
                             </span>
                         </button>
-                    </template>
-                    <template v-else>
-                        <p class="game9-task">Keine Kacheln zum Spielen vorhanden.</p>
-                    </template>
-                </div>
+                    </div>
+                    <p v-else class="game9-task">Keine Kacheln zum Spielen vorhanden.</p>
 
-                <!-- Absenden-Button für Level 1 -->
-                <div v-if="tiles.length > 0" class="game9-submit-row">
+                    <!-- Absenden (Mock: y 942–1021 — kanonischer CTA-Platz) -->
                     <BaseButton
-                        class="game9-cta"
+                        v-if="tiles.length > 0"
+                        class="game9-l1-cta"
                         variant="primary"
-                        size="md"
                         @click="submitCaptcha"
                         :disabled="selectedTiles.length === 0"
                     >
                         Absenden
                     </BaseButton>
-                </div>
 
-                <!-- Level geschafft: Auflösung + Weiter -->
-                <div v-if="levelDone" class="game9-level-done game9-level-done--flow">
-                    <strong>
-                        ✅ Level {{ currentLevel.id }} geschafft — alle
-                        {{ correctCount }} Zahlen-Kacheln gefunden!
-                    </strong>
-                    <p>{{ currentLevel.rule }}</p>
-                    <BaseButton class="game9-cta" variant="primary" size="md" @click="nextStep">
-                        Weiter zu Level {{ currentLevel.id + 1 }}
-                    </BaseButton>
+                    <!-- Level geschafft: Auflösung + Weiter (Overlay) -->
+                    <div v-if="levelDone" class="game9-l1-done">
+                        <strong>
+                            ✅ Level {{ currentLevel.id }} geschafft — alle
+                            {{ correctCount }} Zahlen-Kacheln gefunden!
+                        </strong>
+                        <p>{{ currentLevel.rule }}</p>
+                        <BaseButton class="game9-cta" variant="primary" size="md" @click="nextStep">
+                            Weiter zu Level {{ currentLevel.id + 1 }}
+                        </BaseButton>
+                    </div>
                 </div>
             </template>
 
@@ -732,10 +728,20 @@ onBeforeUnmount(() => {
 
 
 
+/* Die Level-1-Bühne hängt wie die Game-4-Bühne in voller Breite —
+   nicht im 850-px-Spiel-Raster (.game-screen). Die Kopfzeile bleibt
+   im gewohnten 850-er Kanon. */
+.game9-play {
+    max-width: none;
+}
+
 .game9-header-row {
     display: flex;
     align-items: center;
     gap: 12px;
+    max-width: 850px;
+    margin-left: auto;
+    margin-right: auto;
     margin-top: 26px;
     margin-bottom: 10px;
 }
@@ -787,25 +793,68 @@ onBeforeUnmount(() => {
     font-size: 14px;
 }
 
-/* ── Level 1: CAPTCHA ── */
-.game9-captcha-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-    max-width: 560px;
+/* ── Level 1: CAPTCHA als 1:1-Bühne (FigCraft-Node 29 „Game9“,
+   1920×1080) ────────────────────────────────────────────────────────
+   Wie Game 4: 1 cqh = 1 % der Bühnenhöhe = 10,8 Mock-px. Vermessen
+   im Node: Task-Satz y 76–124 (30 px Medium), Raster y 177–824 exakt
+   mittig (Kachel 204 px, Ecken r 9,4, Spaltenlücke ~16 px,
+   Zeilenlücke ~17,5 px), Absenden y 942–1021 (79 px hoch — kanoni-
+   scher CTA-Platz wie Game 4). Das Node-Hintergrundbild „image 174“
+   ist ein Schraffur-Platzhalter → weißes Bühnen-Background. Die Bühne
+   ist adaptiv 16:9: max-width folgt dem Höhenbudget × 16/9 — bleibt
+   das Fenster schmal, klemmt die Breite und die Höhe folgt dem
+   Verhältnis. So bleibt der Mock in beiden Fällen exakt 1:1. */
+.game9-l1-stage {
+    position: relative;
+    width: 100%;
+    max-width: calc((calc(100vh - 28px) / 1.05 - 66px) * 1.77778);
+    aspect-ratio: 1920 / 1080;
+    container-type: size;
     margin: 0 auto;
+}
+
+/* Aufgabe (Mock: „Satz mit Bildsymbol“, y 76–124, 30 px Medium,
+   zentriert; Mock-Orange #e56837 → Kanon --pp-accent) */
+.game9-root h2.game9-l1-task {
+    position: absolute;
+    top: 7.037cqh; /* 76/10,8 */
+    left: 0;
+    right: 0;
+    margin: 0;
+    text-align: center;
+    font-family: var(--pp-heading-font);
+    color: var(--pp-accent);
+    font-weight: 500;
+    font-size: 2.778cqh; /* 30 px */
+    line-height: 1.35; /* Mock 135 % */
+    letter-spacing: -0.011em; /* Mock -1,1 % */
+}
+
+/* 3×3-Raster: Zentrierung über left/right + margin statt translateX —
+   die Kacheln haben einen Hover-Lift (Game-4-Lektion) */
+.game9-captcha-grid {
+    position: absolute;
+    top: 16.389cqh; /* 177/10,8 */
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    width: fit-content;
+    display: grid;
+    grid-template-columns: repeat(3, 18.885cqh); /* 204 px */
+    gap: 1.625cqh 1.5cqh; /* Zeilen 17,5 px / Spalten 16 px */
 }
 
 .game9-tile {
     position: relative;
+    width: 18.885cqh; /* 204 px */
     aspect-ratio: 1 / 1;
-    border: 3px solid #d9c9bd;
-    border-radius: 12px;
+    border: 0.37cqh solid transparent; /* Mock randlos; Auswahl braucht Raum */
+    border-radius: 0.87cqh; /* 9,4 px im Mock */
     background: #fff;
     padding: 0;
     cursor: pointer;
     overflow: hidden;
-    transition: border-color 0.15px ease, transform 0.15px ease;
+    transition: border-color 0.15s ease, transform 0.15s ease, background 0.15s ease;
 }
 
 .game9-tile img {
@@ -822,7 +871,7 @@ onBeforeUnmount(() => {
     justify-content: center;
     width: 100%;
     height: 100%;
-    font-size: 56px;
+    font-size: 5.185cqh; /* 56 px */
     background: #fdf8f3;
 }
 
@@ -836,25 +885,76 @@ onBeforeUnmount(() => {
 
 .game9-tile-check {
     position: absolute;
-    top: 6px;
-    left: 6px;
+    top: 0.556cqh; /* 6 px */
+    left: 0.556cqh;
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 24px;
-    height: 24px;
+    width: 2.222cqh; /* 24 px */
+    height: 2.222cqh;
     border-radius: 50%;
     background: #0b27c6;
     color: #f2efe4;
     font-family: var(--pp-heading-font);
     font-weight: 700;
-    font-size: 13px;
+    font-size: 1.204cqh; /* 13 px */
 }
 
 .game9-tile.wrong {
     border-color: var(--pp-accent);
     background: #ffece3;
     animation: game9-shake 0.3px ease;
+}
+
+/* Absenden (Mock: y 942–1021 = 79 px hoch, 205 px breit inkl. 40 px
+   Seiten-Polster, 28 px Extra Bold). CTA-Kanon-Platz wie Game 4;
+   Zentrierung über left/right + margin — kein translateX, sonst
+   springt der Button beim Hover-Lift der BaseButton seitlich. */
+.game9-l1-stage :deep(.game9-l1-cta) {
+    position: absolute;
+    top: 87.222cqh; /* 942/10,8 */
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    width: fit-content;
+    height: 7.315cqh; /* 79 px */
+    padding: 0 3.7cqh; /* 40 px */
+    font-size: 2.593cqh; /* 28 px */
+    border-radius: 999px;
+}
+
+/* Auflösung nach dem Lösen (nicht im Mock — App-Stil als Overlay
+   über dem Raster; px-Typografie bewusst wie die anderen Level) */
+.game9-l1-done {
+    position: absolute;
+    top: 28cqh;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    box-sizing: border-box;
+    width: min(66cqh, calc(100% - 4cqh));
+    padding: 1.8cqh 2.4cqh;
+    border: 1px solid var(--pp-pill);
+    border-left: 4px solid var(--pp-accent);
+    border-radius: 14px;
+    background: #ffece3;
+    text-align: left;
+    z-index: 2;
+}
+
+.game9-l1-done strong {
+    display: block;
+    margin-bottom: 4px;
+    color: #c4552e;
+    font-family: var(--pp-heading-font);
+    font-weight: 700;
+}
+
+.game9-l1-done p {
+    margin: 0 0 2px;
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: #6b4a3a;
 }
 
 .game9-check-row {
