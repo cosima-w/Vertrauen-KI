@@ -2546,7 +2546,7 @@ Startscreen (Figma 31:83) – im Modal von `Game1TokenGame` eingebettet, im Pano
 - [Z. 620–622 · Erfolgs-Text] `✅ Level {currentLevel.id} geschafft — alle {pots.length} Blumentöpfe umrandet ({wrongClicks} Fehlversuch/e)!` (currentLevel.id, pots.length, wrongClicks)
 - [Z. 626 · Button] `Zur Aufklärung →` / `Weiter zu Level {currentLevel.id + 1}` (currentLevel.id + 1)
 - [Z. 632–633 · Statuszeile] `Umrandet: {foundIds.length} von {pots.length} · Fehlversuche: {wrongClicks}` (foundIds.length, pots.length, wrongClicks — „· Versuche“ auf Nutzer-Wunsch entfernt)
-- [Z. 639 · Button] `💡 Lösung zeigen`
+(Removed: Button `💡 Lösung zeigen` in Level 3 — auf Nutzer-Wunsch gelöscht, samt Aufdeck-Rahmen (gestrichelt orange), `revealedIds`/`revealSolution` und den Klassen `.game9-check-row`/`.game9-mini-button`.)
 - [Z. 653 · Button] `← Level 3`
 - [Z. 657 · Icon] `🧑‍💻`
 - [Z. 661 · Lernbox-Titel] `⚠️ Das Wichtigste`

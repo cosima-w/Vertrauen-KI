@@ -232,7 +232,6 @@ function checkPairs() {
 const scene = game9Data.scene
 const foundIds = ref([]) // IDs der umrandeten Töpfe
 const userBoxes = ref([]) // { id, x, y, w, h } — aufgezogene Rechtecke (px)
-const revealedIds = ref([])
 const wrongRect = ref(null) // { x, y, w, h } — Fehlversuch (blinkt rot)
 const wrongClicks = ref(0)
 const drawStart = ref(null)
@@ -327,12 +326,6 @@ function onScenePointerUp() {
     }, 600)
 }
 
-function revealSolution() {
-    if (levelDone.value) return
-    revealedIds.value = pots.map((pot) => pot.id)
-    completeLevel()
-}
-
 // ── Navigation ─────────────────────────────────────────────────────────────
 function enterLevel(index) {
     if (index < 0 || index >= game9Data.levels.length) return
@@ -352,7 +345,6 @@ function enterLevel(index) {
     pairFeedback.value = null
     foundIds.value = []
     userBoxes.value = []
-    revealedIds.value = []
     wrongRect.value = null
     drawStart.value = null
     drawRect.value = null
@@ -616,24 +608,6 @@ onBeforeUnmount(() => {
                             >Bild fehlt</text>
                         </g>
 
-                        <!-- Aufgedeckte Töpfe (Lösung zeigen): gestrichelt orange -->
-                        <g pointer-events="none">
-                            <template v-for="pot in pots" :key="'reveal-' + pot.id">
-                                <rect
-                                    v-if="revealedIds.includes(pot.id) && !foundIds.includes(pot.id)"
-                                    :x="pot.px"
-                                    :y="pot.py"
-                                    :width="pot.pw"
-                                    :height="pot.ph"
-                                    rx="3"
-                                    fill="none"
-                                    stroke="#e0673c"
-                                    stroke-width="3"
-                                    stroke-dasharray="7 6"
-                                />
-                            </template>
-                        </g>
-
                         <!-- Umrandete Töpfe: blauer Kasten + ✓ -->
                         <g v-for="box in userBoxes" :key="'box-' + box.id" pointer-events="none">
                             <rect
@@ -710,11 +684,7 @@ onBeforeUnmount(() => {
                     <template v-if="wrongClicks"> · Fehlversuche: {{ wrongClicks }}</template>
                 </div>
 
-                <div v-if="!levelDone" class="game9-check-row">
-                    <button class="game9-mini-button" type="button" @click="revealSolution">
-                        💡 Lösung zeigen
-                    </button>
-                </div>
+
                 </div>
             </template>
         </div>
@@ -1089,30 +1059,6 @@ onBeforeUnmount(() => {
     box-sizing: border-box;
     overflow-y: auto;
     padding: 2.778cqh 2cqh 2cqh 31.481cqh;
-}
-
-.game9-check-row {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    margin-top: 14px;
-}
-
-.game9-mini-button {
-    border: 1px solid var(--pp-pill);
-    background: #fff;
-    color: #b45a33;
-    border-radius: 999px;
-    padding: 9px 16px;
-    font-family: var(--pp-heading-font);
-    font-weight: 700;
-    font-size: 12.5px;
-    cursor: pointer;
-}
-
-.game9-mini-button:hover:not(:disabled) {
-    background: #ffece3;
 }
 
 .game9-feedback {

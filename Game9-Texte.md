@@ -175,7 +175,7 @@ CAPTCHA-Klicken, Bildbeschreibungen und Objekt-Markierungen sind reale Aufgaben,
 - Fallback-Text im Bild (wenn Foto fehlt): `Bild fehlt`
 - Häkchen im gefundenen Topf: `✓`
 - Status: `Umrandet: {Gefunden} von {Gesamt} · Fehlversuche: {Fehlversuche} · Versuche: {Versuche}` (Fehlversuche-Anteil nur bei Fehlversuchen)
-- Button: `💡 Lösung zeigen`
+- (Entfernt: Button `💡 Lösung zeigen` — auf Nutzer-Wunsch gelöscht, Level 3 hat keinen Lösungs-Button mehr.)
 - Level-geschafft-Box: `✅ Level {id} geschafft — alle {Gesamt} Blumentöpfe umrandet ({Fehlversuche} {Fehlversuch|Fehlversuche})!` (Klammer-Anteil nur bei Fehlversuchen)
 - Regel-Text: siehe Abschnitt 6.3
 - Button: `Weiter zu Level {nächstes Level}` · im letzten Level: `Zur Aufklärung →`
