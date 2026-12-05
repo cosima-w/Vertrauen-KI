@@ -2086,464 +2086,465 @@ Für dich war die Aufgabe leicht. Nase, Fell, Pfoten — klar ein Hund. Eine KI 
 
 
 
-## Spiel 11 – Pralinen-Manufaktur
+## Spiel 11 – Donut-Box
 
-_Datei: `src/data/games/game11.js` · Export: `game11Data` — 1:1-Port von Spiel 5 (Sushi-Bento) mit Pralinen-Thema: Fach = Token. Level 1 akzeptiert jede Verteilung (`anyDistribution`). Bild-Slots (`file`) warten auf `public/images/game11/…`; solange die Dateien fehlen, greift der Emoji-Fallback._
+_Datei: `src/data/games/game11.js` · Export: `game11Data` — 1:1-Port von Spiel 5 (Sushi-Bento) mit Backstube-Thema: Box = Token, „was oft zusammen bestellt wird, kommt in eine Box". Level 1 akzeptiert jede Verteilung (`anyDistribution`). Bild-Slots (`file`) warten auf `public/images/game11/…`; solange die Dateien fehlen, greift der Emoji-Fallback._
 
 → `game11Data.intro.title`
-Pralinen-Manufaktur
+Donut-Box
 
 → `game11Data.intro.text`
-Willkommen in der Pralinen-Manufaktur! Dein Job: Verpacke die Pralinen und Zutaten in Präsent-Schachteln.
+Willkommen in der Backstube! Dein Job: Packe die Bestellungen in Boxen — was oft zusammen bestellt wird, gehört in dieselbe Box.
 
 → `game11Data.intro.hint`
-Tipp: Du kannst jede Praline jederzeit wieder herausnehmen und neu sortieren.
+Tipp: Du kannst jeden Artikel jederzeit wieder herausnehmen und neu sortieren.
 
 → `game11Data.intro.howto[0]`
-🖱️ Nimm eine Praline mit der Maus auf und zieh sie in ein Fach
+🖱️ Nimm einen Artikel mit der Maus auf und zieh ihn in eine Box
 
 → `game11Data.intro.howto[1]`
-👆 Oder klicke: erst die Praline, dann das Fach
+👆 Oder klicke: erst den Artikel, dann die Box
 
 → `game11Data.intro.howto[2]`
-📦 Fächer fassen unterschiedlich viele Pralinen — lies das Etikett
+📦 Boxen fassen unterschiedlich viele Artikel — lies das Etikett
 
 → `game11Data.intro.howto[3]`
-✅ Wenn alles verpackt ist: „Verpackung prüfen"
+✅ Wenn alles eingepackt ist: „Bestellung prüfen"
 
-→ `game11Data.pieces.schoko.fallback`
-🍫
+→ `game11Data.pieces.donut.fallback`
+🍩
 
-→ `game11Data.pieces.schoko.alt`
-Schokoladenkern
+→ `game11Data.pieces.donut.alt`
+Donut mit Zuckerguss
 
-→ `game11Data.pieces.schoko.label`
-Schokoladenkern
+→ `game11Data.pieces.donut.label`
+Donut
 
-→ `game11Data.pieces.trueffel.fallback`
-🟤
+→ `game11Data.pieces.muffin.fallback`
+🧁
 
-→ `game11Data.pieces.trueffel.alt`
-Schoko-Trüffel
+→ `game11Data.pieces.muffin.alt`
+Schoko-Muffin
 
-→ `game11Data.pieces.trueffel.label`
-Schoko-Trüffel
+→ `game11Data.pieces.muffin.label`
+Muffin
 
-→ `game11Data.pieces.nougat.fallback`
-🟫
+→ `game11Data.pieces.croissant.fallback`
+🥐
 
-→ `game11Data.pieces.nougat.alt`
-Nougat-Würfel
+→ `game11Data.pieces.croissant.alt`
+Butter-Croissant
 
-→ `game11Data.pieces.nougat.label`
-Nougat-Würfel
+→ `game11Data.pieces.croissant.label`
+Croissant
 
-→ `game11Data.pieces.marzipan.fallback`
-🟨
+→ `game11Data.pieces.brezel.fallback`
+🥨
 
-→ `game11Data.pieces.marzipan.alt`
-Marzipan-Raute
+→ `game11Data.pieces.brezel.alt`
+Laugen-Brezel
 
-→ `game11Data.pieces.marzipan.label`
-Marzipan-Raute
+→ `game11Data.pieces.brezel.label`
+Brezel
 
-→ `game11Data.pieces.krokant.fallback`
-🌰
+→ `game11Data.pieces.keks.fallback`
+🍪
 
-→ `game11Data.pieces.krokant.alt`
-Haselnuss-Krokant
+→ `game11Data.pieces.keks.alt`
+Keks mit Schoko-Chips
 
-→ `game11Data.pieces.krokant.label`
-Haselnuss-Krokant
+→ `game11Data.pieces.keks.label`
+Keks
 
-→ `game11Data.pieces.erdbeere.fallback`
-🍓
+→ `game11Data.pieces.kaffee.fallback`
+☕
 
-→ `game11Data.pieces.erdbeere.alt`
-Erdbeer-Creme
+→ `game11Data.pieces.kaffee.alt`
+Cappuccino zum Mitnehmen
 
-→ `game11Data.pieces.erdbeere.label`
-Erdbeer-Creme
+→ `game11Data.pieces.kaffee.label`
+Cappuccino
 
-→ `game11Data.pieces.karamell.fallback`
-🟠
+→ `game11Data.pieces.milch.fallback`
+🥛
 
-→ `game11Data.pieces.karamell.alt`
-Karamellkern
+→ `game11Data.pieces.milch.alt`
+Glas frische Milch
 
-→ `game11Data.pieces.karamell.label`
-Karamellkern
+→ `game11Data.pieces.milch.label`
+Milch
 
-→ `game11Data.pieces.kokos.fallback`
-⚪
+→ `game11Data.pieces.marmelade.fallback`
+🫙
 
-→ `game11Data.pieces.kokos.alt`
-Kokoskugel
+→ `game11Data.pieces.marmelade.alt`
+Erdbeer-Marmelade
 
-→ `game11Data.pieces.kokos.label`
-Kokoskugel
+→ `game11Data.pieces.marmelade.label`
+Marmelade
 
-→ `game11Data.pieces.likoer.fallback`
-🍒
+→ `game11Data.pieces.torte.fallback`
+🎂
 
-→ `game11Data.pieces.likoer.alt`
-Likörkugel
+→ `game11Data.pieces.torte.alt`
+Festtags-Torte
 
-→ `game11Data.pieces.likoer.label`
-Likörkugel
+→ `game11Data.pieces.torte.label`
+Torte
 
-→ `game11Data.pieces.guss.fallback`
-🥣
+→ `game11Data.pieces.stueckchen.fallback`
+🍰
 
-→ `game11Data.pieces.guss.alt`
-Schoko-Guss-Schälchen
+→ `game11Data.pieces.stueckchen.alt`
+Erdbeer-Stückchen mit Guss
 
-→ `game11Data.pieces.guss.label`
-Schoko-Guss
+→ `game11Data.pieces.stueckchen.label`
+Erdbeer-Stückchen
 
-→ `game11Data.pieces.zuckerrose.fallback`
-🌸
+→ `game11Data.pieces.baguette.fallback`
+🥖
 
-→ `game11Data.pieces.zuckerrose.alt`
-Zuckerröschen
+→ `game11Data.pieces.baguette.alt`
+Frisches Baguette
 
-→ `game11Data.pieces.zuckerrose.label`
-Zuckerröschen
+→ `game11Data.pieces.baguette.label`
+Baguette
 
-→ `game11Data.pieces.silber.fallback`
-✨
+→ `game11Data.pieces.brot.fallback`
+🍞
 
-→ `game11Data.pieces.silber.alt`
-Silber-Dragées
+→ `game11Data.pieces.brot.alt`
+Bauernbrot
 
-→ `game11Data.pieces.silber.label`
-Silber-Dragées
+→ `game11Data.pieces.brot.label`
+Bauernbrot
 
 → `game11Data.levels[0].title`
-Die erste Schachtel
+Die erste Box
 
 → `game11Data.levels[0].task`
-Verpacke jede Praline in ihr eigenes Fach!
+Verpacke jeden Artikel in seine eigene Box!
 
 → `game11Data.levels[0].boxNote`
-Jedes Fach fasst genau 1 Praline.
+Jede Box fasst genau 1 Bestellung.
 
 → `game11Data.levels[0].pieces[0]`
-trueffel
+muffin
 
 → `game11Data.levels[0].pieces[1]`
-kokos
+brezel
 
 → `game11Data.levels[0].pieces[2]`
-likoer
+donut
 
 → `game11Data.levels[0].boxes[0].label`
-Fach 1
+Box 1
 
 → `game11Data.levels[0].boxes[1].label`
-Fach 2
+Box 2
 
 → `game11Data.levels[0].boxes[2].label`
-Fach 3
+Box 3
 
 → `game11Data.levels[0].solution.b1[0]`
-trueffel
+muffin
 
 → `game11Data.levels[0].solution.b2[0]`
-kokos
+brezel
 
 → `game11Data.levels[0].solution.b3[0]`
-likoer
+donut
 
 → `game11Data.levels[0].explain`
-Was dahintersteckt: Jedes Fach ist ein Token. Genau so zerlegt eine KI einen Text in einzelne Einheiten — jede Praline hat wie jedes Token ihren eigenen Platz.
+Was dahintersteckt: Jede Box ist ein Token. Genau so zerlegt eine KI einen Text in einzelne Einheiten — jeder Artikel hat wie jedes Token seinen eigenen Platz.
 
 → `game11Data.levels[1].title`
-Gemeinsam verpackt
+Oft zusammen bestellt
 
 → `game11Data.levels[1].task`
-Manche Zutaten gehören zusammen in eine Praline — verpacke sie gemeinsam!
+Manche Artikel werden ständig zusammen bestellt — packe sie gemeinsam in eine Box!
 
 → `game11Data.levels[1].boxNote`
-Zusammengehörige Paare teilen sich ein Fach.
+Was oft zusammen bestellt wird, teilt sich eine Box.
 
 → `game11Data.levels[1].pieces[0]`
-erdbeere
+donut
 
 → `game11Data.levels[1].pieces[1]`
-schoko
+kaffee
 
 → `game11Data.levels[1].pieces[2]`
-krokant
+keks
 
 → `game11Data.levels[1].pieces[3]`
-guss
+milch
 
 → `game11Data.levels[1].boxes[0].label`
-Erdbeer-Fach
+Frühstücks-Box
 
 → `game11Data.levels[1].boxes[1].label`
-Krokant-Fach
+Pausen-Box
 
 → `game11Data.levels[1].solution.b1[0]`
-erdbeere
+donut
 
 → `game11Data.levels[1].solution.b1[1]`
-schoko
+kaffee
 
 → `game11Data.levels[1].solution.b2[0]`
-krokant
+keks
 
 → `game11Data.levels[1].solution.b2[1]`
-guss
+milch
 
 → `game11Data.levels[1].explain`
-Was dahintersteckt: Ein Token kann auch aus mehreren Teilen bestehen. Was oft gemeinsam vorkommt, wird zu einer Einheit zusammengepackt — wie Erdbeer-Creme und Schokolade zur Erdbeer-Praline.
+Was dahintersteckt: Ein Token kann auch aus mehreren Teilen bestehen. Was oft gemeinsam vorkommt, wird zu einer Einheit zusammengepackt — wie Donut und Cappuccino zur Frühstücks-Bestellung.
 
 → `game11Data.levels[2].title`
-Große & kleine Fächer
+Große & kleine Boxen
 
 → `game11Data.levels[2].task`
-Achte auf die Fachgrößen: Kleine Fächer fassen nur 1 Praline, große fassen 2!
+Achte auf die Boxgrößen: Kleine Boxen fassen nur 1 Artikel, große fassen 2!
 
 → `game11Data.levels[2].boxNote`
 Nicht jedes Paar gehört wirklich zusammen!
 
 → `game11Data.levels[2].pieces[0]`
-nougat
+croissant
 
 → `game11Data.levels[2].pieces[1]`
-schoko
+marmelade
 
 → `game11Data.levels[2].pieces[2]`
-marzipan
+brezel
 
 → `game11Data.levels[2].pieces[3]`
-kokos
+muffin
 
 → `game11Data.levels[2].boxes[0].label`
-Großes Fach
+Große Box
 
 → `game11Data.levels[2].boxes[1].label`
-Kleines Fach
+Kleine Box
 
 → `game11Data.levels[2].boxes[2].label`
-Kleines Fach
+Kleine Box
 
 → `game11Data.levels[2].solution.b1[0]`
-nougat
+croissant
 
 → `game11Data.levels[2].solution.b1[1]`
-schoko
+marmelade
 
 → `game11Data.levels[2].solution.b2[0]`
-marzipan
+brezel
 
 → `game11Data.levels[2].solution.b3[0]`
-kokos
+muffin
 
 → `game11Data.levels[2].explain`
-Was dahintersteckt: Tokens sind unterschiedlich groß — mal ein ganzes Stück (großes Fach), mal nur ein Wortteil (kleines Fach). Die KI entscheidet anhand der Häufigkeit, wie groß ein Token wird.
+Was dahintersteckt: Tokens sind unterschiedlich groß — mal ein ganzes Stück (große Box), mal nur ein Wortteil (kleine Box). Die KI entscheidet anhand der Häufigkeit, wie groß ein Token wird.
 
 → `game11Data.levels[3].title`
-Die schwierigen Zutaten
+Die Sonderwünsche
 
 → `game11Data.levels[3].task`
-Zuckerröschen und Silber-Dragées sind Deko: Jedes davon muss ALLEIN in ein Mini-Fach!
+Torte und Erdbeer-Stückchen sind Sonderwünsche: Jeder davon muss ALLEIN in eine Solo-Box!
 
 → `game11Data.levels[3].boxNote`
-Solo-Regel: Zuckerröschen und Silber-Dragées dürfen das Fach nicht teilen.
+Solo-Regel: Sonderwünsche dürfen die Box nicht teilen.
 
 → `game11Data.levels[3].pieces[0]`
-zuckerrose
+torte
 
 → `game11Data.levels[3].pieces[1]`
-silber
+stueckchen
 
 → `game11Data.levels[3].pieces[2]`
-kokos
+baguette
 
 → `game11Data.levels[3].pieces[3]`
-likoer
+brot
 
 → `game11Data.levels[3].boxes[0].label`
-Mini-Fach
+Solo-Box
 
 → `game11Data.levels[3].boxes[1].label`
-Mini-Fach
+Solo-Box
 
 → `game11Data.levels[3].boxes[2].label`
-Kugel-Fach
+Brot-Box
 
 → `game11Data.levels[3].solution.b1[0]`
-zuckerrose
+torte
 
 → `game11Data.levels[3].solution.b2[0]`
-silber
+stueckchen
 
 → `game11Data.levels[3].solution.b3[0]`
-kokos
+baguette
 
 → `game11Data.levels[3].solution.b3[1]`
-likoer
+brot
 
 → `game11Data.levels[3].explain`
-Was dahintersteckt: Auch ungewöhnliche Bestandteile — Satzzeichen, Zahlen, seltene Wörter — bekommen eigene Tokens. Die KI vergibt für alles im Text eine passende Einheit, so wie die Deko ihr eigenes Mini-Fach bekommt.
+Was dahintersteckt: Auch ungewöhnliche Bestandteile — Satzzeichen, Zahlen, seltene Wörter — bekommen eigene Tokens. Die KI vergibt für alles im Text eine passende Einheit, so wie jeder Sonderwunsch seine eigene Solo-Box bekommt.
 
 → `game11Data.levels[4].title`
-Das Konfekt-Rezept
+Das Combo-Rezept
 
 → `game11Data.levels[4].task`
-Gib die beiden Zutaten der Runde zusammen in die Fusion-Wanne — sie verschmelzen zu einer größeren Einheit!
+Gib die beiden Artikel der Runde zusammen auf den Combo-Tresen — sie verschmelzen zu einer größeren Einheit!
 
 → `game11Data.levels[4].boxNote`
-Die Fusion-Wanne verschmilzt volle Paare automatisch.
+Der Combo-Tresen verschmilzt volle Paare automatisch.
 
 → `game11Data.levels[4].bpe.rounds[0].parts[0]`
-erdbeere
+donut
 
 → `game11Data.levels[4].bpe.rounds[0].parts[1]`
-schoko
+kaffee
 
 → `game11Data.levels[4].bpe.rounds[0].fused.fallback`
-🍓
+☕
 
 → `game11Data.levels[4].bpe.rounds[0].fused.alt`
-Erdbeer-Praline mit Schokoladenüberzug
+Donut und Cappuccino als Frühstücks-Combo
 
 → `game11Data.levels[4].bpe.rounds[0].fused.label`
-Erdbeer-Praline
+Frühstücks-Combo
 
 → `game11Data.levels[4].bpe.rounds[0].note`
-Erdbeer-Creme und Schokolade kommen ständig gemeinsam vor → sie wachsen zur Erdbeer-Praline zusammen.
+Donut und Cappuccino werden ständig zusammen bestellt → es gibt sie ab jetzt als Frühstücks-Combo.
 
 → `game11Data.levels[4].bpe.rounds[1].parts[0]`
-krokant
+keks
 
 → `game11Data.levels[4].bpe.rounds[1].parts[1]`
-guss
+milch
 
 → `game11Data.levels[4].bpe.rounds[1].fused.fallback`
-🌰
+🥛
 
 → `game11Data.levels[4].bpe.rounds[1].fused.alt`
-Krokant-Ecke mit Schoko-Guss
+Keks und Milch als Pausen-Combo
 
 → `game11Data.levels[4].bpe.rounds[1].fused.label`
-Krokant-Ecke
+Pausen-Combo
 
 → `game11Data.levels[4].bpe.rounds[1].note`
-Auch Haselnuss-Krokant und Schoko-Guss sind ein häufiges Paar → neue, größere Einheit.
+Auch Keks und Milch sind ein häufiges Paar → neue, größere Einheit.
 
 → `game11Data.levels[4].bpe.rounds[2].parts[0]`
-marzipan
+croissant
 
 → `game11Data.levels[4].bpe.rounds[2].parts[1]`
-schoko
+kaffee
 
 → `game11Data.levels[4].bpe.rounds[2].fused.fallback`
-🟨
+🥐
 
 → `game11Data.levels[4].bpe.rounds[2].fused.alt`
-Marzipan-Brot mit Schokoladenhülle
+Croissant und Cappuccino als Croissant-Combo
 
 → `game11Data.levels[4].bpe.rounds[2].fused.label`
-Marzipan-Brot
+Croissant-Combo
 
 → `game11Data.levels[4].bpe.rounds[2].note`
-Marzipan und Schokolade gehören immer zusammen → das Marzipan-Brot wird zur eigenen Einheit.
+Croissant und Cappuccino gehören immer zusammen → ab jetzt als eigene Combo im Sortiment.
 
 → `game11Data.levels[4].bpe.shelfLabel`
-Neu entstanden — aus kleinen Einheiten wurde eine größere:
+Neu entstanden — aus kleinen Bestellungen wurde eine größere:
 
 → `game11Data.levels[4].explain`
-Was dahintersteckt: Das ist Byte Pair Encoding (BPE), die gängigste Tokenisierungs-Methode! Die KI startet mit vielen kleinen Einheiten und verschmilzt Schritt für Schritt die häufigsten Paare — genau wie dein Konfekt-Rezept.
+Was dahintersteckt: Das ist Byte Pair Encoding (BPE), die gängigste Tokenisierungs-Methode! Die KI startet mit vielen kleinen Einheiten und verschmilzt Schritt für Schritt die häufigsten Paare — genau wie dein Combo-Rezept.
 
 → `game11Data.levels[5].title`
-Die große Konfekt-Challenge
+Der Großauftrag
 
 → `game11Data.levels[5].task`
-Der Großauftrag! 7 Zutaten, 5 Fächer — lies die Etiketten genau und packe alles richtig!
+Der Großauftrag! 7 Artikel, 5 Boxen — lies die Etiketten genau und packe alles richtig!
 
 → `game11Data.levels[5].boxNote`
-Jedes Fach hat seine eigene Regel auf dem Etikett.
+Jede Box hat ihre eigene Regel auf dem Etikett.
 
 → `game11Data.levels[5].pieces[0]`
-erdbeere
+donut
 
 → `game11Data.levels[5].pieces[1]`
-schoko
+kaffee
 
 → `game11Data.levels[5].pieces[2]`
-kokos
+baguette
 
 → `game11Data.levels[5].pieces[3]`
-likoer
+brot
 
 → `game11Data.levels[5].pieces[4]`
-zuckerrose
+torte
 
 → `game11Data.levels[5].pieces[5]`
-silber
+stueckchen
 
 → `game11Data.levels[5].pieces[6]`
-nougat
+muffin
 
 → `game11Data.levels[5].boxes[0].label`
-Erdbeer-Fach
+Frühstücks-Box
 
 → `game11Data.levels[5].boxes[1].label`
-Kugel-Fach
+Brot-Box
 
 → `game11Data.levels[5].boxes[2].label`
-Solo-Fach
+Solo-Box
 
 → `game11Data.levels[5].boxes[3].label`
-Solo-Fach
+Solo-Box
 
 → `game11Data.levels[5].boxes[4].label`
-Nougat-Fach
+Muffin-Box
 
 → `game11Data.levels[5].solution.b1[0]`
-erdbeere
+donut
 
 → `game11Data.levels[5].solution.b1[1]`
-schoko
+kaffee
 
 → `game11Data.levels[5].solution.b2[0]`
-kokos
+baguette
 
 → `game11Data.levels[5].solution.b2[1]`
-likoer
+brot
 
 → `game11Data.levels[5].solution.b3[0]`
-zuckerrose
+torte
 
 → `game11Data.levels[5].solution.b4[0]`
-silber
+stueckchen
 
 → `game11Data.levels[5].solution.b5[0]`
-nougat
+muffin
 
 → `game11Data.levels[5].explain`
 Was dahintersteckt: So arbeitet eine KI mit jedem Text: Er wird in viele Tokens zerlegt — jede Einheit genau so groß, wie es die gelernten Häufigkeiten ergeben.
 
 → `game11Data.feedback.notPacked`
 _(Funktion: `{...}` sind Platzhalter, behalten!)_
-❌ Es liegen noch {count} {count === 1 ? "Praline" : "Pralinen"} unverpackt auf der Arbeitsfläche!
+❌ Es liegen noch {count} Artikel unverpackt auf der Arbeitsfläche!
 
 → `game11Data.feedback.wrong`
 _(Funktion: `{...}` sind Platzhalter, behalten!)_
-❌ {count} {count === 1 ? "Fach ist" : "Fächer sind"} noch nicht richtig gepackt — schau nochmal, welche Teile zusammengehören!
+❌ {count} {count === 1 ? "Box ist" : "Boxen sind"} noch nicht richtig gepackt — schau nochmal, welche Artikel zusammengehören!
 
 → `game11Data.feedback.boxFull`
-Dieses Fach ist voll! Nimm erst eine Praline heraus oder wähle ein anderes Fach.
+Diese Box ist voll! Nimm erst einen Artikel heraus oder wähle eine andere Box.
 
 → `game11Data.debrief.title`
-Aufklärung — Pralinen & Tokens
+Aufklärung — Donuts & Tokens
 
 → `game11Data.debrief.text`
-Du hast gerade nachempfunden, was eine KI mit jedem Text macht: zerlegen, einordnen, verpacken. Jedes Pralinen-Fach war ein <strong>Token</strong> — mal eine ganze Praline (ein Wort), mal nur ein Teil (ein Wortstück), mal ein Solo-Gast (Satzzeichen). Die Größe der Einheiten entsteht, weil häufige Paare zusammenwachsen (<strong>Byte Pair Encoding</strong>). Am Ende liest die KI den Text nicht als Wörter, sondern als Kette dieser Packstücke — Token für Token.
+Du hast gerade nachempfunden, was eine KI mit jedem Text macht: zerlegen, einordnen, verpacken. Jede Bestell-Box war ein <strong>Token</strong> — mal ein ganzer Artikel (ein Wort), mal nur ein Teil (ein Wortstück), mal ein Solo-Gast (Satzzeichen). Was oft zusammen bestellt wird, wächst zu einer Einheit zusammen (<strong>Byte Pair Encoding</strong>) — so wie Donut und Cappuccino zur Frühstücks-Combo. Am Ende liest die KI den Text nicht als Wörter, sondern als Kette dieser Packstücke — Token für Token.
+
 
 ---
 
@@ -2993,9 +2994,9 @@ Startscreen (Figma 31:83) – im Modal von `Game1TokenGame` eingebettet, im Pano
 
 (Removed: der alte Intro-Screen mit 🔦-Icon, Intro-Absatz „Unter dem schwarzen Schleier verbirgt sich ein Bild …“ und „Licht an! 🔦“-Button – ersetzt durch den 1:1-Startscreen aus Figma („Licht ins Dunkel“) mit Game10StartArt-Animation (Taschenlampe gibt Teile der schwarzen Fläche frei, wie im Spiel), Aufgabenbox („Probiere es selbst aus!“) und „Los geht’s“-CTA. Die Intro-Texte bleiben in game10.js liegen; das Intro-Icon 🔦 ist entfallen.)
 
-### components/games/Game11KonfektGame.vue
+### components/games/Game11DonutGame.vue
 
-1:1-Port von `Game5BentoGame.vue` (CSS-Präfix `game5-` → `game11-`, „Box" → „Fach", Sushi → Pralinen). Intro/Startscreen im Einheits-Design wie Game 5; der Illustrations-Slot wartet auf das Nutzer-SVG (dann als `Game11StartArt`).
+1:1-Port von `Game5BentoGame.vue` (CSS-Präfix `game5-` → `game11-`, „Box" → „Bestell-Box", Sushi → Backwaren; hieß ursprünglich `Game11KonfektGame.vue` / „Pralinen-Manufaktur" und wurde im Dez. 2026 auf das Donut-/Bestell-Thema umgezogen). Intro/Startscreen im Einheits-Design wie Game 5; der Illustrations-Slot wartet auf das Nutzer-SVG (dann als `Game11StartArt`).
 
 - [Z. 303 · Feedback] `✅ Perfekt gepackt!`
 - [Z. 386 · Feedback] `✅ Rezept abgeschlossen!`
@@ -3007,22 +3008,22 @@ Startscreen (Figma 31:83) – im Modal von `Game1TokenGame` eingebettet, im Pano
 - [Z. 497 · Tray-Titel] `Arbeitsfläche`
 - [Z. 526 · Hinweis alles verpackt] `Alles verpackt! 🎉`
 - [Z. 542–545 · Box-Kopf] `{box.label}` + Kapazität `{boxContents[box.id].length}/{box.size}` (box.label — **stammt aus Teil A (Spiel-Daten)**)
-- [Z. 552 · Platzhalter leeres Fach] `frei`
-- [Z. 596 · Button] `Verpackung prüfen`
+- [Z. 552 · Platzhalter leere Box] `frei`
+- [Z. 596 · Button] `Bestellung prüfen`
 - [Z. 604 · Button] `↩︎ Alles zurücklegen`
 - [Z. 619–620 · Erfolgs-Titel] `✅ Level {level.id} geschafft — nach {attempts} Versuch/Versuchen!` (level.id, attempts)
 - [Z. 622 · Erklärung] `{level.explain}` (**stammt aus Teil A (Spiel-Daten)**)
 - [Z. 624 · Button] `Zur Aufklärung →` / `Weiter zu Level {level.id + 1}` (level.id + 1)
 - [Z. 632 · Runden-Anzeige] `Runde {bpeRoundIndex + 1} von {bpe.rounds.length}` (bpeRoundIndex + 1, bpe.rounds.length)
-- [Z. 638 · Tray-Titel] `Runden-Zutaten`
-- [Z. 662 · Hinweis leerer Tray] `Beide in der Fusion-Wanne ✨`
-- [Z. 676 · Box-Label] `Fusion-Wanne`
+- [Z. 638 · Tray-Titel] `Runden-Artikel`
+- [Z. 662 · Hinweis leerer Tray] `Beide auf dem Combo-Tresen ✨`
+- [Z. 676 · Box-Label] `Combo-Tresen`
 - [Z. 678 · Kapazität] `{fusionParts.length}/2` (fusionParts.length)
 - [Z. 683 · Platzhalter] `2 Teile rein`
 - [Z. 756 · Erfolgs-Titel] `✅ Level {level.id} geschafft — alle Paare verschmolzen!` (level.id)
 - [Z. 759 · Button] `Zur Aufklärung →` / `Weiter zu Level {level.id + 1}` (level.id + 1)
 - [Z. 769 · BackButton] `Level 6`
-- [Z. 774 · Icon] `🍫`
+- [Z. 774 · Icon] `🍩`
 - [Z. 778 · Lernbox-Titel] `⚠️ Das Wichtigste`
 - [Z. 784 · Button] `Nochmal spielen`
 - [Z. 787 · Button] `Abschließen ✅`

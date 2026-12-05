@@ -8,10 +8,10 @@ import TaskBox from "@/components/ui/TaskBox.vue"
 import StartButton from "@/components/ui/StartButton.vue"
 import { game11Data } from "@/data/games/game11"
 
-// Mini-Game 11 „Pralinen-Manufaktur" (Thema Token): Pralinen und Zutaten werden
-// per Drag-and-Drop in Präsent-Schachteln gepackt. Jedes Fach steht für
-// ein Token, jedes Stück für einen Bestandteil eines Texts. Level 5 zeigt
-// vereinfachtes Byte Pair Encoding als Fusion-Rezept.
+// Mini-Game 11 „Donut-Box" (Thema Token): Backwaren und Getränke werden
+// per Drag-and-Drop in Bestell-Boxen gepackt. Jede Box steht für
+// ein Token, jeder Artikel für einen Bestandteil eines Texts. Level 5 zeigt
+// vereinfachtes Byte Pair Encoding als Combo-Rezept.
 //
 // Bild-Slots sind eigene Dateien (images/game11/…); fehlt eine Datei, greift
 // der Emoji-Fallback (Image-Probe wie in Game 9).
@@ -228,7 +228,7 @@ function onPointerUp(event) {
     }, 150)
     const targetBox = dropTargetAt(event.clientX, event.clientY)
     if (isBpe.value) {
-        // Level 5: nur die Fusion-Wanne ist ein Ziel
+        // Level 5: nur der Combo-Tresen ist ein Ziel
         if (targetBox === "fusion") {
             addBpePart(state.pieceId)
         } else if (!targetBox && fusionParts.value.includes(state.pieceId)) {
@@ -314,8 +314,8 @@ function checkPacking() {
 const bpe = computed(() => level.value.bpe)
 const bpeRound = computed(() => bpe.value?.rounds[bpeRoundIndex.value] ?? null)
 const bpeRoundIndex = ref(0)
-const bpeShelf = ref([]) // entstandene Fusions-Stücke
-const fusionParts = ref([]) // pieceIds in der Fusion-Wanne
+const bpeShelf = ref([]) // entstandene Combos
+const fusionParts = ref([]) // pieceIds auf dem Combo-Tresen
 const merging = ref(false)
 const fusionFlash = ref(false)
 
@@ -323,7 +323,7 @@ const bpeRoundPieces = computed(() =>
     (bpeRound.value?.parts ?? []).map((id) => pieceOf(id)),
 )
 
-// Im Regal liegen nur Zutaten, die noch NICHT in der Fusion-Wanne sind
+// Im Regal liegen nur Artikel, die noch NICHT auf dem Combo-Tresen sind
 const bpeTrayPieces = computed(() =>
     bpeRoundPieces.value.filter((piece) => !fusionParts.value.includes(piece.id)),
 )
@@ -528,7 +528,7 @@ onBeforeUnmount(() => {
                         </div>
                     </div>
 
-                    <!-- Präsent-Schachteln -->
+                    <!-- Bestell-Boxen -->
                     <div class="game11-boxes">
                         <div
                             v-for="box in level.boxes"
@@ -593,7 +593,7 @@ onBeforeUnmount(() => {
                         :disabled="levelDone"
                         @click="checkPacking"
                     >
-                        Verpackung prüfen
+                        Bestellung prüfen
                     </BaseButton>
                     <button
                         class="game11-mini-button"
@@ -633,9 +633,9 @@ onBeforeUnmount(() => {
                 </div>
 
                 <div class="game11-board game11-board--bpe">
-                    <!-- Zutaten der Runde -->
+                    <!-- Artikel der Runde -->
                     <div class="game11-tray">
-                        <div class="game11-tray-title">Runden-Zutaten</div>
+                        <div class="game11-tray-title">Runden-Artikel</div>
                         <div class="game11-tray-pieces">
                             <div
                                 v-for="piece in bpeTrayPieces"
@@ -659,13 +659,13 @@ onBeforeUnmount(() => {
                                 v-if="bpeTrayPieces.length === 0 && !merging"
                                 class="game11-tray-empty"
                             >
-                                Beide in der Fusion-Wanne ✨
+                                Beide auf dem Combo-Tresen ✨
                             </span>
                         </div>
                         <p class="game11-bpe-note">{{ bpeRound.note }}</p>
                     </div>
 
-                    <!-- Fusion-Wanne -->
+                    <!-- Combo-Tresen -->
                     <div
                         class="game11-box game11-box--fusion"
                         :class="{ shake: shakeBox === 'fusion', flash: fusionFlash }"
@@ -673,7 +673,7 @@ onBeforeUnmount(() => {
                         @click="onFusionBoxClick"
                     >
                         <div class="game11-box-head">
-                            <span class="game11-box-label">Fusion-Wanne</span>
+                            <span class="game11-box-label">Combo-Tresen</span>
                             <span class="game11-box-capacity">
                                 {{ fusionParts.length }}/2
                             </span>
@@ -719,7 +719,7 @@ onBeforeUnmount(() => {
 
                 <p class="game11-box-note">{{ level.boxNote }}</p>
 
-                <!-- Regal der verschmolzenen Stücke -->
+                <!-- Regal der entstandenen Combos -->
                 <div v-if="bpeShelf.length" class="game11-shelf">
                     <div class="game11-shelf-title">{{ bpe.shelfLabel }}</div>
                     <div class="game11-shelf-items">
@@ -771,7 +771,7 @@ onBeforeUnmount(() => {
                 />
             </div>
 
-            <div class="game-icon">🍫</div>
+            <div class="game-icon">🍩</div>
             <h2>{{ game11Data.debrief.title }}</h2>
 
             <div class="game11-learn-box">

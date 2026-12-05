@@ -1,180 +1,181 @@
-// Daten zum Mini-Game 11 „Pralinen-Manufaktur" (Thema Token): Die Spielenden
-// packen Pralinen und Zutaten in Präsent-Schachteln — jedes Fach steht für
-// ein Token, jede Praline/Zutat für einen Bestandteil eines Texts. Rein
-// spielerisch: kein Satz-Lesen, die Analogie entsteht über die Fach-Regeln.
+// Daten zum Mini-Game 11 „Donut-Box" (Thema Token): Die Spielenden packen
+// Backwaren und Getränke in Bestell-Boxen — was oft zusammen bestellt wird,
+// kommt in dieselbe Box. Jede Box steht für ein Token, jeder Artikel für
+// einen Bestandteil eines Texts. Rein spielerisch: kein Satz-Lesen, die
+// Analogie entsteht über die Box-Regeln.
 // 1:1-Port von Game 5 (Sushi-Bento) — Mechanik identisch, neues Gewand.
 //
 // Bild-Slots sind eigene Dateien unter images/game11/…; fehlt eine Datei,
 // zeigt das Spiel automatisch den Emoji-Fallback (Probe wie in Game 9).
 export const game11Data = {
     intro: {
-        title: "Pralinen-Manufaktur",
-        text: "Willkommen in der Pralinen-Manufaktur! Dein Job: Verpacke die Pralinen und Zutaten in Präsent-Schachteln.",
-        hint: "Tipp: Du kannst jede Praline jederzeit wieder herausnehmen und neu sortieren.",
+        title: "Donut-Box",
+        text: "Willkommen in der Backstube! Dein Job: Packe die Bestellungen in Boxen — was oft zusammen bestellt wird, gehört in dieselbe Box.",
+        hint: "Tipp: Du kannst jeden Artikel jederzeit wieder herausnehmen und neu sortieren.",
         howto: [
-            "🖱️ Nimm eine Praline mit der Maus auf und zieh sie in ein Fach",
-            "👆 Oder klicke: erst die Praline, dann das Fach",
-            "📦 Fächer fassen unterschiedlich viele Pralinen — lies das Etikett",
-            "✅ Wenn alles verpackt ist: „Verpackung prüfen\"",
+            "🖱️ Nimm einen Artikel mit der Maus auf und zieh ihn in eine Box",
+            "👆 Oder klicke: erst den Artikel, dann die Box",
+            "📦 Boxen fassen unterschiedlich viele Artikel — lies das Etikett",
+            "✅ Wenn alles eingepackt ist: „Bestellung prüfen\"",
         ],
     },
 
-    // ── gemeinsame Stück-Typen (Bild + Emoji-Fallback) ──
+    // ── Sortiment (Bild + Emoji-Fallback) ──
     pieces: {
-        schoko: { file: "images/game11/schoko.png", fallback: "🍫", alt: "Schokoladenkern", label: "Schokoladenkern" },
-        trueffel: { file: "images/game11/trueffel.png", fallback: "🟤", alt: "Schoko-Trüffel", label: "Schoko-Trüffel" },
-        nougat: { file: "images/game11/nougat.png", fallback: "🟫", alt: "Nougat-Würfel", label: "Nougat-Würfel" },
-        marzipan: { file: "images/game11/marzipan.png", fallback: "🟨", alt: "Marzipan-Raute", label: "Marzipan-Raute" },
-        krokant: { file: "images/game11/krokant.png", fallback: "🌰", alt: "Haselnuss-Krokant", label: "Haselnuss-Krokant" },
-        erdbeere: { file: "images/game11/erdbeere.png", fallback: "🍓", alt: "Erdbeer-Creme", label: "Erdbeer-Creme" },
-        karamell: { file: "images/game11/karamell.png", fallback: "🟠", alt: "Karamellkern", label: "Karamellkern" },
-        kokos: { file: "images/game11/kokos.png", fallback: "⚪", alt: "Kokoskugel", label: "Kokoskugel" },
-        likoer: { file: "images/game11/likoer.png", fallback: "🍒", alt: "Likörkugel", label: "Likörkugel" },
-        guss: { file: "images/game11/guss.png", fallback: "🥣", alt: "Schoko-Guss-Schälchen", label: "Schoko-Guss" },
-        zuckerrose: { file: "images/game11/zuckerrose.png", fallback: "🌸", alt: "Zuckerröschen", label: "Zuckerröschen" },
-        silber: { file: "images/game11/silberperlen.png", fallback: "✨", alt: "Silber-Dragées", label: "Silber-Dragées" },
+        donut: { file: "images/game11/donut.png", fallback: "🍩", alt: "Donut mit Zuckerguss", label: "Donut" },
+        muffin: { file: "images/game11/muffin.png", fallback: "🧁", alt: "Schoko-Muffin", label: "Muffin" },
+        croissant: { file: "images/game11/croissant.png", fallback: "🥐", alt: "Butter-Croissant", label: "Croissant" },
+        brezel: { file: "images/game11/brezel.png", fallback: "🥨", alt: "Laugen-Brezel", label: "Brezel" },
+        keks: { file: "images/game11/keks.png", fallback: "🍪", alt: "Keks mit Schoko-Chips", label: "Keks" },
+        kaffee: { file: "images/game11/kaffee.png", fallback: "☕", alt: "Cappuccino zum Mitnehmen", label: "Cappuccino" },
+        milch: { file: "images/game11/milch.png", fallback: "🥛", alt: "Glas frische Milch", label: "Milch" },
+        marmelade: { file: "images/game11/marmelade.png", fallback: "🫙", alt: "Erdbeer-Marmelade", label: "Marmelade" },
+        torte: { file: "images/game11/torte.png", fallback: "🎂", alt: "Festtags-Torte", label: "Torte" },
+        stueckchen: { file: "images/game11/stueckchen.png", fallback: "🍰", alt: "Erdbeer-Stückchen mit Guss", label: "Erdbeer-Stückchen" },
+        baguette: { file: "images/game11/baguette.png", fallback: "🥖", alt: "Frisches Baguette", label: "Baguette" },
+        brot: { file: "images/game11/brot.png", fallback: "🍞", alt: "Bauernbrot", label: "Bauernbrot" },
     },
 
     levels: [
-        // ── Level 1: 1 Praline = 1 Fach ──
+        // ── Level 1: 1 Artikel = 1 Box ──
         {
             id: 1,
-            title: "Die erste Schachtel",
-            task: "Verpacke jede Praline in ihr eigenes Fach!",
-            boxNote: "Jedes Fach fasst genau 1 Praline.",
-            // Verteilung frei: Die Fächer sind reine Austauschbehälter — es
-            // zählt nur, dass jede Praline in EINEM Fach landet. Die Prüfung
-            // akzeptiert dadurch jede Verteilung (siehe Game11KonfektGame).
+            title: "Die erste Box",
+            task: "Verpacke jeden Artikel in seine eigene Box!",
+            boxNote: "Jede Box fasst genau 1 Bestellung.",
+            // Verteilung frei: Die Boxen sind reine Austauschbehälter — es
+            // zählt nur, dass jeder Artikel in EINER Box landet. Die Prüfung
+            // akzeptiert dadurch jede Verteilung (siehe Game11DonutGame).
             anyDistribution: true,
-            pieces: ["trueffel", "kokos", "likoer"],
+            pieces: ["muffin", "brezel", "donut"],
             boxes: [
-                { id: "b1", size: 1, label: "Fach 1" },
-                { id: "b2", size: 1, label: "Fach 2" },
-                { id: "b3", size: 1, label: "Fach 3" },
+                { id: "b1", size: 1, label: "Box 1" },
+                { id: "b2", size: 1, label: "Box 2" },
+                { id: "b3", size: 1, label: "Box 3" },
             ],
-            solution: { b1: ["trueffel"], b2: ["kokos"], b3: ["likoer"] },
+            solution: { b1: ["muffin"], b2: ["brezel"], b3: ["donut"] },
             explain:
-                "Was dahintersteckt: Jedes Fach ist ein Token. Genau so zerlegt eine KI einen Text in einzelne Einheiten — jede Praline hat wie jedes Token ihren eigenen Platz.",
+                "Was dahintersteckt: Jede Box ist ein Token. Genau so zerlegt eine KI einen Text in einzelne Einheiten — jeder Artikel hat wie jedes Token seinen eigenen Platz.",
         },
 
-        // ── Level 2: Paare teilen sich ein Fach ──
+        // ── Level 2: Paare teilen sich eine Box ──
         {
             id: 2,
-            title: "Gemeinsam verpackt",
-            task: "Manche Zutaten gehören zusammen in eine Praline — verpacke sie gemeinsam!",
-            boxNote: "Zusammengehörige Paare teilen sich ein Fach.",
-            pieces: ["erdbeere", "schoko", "krokant", "guss"],
+            title: "Oft zusammen bestellt",
+            task: "Manche Artikel werden ständig zusammen bestellt — packe sie gemeinsam in eine Box!",
+            boxNote: "Was oft zusammen bestellt wird, teilt sich eine Box.",
+            pieces: ["donut", "kaffee", "keks", "milch"],
             boxes: [
-                { id: "b1", size: 2, label: "Erdbeer-Fach" },
-                { id: "b2", size: 2, label: "Krokant-Fach" },
+                { id: "b1", size: 2, label: "Frühstücks-Box" },
+                { id: "b2", size: 2, label: "Pausen-Box" },
             ],
-            solution: { b1: ["erdbeere", "schoko"], b2: ["krokant", "guss"] },
+            solution: { b1: ["donut", "kaffee"], b2: ["keks", "milch"] },
             explain:
-                "Was dahintersteckt: Ein Token kann auch aus mehreren Teilen bestehen. Was oft gemeinsam vorkommt, wird zu einer Einheit zusammengepackt — wie Erdbeer-Creme und Schokolade zur Erdbeer-Praline.",
+                "Was dahintersteckt: Ein Token kann auch aus mehreren Teilen bestehen. Was oft gemeinsam vorkommt, wird zu einer Einheit zusammengepackt — wie Donut und Cappuccino zur Frühstücks-Bestellung.",
         },
 
-        // ── Level 3: Fachgrößen beachten ──
+        // ── Level 3: Boxgrößen beachten ──
         {
             id: 3,
-            title: "Große & kleine Fächer",
-            task: "Achte auf die Fachgrößen: Kleine Fächer fassen nur 1 Praline, große fassen 2!",
+            title: "Große & kleine Boxen",
+            task: "Achte auf die Boxgrößen: Kleine Boxen fassen nur 1 Artikel, große fassen 2!",
             boxNote: "Nicht jedes Paar gehört wirklich zusammen!",
-            pieces: ["nougat", "schoko", "marzipan", "kokos"],
+            pieces: ["croissant", "marmelade", "brezel", "muffin"],
             boxes: [
-                { id: "b1", size: 2, label: "Großes Fach" },
-                { id: "b2", size: 1, label: "Kleines Fach" },
-                { id: "b3", size: 1, label: "Kleines Fach" },
+                { id: "b1", size: 2, label: "Große Box" },
+                { id: "b2", size: 1, label: "Kleine Box" },
+                { id: "b3", size: 1, label: "Kleine Box" },
             ],
-            solution: { b1: ["nougat", "schoko"], b2: ["marzipan"], b3: ["kokos"] },
+            solution: { b1: ["croissant", "marmelade"], b2: ["brezel"], b3: ["muffin"] },
             explain:
-                "Was dahintersteckt: Tokens sind unterschiedlich groß — mal ein ganzes Stück (großes Fach), mal nur ein Wortteil (kleines Fach). Die KI entscheidet anhand der Häufigkeit, wie groß ein Token wird.",
+                "Was dahintersteckt: Tokens sind unterschiedlich groß — mal ein ganzes Stück (große Box), mal nur ein Wortteil (kleine Box). Die KI entscheidet anhand der Häufigkeit, wie groß ein Token wird.",
         },
 
-        // ── Level 4: Spezialregeln für Deko ──
+        // ── Level 4: Sonderwünsche ──
         {
             id: 4,
-            title: "Die schwierigen Zutaten",
-            task: "Zuckerröschen und Silber-Dragées sind Deko: Jedes davon muss ALLEIN in ein Mini-Fach!",
-            boxNote: "Solo-Regel: Zuckerröschen und Silber-Dragées dürfen das Fach nicht teilen.",
-            pieces: ["zuckerrose", "silber", "kokos", "likoer"],
+            title: "Die Sonderwünsche",
+            task: "Torte und Erdbeer-Stückchen sind Sonderwünsche: Jeder davon muss ALLEIN in eine Solo-Box!",
+            boxNote: "Solo-Regel: Sonderwünsche dürfen die Box nicht teilen.",
+            pieces: ["torte", "stueckchen", "baguette", "brot"],
             boxes: [
-                { id: "b1", size: 1, label: "Mini-Fach" },
-                { id: "b2", size: 1, label: "Mini-Fach" },
-                { id: "b3", size: 2, label: "Kugel-Fach" },
+                { id: "b1", size: 1, label: "Solo-Box" },
+                { id: "b2", size: 1, label: "Solo-Box" },
+                { id: "b3", size: 2, label: "Brot-Box" },
             ],
-            solution: { b1: ["zuckerrose"], b2: ["silber"], b3: ["kokos", "likoer"] },
+            solution: { b1: ["torte"], b2: ["stueckchen"], b3: ["baguette", "brot"] },
             explain:
-                "Was dahintersteckt: Auch ungewöhnliche Bestandteile — Satzzeichen, Zahlen, seltene Wörter — bekommen eigene Tokens. Die KI vergibt für alles im Text eine passende Einheit, so wie die Deko ihr eigenes Mini-Fach bekommt.",
+                "Was dahintersteckt: Auch ungewöhnliche Bestandteile — Satzzeichen, Zahlen, seltene Wörter — bekommen eigene Tokens. Die KI vergibt für alles im Text eine passende Einheit, so wie jeder Sonderwunsch seine eigene Solo-Box bekommt.",
         },
 
         // ── Level 5: vereinfachtes Byte Pair Encoding ──
         {
             id: 5,
-            title: "Das Konfekt-Rezept",
-            task: "Gib die beiden Zutaten der Runde zusammen in die Fusion-Wanne — sie verschmelzen zu einer größeren Einheit!",
-            boxNote: "Die Fusion-Wanne verschmilzt volle Paare automatisch.",
+            title: "Das Combo-Rezept",
+            task: "Gib die beiden Artikel der Runde zusammen auf den Combo-Tresen — sie verschmelzen zu einer größeren Einheit!",
+            boxNote: "Der Combo-Tresen verschmilzt volle Paare automatisch.",
             bpe: {
                 rounds: [
                     {
-                        parts: ["erdbeere", "schoko"],
+                        parts: ["donut", "kaffee"],
                         fused: {
-                            id: "fused-erdbeer-praline",
-                            file: "images/game11/fused-erdbeer-praline.png",
-                            fallback: "🍓",
-                            alt: "Erdbeer-Praline mit Schokoladenüberzug",
-                            label: "Erdbeer-Praline",
+                            id: "fused-fruehstuecks-combo",
+                            file: "images/game11/fused-fruehstuecks-combo.png",
+                            fallback: "☕",
+                            alt: "Donut und Cappuccino als Frühstücks-Combo",
+                            label: "Frühstücks-Combo",
                         },
-                        note: "Erdbeer-Creme und Schokolade kommen ständig gemeinsam vor → sie wachsen zur Erdbeer-Praline zusammen.",
+                        note: "Donut und Cappuccino werden ständig zusammen bestellt → es gibt sie ab jetzt als Frühstücks-Combo.",
                     },
                     {
-                        parts: ["krokant", "guss"],
+                        parts: ["keks", "milch"],
                         fused: {
-                            id: "fused-krokant-ecke",
-                            file: "images/game11/fused-krokant-ecke.png",
-                            fallback: "🌰",
-                            alt: "Krokant-Ecke mit Schoko-Guss",
-                            label: "Krokant-Ecke",
+                            id: "fused-pausen-combo",
+                            file: "images/game11/fused-pausen-combo.png",
+                            fallback: "🥛",
+                            alt: "Keks und Milch als Pausen-Combo",
+                            label: "Pausen-Combo",
                         },
-                        note: "Auch Haselnuss-Krokant und Schoko-Guss sind ein häufiges Paar → neue, größere Einheit.",
+                        note: "Auch Keks und Milch sind ein häufiges Paar → neue, größere Einheit.",
                     },
                     {
-                        parts: ["marzipan", "schoko"],
+                        parts: ["croissant", "kaffee"],
                         fused: {
-                            id: "fused-marzipan-brot",
-                            file: "images/game11/fused-marzipan-brot.png",
-                            fallback: "🟨",
-                            alt: "Marzipan-Brot mit Schokoladenhülle",
-                            label: "Marzipan-Brot",
+                            id: "fused-croissant-combo",
+                            file: "images/game11/fused-croissant-combo.png",
+                            fallback: "🥐",
+                            alt: "Croissant und Cappuccino als Croissant-Combo",
+                            label: "Croissant-Combo",
                         },
-                        note: "Marzipan und Schokolade gehören immer zusammen → das Marzipan-Brot wird zur eigenen Einheit.",
+                        note: "Croissant und Cappuccino gehören immer zusammen → ab jetzt als eigene Combo im Sortiment.",
                     },
                 ],
-                shelfLabel: "Neu entstanden — aus kleinen Einheiten wurde eine größere:",
+                shelfLabel: "Neu entstanden — aus kleinen Bestellungen wurde eine größere:",
             },
             explain:
-                "Was dahintersteckt: Das ist Byte Pair Encoding (BPE), die gängigste Tokenisierungs-Methode! Die KI startet mit vielen kleinen Einheiten und verschmilzt Schritt für Schritt die häufigsten Paare — genau wie dein Konfekt-Rezept.",
+                "Was dahintersteckt: Das ist Byte Pair Encoding (BPE), die gängigste Tokenisierungs-Methode! Die KI startet mit vielen kleinen Einheiten und verschmilzt Schritt für Schritt die häufigsten Paare — genau wie dein Combo-Rezept.",
         },
 
         // ── Level 6: Die große Challenge ──
         {
             id: 6,
-            title: "Die große Konfekt-Challenge",
-            task: "Der Großauftrag! 7 Zutaten, 5 Fächer — lies die Etiketten genau und packe alles richtig!",
-            boxNote: "Jedes Fach hat seine eigene Regel auf dem Etikett.",
-            pieces: ["erdbeere", "schoko", "kokos", "likoer", "zuckerrose", "silber", "nougat"],
+            title: "Der Großauftrag",
+            task: "Der Großauftrag! 7 Artikel, 5 Boxen — lies die Etiketten genau und packe alles richtig!",
+            boxNote: "Jede Box hat ihre eigene Regel auf dem Etikett.",
+            pieces: ["donut", "kaffee", "baguette", "brot", "torte", "stueckchen", "muffin"],
             boxes: [
-                { id: "b1", size: 2, label: "Erdbeer-Fach" },
-                { id: "b2", size: 2, label: "Kugel-Fach" },
-                { id: "b3", size: 1, label: "Solo-Fach" },
-                { id: "b4", size: 1, label: "Solo-Fach" },
-                { id: "b5", size: 1, label: "Nougat-Fach" },
+                { id: "b1", size: 2, label: "Frühstücks-Box" },
+                { id: "b2", size: 2, label: "Brot-Box" },
+                { id: "b3", size: 1, label: "Solo-Box" },
+                { id: "b4", size: 1, label: "Solo-Box" },
+                { id: "b5", size: 1, label: "Muffin-Box" },
             ],
             solution: {
-                b1: ["erdbeere", "schoko"],
-                b2: ["kokos", "likoer"],
-                b3: ["zuckerrose"],
-                b4: ["silber"],
-                b5: ["nougat"],
+                b1: ["donut", "kaffee"],
+                b2: ["baguette", "brot"],
+                b3: ["torte"],
+                b4: ["stueckchen"],
+                b5: ["muffin"],
             },
             explain:
                 "Was dahintersteckt: So arbeitet eine KI mit jedem Text: Er wird in viele Tokens zerlegt — jede Einheit genau so groß, wie es die gelernten Häufigkeiten ergeben.",
@@ -184,14 +185,14 @@ export const game11Data = {
     // Feedback-Texte
     feedback: {
         notPacked: (count) =>
-            `❌ Es liegen noch ${count} ${count === 1 ? "Praline" : "Pralinen"} unverpackt auf der Arbeitsfläche!`,
+            `❌ Es liegen noch ${count} Artikel unverpackt auf der Arbeitsfläche!`,
         wrong: (count) =>
-            `❌ ${count} ${count === 1 ? "Fach ist" : "Fächer sind"} noch nicht richtig gepackt — schau nochmal, welche Teile zusammengehören!`,
-        boxFull: "Dieses Fach ist voll! Nimm erst eine Praline heraus oder wähle ein anderes Fach.",
+            `❌ ${count} ${count === 1 ? "Box ist" : "Boxen sind"} noch nicht richtig gepackt — schau nochmal, welche Artikel zusammengehören!`,
+        boxFull: "Diese Box ist voll! Nimm erst einen Artikel heraus oder wähle eine andere Box.",
     },
 
     debrief: {
-        title: "Aufklärung — Pralinen & Tokens",
-        text: "Du hast gerade nachempfunden, was eine KI mit jedem Text macht: zerlegen, einordnen, verpacken. Jedes Pralinen-Fach war ein <strong>Token</strong> — mal eine ganze Praline (ein Wort), mal nur ein Teil (ein Wortstück), mal ein Solo-Gast (Satzzeichen). Die Größe der Einheiten entsteht, weil häufige Paare zusammenwachsen (<strong>Byte Pair Encoding</strong>). Am Ende liest die KI den Text nicht als Wörter, sondern als Kette dieser Packstücke — Token für Token.",
+        title: "Aufklärung — Donuts & Tokens",
+        text: "Du hast gerade nachempfunden, was eine KI mit jedem Text macht: zerlegen, einordnen, verpacken. Jede Bestell-Box war ein <strong>Token</strong> — mal ein ganzer Artikel (ein Wort), mal nur ein Teil (ein Wortstück), mal ein Solo-Gast (Satzzeichen). Was oft zusammen bestellt wird, wächst zu einer Einheit zusammen (<strong>Byte Pair Encoding</strong>) — so wie Donut und Cappuccino zur Frühstücks-Combo. Am Ende liest die KI den Text nicht als Wörter, sondern als Kette dieser Packstücke — Token für Token.",
     },
 }
