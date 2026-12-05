@@ -19,7 +19,7 @@ const view = ref("overview")
 // Auswahl per Dropdown) und die Frage (Person), die alle
 // gewählten Modelle korrekt beantworten.
 // ------------------------------------------------------------
-const l2SelectedModelIds = ref(["gpt4", "gpt4o", "claude35", "gemini25"])
+const l2SelectedModelIds = ref(["gpt35", "gpt4o", "claude35", "gemini25"])
 const l2Pick = ref(null)
 const l2Rounds = ref(0)
 

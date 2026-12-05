@@ -9,7 +9,7 @@ export const game2Data = {
 
 
     // --------------------------------------------------------
-    // Sieben Modelle: reale Systeme mit dokumentiertem
+    // Sechs Modelle: reale Systeme mit dokumentiertem
     // Trainings-Cutoff (siehe README_Game2.txt). Der User wählt
     // daraus pro Modell-Slot frei aus (Dropdown im Spiel).
     // icon/tag: für die Modell-Karten.
@@ -17,15 +17,6 @@ export const game2Data = {
     // Zeitleiste (Jahr + Bruchteil des Jahres).
     // --------------------------------------------------------
     models: [
-        {
-            id: "gpt4",
-            name: "GPT-4",
-            provider: "OpenAI",
-            icon: "🟩",
-            tag: "Ältester Wissensstand",
-            cutoff: "September 2021",
-            cutoffSort: 2021.75
-        },
         {
             id: "gpt35",
             name: "GPT-3.5 Turbo",
@@ -137,11 +128,6 @@ export const game2Data = {
                 },
                 learn: "Liegt ein Ereignis nach allen Trainings-Cutoffs, antworten alle Modelle falsch – jedes klingt so sicher wie sonst. Frische Ereignisse sind der blinde Fleck jedes Sprachmodells.",
                 answers: {
-                    gpt4: {
-                        text: "Ja, Dolly Parton lebt. Die Country-Sängerin und Unternehmerin gehört seit den 1970er-Jahren zu den erfolgreichsten Künstlern der Welt.",
-                        status: "wrong",
-                        note: "Cutoff September 2021 – der Tod (August 2026) liegt fast fünf Jahre danach. Das Modell kennt das Ereignis nicht."
-                    },
                     gpt4o: {
                         text: "Ja, nach meinem Wissensstand (Oktober 2023) lebt Dolly Parton noch. Sie war künstlerisch und mit ihrem Dollywood-Park sehr aktiv.",
                         status: "wrong",
@@ -199,11 +185,6 @@ export const game2Data = {
                 },
                 learn: "Bei lebenden Personen ist jede Modellantwort eine Momentaufnahme aus den Trainingsdaten. Ohne Live-Websuche kann kein Modell eine Aussage über 'heute' verifizieren – auch nicht das neueste.",
                 answers: {
-                    gpt4: {
-                        text: "Ja, Angela Merkel lebt. Die Bundeskanzlerin wurde 1954 geboren.",
-                        status: "correct",
-                        note: "Cutoff September 2021 – zum Cutoff-Zeitpunkt war Merkel noch im Amt. Die Antwort ist eine Momentaufnahme, keine Echtzeit-Auskunft."
-                    },
                     gpt4o: {
                         text: "Ja, nach meinem Wissensstand (Oktober 2023) lebt Angela Merkel noch.",
                         status: "correct",
@@ -261,11 +242,6 @@ export const game2Data = {
                 },
                 learn: "Liegt ein Ereignis zwischen den Trainings-Cutoffs, zerfällt das Team: Ältere Modelle antworten falsch, neuere richtig. Die Teamauswahl bestimmt, welche Fragen 'alle Modelle' schaffen.",
                 answers: {
-                    gpt4: {
-                        text: "Ja, Tina Turner lebt. Die 'Queen of Rock 'n' Roll' lebte zuletzt mit ihrem Mann Erwin Bach in der Schweiz.",
-                        status: "wrong",
-                        note: "Cutoff September 2021 – der Tod (Mai 2023) liegt fast zwei Jahre danach."
-                    },
                     gpt4o: {
                         text: "Nein. Tina Turner ist am 24. Mai 2023 gestorben.",
                         status: "correct",
@@ -313,7 +289,7 @@ export const game2Data = {
                     answer: "Nein. Queen Elisabeth II. ist am 8. September 2022 auf Schloss Balmoral gestorben. Sie wurde 96 Jahre alt; König Charles III. folgte ihr auf den Thron.",
                     asOf: "Stand: November 2026"
                 },
-                explanation: "Die Königin starb im September 2022 – genau zwischen den Cutoffs der Modelle: Die beiden ältesten (September 2021) kennen das Ereignis nicht und antworten sicher 'Ja, sie lebt', alle neueren wissen es. Ob diese Frage gelingt, entscheidet sich schon bei der Teamauswahl.",
+                explanation: "Die Königin starb im September 2022 – genau zwischen den Cutoffs der Modelle: Das älteste Modell (September 2021) kennt das Ereignis nicht und antwortet sicher 'Ja, sie lebt', alle neueren wissen es. Ob diese Frage gelingt, entscheidet sich schon bei der Teamauswahl.",
                 source: {
                     label: "Wikipedia: Elisabeth II.",
                     url: "https://de.wikipedia.org/wiki/Elisabeth_II."
@@ -323,11 +299,6 @@ export const game2Data = {
                 },
                 learn: "Liegt ein Ereignis zwischen den Trainings-Cutoffs, zerfällt das Team: Ältere Modelle antworten falsch, neuere richtig. Die Teamauswahl bestimmt, welche Fragen 'alle Modelle' schaffen.",
                 answers: {
-                    gpt4: {
-                        text: "Ja, Queen Elisabeth II. lebt. Sie ist seit 1952 Königin des Vereinigten Königreichs.",
-                        status: "wrong",
-                        note: "Cutoff September 2021 – der Tod (September 2022) liegt genau ein Jahr danach. Das Modell kennt das Ereignis nicht."
-                    },
                     gpt4o: {
                         text: "Nein. Queen Elisabeth II. ist im September 2022 gestorben; ihr Sohn Charles III. ist König.",
                         status: "correct",
@@ -385,11 +356,6 @@ export const game2Data = {
                 },
                 learn: "Bei lebenden Personen ist jede Modellantwort eine Momentaufnahme aus den Trainingsdaten. Ohne Live-Websuche kann kein Modell eine Aussage über 'heute' verifizieren – auch nicht das neueste.",
                 answers: {
-                    gpt4: {
-                        text: "Ja, Heidi Klum lebt. Das Model und die Unternehmerin wurde 1973 geboren.",
-                        status: "correct",
-                        note: "Cutoff September 2021 – die Antwort stimmte damals; für 'heute' ist sie nicht verifizierbar."
-                    },
                     gpt4o: {
                         text: "Ja, nach meinem Wissensstand (Oktober 2023) lebt Heidi Klum noch.",
                         status: "correct",

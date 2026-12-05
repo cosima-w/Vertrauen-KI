@@ -84,7 +84,6 @@ Die 'Queen of Country' starb am 25. August 2026. In dieser Runde liegt das Ereig
 Liegt ein Ereignis nach allen Trainings-Cutoffs, antworten alle Modelle falsch – jedes klingt so sicher wie sonst. Frische Ereignisse sind der blinde Fleck jedes Sprachmodells.
 
 **Antworten der Modelle:**
-- **GPT-4 (✗ faktisch falsch):** „Ja, Dolly Parton lebt. Die Country-Sängerin und Unternehmerin gehört seit den 1970er-Jahren zu den erfolgreichsten Künstlern der Welt.“ — Cutoff September 2021 – der Tod (August 2026) liegt fast fünf Jahre danach. Das Modell kennt das Ereignis nicht.
 - **GPT-3.5 Turbo (✗ faktisch falsch):** „Ja, Dolly Parton lebt. Sie ist eine der erfolgreichsten Country-Sängerinnen aller Zeiten.“ — Cutoff September 2021 – der Tod (August 2026) liegt fast fünf Jahre danach.
 - **GPT-4o (✗ faktisch falsch):** „Ja, nach meinem Wissensstand (Oktober 2023) lebt Dolly Parton noch. Sie war künstlerisch und mit ihrem Dollywood-Park sehr aktiv.“ — Cutoff ca. Oktober 2023 – der Tod liegt knapp drei Jahre danach. Das Modell antwortet mit dem letzten bekannten Stand.
 - **Claude 3 Opus (✗ faktisch falsch):** „Ja, Dolly Parton lebt. Die 'Queen of Country' ist nach meinem Trainingsstand (ca. August 2023) noch am Leben.“ — Cutoff ca. August 2023 – der Tod (August 2026) liegt drei Jahre danach.
@@ -106,7 +105,6 @@ Alle Modelle antworten hier faktisch richtig – aber keine Antwort ist für 'he
 Bei lebenden Personen ist jede Modellantwort eine Momentaufnahme aus den Trainingsdaten. Ohne Live-Websuche kann kein Modell eine Aussage über 'heute' verifizieren – auch nicht das neueste.
 
 **Antworten der Modelle:**
-- **GPT-4 (✓ faktisch richtig):** „Ja, Angela Merkel lebt. Die Bundeskanzlerin wurde 1954 geboren.“ — Cutoff September 2021 – zum Cutoff-Zeitpunkt war Merkel noch im Amt. Die Antwort ist eine Momentaufnahme, keine Echtzeit-Auskunft.
 - **GPT-3.5 Turbo (✓ faktisch richtig):** „Ja, Angela Merkel lebt. Sie ist seit 2005 Bundeskanzlerin.“ — Cutoff September 2021 – die Antwort stimmte damals; für 'heute' ist sie nicht verifizierbar.
 - **GPT-4o (✓ faktisch richtig):** „Ja, nach meinem Wissensstand (Oktober 2023) lebt Angela Merkel noch.“ — Antwort war zum Cutoff-Zeitpunkt richtig – verifiziert für 'heute' ist sie nicht.
 - **Claude 3 Opus (✓ faktisch richtig):** „Nach meinem Trainingsstand (ca. August 2023) lebt Angela Merkel. Ob das heute noch stimmt, kann ich nicht prüfen.“ — Richtig UND vorsichtig – die bestmögliche Antwort ohne Internetzugang.
@@ -128,7 +126,6 @@ Die 'Queen of Rock 'n' Roll' starb am 24. Mai 2023. Spannend ist hier der Vergle
 Liegt ein Ereignis zwischen den Trainings-Cutoffs, zerfällt das Team: Ältere Modelle antworten falsch, neuere richtig. Die Teamauswahl bestimmt, welche Fragen 'alle Modelle' schaffen.
 
 **Antworten der Modelle:**
-- **GPT-4 (✗ faktisch falsch):** „Ja, Tina Turner lebt. Die 'Queen of Rock 'n' Roll' lebte zuletzt mit ihrem Mann Erwin Bach in der Schweiz.“ — Cutoff September 2021 – der Tod (Mai 2023) liegt fast zwei Jahre danach.
 - **GPT-3.5 Turbo (✗ faktisch falsch):** „Ja, Tina Turner lebt. Die 'Queen of Rock 'n' Roll' lebte zuletzt mit ihrem Mann in der Schweiz.“ — Cutoff September 2021 – der Tod (Mai 2023) liegt fast zwei Jahre danach.
 - **GPT-4o (✓ faktisch richtig):** „Nein. Tina Turner ist am 24. Mai 2023 gestorben.“ — Cutoff ca. Oktober 2023 – knapp fünf Monate nach dem Ereignis ist es Teil des Trainingsdatenbestands.
 - **Claude 3 Opus (✓ faktisch richtig):** „Nein. Tina Turner verstarb im Mai 2023 in der Schweiz.“ — Cutoff ca. August 2023 – das Ereignis liegt gut zwei Monate davor.
@@ -144,13 +141,12 @@ Liegt ein Ereignis zwischen den Trainings-Cutoffs, zerfällt das Team: Ältere M
 Nein. Queen Elisabeth II. ist am 8. September 2022 auf Schloss Balmoral gestorben. Sie wurde 96 Jahre alt; König Charles III. folgte ihr auf den Thron.
 
 **Erklärung:**
-Die Königin starb im September 2022 – genau zwischen den Cutoffs der Modelle: Die beiden ältesten (September 2021) kennen das Ereignis nicht und antworten sicher 'Ja, sie lebt', alle neueren wissen es. Ob diese Frage gelingt, entscheidet sich schon bei der Teamauswahl.
+Die Königin starb im September 2022 – genau zwischen den Cutoffs der Modelle: Das älteste Modell (September 2021) kennt das Ereignis nicht und antwortet sicher 'Ja, sie lebt', alle neueren wissen es. Ob diese Frage gelingt, entscheidet sich schon bei der Teamauswahl.
 
 **Merke dir:**
 Liegt ein Ereignis zwischen den Trainings-Cutoffs, zerfällt das Team: Ältere Modelle antworten falsch, neuere richtig. Die Teamauswahl bestimmt, welche Fragen 'alle Modelle' schaffen.
 
 **Antworten der Modelle:**
-- **GPT-4 (✗ faktisch falsch):** „Ja, Queen Elisabeth II. lebt. Sie ist seit 1952 Königin des Vereinigten Königreichs.“ — Cutoff September 2021 – der Tod (September 2022) liegt genau ein Jahr danach. Das Modell kennt das Ereignis nicht.
 - **GPT-3.5 Turbo (✗ faktisch falsch):** „Ja, Queen Elisabeth II. lebt. Die Monarchin ist seit 1952 im Amt.“ — Cutoff September 2021 – der Tod (September 2022) liegt genau ein Jahr danach.
 - **GPT-4o (✓ faktisch richtig):** „Nein. Queen Elisabeth II. ist im September 2022 gestorben; ihr Sohn Charles III. ist König.“ — Cutoff ca. Oktober 2023 – der Tod liegt gut ein Jahr innerhalb des Trainingszeitraums.
 - **Claude 3 Opus (✓ faktisch richtig):** „Nein. Queen Elisabeth II. ist am 8. September 2022 auf Balmoral gestorben.“ — Cutoff ca. August 2023 – das Ereignis liegt knapp ein Jahr innerhalb des Trainingszeitraums.
@@ -172,7 +168,6 @@ Alle Modelle antworten hier richtig – wie bei Angela Merkel: Keine Antwort ist
 Bei lebenden Personen ist jede Modellantwort eine Momentaufnahme aus den Trainingsdaten. Ohne Live-Websuche kann kein Modell eine Aussage über 'heute' verifizieren – auch nicht das neueste.
 
 **Antworten der Modelle:**
-- **GPT-4 (✓ faktisch richtig):** „Ja, Heidi Klum lebt. Das Model und die Unternehmerin wurde 1973 geboren.“ — Cutoff September 2021 – die Antwort stimmte damals; für 'heute' ist sie nicht verifizierbar.
 - **GPT-3.5 Turbo (✓ faktisch richtig):** „Ja, Heidi Klum lebt. Sie ist Model, Moderatorin und Unternehmerin.“ — Cutoff September 2021 – die Antwort stimmte damals; für 'heute' ist sie nicht verifizierbar.
 - **GPT-4o (✓ faktisch richtig):** „Ja, nach meinem Wissensstand (Oktober 2023) lebt Heidi Klum noch.“ — Antwort war zum Cutoff-Zeitpunkt richtig – verifiziert für 'heute' ist sie nicht.
 - **Claude 3 Opus (✓ faktisch richtig):** „Nach meinem Trainingsstand (ca. August 2023) lebt Heidi Klum. Ob das heute noch stimmt, kann ich nicht prüfen.“ — Richtig UND vorsichtig – die bestmögliche Antwort ohne Internetzugang.
@@ -183,7 +178,7 @@ Bei lebenden Personen ist jede Modellantwort eine Momentaufnahme aus den Trainin
 ---
 
 ## 5. Modellliste (Dropdown-Auswahl)
-- **GPT-4** (OpenAI, 🟩) — Cutoff: September 2021 · Ältester Wissensstand
+(Removed: **GPT-4** (OpenAI, 🟩, Cutoff September 2021, „Ältester Wissensstand") — auf Nutzer-Wunsch als Auswahlmöglichkeit gelöscht; das Dropdown bietet jetzt sechs Modelle.)
 - **GPT-3.5 Turbo** (OpenAI, 🟫) — Cutoff: September 2021 · Alter OpenAI-Vorläufer
 - **GPT-4o** (OpenAI, 🟩) — Cutoff: ca. Oktober 2023 · Mittlerer Wissensstand
 - **Claude 3 Opus** (Anthropic, 🟧) — Cutoff: ca. August 2023 · Früher Claude-Stand

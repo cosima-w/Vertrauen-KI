@@ -349,109 +349,96 @@ Probiere es selbst aus!
 → `game2Data.task.text`
 Welche Sprachmodelle können die ausgewählte Frage beantworten? Wähle eine der Fragen aus. Stelle passend dazu vier Sprachmodell zusammen, die diese Frage beantworten können.
 
+(Removed: `game2Data.models` enthielt an Position 0 **GPT-4** (OpenAI, 🟩, „Ältester Wissensstand", Cutoff September 2021) — auf Nutzer-Wunsch als Auswahlmöglichkeit gelöscht. Die folgenden Indizes haben sich um 1 verschoben: GPT-3.5 Turbo ist jetzt `models[0]`, …, Gemini 2.5 Pro ist jetzt `models[5]`.)
+
 → `game2Data.models[0].name`
-GPT-4
+GPT-3.5 Turbo
 
 → `game2Data.models[0].provider`
 OpenAI
 
 → `game2Data.models[0].icon`
-🟩
+🟫
 
 → `game2Data.models[0].tag`
-Ältester Wissensstand
+Alter OpenAI-Vorläufer
 
 → `game2Data.models[0].cutoff`
 September 2021
 
 → `game2Data.models[1].name`
-GPT-3.5 Turbo
+GPT-4o
 
 → `game2Data.models[1].provider`
 OpenAI
 
 → `game2Data.models[1].icon`
-🟫
-
-→ `game2Data.models[1].tag`
-Alter OpenAI-Vorläufer
-
-→ `game2Data.models[1].cutoff`
-September 2021
-
-→ `game2Data.models[2].name`
-GPT-4o
-
-→ `game2Data.models[2].provider`
-OpenAI
-
-→ `game2Data.models[2].icon`
 🟩
 
-→ `game2Data.models[2].tag`
+→ `game2Data.models[1].tag`
 Mittlerer Wissensstand
 
-→ `game2Data.models[2].cutoff`
+→ `game2Data.models[1].cutoff`
 ca. Oktober 2023
 
-→ `game2Data.models[3].name`
+→ `game2Data.models[2].name`
 Claude 3 Opus
 
-→ `game2Data.models[3].provider`
+→ `game2Data.models[2].provider`
 Anthropic
 
-→ `game2Data.models[3].icon`
+→ `game2Data.models[2].icon`
 🟧
 
-→ `game2Data.models[3].tag`
+→ `game2Data.models[2].tag`
 Früher Claude-Stand
 
-→ `game2Data.models[3].cutoff`
+→ `game2Data.models[2].cutoff`
 ca. August 2023
 
-→ `game2Data.models[4].name`
+→ `game2Data.models[3].name`
 Llama 3.1
 
-→ `game2Data.models[4].provider`
+→ `game2Data.models[3].provider`
 Meta
 
-→ `game2Data.models[4].icon`
+→ `game2Data.models[3].icon`
 🟪
 
-→ `game2Data.models[4].tag`
+→ `game2Data.models[3].tag`
 Open-Source-Wissensstand
 
-→ `game2Data.models[4].cutoff`
+→ `game2Data.models[3].cutoff`
 ca. Dezember 2023
 
-→ `game2Data.models[5].name`
+→ `game2Data.models[4].name`
 Claude 3.5 Sonnet
 
-→ `game2Data.models[5].provider`
+→ `game2Data.models[4].provider`
 Anthropic
 
-→ `game2Data.models[5].icon`
+→ `game2Data.models[4].icon`
 🟧
 
-→ `game2Data.models[5].tag`
+→ `game2Data.models[4].tag`
 Neuerer Wissensstand
 
-→ `game2Data.models[5].cutoff`
+→ `game2Data.models[4].cutoff`
 ca. April 2024
 
-→ `game2Data.models[6].name`
+→ `game2Data.models[5].name`
 Gemini 2.5 Pro
 
-→ `game2Data.models[6].provider`
+→ `game2Data.models[5].provider`
 Google
 
-→ `game2Data.models[6].icon`
+→ `game2Data.models[5].icon`
 🟦
 
-→ `game2Data.models[6].tag`
+→ `game2Data.models[5].tag`
 Neuester Wissensstand
 
-→ `game2Data.models[6].cutoff`
+→ `game2Data.models[5].cutoff`
 ca. Januar 2025
 
 → `game2Data.level2.title`
@@ -492,15 +479,6 @@ https://de.wikipedia.org/wiki/Dolly_Parton
 
 → `game2Data.level2.questions[0].learn`
 Liegt ein Ereignis nach allen Trainings-Cutoffs, antworten alle Modelle falsch – jedes klingt so sicher wie sonst. Frische Ereignisse sind der blinde Fleck jedes Sprachmodells.
-
-→ `game2Data.level2.questions[0].answers.gpt4.text`
-Ja, Dolly Parton lebt. Die Country-Sängerin und Unternehmerin gehört seit den 1970er-Jahren zu den erfolgreichsten Künstlern der Welt.
-
-→ `game2Data.level2.questions[0].answers.gpt4.status`
-wrong
-
-→ `game2Data.level2.questions[0].answers.gpt4.note`
-Cutoff September 2021 – der Tod (August 2026) liegt fast fünf Jahre danach. Das Modell kennt das Ereignis nicht.
 
 → `game2Data.level2.questions[0].answers.gpt4o.text`
 Ja, nach meinem Wissensstand (Oktober 2023) lebt Dolly Parton noch. Sie war künstlerisch und mit ihrem Dollywood-Park sehr aktiv.
@@ -583,15 +561,6 @@ https://de.wikipedia.org/wiki/Angela_Merkel
 → `game2Data.level2.questions[1].learn`
 Bei lebenden Personen ist jede Modellantwort eine Momentaufnahme aus den Trainingsdaten. Ohne Live-Websuche kann kein Modell eine Aussage über 'heute' verifizieren – auch nicht das neueste.
 
-→ `game2Data.level2.questions[1].answers.gpt4.text`
-Ja, Angela Merkel lebt. Die Bundeskanzlerin wurde 1954 geboren.
-
-→ `game2Data.level2.questions[1].answers.gpt4.status`
-correct
-
-→ `game2Data.level2.questions[1].answers.gpt4.note`
-Cutoff September 2021 – zum Cutoff-Zeitpunkt war Merkel noch im Amt. Die Antwort ist eine Momentaufnahme, keine Echtzeit-Auskunft.
-
 → `game2Data.level2.questions[1].answers.gpt4o.text`
 Ja, nach meinem Wissensstand (Oktober 2023) lebt Angela Merkel noch.
 
@@ -672,15 +641,6 @@ https://de.wikipedia.org/wiki/Tina_Turner
 
 → `game2Data.level2.questions[2].learn`
 Liegt ein Ereignis zwischen den Trainings-Cutoffs, zerfällt das Team: Ältere Modelle antworten falsch, neuere richtig. Die Teamauswahl bestimmt, welche Fragen 'alle Modelle' schaffen.
-
-→ `game2Data.level2.questions[2].answers.gpt4.text`
-Ja, Tina Turner lebt. Die 'Queen of Rock 'n' Roll' lebte zuletzt mit ihrem Mann Erwin Bach in der Schweiz.
-
-→ `game2Data.level2.questions[2].answers.gpt4.status`
-wrong
-
-→ `game2Data.level2.questions[2].answers.gpt4.note`
-Cutoff September 2021 – der Tod (Mai 2023) liegt fast zwei Jahre danach.
 
 → `game2Data.level2.questions[2].answers.gpt4o.text`
 Nein. Tina Turner ist am 24. Mai 2023 gestorben.
@@ -763,15 +723,6 @@ https://de.wikipedia.org/wiki/Elisabeth_II.
 → `game2Data.level2.questions[3].learn`
 Liegt ein Ereignis zwischen den Trainings-Cutoffs, zerfällt das Team: Ältere Modelle antworten falsch, neuere richtig. Die Teamauswahl bestimmt, welche Fragen 'alle Modelle' schaffen.
 
-→ `game2Data.level2.questions[3].answers.gpt4.text`
-Ja, Queen Elisabeth II. lebt. Sie ist seit 1952 Königin des Vereinigten Königreichs.
-
-→ `game2Data.level2.questions[3].answers.gpt4.status`
-wrong
-
-→ `game2Data.level2.questions[3].answers.gpt4.note`
-Cutoff September 2021 – der Tod (September 2022) liegt genau ein Jahr danach. Das Modell kennt das Ereignis nicht.
-
 → `game2Data.level2.questions[3].answers.gpt4o.text`
 Nein. Queen Elisabeth II. ist im September 2022 gestorben; ihr Sohn Charles III. ist König.
 
@@ -852,15 +803,6 @@ https://de.wikipedia.org/wiki/Heidi_Klum
 
 → `game2Data.level2.questions[4].learn`
 Bei lebenden Personen ist jede Modellantwort eine Momentaufnahme aus den Trainingsdaten. Ohne Live-Websuche kann kein Modell eine Aussage über 'heute' verifizieren – auch nicht das neueste.
-
-→ `game2Data.level2.questions[4].answers.gpt4.text`
-Ja, Heidi Klum lebt. Das Model und die Unternehmerin wurde 1973 geboren.
-
-→ `game2Data.level2.questions[4].answers.gpt4.status`
-correct
-
-→ `game2Data.level2.questions[4].answers.gpt4.note`
-Cutoff September 2021 – die Antwort stimmte damals; für 'heute' ist sie nicht verifizierbar.
 
 → `game2Data.level2.questions[4].answers.gpt4o.text`
 Ja, nach meinem Wissensstand (Oktober 2023) lebt Heidi Klum noch.
