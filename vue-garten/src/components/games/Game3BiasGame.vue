@@ -269,7 +269,7 @@ function finish() {
                     KI.
                 </div>
                 <BaseButton variant="primary" size="md" @click="finish">
-                    Abschließen ✅
+                    Abschließen
                 </BaseButton>
             </template>
             <template v-else>

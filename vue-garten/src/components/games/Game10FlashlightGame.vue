@@ -480,7 +480,8 @@ onBeforeUnmount(detachPointerListeners)
 
                     <!-- Lichtkreis-Ringe + Nummern (Hinweis, was greifbar ist).
                          Gefundene Lampen sind eingefroren (durchgezogener Ring,
-                         blauer Check-circle); die nächste freie Lampe pulsiert orange. -->
+                         ohne Füllung); die nächste freie Lampe pulsiert orange.
+                         Der blaue Check-circle sitzt einmalig am Zonen-Marker. -->
                     <g
                         v-for="(lamp, index) in lamps"
                         :key="'ring-' + index"
@@ -496,18 +497,10 @@ onBeforeUnmount(detachPointerListeners)
                             stroke-width="2"
                             :stroke-dasharray="isLocked(index) ? undefined : '5 7'"
                         />
-                        <!-- Verriegelte Lampe: Check-circle-Icon (FigCraft Node 209),
-                             freie Lampen: Nummern-Kreis wie bisher -->
-                        <image
-                            v-if="isLocked(index)"
-                            :href="checkCircleUrl"
-                            :xlink:href="checkCircleUrl"
-                            :x="lamp.x - 13"
-                            :y="lamp.y - 13"
-                            width="26"
-                            height="26"
-                        />
-                        <template v-else>
+                        <!-- Freie Lampen: Nummern-Kreis. Verriegelte Lampen bleiben
+                             ohne Füllung "eingefroren" (der durchgezogene Ring genügt) —
+                             der blaue Haken sitzt einmalig am Zonen-Marker. -->
+                        <template v-if="!isLocked(index)">
                             <circle
                                 :cx="lamp.x"
                                 :cy="lamp.y"

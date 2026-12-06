@@ -21,12 +21,15 @@
 // Rechteck auf, bis das Auto komplett umrahmt ist. Die Cursor-Spitze
 // steht dabei auf der linken oberen AUTO-Ecke und läuft beim Aufziehen
 // über das Auto zur rechten unteren Ecke; der Rahmen wächst außen mit
-// Luft herum. Beim Loslassen wird der Rahmen blau und bekommt das ✓-Badge
+// Luft herum. Beim Loslassen wird der Rahmen blau und bekommt das
+// Check-circle-Badge (blauer Haken, FigCraft Node 209)
 // — exakt die Annotation-Mechanik aus dem Spiel (Level 3). Sind alle
 // drei Autos markiert, blenden die Rahmen aus und der Loop beginnt von
 // vorn. Bei prefers-reduced-motion bleibt der statische Figma-Ruhezustand
 // stehen.
 import { onBeforeUnmount, onMounted, ref } from "vue"
+// Blauer Haken (Check-circle, FigCraft Node 209) für das Rahmen-Badge
+import checkCircleUrl from "@/assets/icons/check-circle.svg"
 
 const SVG_URL = "/images/game9/game9-startscreen.svg"
 const SVG_NS = "http://www.w3.org/2000/svg"
@@ -180,7 +183,8 @@ function makeDrawRect(box) {
     return rect
 }
 
-// Fertige Markierung wie im Spiel: blauer Kasten + ✓-Badge in der Mitte.
+// Fertige Markierung wie im Spiel: blauer Kasten + Check-circle-Icon
+// (blauer Haken, FigCraft Node 209) in der Mitte.
 function makeDoneBox(box) {
     const g = document.createElementNS(SVG_NS, "g")
 
@@ -195,22 +199,15 @@ function makeDoneBox(box) {
     rect.setAttribute("stroke-width", "3")
     g.appendChild(rect)
 
-    const circle = document.createElementNS(SVG_NS, "circle")
-    circle.setAttribute("cx", String(box.x + box.width / 2))
-    circle.setAttribute("cy", String(box.y + box.height / 2))
-    circle.setAttribute("r", "13")
-    circle.setAttribute("fill", "#0b27c6")
-    g.appendChild(circle)
-
-    const check = document.createElementNS(SVG_NS, "text")
-    check.setAttribute("x", String(box.x + box.width / 2))
-    check.setAttribute("y", String(box.y + box.height / 2 + 5))
-    check.setAttribute("text-anchor", "middle")
-    check.setAttribute("font-size", "15")
-    check.setAttribute("font-weight", "bold")
-    check.setAttribute("fill", "#fff")
-    check.textContent = "✓"
-    g.appendChild(check)
+    // Haken als Check-circle-Icon (26×26, zentriert wie vorher der r-13-Kreis)
+    const img = document.createElementNS(SVG_NS, "image")
+    img.setAttribute("href", checkCircleUrl)
+    img.setAttributeNS("http://www.w3.org/1999/xlink", "xlink:href", checkCircleUrl)
+    img.setAttribute("x", String(box.x + box.width / 2 - 13))
+    img.setAttribute("y", String(box.y + box.height / 2 - 13))
+    img.setAttribute("width", "26")
+    img.setAttribute("height", "26")
+    g.appendChild(img)
 
     return g
 }
@@ -273,7 +270,7 @@ async function runLoop() {
             overlay.appendChild(drawRect)
             await drawGrow(drawRect, car, box, DRAW_MS)
             if (cancelled) return
-            // 4) Loslassen: Rahmen wird blau + ✓-Badge (wie im Spiel)
+            // 4) Loslassen: Rahmen wird blau + Check-circle-Badge (wie im Spiel)
             maus.style.transition = `transform ${PRESS_MS}ms ease-out`
             setCursor(car.x + car.width, car.y + car.height, false)
             drawRect.remove()

@@ -2723,11 +2723,11 @@ Startscreen (Figma 31:83) – im Modal von `Game1TokenGame` eingebettet, im Pano
 - [Z. 258 · Button] `Antworten prüfen`
 - [Z. 263 · Erfolgsbox-Titel] `✅ Genau richtig!`
 - [Z. 264–267 · Erfolgsbox-Text] `Fähigkeiten, Erfahrung und nachweisbare Qualifikationen zählen. Ein Hobby, das zufällig häufig bei früheren Einstellungen vorkam, sagt nichts über die Eignung aus – genau solchen Merkmalen folgt eine naive KI.`
-- [Z. 270 · Button] `Abschließen ✅`
+- [Z. 270 · Button] `Abschließen` (seit 12/2026 ohne ✅-Icon, auf Nutzer-Wunsch)
 - [Z. 275–277 · Hinweisbox Fehler] `Noch nicht ganz: Welche Kriterien sagen etwas über die tatsächliche Eignung aus – und welches Merkmal war nur eine zufällige Korrelation in den alten Daten?`
 - [Z. 280 · Button] `Erneut prüfen`
 
-(Removed: Reflexions-Screen mit Gedankenimpulsen und „Das Wichtigste“-Lernbox – auf Nutzer-Wunsch komplett entfernt; der Erfolgsscreen endet jetzt direkt mit „Abschließen ✅“. Die `impulses`-Daten sind aus game3.js gelöscht; die Reflexionsfrage bleibt als Überschrift über der Kriterien-Liste.)
+(Removed: Reflexions-Screen mit Gedankenimpulsen und „Das Wichtigste“-Lernbox – auf Nutzer-Wunsch komplett entfernt; der Erfolgsscreen endet jetzt direkt mit „Abschließen“. Die `impulses`-Daten sind aus game3.js gelöscht; die Reflexionsfrage bleibt als Überschrift über der Kriterien-Liste.)
 
 ### components/games/Game4SycophancyGame.vue
 
@@ -2806,7 +2806,7 @@ Startscreen (Figma 31:83) – im Modal von `Game1TokenGame` eingebettet, im Pano
 - [Z. 307/346 · alt-Text Bildkachel] `Bild {index + 1} (Runde {currentRound.id})` (index + 1, currentRound.id)
 - [Z. 312 · Hinweis leerer Pool] `Alle Bilder haben eine Gruppe ✔`
 - [Z. 351 · Hinweis leere Zone] `Bilder hierher ziehen`
-- [Z. 332 · Zonen-Titel] `✅ {round.groupA / round.groupB}` (**Gruppennamen stammen aus Abschnitt 2**)
+- [Z. 332 · Zonen-Titel] Check-circle-Icon (blauer Haken, FigCraft Node 209, 18 px inline) + `{round.groupA / round.groupB}` — seit 12/2026 Icon statt ✅-Emoji (**Gruppennamen stammen aus Abschnitt 2**)
 - [Z. 360 · Erfolgs-Feedback] `✅ Gelöst – {totalImages} von {totalImages} Bildern richtig!` (totalImages)
 - [Z. 361 · Regel-Auflösung] `🔑 Geheime Regel: {currentRound.rule}` (currentRound.rule — **stammt aus Teil A (Spiel-Daten)**)
 - [Z. 363 · Legende-Chip] `Gruppe A = {currentRound.groupA}` (currentRound.groupA — **stammt aus Teil A (Spiel-Daten)**)
@@ -2920,7 +2920,7 @@ Startscreen (Figma 31:83) – im Modal von `Game1TokenGame` eingebettet, im Pano
 ### components/games/Game9HumanWorkGame.vue
 
 - [Startscreen · Überschrift] `{game9Data.title}` (**stammt aus Teil A (Spiel-Daten)** — „Unsichtbare Arbeit", Figma-Frame)
-- [Startscreen · Illustration] `Game9StartArt` (SVG mit Rahmen-Zieh-Animation — der Cursor fährt nacheinander auf die linke obere Ecke jedes der drei Autos, drückt die Maustaste und zieht ein Rechteck um das Auto (mit Luft), wobei die Cursor-Spitze über das Auto zur rechten unteren Ecke läuft; beim Loslassen wird der Rahmen blau und bekommt das ✓-Badge; am Ende blenden alle Rahmen aus und der Loop startet neu — rein visuell, kein Text. Illustration etwas größer als im Frame, auf Nutzerwunsch)
+- [Startscreen · Illustration] `Game9StartArt` (SVG mit Rahmen-Zieh-Animation — der Cursor fährt nacheinander auf die linke obere Ecke jedes der drei Autos, drückt die Maustaste und zieht ein Rechteck um das Auto (mit Luft), wobei die Cursor-Spitze über das Auto zur rechten unteren Ecke läuft; beim Loslassen wird der Rahmen blau und bekommt das Check-circle-Badge — blauer Haken, FigCraft Node 209, als SVG-`<image>` 26×26, seit 12/2026 statt ✓-Textglyph; am Ende blenden alle Rahmen aus und der Loop startet neu — rein visuell, kein Text. Illustration etwas größer als im Frame, auf Nutzerwunsch)
 - [Startscreen · Aufgaben-Label] `{game9Data.task.label}` (**stammt aus Teil A (Spiel-Daten)**)
 - [Startscreen · Aufgaben-Text] `{game9Data.task.text}` (**stammt aus Teil A (Spiel-Daten)**)
 - [Startscreen · Button] `Los geht’s`
@@ -2928,14 +2928,14 @@ Startscreen (Figma 31:83) – im Modal von `Game1TokenGame` eingebettet, im Pano
 - [Z. 371 · Button] `← Intro`
 (Removed: die Versuche-Anzeige „Versuche: {attempts}“ (Z. 369) — auf Nutzer-Wunsch gelöscht; `attempts` läuft intern weiter (Erfolgs-Text Level 2).)
 - [Z. 377 · Überschrift Level 1] `Wähle alle Bilder aus, auf denen eine Zahl zu sehen ist.`
-- [Z. 405 · Auswahl-Häkchen] `✓`
+- [Z. 405 · Auswahl-Häkchen] Check-circle-Icon (blauer Haken, FigCraft Node 209, 24×24; seit 12/2026 statt ✓-Textglyph)
 - [Z. 410 · Fallback-Hinweis] `Keine Kacheln zum Spielen vorhanden.`
 - [Z. 423 · Button] `Absenden`
 - [Z. 430–432 · Erfolgs-Text] `✅ Level {currentLevel.id} geschafft — alle {correctCount} Zahlen-Kacheln gefunden!` (currentLevel.id, correctCount)
 - [Z. 435 · Button] `Weiter zu Level {currentLevel.id + 1}` (currentLevel.id + 1)
 - [Z. 442 · Überschrift Level 2] `Ordne jedes Bild über die passende Beschreibung.` (seit 12/2026 — vorher „Verbind jedes Bild mit der passenden Beschreibung.“)
 - [Z. 444 · Aufgaben-Hinweis] `Ziehe eine Karte auf eine andere in derselben Reihe, um sie zu tauschen — Bild und Beschreibung gehören untereinander. Prüfe dann dein Ergebnis.`
-- [Z. 477 · Karten-Häkchen] `✓` (erscheint seit 12/2026 auf allen zehn Karten, wenn das Level gelöst ist)
+- [Z. 477 · Karten-Häkchen] Check-circle-Icon (blauer Haken, FigCraft Node 209, 22×22; seit 12/2026 statt ✓-Textglyph — erscheint auf allen zehn Karten, wenn das Level gelöst ist)
 - [Z. 490 · Button] `Überprüfen` (Prüft Spalte für Spalte, ob Bild und Text zusammengehören)
 - [Z. 159 · Feedback falsche Prüfung] `❌ Noch nicht ganz: {n} {Paar passt/Paare passen} nicht. Tausche die Karten und prüfe erneut!` (n = falsche Spalten)
 (Removed: die Statuszeile „Richtig zugeordnet: {matchedCount} von 5“ — mit der neuen Drag-Mechanik entfallen; das alte Klick-Memory (Karte anklicken, Paar finden) ist ersetzt.)
@@ -2976,7 +2976,7 @@ Startscreen (Figma 31:83) – im Modal von `Game1TokenGame` eingebettet, im Pano
 - [Z. 274 · Überschrift] `Woran erkennt eine KI Objekte?`
 - [Z. 276–277 · Aufgaben-Text] `Bewege die drei Lichtkreise und decke die Bereiche auf, an denen eine KI wichtige Merkmale findet.`
 - [Z. 287 · aria-label] `Schwarz verdecktes Hundebild mit drei Lichtkreisen`
-- [Z. 499–525 · Lampe] verriegelte Lampe: `check-circle`-Icon — blauer Kreis mit weißem Haken (FigCraft Node 209, als SVG-`<image>` 26×26; seit 12/2026, vorher blauer Kreis + ✓-Textglyph) · freie Lampe: Nummern-Kreis `{index + 1}` (index + 1, nächstfreie Orange)
+- [Z. 499–525 · Lampe] verriegelte Lampe: eingefrorener Ring ohne Füllung und ohne Haken — der blaue Haken sitzt nur einmalig am Zonen-Marker (seit 12/2026; vorher trug die verriegelte Lampe zusätzlich das `check-circle`-Icon als SVG-`<image>` 26×26) · freie Lampe: Nummern-Kreis `{index + 1}` (index + 1, nächstfreie Orange)
 - [Z. 540–548 · Zonen-Marker] `check-circle`-Icon — blauer Kreis mit weißem Haken (FigCraft Node 209, als SVG-`<image>` 28×28 im Puls-Ring; seit 12/2026, vorher blauer ✓-Textglyph)
 - [Z. 549 · Checklisten-Chip] `Geheimbereich {index + 1}` (index + 1; `✓` gefunden / `○` offen)
 - [Z. 554–557 · Statuszeile] `Noch dunkel — beweg die orange Taschenlampe!` / `{foundCount} von {zones.length} gefunden — weiter mit der nächsten Taschenlampe!` (foundCount, zones.length)

@@ -452,8 +452,12 @@ onBeforeUnmount(() => {
                             <span v-else class="game9-tile-fallback" aria-hidden="true">
                                 {{ tile.fallback }}
                             </span>
-                            <span v-if="selectedTiles.includes(tile.id)" class="game9-tile-check">
-                                ✓
+                            <span
+                                v-if="selectedTiles.includes(tile.id)"
+                                class="game9-tile-check"
+                                aria-hidden="true"
+                            >
+                                <img :src="checkCircleUrl" alt="" />
                             </span>
                         </button>
                     </div>
@@ -524,7 +528,9 @@ onBeforeUnmount(() => {
                             <span v-else class="game9-card-fallback" aria-hidden="true">
                                 {{ pairOf(imgPairId).fallback }}
                             </span>
-                            <span v-if="levelDone" class="game9-card-check" aria-hidden="true">✓</span>
+                            <span v-if="levelDone" class="game9-card-check" aria-hidden="true">
+                                <img :src="checkCircleUrl" alt="" />
+                            </span>
                         </div>
                         <!-- Text-Karte (untere Reihe) -->
                         <div
@@ -536,7 +542,9 @@ onBeforeUnmount(() => {
                             @pointerdown="onDragStart($event, 'txt', col)"
                         >
                             <span class="game9-card-text">{{ pairOf(txtOrder[col]).text }}</span>
-                            <span v-if="levelDone" class="game9-card-check" aria-hidden="true">✓</span>
+                            <span v-if="levelDone" class="game9-card-check" aria-hidden="true">
+                                <img :src="checkCircleUrl" alt="" />
+                            </span>
                         </div>
                     </div>
                 </div>
@@ -955,21 +963,20 @@ onBeforeUnmount(() => {
     border-color: #0b27c6;
 }
 
+/* Auswahl-Häkchen: Check-circle-Icon (FigCraft Node 209) — der blaue
+   Kreis mit weißem Haken ist im Icon selbst enthalten. */
 .game9-tile-check {
     position: absolute;
     top: 0.556cqh; /* 6 px */
     left: 0.556cqh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
     width: 2.222cqh; /* 24 px */
     height: 2.222cqh;
-    border-radius: 50%;
-    background: #0b27c6;
-    color: #f2efe4;
-    font-family: var(--pp-heading-font);
-    font-weight: 700;
-    font-size: 1.204cqh; /* 13 px */
+}
+
+.game9-tile-check img {
+    display: block;
+    width: 100%;
+    height: 100%;
 }
 
 .game9-tile.wrong {
@@ -1183,20 +1190,20 @@ onBeforeUnmount(() => {
     box-shadow: 0 4px 10px rgba(74, 56, 46, 0.12);
 }
 
+/* Karten-Häkchen: Check-circle-Icon (FigCraft Node 209) — der blaue
+   Kreis mit weißem Haken ist im Icon selbst enthalten. */
 .game9-card-check {
     position: absolute;
     top: 6px;
     right: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
     width: 22px;
     height: 22px;
-    border-radius: 50%;
-    background: #0b27c6;
-    color: #f2efe4;
-    font-size: 12px;
-    font-weight: 700;
+}
+
+.game9-card-check img {
+    display: block;
+    width: 100%;
+    height: 100%;
 }
 
 .game9-status {

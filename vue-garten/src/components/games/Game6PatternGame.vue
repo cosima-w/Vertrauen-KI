@@ -7,6 +7,8 @@ import TaskBox from "@/components/ui/TaskBox.vue"
 import StartButton from "@/components/ui/StartButton.vue"
 import Game6StartArt from "./Game6StartArt.vue"
 import { game6Data } from "@/data/games/game6"
+// Blauer Haken (Check-circle, FigCraft Node 209) für gelöste Zonen-Titel
+import checkCircleUrl from "@/assets/icons/check-circle.svg"
 
 const emit = defineEmits(["completed"])
 
@@ -50,8 +52,8 @@ function zoneGroup(which) {
 function zoneTitle(which) {
     const round = currentRound.value
     if (isSolved.value) {
-        const name = zoneGroup(which)
-        return name ? `✅ ${name}` : "✅ Gruppe"
+        // Der blaue Haken (Check-circle-Icon) sitzt separat im Template
+        return zoneGroup(which) || "Gruppe"
     }
     return which === "A" ? round.groupALabel : round.groupBLabel
 }
@@ -322,7 +324,15 @@ function finish() {
                         @dragleave="onDragLeave"
                         @drop="onDrop($event, which)"
                     >
-                        <div class="ptn-zone-title">{{ zoneTitle(which) }}</div>
+                        <div class="ptn-zone-title">
+                            <img
+                                v-if="isSolved"
+                                :src="checkCircleUrl"
+                                alt=""
+                                class="ptn-zone-check"
+                            />
+                            <span>{{ zoneTitle(which) }}</span>
+                        </div>
                         <div class="ptn-zone-cards">
                             <div
                                 v-for="index in zoneTiles(which)"
@@ -594,6 +604,15 @@ function finish() {
     font-weight: 700;
     font-size: 14px;
     margin-bottom: 8px;
+}
+
+/* Gelöst-Häkchen: Check-circle-Icon (FigCraft Node 209), inline vor dem Titel */
+.ptn-zone-check {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    margin-right: 4px;
+    vertical-align: -3px;
 }
 
 .ptn-zone.revealed .ptn-zone-title {
