@@ -1,6 +1,8 @@
 <script setup>
 import { useProgressStore } from "@/stores/progress"
 import { topics } from "@/data/topics"
+// Schließen-Icon aus FigCraft (Node 185)
+import iconCloseUrl from "@/assets/icons/close.svg"
 
 const emit = defineEmits(["close"])
 
@@ -22,7 +24,7 @@ const earnedTopics = topics.filter((topic) =>
                 aria-label="Abzeichen schließen"
                 @click="emit('close')"
             >
-                ×
+                <img :src="iconCloseUrl" alt="" width="34" height="34" />
             </button>
             <div class="badges-header">
                 <div class="badge-big-icon">🏆</div>
@@ -123,7 +125,8 @@ const earnedTopics = topics.filter((topic) =>
     color: #777;
 }
 
-/* Zurück-Button (gleiche Optik wie im Original-Modal-Close). */
+/* Close-Button: FigCraft-Icon (weißes Rundrechteck mit orangem Rahmen),
+   der Button ist nur die Klickfläche. Basis: style.css:862-891. */
 .close-btn {
     position: absolute;
     top: 0.9rem;
@@ -131,17 +134,20 @@ const earnedTopics = topics.filter((topic) =>
     width: 34px;
     height: 34px;
     padding: 0;
-    font-size: 1.4rem;
-    line-height: 1;
     border: none;
-    border-radius: 50%;
-    background: #f2f2f2;
-    color: #555;
+    background: none;
     cursor: pointer;
+    transition: transform 0.2s ease;
 }
 
 .close-btn:hover {
-    background: #e6e6e6;
+    transform: scale(1.08);
+}
+
+.close-btn img {
+    display: block;
+    width: 100%;
+    height: 100%;
 }
 
 @media (max-width: 900px) {

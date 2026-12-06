@@ -8,6 +8,8 @@ import TaskBox from "@/components/ui/TaskBox.vue"
 import StartButton from "@/components/ui/StartButton.vue"
 import Game10StartArt from "./Game10StartArt.vue"
 import { game10Data } from "@/data/games/game10"
+// Blauer Haken (Check-circle) aus FigCraft (Node 209) für Lampen/Zonen-Marker
+import checkCircleUrl from "@/assets/icons/check-circle.svg"
 
 // Mini-Game 10 „Bilderkennung": Ein Hundebild ist vollständig schwarz
 // verdeckt. Mit drei unabhängig beweglichen Lichtkreisen (Taschenlampen-Effekt,
@@ -478,7 +480,7 @@ onBeforeUnmount(detachPointerListeners)
 
                     <!-- Lichtkreis-Ringe + Nummern (Hinweis, was greifbar ist).
                          Gefundene Lampen sind eingefroren (durchgezogener Ring,
-                         blauer ✓); die nächste freie Lampe pulsiert orange. -->
+                         blauer Check-circle); die nächste freie Lampe pulsiert orange. -->
                     <g
                         v-for="(lamp, index) in lamps"
                         :key="'ring-' + index"
@@ -494,23 +496,36 @@ onBeforeUnmount(detachPointerListeners)
                             stroke-width="2"
                             :stroke-dasharray="isLocked(index) ? undefined : '5 7'"
                         />
-                        <circle
-                            :cx="lamp.x"
-                            :cy="lamp.y"
-                            r="13"
-                            :fill="isLocked(index) ? '#0b27c6' : index === nextLampIndex ? '#e0673c' : 'rgba(255, 255, 255, 0.85)'"
+                        <!-- Verriegelte Lampe: Check-circle-Icon (FigCraft Node 209),
+                             freie Lampen: Nummern-Kreis wie bisher -->
+                        <image
+                            v-if="isLocked(index)"
+                            :href="checkCircleUrl"
+                            :xlink:href="checkCircleUrl"
+                            :x="lamp.x - 13"
+                            :y="lamp.y - 13"
+                            width="26"
+                            height="26"
                         />
-                        <text
-                            :x="lamp.x"
-                            :y="lamp.y + 5"
-                            text-anchor="middle"
-                            font-size="15"
-                            font-weight="bold"
-                            :fill="isLocked(index) || index === nextLampIndex ? '#fff' : '#e0673c'"
-                        >{{ isLocked(index) ? "✓" : index + 1 }}</text>
+                        <template v-else>
+                            <circle
+                                :cx="lamp.x"
+                                :cy="lamp.y"
+                                r="13"
+                                :fill="index === nextLampIndex ? '#e0673c' : 'rgba(255, 255, 255, 0.85)'"
+                            />
+                            <text
+                                :x="lamp.x"
+                                :y="lamp.y + 5"
+                                text-anchor="middle"
+                                font-size="15"
+                                font-weight="bold"
+                                :fill="index === nextLampIndex ? '#fff' : '#e0673c'"
+                            >{{ index + 1 }}</text>
+                        </template>
                     </g>
 
-                    <!-- Gefundene Zonen: blauer Puls-Ring + Häkchen -->
+                    <!-- Gefundene Zonen: blauer Puls-Ring + Check-circle-Icon -->
                     <g v-for="zone in zones" :key="'zone-' + zone.id" pointer-events="none">
                         <g v-if="isFound(zone)">
                             <circle
@@ -522,14 +537,15 @@ onBeforeUnmount(detachPointerListeners)
                                 stroke="#0b27c6"
                                 stroke-width="3"
                             />
-                            <text
-                                :x="zone.px"
-                                :y="zone.py + 8"
-                                text-anchor="middle"
-                                font-size="26"
-                                font-weight="bold"
-                                fill="#0b27c6"
-                            >✓</text>
+                            <!-- Haken als Check-circle-Icon (FigCraft Node 209) -->
+                            <image
+                                :href="checkCircleUrl"
+                                :xlink:href="checkCircleUrl"
+                                :x="zone.px - 14"
+                                :y="zone.py - 14"
+                                width="28"
+                                height="28"
+                            />
                         </g>
                     </g>
                 </svg>

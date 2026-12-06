@@ -8,6 +8,8 @@ import TaskBox from "@/components/ui/TaskBox.vue"
 import StartButton from "@/components/ui/StartButton.vue"
 import Game9StartArt from "./Game9StartArt.vue"
 import { game9Data } from "@/data/games/game9"
+// Blauer Haken (Check-circle) aus FigCraft (Node 209) für die Topf-Marker
+import checkCircleUrl from "@/assets/icons/check-circle.svg"
 
 const emit = defineEmits(["completed"])
 
@@ -620,20 +622,16 @@ onBeforeUnmount(() => {
                                 stroke="#0b27c6"
                                 stroke-width="3"
                             />
-                            <circle
-                                :cx="box.x + box.w / 2"
-                                :cy="box.y + box.h / 2"
-                                r="13"
-                                fill="#0b27c6"
+                            <!-- Haken als Check-circle-Icon (FigCraft Node 209),
+                                 zentriert in der Box (26×26 wie vorher r=13) -->
+                            <image
+                                :href="checkCircleUrl"
+                                :xlink:href="checkCircleUrl"
+                                :x="box.x + box.w / 2 - 13"
+                                :y="box.y + box.h / 2 - 13"
+                                width="26"
+                                height="26"
                             />
-                            <text
-                                :x="box.x + box.w / 2"
-                                :y="box.y + box.h / 2 + 5"
-                                text-anchor="middle"
-                                font-size="15"
-                                font-weight="bold"
-                                fill="#fff"
-                            >✓</text>
                         </g>
 
                         <!-- Live gezogenes Rechteck -->

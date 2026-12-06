@@ -2944,7 +2944,7 @@ Startscreen (Figma 31:83) – im Modal von `Game1TokenGame` eingebettet, im Pano
 - [Z. 510 · Überschrift Level 3] `Umrande das Objekt!`
 - [Z. 519 · aria-label] `Regal mit vielen Blumentöpfen`
 - [Z. 539 · SVG-Fallback-Text] `Bild fehlt`
-- [Z. 585 · SVG-Häkchen] `✓`
+- [Z. 624–634 · Topf-Marker] `check-circle`-Icon — blauer Kreis mit weißem Haken (FigCraft Node 209, als SVG-`<image>` 26×26 zentriert in der Box; seit 12/2026, vorher blauer Kreis + ✓-Textglyph)
 - [Z. 620–622 · Erfolgs-Text] `✅ Level {currentLevel.id} geschafft — alle {pots.length} Blumentöpfe umrandet ({wrongClicks} Fehlversuch/e)!` (currentLevel.id, pots.length, wrongClicks)
 - [Z. 626 · Button] `Zur Aufklärung →` / `Weiter zu Level {currentLevel.id + 1}` (currentLevel.id + 1)
 - [Z. 632–633 · Statuszeile] `Umrandet: {foundIds.length} von {pots.length} · Fehlversuche: {wrongClicks}` (foundIds.length, pots.length, wrongClicks — „· Versuche“ auf Nutzer-Wunsch entfernt)
@@ -2976,8 +2976,8 @@ Startscreen (Figma 31:83) – im Modal von `Game1TokenGame` eingebettet, im Pano
 - [Z. 274 · Überschrift] `Woran erkennt eine KI Objekte?`
 - [Z. 276–277 · Aufgaben-Text] `Bewege die drei Lichtkreise und decke die Bereiche auf, an denen eine KI wichtige Merkmale findet.`
 - [Z. 287 · aria-label] `Schwarz verdecktes Hundebild mit drei Lichtkreisen`
-- [Z. 514 · Lampen-Badge] `✓` / `{index + 1}` (index + 1)
-- [Z. 536 · SVG-Häkchen] `✓`
+- [Z. 499–525 · Lampe] verriegelte Lampe: `check-circle`-Icon — blauer Kreis mit weißem Haken (FigCraft Node 209, als SVG-`<image>` 26×26; seit 12/2026, vorher blauer Kreis + ✓-Textglyph) · freie Lampe: Nummern-Kreis `{index + 1}` (index + 1, nächstfreie Orange)
+- [Z. 540–548 · Zonen-Marker] `check-circle`-Icon — blauer Kreis mit weißem Haken (FigCraft Node 209, als SVG-`<image>` 28×28 im Puls-Ring; seit 12/2026, vorher blauer ✓-Textglyph)
 - [Z. 549 · Checklisten-Chip] `Geheimbereich {index + 1}` (index + 1; `✓` gefunden / `○` offen)
 - [Z. 554–557 · Statuszeile] `Noch dunkel — beweg die orange Taschenlampe!` / `{foundCount} von {zones.length} gefunden — weiter mit der nächsten Taschenlampe!` (foundCount, zones.length)
 - [Z. 562 · Erfolgs-Text] `✅ Alle {zones.length} Bereiche gefunden!` (zones.length)

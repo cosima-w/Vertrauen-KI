@@ -173,7 +173,7 @@ CAPTCHA-Klicken, Bildbeschreibungen und Objekt-Markierungen sind reale Aufgaben,
 - Aufgabentext: siehe Abschnitt 5
 - aria-label der Szene: `Regal mit vielen Blumentöpfen`
 - Fallback-Text im Bild (wenn Foto fehlt): `Bild fehlt`
-- Häkchen im gefundenen Topf: `✓`
+- Häkchen im gefundenen Topf: `check-circle`-Icon — blauer Kreis mit weißem Haken (FigCraft Node 209; seit 12/2026, vorher ✓-Textglyph)
 - Status: `Umrandet: {Gefunden} von {Gesamt} · Fehlversuche: {Fehlversuche} · Versuche: {Versuche}` (Fehlversuche-Anteil nur bei Fehlversuchen)
 - (Entfernt: Button `💡 Lösung zeigen` — auf Nutzer-Wunsch gelöscht, Level 3 hat keinen Lösungs-Button mehr.)
 - Level-geschafft-Box: `✅ Level {id} geschafft — alle {Gesamt} Blumentöpfe umrandet ({Fehlversuche} {Fehlversuch|Fehlversuche})!` (Klammer-Anteil nur bei Fehlversuchen)

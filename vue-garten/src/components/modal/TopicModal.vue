@@ -7,6 +7,10 @@ import { gameRegistry } from "@/games/registry"
 import TopicDetails from "./TopicDetails.vue"
 import QuizView from "./QuizView.vue"
 import CompletionOverlay from "./CompletionOverlay.vue"
+// Fenster-Icons aus FigCraft (Node 185/194/178): Schließen, Verkleinern, Vergrößern
+import iconCloseUrl from "@/assets/icons/close.svg"
+import iconMinimizeUrl from "@/assets/icons/minimize.svg"
+import iconMaximizeUrl from "@/assets/icons/maximize.svg"
 
 const props = defineProps({
     topic: {
@@ -151,7 +155,9 @@ onBeforeUnmount(() => {
 <template>
     <div v-if="props.topic" class="modal-overlay" @click.self="close">
         <div class="modal-content" :class="{ expanded: expanded }">
-            <button class="close-btn" type="button" aria-label="Schließen" @click="close">×</button>
+            <button class="close-btn" type="button" aria-label="Schließen" @click="close">
+                <img :src="iconCloseUrl" alt="" width="35" height="35" />
+            </button>
 
             <button
                 class="expand-btn"
@@ -160,7 +166,12 @@ onBeforeUnmount(() => {
                 :aria-label="expanded ? 'Overlay verkleinern' : 'Große Ansicht öffnen'"
                 @click.stop.prevent="toggleExpand"
             >
-                {{ expanded ? "↙" : "↗" }}
+                <img
+                    :src="expanded ? iconMinimizeUrl : iconMaximizeUrl"
+                    alt=""
+                    width="42"
+                    height="42"
+                />
             </button>
 
             <button
@@ -308,23 +319,32 @@ onBeforeUnmount(() => {
     }
 }
 
+/* Close-/Expand-Buttons zeigen die FigCraft-Fenster-Icons (weißes
+   Rundrechteck mit orangem Rahmen inklusive) — der Button selbst ist nur
+   noch die hitzfläche drumherum. */
 .close-btn {
     position: absolute;
     top: 12px;
     right: 15px;
     width: 35px;
     height: 35px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #e0673c;
-    font-size: 28px;
+    padding: 0;
+    border: none;
+    background: none;
     cursor: pointer;
     z-index: 10000;
+    transition: transform 0.2s ease;
 }
 
 .close-btn:hover {
-    color: #c9552e;
+    transform: scale(1.08);
+}
+
+.close-btn img,
+.expand-btn img {
+    display: block;
+    width: 100%;
+    height: 100%;
 }
 
 .expand-btn {
@@ -333,24 +353,19 @@ onBeforeUnmount(() => {
     top: 18px;
     width: 42px;
     height: 42px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #fff;
-    color: #e0673c;
-    border: 1px solid #ffd8c9;
+    padding: 0;
+    border: none;
+    /* abgerundet wie das Icon (rx 9 bei 40px), damit der Schatten mitfolgt */
     border-radius: 10px;
+    background: none;
     cursor: pointer;
-    font-size: 22px;
     box-shadow: 0 3px 12px rgba(224, 103, 60, 0.16);
     z-index: 10000;
     transition:
-        background 0.2s ease,
         transform 0.2s ease;
 }
 
 .expand-btn:hover {
-    background: #ffece3;
     transform: scale(1.05);
 }
 
@@ -389,7 +404,6 @@ onBeforeUnmount(() => {
     top: 20px;
     width: 46px;
     height: 46px;
-    font-size: 23px;
     z-index: 100000;
 }
 

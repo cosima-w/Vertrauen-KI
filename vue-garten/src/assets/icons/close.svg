@@ -1,0 +1,6 @@
+<!-- Icon „close" (Schließen) — FigCraft Node 185 (Masterarbeit - Desktop - 73):
+     weißes Rundrechteck mit orangem Rahmen, orangenes ×. 40×40. -->
+<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="1" y="1" width="38" height="38" rx="9" fill="#FFFFFF" stroke="#E56837" stroke-width="2" />
+  <path d="M27.25 13.75L11.75 29.25M11.75 13.75L27.25 29.25" stroke="#E56837" stroke-width="2.583" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

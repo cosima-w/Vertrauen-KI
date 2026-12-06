@@ -1054,7 +1054,7 @@ Diese Texte stehen **direkt im Code der Komponenten** (nicht in den Daten-Dateie
 ### components/progress/BadgesOverlay.vue
 
 - [Z. 22 · aria-label] `Abzeichen schließen`
-- [Z. 25 · Schließen-Button] `×`
+- [Z. 25–26 · Schließen-Button] `close`-Icon — weißes Rundrechteck mit orangem Rahmen und × (FigCraft Node 185, als `img` 34×34; der Button ist nur die Klickfläche — seit 12/2026, vorher Textglyph `×` auf grauem Kreis)
 - [Z. 28 · Icon] `🏆`
 - [Z. 29 · Überschrift] `Meine Abzeichen`
 - [Z. 31 · Statuszeile] `{earnedTopics.length} von {topics.length} Abzeichen gesammelt` (earnedTopics.length, topics.length)
@@ -1067,8 +1067,8 @@ Diese Texte stehen **direkt im Code der Komponenten** (nicht in den Daten-Dateie
 ### components/modal/TopicModal.vue
 
 - [Z. 140 · aria-label Schließen-Button] `Schließen`
-- [Z. 140 · Schließen-Symbol] `×`
-- [Z. 145–149 · Buttons Großansicht (ternär)] `Overlay verkleinern` / `Große Ansicht öffnen` · Symbole `↙` / `↗`
+- [Z. 154–156 · Schließen-Button] `close`-Icon — weißes Rundrechteck mit orangem Rahmen und × (FigCraft Node 185, als `img` 35×35; der Button ist nur die Klickfläche — seit 12/2026, vorher Textglyph `×`)
+- [Z. 158–168 · Buttons Großansicht (ternär)] `Overlay verkleinern` / `Große Ansicht öffnen` · Symbole: `minimize`-Icon (Pfeile zur Ecke, FigCraft Node 194) ausgeklappt / `maximize`-Icon (Pfeile nach außen, FigCraft Node 178) eingeklappt — weißes Rundrechteck mit orangem Rahmen als `img`; der Button ist nur die Klickfläche mit Schatten (seit 12/2026, vorher Textglyphen `↙` / `↗`)
 - [Z. 179 · Abschnitts-Label] `01 / THEMA`
 - [Z. 193 · Abschnitts-Label] `02 / INFORMATION`
 - [Z. 195 · Überschrift] `Entdecke das Thema`
