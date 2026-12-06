@@ -169,8 +169,8 @@ onBeforeUnmount(() => {
                 <img
                     :src="expanded ? iconMinimizeUrl : iconMaximizeUrl"
                     alt=""
-                    width="42"
-                    height="42"
+                    width="35"
+                    height="35"
                 />
             </button>
 
@@ -351,12 +351,12 @@ onBeforeUnmount(() => {
     position: absolute;
     left: 16px;
     top: 18px;
-    width: 42px;
-    height: 42px;
+    width: 35px;
+    height: 35px;
     padding: 0;
     border: none;
     /* abgerundet wie das Icon (rx 9 bei 40px), damit der Schatten mitfolgt */
-    border-radius: 10px;
+    border-radius: 9px;
     background: none;
     cursor: pointer;
     box-shadow: 0 3px 12px rgba(224, 103, 60, 0.16);
@@ -402,8 +402,8 @@ onBeforeUnmount(() => {
     position: fixed;
     left: 20px;
     top: 20px;
-    width: 46px;
-    height: 46px;
+    width: 35px;
+    height: 35px;
     z-index: 100000;
 }
 

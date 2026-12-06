@@ -64,8 +64,8 @@ export const ImKontext = {
       <div style="padding: 24px; background: #fdf6f1; font-family: sans-serif;">
         <div style="position: relative; width: 320px; height: 130px; background: #fff; border-radius: 20px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);">
           <button type="button" aria-label="Große Ansicht öffnen"
-            style="position: absolute; left: 16px; top: 18px; width: 42px; height: 42px; padding: 0; border: none; background: none; border-radius: 10px; cursor: pointer; box-shadow: 0 3px 12px rgba(224, 103, 60, 0.16);">
-            <img src="${iconMaximize}" alt="" width="42" height="42" style="display: block; width: 100%; height: 100%;" />
+            style="position: absolute; left: 16px; top: 18px; width: 35px; height: 35px; padding: 0; border: none; background: none; border-radius: 9px; cursor: pointer; box-shadow: 0 3px 12px rgba(224, 103, 60, 0.16);">
+            <img src="${iconMaximize}" alt="" width="35" height="35" style="display: block; width: 100%; height: 100%;" />
           </button>
           <button type="button" aria-label="Schließen"
             style="position: absolute; top: 12px; right: 15px; width: 35px; height: 35px; padding: 0; border: none; background: none; cursor: pointer;">
