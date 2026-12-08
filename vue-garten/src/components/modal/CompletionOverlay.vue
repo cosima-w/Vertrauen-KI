@@ -1,4 +1,8 @@
 <script setup>
+import { computed } from "vue"
+// Zentrale Overlay-Texte: Änderungen bitte in src/data/overlays.js vornehmen
+import { overlayTexts, fillOverlayText } from "@/data/overlays"
+
 const props = defineProps({
     topic: {
         type: Object,
@@ -7,25 +11,31 @@ const props = defineProps({
 })
 
 const emit = defineEmits(["close"])
+
+const completionText = computed(() =>
+    fillOverlayText(overlayTexts.completion.text, { name: props.topic.name }),
+)
 </script>
 
 <template>
     <div class="completion-overlay" @click.self="emit('close')">
         <div class="completion-card">
-            <div class="completion-stars">✦ ✨ ✦</div>
-            <div class="completion-icon">🏆</div>
-            <h2>Geschafft!</h2>
-            <p>Du hast {{ props.topic.name }} abgeschlossen.</p>
+            <div class="completion-stars">{{ overlayTexts.completion.stars }}</div>
+            <div class="completion-icon">{{ overlayTexts.completion.icon }}</div>
+            <h2>{{ overlayTexts.completion.title }}</h2>
+            <p>{{ completionText }}</p>
 
             <div class="earned-badge">
                 <img :src="props.topic.badge.image" :alt="props.topic.badge.name" />
                 <div>
-                    <small>NEUES ABZEICHEN</small>
+                    <small>{{ overlayTexts.completion.badgeLabel }}</small>
                     <strong>{{ props.topic.badge.name }}</strong>
                 </div>
             </div>
 
-            <button class="completion-close" type="button" @click="emit('close')">Weiter</button>
+            <button class="completion-close" type="button" @click="emit('close')">
+                {{ overlayTexts.completion.button }}
+            </button>
         </div>
     </div>
 </template>

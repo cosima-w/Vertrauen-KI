@@ -4,6 +4,8 @@ _Stand: 20.11.2026 · Ausgelagert aus `Website-Texte.md`. Themen & allgemeine Ob
 
 **Pro Spiel:** Teil A = Inhalts-Texte aus der Daten-Datei (`game1.js` … `game11.js`), Teil B = Oberflächen-Texte der Spiel-Komponente.
 
+> **Kleine Overlays (Belohnungs-Fenster „Geschafft!“, Abzeichen-Übersicht, kleines Themen-Fenster, Fensterrand-Knöpfe):** Diese Texte liegen seit 12/2026 direkt in `vue-garten/src/data/overlays.js` — dort ändern, ohne Umweg über diesen Katalog. Die Datei ist kommentiert und listet alle Texte mit ihren Platzhaltern (`{name}`, `{earned}`, `{total}`).
+
 ## So bearbeitest du diesen Katalog
 
 - **Teil A (Spiel-Daten):** Ändere nur den Text UNTER einer `→`-Zeile. Die `→`-Zeile selbst (den Pfad in Backticks) nicht verändern – sie sagt mir, wo der Text im Code liegt.

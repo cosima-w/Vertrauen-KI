@@ -1,5 +1,7 @@
 <script setup>
 import BaseButton from "@/components/ui/BaseButton.vue"
+// Zentrale Overlay-Texte: Änderungen bitte in src/data/overlays.js vornehmen
+import { overlayTexts } from "@/data/overlays"
 
 const props = defineProps({
     topic: {
@@ -37,12 +39,14 @@ const emit = defineEmits(["navigate"])
 
         <p class="detail-description">{{ props.topic.description }}</p>
 
-        <div v-if="props.completed" class="completed-label">✓ Thema abgeschlossen</div>
+        <div v-if="props.completed" class="completed-label">
+            {{ overlayTexts.details.completedLabel }}
+        </div>
     </div>
 
-    <h3>Informationen</h3>
+    <h3>{{ overlayTexts.details.infoTitle }}</h3>
 
-    <p class="detail-hint">Klicke oben links auf den Pfeil, um die ausführliche Ansicht zu öffnen.</p>
+    <p class="detail-hint">{{ overlayTexts.details.hint }}</p>
 
     <div class="related-wrapper">
         <BaseButton

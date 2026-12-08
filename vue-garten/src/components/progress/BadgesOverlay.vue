@@ -1,6 +1,9 @@
 <script setup>
+import { computed } from "vue"
 import { useProgressStore } from "@/stores/progress"
 import { topics } from "@/data/topics"
+// Zentrale Overlay-Texte: Änderungen bitte in src/data/overlays.js vornehmen
+import { overlayTexts, fillOverlayText } from "@/data/overlays"
 // Schließen-Icon aus FigCraft (Node 185)
 import iconCloseUrl from "@/assets/icons/close.svg"
 
@@ -13,6 +16,13 @@ const progress = useProgressStore()
 const earnedTopics = topics.filter((topic) =>
     progress.earnedBadges.includes(topic.id),
 )
+
+const counterText = computed(() =>
+    fillOverlayText(overlayTexts.badges.counter, {
+        earned: earnedTopics.length,
+        total: topics.length,
+    }),
+)
 </script>
 
 <template>
@@ -21,29 +31,27 @@ const earnedTopics = topics.filter((topic) =>
             <button
                 class="close-btn"
                 type="button"
-                aria-label="Abzeichen schließen"
+                :aria-label="overlayTexts.badges.closeLabel"
                 @click="emit('close')"
             >
                 <img :src="iconCloseUrl" alt="" width="34" height="34" />
             </button>
             <div class="badges-header">
-                <div class="badge-big-icon">🏆</div>
-                <h2>Meine Abzeichen</h2>
-                <p>
-                    {{ earnedTopics.length }} von {{ topics.length }} Abzeichen gesammelt
-                </p>
+                <div class="badge-big-icon">{{ overlayTexts.badges.icon }}</div>
+                <h2>{{ overlayTexts.badges.title }}</h2>
+                <p>{{ counterText }}</p>
             </div>
             <div v-if="earnedTopics.length" class="badges-grid">
                 <div v-for="topic in earnedTopics" :key="topic.id" class="badge-card">
                     <img :src="topic.badge.image" :alt="topic.badge.name" />
                     <strong>{{ topic.badge.name }}</strong>
-                    <small>✓ Erhalten</small>
+                    <small>{{ overlayTexts.badges.earnedLabel }}</small>
                 </div>
             </div>
             <div v-else class="badges-grid">
                 <div class="badges-empty">
-                    Noch kein Abzeichen gesammelt.<br>
-                    Schließe ein Thema mit dem Quiz oder Mini-Spiel ab.
+                    {{ overlayTexts.badges.emptyLine1 }}<br />
+                    {{ overlayTexts.badges.emptyLine2 }}
                 </div>
             </div>
         </section>

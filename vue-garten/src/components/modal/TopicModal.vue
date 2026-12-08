@@ -7,6 +7,8 @@ import { gameRegistry } from "@/games/registry"
 import TopicDetails from "./TopicDetails.vue"
 import QuizView from "./QuizView.vue"
 import CompletionOverlay from "./CompletionOverlay.vue"
+// Zentrale Overlay-Texte: Änderungen bitte in src/data/overlays.js vornehmen
+import { overlayTexts } from "@/data/overlays"
 // Fenster-Icons aus FigCraft (Node 185/194/178): Schließen, Verkleinern, Vergrößern
 import iconCloseUrl from "@/assets/icons/close.svg"
 import iconMinimizeUrl from "@/assets/icons/minimize.svg"
@@ -203,15 +205,20 @@ onBeforeUnmount(() => {
 <template>
     <div v-if="props.topic" class="modal-overlay" @click.self="close">
         <div class="modal-content" :class="{ expanded: expanded }">
-            <button class="close-btn" type="button" aria-label="Schließen" @click="close">
+            <button
+                class="close-btn"
+                type="button"
+                :aria-label="overlayTexts.modal.closeLabel"
+                @click="close"
+            >
                 <img :src="iconCloseUrl" alt="" width="35" height="35" />
             </button>
 
             <button
                 class="expand-btn"
                 type="button"
-                :title="expanded ? 'Overlay verkleinern' : 'Große Ansicht öffnen'"
-                :aria-label="expanded ? 'Overlay verkleinern' : 'Große Ansicht öffnen'"
+                :title="expanded ? overlayTexts.modal.collapseLabel : overlayTexts.modal.expandLabel"
+                :aria-label="expanded ? overlayTexts.modal.collapseLabel : overlayTexts.modal.expandLabel"
                 @click.stop.prevent="toggleExpand"
             >
                 <img
@@ -226,10 +233,10 @@ onBeforeUnmount(() => {
                 v-if="!panoMode"
                 class="game-jump-btn"
                 type="button"
-                title="Direkt zum Mini-Game springen"
+                :title="overlayTexts.modal.jumpTitle"
                 @click.stop.prevent="scrollToGame"
             >
-                Zum Spiel
+                {{ overlayTexts.modal.jumpLabel }}
             </button>
 
             <div class="modal-inner">
