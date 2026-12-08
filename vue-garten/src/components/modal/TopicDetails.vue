@@ -44,10 +44,6 @@ const emit = defineEmits(["navigate"])
         </div>
     </div>
 
-    <h3>{{ overlayTexts.details.infoTitle }}</h3>
-
-    <p class="detail-hint">{{ overlayTexts.details.hint }}</p>
-
     <div class="related-wrapper">
         <BaseButton
             v-for="relatedTopic in props.related"
@@ -108,23 +104,6 @@ const emit = defineEmits(["navigate"])
     font-family: var(--pp-heading-font);
     font-size: 12px;
     font-weight: 600;
-}
-
-h3 {
-    margin: 0 0 8px;
-    color: #333;
-    font-family: var(--pp-heading-font);
-    font-size: 20px;
-    font-weight: 700;
-    letter-spacing: -0.2px;
-}
-
-.detail-hint {
-    margin: 0 0 6px;
-    color: #6b5f58;
-    font-family: var(--pp-body-font);
-    font-size: 14px;
-    line-height: 1.6;
 }
 
 .related-wrapper {
