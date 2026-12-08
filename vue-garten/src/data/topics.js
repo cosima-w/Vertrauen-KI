@@ -1,11 +1,12 @@
 export const topics = [
     {
         "id": 1,
-        "name": "Kernbereich 1",
+        "name": "Halluzinationen",
         "x": 120,
         "y": 120,
         "img": "images/thema1.jpg",
-        "description": "Dies ist die Hauptinformation zu Kernbereich 1. Hier kannst du später deinen eigenen Beschreibungstext für dieses Thema eintragen.",
+        "description": "Bei Halluzinationen handelt es sich um faktisch falsche Informationen, die überzeugend und selbstsicher formuliert sind.",
+        "relatedIds": [5, 7, 6],
         "details": [
             {
                 "title": "Grundlagen",
@@ -41,11 +42,12 @@ export const topics = [
     },
     {
         "id": 2,
-        "name": "Kernbereich 2",
+        "name": "Knowledge Cutoff",
         "x": 410,
         "y": 65,
         "img": "images/thema2.jpg",
-        "description": "Dies ist die Hauptinformation zu Kernbereich 2. Hier kannst du später deinen eigenen Beschreibungstext für dieses Thema eintragen.",
+        "description": "Der Knowledge Cutoff beschreibt den Zeitpunkt, an dem die Datensammlung stoppt, mit der die KI trainiert wurde. Das ist die Wissensgrenze. Alles, was nach diesem Zeitpunkt passiert, kennt das KI-Modell nicht aus den Trainingsdaten.",
+        "relatedIds": [7, 6, 1],
         "details": [
             {
                 "title": "Grundlagen",
@@ -81,11 +83,12 @@ export const topics = [
     },
     {
         "id": 3,
-        "name": "Kernbereich 3",
+        "name": "Bias",
         "x": 720,
         "y": 155,
         "img": "images/thema3.jpg",
-        "description": "Dies ist die Hauptinformation zu Kernbereich 3. Hier kannst du später deinen eigenen Beschreibungstext für dieses Thema eintragen.",
+        "description": "Bias beschreibt die Verzerrung in KI-Modellen, die auf unausgewogenen Trainingsdaten basiert. Diese Verzerrung kann sich beispielsweise in Form von rassistischen oder sexistischen Outputs zeigen.",
+        "relatedIds": [7, 6],
         "details": [
             {
                 "title": "Grundlagen",
@@ -121,11 +124,12 @@ export const topics = [
     },
     {
         "id": 4,
-        "name": "Kernbereich 4",
+        "name": "Sycophancy",
         "x": 1060,
         "y": 80,
         "img": "images/thema4.jpg",
-        "description": "Dies ist die Hauptinformation zu Kernbereich 4. Hier kannst du später deinen eigenen Beschreibungstext für dieses Thema eintragen.",
+        "description": "Sycophancy beschreibt die Tendenz von Sprachmodellen, ihre Antworten gezielt an die geäußerten Überzeugungen der Nutzer anzupassen.",
+        "relatedIds": [6],
         "details": [
             {
                 "title": "Grundlagen",
@@ -161,11 +165,12 @@ export const topics = [
     },
     {
         "id": 5,
-        "name": "Kernbereich 5",
+        "name": "Tokens",
         "x": 1430,
         "y": 180,
         "img": "images/thema5.jpg",
-        "description": "Dies ist die Hauptinformation zu Kernbereich 5. Hier kannst du später deinen eigenen Beschreibungstext für dieses Thema eintragen.",
+        "description": "Ein Token ist die kleinste sprachliche Einheit, in die ein Text von einer KI zerlegt wird, um ihn zu verarbeiten.",
+        "relatedIds": [7, 6, 1],
         "details": [
             {
                 "title": "Grundlagen",
@@ -201,11 +206,12 @@ export const topics = [
     },
     {
         "id": 6,
-        "name": "Technik 1",
+        "name": "Training",
         "x": 220,
         "y": 330,
         "img": "images/thema6.jpg",
-        "description": "Dies ist die Hauptinformation zu Technik 1. Hier kannst du später deinen eigenen Beschreibungstext für dieses Thema eintragen.",
+        "description": "Durch das Training lernen die KI-Modelle mit großen Datenmengen Sprachmuster und Zusammenhänge. Dadurch können sie beispielsweise Texte generieren und verschiedene Aufgaben bearbeiten.",
+        "relatedIds": [7, 9, 3, 8],
         "details": [
             {
                 "title": "Grundlagen",
@@ -241,11 +247,12 @@ export const topics = [
     },
     {
         "id": 7,
-        "name": "Technik 2",
+        "name": "Trainingsdaten",
         "x": 540,
         "y": 270,
         "img": "images/thema7.jpg",
-        "description": "Dies ist die Hauptinformation zu Technik 2. Hier kannst du später deinen eigenen Beschreibungstext für dieses Thema eintragen.",
+        "description": "Trainingsdaten sind Daten, die verwendet werden, um KI-Modelle zu trainieren. Es handelt sich dabei unter anderem um Sammlungen von Texten, Bildern und Videos.",
+        "relatedIds": [6, 3, 2],
         "details": [
             {
                 "title": "Grundlagen",
@@ -281,11 +288,12 @@ export const topics = [
     },
     {
         "id": 8,
-        "name": "Technik 3",
+        "name": "Blackbox",
         "x": 860,
         "y": 390,
         "img": "images/thema8.jpg",
-        "description": "Dies ist die Hauptinformation zu Technik 3. Hier kannst du später deinen eigenen Beschreibungstext für dieses Thema eintragen.",
+        "description": "Bei KI-Systemen wird oft von einer Blackbox gesprochen. Man erhält ein Ergebnis der KI, kann aber nicht nachvollziehen, wie sie auf dieses Ergebnis kommt.",
+        "relatedIds": [6, 1, 3],
         "details": [
             {
                 "title": "Grundlagen",
@@ -321,11 +329,12 @@ export const topics = [
     },
     {
         "id": 9,
-        "name": "Technik 4",
+        "name": "Menschliche Arbeit",
         "x": 1190,
         "y": 285,
         "img": "images/thema9.jpg",
-        "description": "Dies ist die Hauptinformation zu Technik 4. Hier kannst du später deinen eigenen Beschreibungstext für dieses Thema eintragen.",
+        "description": "Hinter KI-Systemen steckt menschliche Arbeit. Menschen helfen dabei, Daten zu sammeln, vorzubereiten, zu sortieren und zu bewerten.",
+        "relatedIds": [7, 6, 3],
         "details": [
             {
                 "title": "Grundlagen",
@@ -361,11 +370,12 @@ export const topics = [
     },
     {
         "id": 10,
-        "name": "Technik 5",
+        "name": "Bilderkennung",
         "x": 1500,
         "y": 410,
         "img": "images/thema10.jpg",
-        "description": "Dies ist die Hauptinformation zu Technik 5. Hier kannst du später deinen eigenen Beschreibungstext für dieses Thema eintragen.",
+        "description": "Bei Bilderkennung geht es darum, dass KI unter anderem Objekte, Orte, Personen und Schrift in Bildern erkennt.",
+        "relatedIds": [7, 6, 3],
         "details": [
             {
                 "title": "Grundlagen",
