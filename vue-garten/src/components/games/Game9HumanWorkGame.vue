@@ -149,19 +149,17 @@ const isSelected = (type, col) =>
     selectedCard.value.type === type &&
     selectedCard.value.col === col
 
-// Klick-Tausch (Nutzerwunsch 12/2026): Erste Karte anklicken wählt sie aus
-// (blauer Rahmen), die zweite Karte derselben Reihe tauscht mit ihr. Ein
-// Klick auf die ausgewählte Karte hebt die Auswahl auf, ein Klick auf eine
-// Karte der anderen Reihe verlagert die Auswahl dorthin. Ein echter Drag
-// (mit Bewegung) löst keinen Klick aus — dafür suppressClickAfterDrag.
-let suppressClickAfterDrag = false
-
-function onCardClick(type, col) {
-    if (levelDone.value || dragging.value) return
-    if (suppressClickAfterDrag) {
-        suppressClickAfterDrag = false
-        return
-    }
+// Klick-Tausch (Nutzerwunsch 12/2026): Ein Tap ohne Bewegung wählt die
+// Karte aus (blauer Rahmen), der Tap auf eine zweite Karte derselben
+// Reihe tauscht mit ihr. Ein Tap auf die ausgewählte Karte hebt die
+// Auswahl auf, ein Tap auf eine Karte der anderen Reihe verlagert die
+// Auswahl dorthin. WICHTIG: Der Tap wird im Pointer-Flow behandelt
+// (onDragEnd, !moved) — NICHT über einen Click-Listener: Die Karte hat
+// ab pointerdown die Klasse .dragging mit pointer-events: none, der
+// Browser-targeted den Click deshalb neben der Karte und er würde nie
+// ankommen.
+function handleCardTap(type, col) {
+    if (levelDone.value) return
     const previous = selectedCard.value
     if (!previous || (previous.type === type && previous.col === col)) {
         // Nichts ausgewählt oder dieselbe Karte erneut: Auswahl setzen/heben
@@ -200,9 +198,6 @@ function dragStyle(type, col) {
 function onDragStart(event, type, col) {
     if (levelDone.value || dragging.value) return
     if (event.pointerType === "mouse" && event.button !== 0) return
-    // Nach einem Drag mit Bewegung soll der abschließende Click-Event
-    // keine Karte auswählen
-    suppressClickAfterDrag = false
     // Jede neue Bewegung macht das letzte Prüfergebnis rückgängig
     pairFeedback.value = null
     dragging.value = {
@@ -242,9 +237,12 @@ function onDragEnd(event) {
     removeDragListeners()
     const d = dragging.value
     dragging.value = null
-    if (!d || !d.moved) return
-    // Echter Zug: der abschließende Click-Event darf keine Auswahl anstoßen
-    suppressClickAfterDrag = true
+    if (!d) return
+    if (!d.moved) {
+        // Tap ohne Bewegung: Klick-Tausch (Auswahl setzen / tauschen)
+        handleCardTap(d.type, d.col)
+        return
+    }
     // Ziel: die Karte unter dem Finger/Cursor — die gezogene Karte
     // selbst ist während des Zugs pointer-events: none
     const under = document.elementFromPoint(event.clientX, event.clientY)
@@ -398,7 +396,6 @@ function enterLevel(index) {
     txtOrder.value = shuffledIds()
     dragging.value = null
     selectedCard.value = null
-    suppressClickAfterDrag = false
     pairFeedback.value = null
     foundIds.value = []
     userBoxes.value = []
@@ -575,7 +572,6 @@ onBeforeUnmount(() => {
                             data-drop="img"
                             :data-col="col"
                             @pointerdown="onDragStart($event, 'img', col)"
-                            @click="onCardClick('img', col)"
                         >
                             <img
                                 v-if="imgOk[pairOf(imgPairId).file]"
@@ -597,7 +593,6 @@ onBeforeUnmount(() => {
                             data-drop="txt"
                             :data-col="col"
                             @pointerdown="onDragStart($event, 'txt', col)"
-                            @click="onCardClick('txt', col)"
                         >
                             <span class="game9-card-text">{{ pairOf(txtOrder[col]).text }}</span>
                             <span v-if="levelDone" class="game9-card-check" aria-hidden="true">
@@ -1182,10 +1177,13 @@ onBeforeUnmount(() => {
 }
 
 /* Ausgewählte Karte (Klick-Tausch, Nutzerwunsch 12/2026): blauer Rahmen
-   wie die Kachel-Auswahl in Level 1. Falsche Karten werden nach dem
-   Prüfen bewusst NICHT markiert (Nutzerwunsch: Umrandungen weglassen). */
+   plus blauer Ring, damit die Auswahl auch bei vollflächigen Bildern
+   klar sichtbar ist (Nutzer-Rückmeldung: Umrandung als Feedback). */
 .game9-drag-card.selected {
     border-color: #0b27c6;
+    box-shadow:
+        0 0 0 3px rgba(11, 39, 198, 0.3),
+        0 4px 10px rgba(11, 39, 198, 0.25);
 }
 
 .game9-pairs-board.done .game9-drag-card {
