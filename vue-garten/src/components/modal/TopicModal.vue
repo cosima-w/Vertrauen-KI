@@ -63,9 +63,56 @@ function scrollToGame() {
     area.scrollTo({ left: area.scrollLeft + delta, behavior: "smooth" })
 }
 
+// Nach dem Wegklicken der Belohnungs-Animation (Nutzerwunsch 12/2026):
+// nach ~1,5 s automatisch zu „Verwandte Themen“ weiterscrollen. Die Logik
+// lebt bewusst hier im Modal — ersetzt der Nutzer den Abschluss-Screen,
+// bleibt sie erhalten (nur dessen close-Event wird angebunden). Der Timer
+// wird abgebrochen, wenn inzwischen das Modal schließt oder das Thema
+// wechselt.
+let relatedScrollTimer = null
+
+function cancelRelatedScroll() {
+    if (relatedScrollTimer) {
+        clearTimeout(relatedScrollTimer)
+        relatedScrollTimer = null
+    }
+}
+
+function scrollToRelated() {
+    // Standard (Große Ansicht ohne Panorama): horizontal zur Sektion
+    // „04 / Verwandte Themen“ scrollen.
+    const area = scrollArea.value
+    if (area) {
+        const target = area.querySelector(".horizontal-section.related")
+        if (!target) return
+        const delta = target.getBoundingClientRect().left - area.getBoundingClientRect().left
+        if (Math.abs(delta) < 1) return
+        area.scrollTo({ left: area.scrollLeft + delta, behavior: "smooth" })
+        return
+    }
+    // Panorama-Modus (expanded mit Panorama-Bühne, z. B. Kernbereich 1):
+    // die verwandten Themen sind die letzten Screens der Panorama-Bühne —
+    // bis ganz nach rechts rollen. Welche Screens das genau sind, ersetzt
+    // der Nutzer noch; der Sprung ans Bühnen-Ende bleibt davon unberührt.
+    const pano = document.querySelector(".modal-content .pano-wrap")
+    if (pano) {
+        pano.scrollTo({ left: pano.scrollWidth, behavior: "smooth" })
+    }
+}
+
+function handleCompletionClose() {
+    completionTopic.value = null
+    cancelRelatedScroll()
+    relatedScrollTimer = setTimeout(() => {
+        relatedScrollTimer = null
+        scrollToRelated()
+    }, 1500)
+}
+
 watch(
     () => props.topic,
     () => {
+        cancelRelatedScroll()
         nextTick(() => scrollToStartInstant())
     },
 )
@@ -108,6 +155,7 @@ function onTrackMouseDown(event) {
 }
 
 function close() {
+    cancelRelatedScroll()
     completionTopic.value = null
     emit("close")
 }
@@ -277,7 +325,7 @@ onBeforeUnmount(() => {
             <CompletionOverlay
                 v-if="completionTopic"
                 :topic="completionTopic"
-                @close="completionTopic = null"
+                @close="handleCompletionClose"
             />
         </div>
     </div>

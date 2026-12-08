@@ -2757,7 +2757,7 @@ Startscreen (Figma 31:83) – im Modal von `Game1TokenGame` eingebettet, im Pano
 - [Z. 167 · Lernbox-Titel] `⚠️ Das Wichtigste`
 - [Z. 168 · Lernbox-Text] `{game4Data.debrief.text}` (**stammt aus Teil A (Spiel-Daten)**)
 - [Z. 172 · Button] `Nochmal spielen`
-- [Z. 173 · Button] `Abschließen ✅`
+- [Z. 173 · Button] `Abschließen` (seit 12/2026 ohne ✅ — grüner Haken auf Nutzer-Wunsch entfernt)
 
 ### components/games/Game5BentoGame.vue
 
@@ -2768,7 +2768,7 @@ Startscreen (Figma 31:83) – im Modal von `Game1TokenGame` eingebettet, im Pano
 - [Z. 469 · Level-Chip] `Level {item.id}` (item.id; `🔒` wenn gesperrt)
 - [Z. 472 · Versuche] `Versuche: {attempts}` (attempts)
 - [Z. 474 · Button] `← Intro`
-- [Z. 490 · Titel] `Arbeitsfläche`
+- [Z. 490 · Titel] `Arbeitsfläche` (seit 12/2026 zeigt die Arbeitsfläche nur noch NICHT gepackte Stücke — verpackte Stücke verschwinden daraus)
 - [Z. 519 · Hinweis alles verpackt] `Alles verpackt! 🎉`
 - [Z. 537 · Kapazität] `{boxContents[box.id].length}/{box.size}` (boxContents[box.id].length, box.size)
 - [Z. 545 · Platzhalter leere Box] `frei`
@@ -2847,7 +2847,7 @@ Startscreen (Figma 31:83) – im Modal von `Game1TokenGame` eingebettet, im Pano
 - [Z. 245–249 · Debrief-Absatz] `Auch auf dem Pferde-Foto und auf dem leeren Foto meldet die KI „Schaf erkannt“, obwohl dort kein Schaf zu sehen ist. Das KI-Modell hat nicht gelernt, Schafe zu erkennen, sondern den Hintergrund. Das liegt daran, dass die Trainingsdaten schlecht und einseitig waren. Sie hat gelernt: „Wiese = Schaf“.`
 - [Z. 252–254 · Debrief-Ergänzung] `Umgekehrt übersieht sie Schafe auf Stall oder Schnee komplett. Ausgewogene Trainingsdaten helfen hier, nämlich Schafe auf möglichst vielen verschiedenen Hintergründen.`
 - [Z. 259 · Button] `Nochmal spielen`
-- [Z. 262 · Button] `Abschließen ✅`
+- [Z. 262 · Button] `Abschließen` (seit 12/2026 ohne ✅ — grüner Haken auf Nutzer-Wunsch entfernt)
 
 (Removed: der alte Intro-Screen mit 🐑-Icon, Intro-Absatz „Baue drei verschiedene Bilder …“ und „Detektor starten“-Button – ersetzt durch den 1:1-Startscreen aus Figma („Der Schaf-Detektor“) mit Game7StartArt-Animation, Aufgabenbox und „Detektor starten“-CTA.)
 
@@ -3005,7 +3005,7 @@ Startscreen (Figma 31:83) – im Modal von `Game1TokenGame` eingebettet, im Pano
 - [Z. 478 · Level-Chip] `Level {item.id}` (item.id; `🔒` wenn gesperrt)
 - [Z. 481 · Versuche] `Versuche: {attempts}` (attempts)
 - [Z. 482 · BackButton] `Intro`
-- [Z. 497 · Tray-Titel] `Arbeitsfläche`
+- [Z. 497 · Tray-Titel] `Arbeitsfläche` (seit 12/2026 zeigt die Arbeitsfläche nur noch NICHT gepackte Artikel — verpackte Artikel verschwinden daraus)
 - [Z. 526 · Hinweis alles verpackt] `Alles verpackt! 🎉`
 - [Z. 542–545 · Box-Kopf] `{box.label}` + Kapazität `{boxContents[box.id].length}/{box.size}` (box.label — **stammt aus Teil A (Spiel-Daten)**)
 - [Z. 552 · Platzhalter leere Box] `frei`

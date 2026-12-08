@@ -213,7 +213,7 @@ function finish() {
 
             <div class="syc-actions">
                 <BaseButton variant="pill" size="md" @click="restart">Nochmal spielen</BaseButton>
-                <BaseButton variant="primary" size="md" @click="finish">Abschließen ✅</BaseButton>
+                <BaseButton variant="primary" size="md" @click="finish">Abschließen</BaseButton>
             </div>
         </div>
     </div>

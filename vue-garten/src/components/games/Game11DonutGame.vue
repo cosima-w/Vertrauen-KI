@@ -82,6 +82,12 @@ const levelPieces = computed(() =>
         : level.value.pieces.map((id) => ({ id, ...game11Data.pieces[id] })),
 )
 
+// Arbeitsfläche zeigt nur NOCH NICHT gepackte Stücke — ist ein Stück in
+// einer Box, verschwindet es vom Regal (Nutzerwunsch 12/2026).
+const trayPieces = computed(() =>
+    levelPieces.value.filter((piece) => !placements.value[piece.id]),
+)
+
 const boxContents = computed(() => {
     const map = {}
     level.value.boxes.forEach((box) => {
@@ -497,7 +503,7 @@ onBeforeUnmount(() => {
                         <div class="game11-tray-title">Arbeitsfläche</div>
                         <div class="game11-tray-pieces">
                             <div
-                                v-for="piece in levelPieces"
+                                v-for="piece in trayPieces"
                                 :key="piece.id"
                                 class="game11-piece"
                                 :class="{
