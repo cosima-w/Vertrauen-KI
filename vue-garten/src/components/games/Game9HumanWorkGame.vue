@@ -108,16 +108,20 @@ function submitCaptcha() {
     }, 600)
 }
 
-// ── Level 2: Bild ↔ Beschreibung ziehen und prüfen ─────────────────────────
+// ── Level 2: Bild ↔ Beschreibung ziehen oder anklicken und prüfen ──────────
 // Nutzerwunsch (12/2026): Karten ziehen statt Klick-Memory — Bild und
 // zugehöriger Text stehen untereinander, geprüft wird erst über den
 // „Überprüfen“-Button. Beide Reihen sind mischbar; getauscht wird,
-// indem eine Karte auf eine andere in derselben Reihe gezogen wird.
+// indem eine Karte auf eine andere in derselben Reihe gezogen wird —
+// oder (Nutzerwunsch 12/2026) indem zwei Karten derselben Reihe
+// nacheinander angeklickt werden. Nach einer Prüfung wird NICHT
+// markiert, welche Karten falsch sind — die Fehlermeldung nennt nur
+// die Anzahl (Nutzerwunsch: „Umrandungen weglassen“).
 // Drag läuft über Pointer-Events (Maus + Touch), wie in Level 3.
 const imgOrder = ref([]) // pairId je Spalte — obere Reihe (Bilder)
 const txtOrder = ref([]) // pairId je Spalte — untere Reihe (Texte)
 const dragging = ref(null) // { type, col, dx, dy, startX, startY, moved }
-const checkedWrong = ref([]) // Spalten mit falschem Paar nach dem Check
+const selectedCard = ref(null) // { type, col } — erste angeklickte Karte (Klick-Tausch)
 const pairFeedback = ref(null) // { kind: "fail", text }
 
 function shuffled(array) {
@@ -140,6 +144,51 @@ function isDragging(type, col) {
     return !!d && d.type === type && d.col === col
 }
 
+const isSelected = (type, col) =>
+    !!selectedCard.value &&
+    selectedCard.value.type === type &&
+    selectedCard.value.col === col
+
+// Klick-Tausch (Nutzerwunsch 12/2026): Erste Karte anklicken wählt sie aus
+// (blauer Rahmen), die zweite Karte derselben Reihe tauscht mit ihr. Ein
+// Klick auf die ausgewählte Karte hebt die Auswahl auf, ein Klick auf eine
+// Karte der anderen Reihe verlagert die Auswahl dorthin. Ein echter Drag
+// (mit Bewegung) löst keinen Klick aus — dafür suppressClickAfterDrag.
+let suppressClickAfterDrag = false
+
+function onCardClick(type, col) {
+    if (levelDone.value || dragging.value) return
+    if (suppressClickAfterDrag) {
+        suppressClickAfterDrag = false
+        return
+    }
+    const previous = selectedCard.value
+    if (!previous || (previous.type === type && previous.col === col)) {
+        // Nichts ausgewählt oder dieselbe Karte erneut: Auswahl setzen/heben
+        selectedCard.value = previous ? null : { type, col }
+        return
+    }
+    if (previous.type !== type) {
+        // Andere Reihe: Auswahl wandert zur neuen Karte (Tausch nur
+        // innerhalb einer Reihe)
+        selectedCard.value = { type, col }
+        return
+    }
+    // Zweite Karte derselben Reihe: tauschen
+    if (type === "img") {
+        const next = [...imgOrder.value]
+        ;[next[previous.col], next[col]] = [next[col], next[previous.col]]
+        imgOrder.value = next
+    } else {
+        const next = [...txtOrder.value]
+        ;[next[previous.col], next[col]] = [next[col], next[previous.col]]
+        txtOrder.value = next
+    }
+    // Ein neuer Zug macht das letzte Prüfergebnis rückgängig
+    pairFeedback.value = null
+    selectedCard.value = null
+}
+
 // Verschiebung erst sichtbar, nachdem die Schwelle zum „Ziehen“
 // überschritten ist — ein kurzer Tap soll nichts verrücken
 function dragStyle(type, col) {
@@ -151,8 +200,10 @@ function dragStyle(type, col) {
 function onDragStart(event, type, col) {
     if (levelDone.value || dragging.value) return
     if (event.pointerType === "mouse" && event.button !== 0) return
+    // Nach einem Drag mit Bewegung soll der abschließende Click-Event
+    // keine Karte auswählen
+    suppressClickAfterDrag = false
     // Jede neue Bewegung macht das letzte Prüfergebnis rückgängig
-    checkedWrong.value = []
     pairFeedback.value = null
     dragging.value = {
         type,
@@ -192,6 +243,8 @@ function onDragEnd(event) {
     const d = dragging.value
     dragging.value = null
     if (!d || !d.moved) return
+    // Echter Zug: der abschließende Click-Event darf keine Auswahl anstoßen
+    suppressClickAfterDrag = true
     // Ziel: die Karte unter dem Finger/Cursor — die gezogene Karte
     // selbst ist während des Zugs pointer-events: none
     const under = document.elementFromPoint(event.clientX, event.clientY)
@@ -209,6 +262,7 @@ function onDragEnd(event) {
         ;[next[d.col], next[targetCol]] = [next[targetCol], next[d.col]]
         txtOrder.value = next
     }
+    selectedCard.value = null
 }
 
 function checkPairs() {
@@ -218,12 +272,12 @@ function checkPairs() {
         .map((_, col) => col)
         .filter((col) => imgOrder.value[col] !== txtOrder.value[col])
     if (wrong.length === 0) {
-        checkedWrong.value = []
         pairFeedback.value = null
         completeLevel()
         return
     }
-    checkedWrong.value = wrong
+    // Nutzerwunsch 12/2026: nicht markieren, WELCHE Karten falsch sind —
+    // die Meldung nennt nur die Anzahl, keine Umrandungen/Shake mehr
     pairFeedback.value = {
         kind: "fail",
         text: `❌ Noch nicht ganz: ${wrong.length} ${wrong.length === 1 ? "Paar passt" : "Paare passen"} nicht. Tausche die Karten und prüfe erneut!`,
@@ -343,7 +397,8 @@ function enterLevel(index) {
     imgOrder.value = shuffledIds()
     txtOrder.value = shuffledIds()
     dragging.value = null
-    checkedWrong.value = []
+    selectedCard.value = null
+    suppressClickAfterDrag = false
     pairFeedback.value = null
     foundIds.value = []
     userBoxes.value = []
@@ -504,8 +559,9 @@ onBeforeUnmount(() => {
                 <div class="game9-l2l3-wrap">
                 <h2>Ordne jedes Bild über die passende Beschreibung.</h2>
                 <p class="game9-task">
-                    Ziehe eine Karte auf eine andere in derselben Reihe, um sie zu
-                    tauschen — Bild und Beschreibung gehören untereinander.
+                    Ziehe eine Karte auf eine andere in derselben Reihe — oder
+                    klicke zwei Karten derselben Reihe nacheinander an —, um sie
+                    zu tauschen. Bild und Beschreibung gehören untereinander.
                     Prüfe dann dein Ergebnis.
                 </p>
 
@@ -514,11 +570,12 @@ onBeforeUnmount(() => {
                         <!-- Bild-Karte (obere Reihe) -->
                         <div
                             class="game9-card game9-drag-card is-img"
-                            :class="{ dragging: isDragging('img', col), wrong: checkedWrong.includes(col) }"
+                            :class="{ dragging: isDragging('img', col), selected: isSelected('img', col) }"
                             :style="dragStyle('img', col)"
                             data-drop="img"
                             :data-col="col"
                             @pointerdown="onDragStart($event, 'img', col)"
+                            @click="onCardClick('img', col)"
                         >
                             <img
                                 v-if="imgOk[pairOf(imgPairId).file]"
@@ -535,11 +592,12 @@ onBeforeUnmount(() => {
                         <!-- Text-Karte (untere Reihe) -->
                         <div
                             class="game9-card game9-drag-card is-text"
-                            :class="{ dragging: isDragging('txt', col), wrong: checkedWrong.includes(col) }"
+                            :class="{ dragging: isDragging('txt', col), selected: isSelected('txt', col) }"
                             :style="dragStyle('txt', col)"
                             data-drop="txt"
                             :data-col="col"
                             @pointerdown="onDragStart($event, 'txt', col)"
+                            @click="onCardClick('txt', col)"
                         >
                             <span class="game9-card-text">{{ pairOf(txtOrder[col]).text }}</span>
                             <span v-if="levelDone" class="game9-card-check" aria-hidden="true">
@@ -1123,10 +1181,11 @@ onBeforeUnmount(() => {
     box-shadow: 0 8px 18px rgba(74, 56, 46, 0.25);
 }
 
-.game9-drag-card.wrong {
-    border-color: var(--pp-accent);
-    background: #ffece3;
-    animation: game9-shake 0.3s ease;
+/* Ausgewählte Karte (Klick-Tausch, Nutzerwunsch 12/2026): blauer Rahmen
+   wie die Kachel-Auswahl in Level 1. Falsche Karten werden nach dem
+   Prüfen bewusst NICHT markiert (Nutzerwunsch: Umrandungen weglassen). */
+.game9-drag-card.selected {
+    border-color: #0b27c6;
 }
 
 .game9-pairs-board.done .game9-drag-card {
