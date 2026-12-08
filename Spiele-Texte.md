@@ -2934,7 +2934,7 @@ Startscreen (Figma 31:83) – im Modal von `Game1TokenGame` eingebettet, im Pano
 - [Z. 430–432 · Erfolgs-Text] `✅ Level {currentLevel.id} geschafft — alle {correctCount} Zahlen-Kacheln gefunden!` (currentLevel.id, correctCount)
 - [Z. 435 · Button] `Weiter zu Level {currentLevel.id + 1}` (currentLevel.id + 1)
 - [Z. 442 · Überschrift Level 2] `Ordne jedes Bild über die passende Beschreibung.` (seit 12/2026 — vorher „Verbind jedes Bild mit der passenden Beschreibung.“)
-- [Z. 444 · Aufgaben-Hinweis] `Ziehe eine Karte auf eine andere in derselben Reihe — oder klicke zwei Karten derselben Reihe nacheinander an —, um sie zu tauschen. Bild und Beschreibung gehören untereinander. Prüfe dann dein Ergebnis.` (seit 12/2026 mit Klick-Tausch)
+- [Z. 444 · Aufgaben-Hinweis] `Die Bilder und deren passende Beschreibung gehören untereinander. Klicke zwei Karten derselben Reihe nacheinander an, um sie zu tauschen, oder ziehe eine Karte auf eine andere.` (seit 12/2026, Nutzerformulierung)
 - [Z. 477 · Karten-Häkchen] Check-circle-Icon (blauer Haken, FigCraft Node 209, 22×22; seit 12/2026 statt ✓-Textglyph — erscheint auf allen zehn Karten, wenn das Level gelöst ist)
 - [Z. 490 · Button] `Überprüfen` (Prüft Spalte für Spalte, ob Bild und Text zusammengehören)
 - [Z. 159 · Feedback falsche Prüfung] `❌ Noch nicht ganz: {n} {Paar passt/Paare passen} nicht. Tausche die Karten und prüfe erneut!` (n = falsche Spalten)

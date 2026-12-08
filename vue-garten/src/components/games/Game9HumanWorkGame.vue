@@ -556,10 +556,10 @@ onBeforeUnmount(() => {
                 <div class="game9-l2l3-wrap">
                 <h2>Ordne jedes Bild über die passende Beschreibung.</h2>
                 <p class="game9-task">
-                    Ziehe eine Karte auf eine andere in derselben Reihe — oder
-                    klicke zwei Karten derselben Reihe nacheinander an —, um sie
-                    zu tauschen. Bild und Beschreibung gehören untereinander.
-                    Prüfe dann dein Ergebnis.
+                    Die Bilder und deren passende Beschreibung gehören
+                    untereinander. Klicke zwei Karten derselben Reihe
+                    nacheinander an, um sie zu tauschen, oder ziehe eine Karte
+                    auf eine andere.
                 </p>
 
                 <div class="game9-pairs-board" :class="{ done: levelDone }">
