@@ -539,7 +539,7 @@ onBeforeUnmount(() => {
    Padding hält die vertikale 28-px-Rechnung der Game-Roots
    (max-height (100vh − 28)/zoom) unverändert (Nutzer-Hinweis 11/2026). */
 .horizontal-section.game {
-    background: #e8e8e8;
+    background: #ffffff;
     flex: 0 0 100vw;
     width: 100vw;
     padding: 14px;
