@@ -178,16 +178,19 @@ function close() {
 
 function handleSolved() {
     const topic = props.topic
-    if (!topic || progress.isTopicCompleted(topic.id)) return
-    progress.completeTopic(topic.id)
-    // Probelauf Endscreen: bisher nur Thema 3 (Game 3) — dort zuerst den
-    // Reflexions-Endscreen zeigen; „Abschließen“ führt dann ins Popup.
-    // Alle anderen Themen öffnen wie bisher direkt das Belohnungs-Popup.
+    if (!topic) return
+    const alreadyCompleted = progress.isTopicCompleted(topic.id)
+    if (!alreadyCompleted) progress.completeTopic(topic.id)
+    // Probelauf Endscreen: bisher nur Thema 3 (Game 3) — der Reflexions-
+    // Endscreen erscheint bei JEDEM Spielabschluss, auch wenn das Thema
+    // schon bearbeitet war (z. B. nach „Nochmal spielen“). „Abschließen“
+    // führt dann ins Belohnungs-Popup, „Nochmal spielen“ startet neu.
+    // Alle anderen Themen öffnen nur beim ERSTEN Abschluss das Popup.
     if (topic.id === 3) {
         showEndScreen.value = true
         return
     }
-    completionTopic.value = topic
+    if (!alreadyCompleted) completionTopic.value = topic
 }
 
 // Endscreen-Knöpfe (nur Thema 3):
