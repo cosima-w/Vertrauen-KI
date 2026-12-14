@@ -1,5 +1,4 @@
 import Game1TokenGame from "@/components/games/Game1TokenGame.vue"
-import Game1Panorama from "@/components/games/Game1Panorama.vue"
 import Game2CutoffGame from "@/components/games/Game2CutoffGame.vue"
 import Game3BiasGame from "@/components/games/Game3BiasGame.vue"
 import Game4SycophancyGame from "@/components/games/Game4SycophancyGame.vue"
@@ -16,7 +15,7 @@ import burgerImg from "@/assets/game1-panorama/image-68.png"
 import kopfImg from "@/assets/game7-panorama/image-111.png"
 
 export const gameRegistry = {
-    1: { component: Game1TokenGame, panorama: Game1Panorama, icon: burgerImg },
+    1: { component: Game1TokenGame, icon: burgerImg },
     2: { component: Game2CutoffGame },
     3: { component: Game3BiasGame },
     4: { component: Game4SycophancyGame },
