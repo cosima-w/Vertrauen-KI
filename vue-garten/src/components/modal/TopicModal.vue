@@ -114,14 +114,16 @@ function scrollToRelated() {
 function handleCompletionClose() {
     completionTopic.value = null
     cancelRelatedScroll()
-    // Endscreen (Probelauf Thema 3) bleibt nach dem Belohnungs-Popup
-    // zunächst stehen — „Weiter“ zeigt weiter den Reflexions-Screen.
-    // Ausgeblendet wird erst, wenn es nach ~1,5 s automatisch zu
-    // „Verwandte Themen“ weiterscrollt; der Spiel-Screen erscheint
-    // dazwischen nicht mehr.
+    // Endscreen (Probelauf Thema 3): bleibt nach dem Belohnungs-Popup
+    // dauerhaft sichtbar (Nutzerwunsch 12/2026) — kein Ausblenden und
+    // kein automatischer Sprung zu „Verwandte Themen“, solange der
+    // Reflexions-Screen steht. Der Nutzer navigiert selbst weiter
+    // („Nochmal spielen“ oder Modal schließen).
+    if (showEndScreen.value) return
+    // Alle anderen Themen: wie bisher nach ~1,5 s automatisch zu
+    // „Verwandte Themen“ weiterscrollen.
     relatedScrollTimer = setTimeout(() => {
         relatedScrollTimer = null
-        showEndScreen.value = false
         scrollToRelated()
     }, 1500)
 }
