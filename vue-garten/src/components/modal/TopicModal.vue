@@ -343,8 +343,9 @@ onBeforeUnmount(() => {
 
 .modal-content {
     position: relative;
-    /* Design „Frame 7" (FigCraft Node 1711): 600px schmal, Creme */
-    width: 600px;
+    /* Design „Frame 7" (FigCraft Node 1711): 600px — höchstens ein Drittel
+       der Fensterbreite (Nutzerfeedback 12/2026) */
+    width: min(600px, 33.34vw);
     height: 100vh;
     background: #f2efe4;
     overflow: visible;

@@ -1,5 +1,4 @@
 <script setup>
-import BaseButton from "@/components/ui/BaseButton.vue"
 // Zentrale Overlay-Texte: Änderungen bitte in src/data/overlays.js vornehmen
 import { overlayTexts } from "@/data/overlays"
 
@@ -38,86 +37,84 @@ const emit = defineEmits(["navigate", "expand"])
         </div>
 
         <div class="detail-footer">
-            <BaseButton variant="primary" @click="emit('expand')">
+            <button class="detail-continue" type="button" @click="emit('expand')">
                 {{ overlayTexts.details.continueLabel }}
-            </BaseButton>
+            </button>
         </div>
     </div>
 </template>
 
 <style scoped>
-/* Kleines Themen-Fenster nach FigCraft „Frame 7" (Node 1711/1712,
-   600×1080). Headline, Beschreibung und Pills benutzen DIESELben
-   vw-clamp-Formeln wie der Endscreen („End-Screen2", RelatedEndscreen) —
-   sie sind damit bei jeder Fensterbreite exakt so groß wie dort und
-   schrumpfen mit dem Fenster mit. Die vertikalen Abstände sind kompakt
-   gehalten, damit der Inhalt ohne Scrollen in die screenhohe (100vh)
-   Fläche passt (Nutzerfeedback 12/2026); alles bleibt im normalen
-   Textfluss — eine mehrzeilige Headline schiebt den folgenden Text
-   von selbst nach oben. */
+/* Kleines Themen-Fenster im Größenkanon der Game-Startscreens
+   (ui/StartTitle, ui/TaskBox, ui/StartButton — Nutzer 12/2026):
+   Headline 5cqh Bold orange, Lora-Text 2,5cqh, „Weiter geht's" wie der
+   Start-CTA (orange Pille, 28px Extra Bold). cqh = 1 % der Fensterhöhe
+   (kein Container-Vorfahre im Modal → Viewport-Fallback), damit alles
+   wie bei den Games mit der Fensterhöhe mitwächst — im 1920×1080-Mock:
+   1cqh = 10,8px. Pills entsprechend kleiner (Höhe 3,5cqh / Schrift
+   2cqh). Vertikal kompakt, damit der Inhalt ohne Scrollen in die
+   screenhohe Fläche passt; alles im normalen Textfluss. */
 .detail-panel {
     display: flex;
     flex-direction: column;
     min-height: 100%;
-    padding: min(103px, 9vh) 69px 0;
+    padding: 7.037vh 69px 0; /* Titel-Top wie bei den Startscreens: 76/1080 */
 }
 
-/* Headline — identisch zur Endscreen-Titel-Typo */
+/* Headline — identisch zu ui/StartTitle (Größe/Farbe/Schrift) */
 .detail-title {
     margin: 0;
-    color: #e56837;
+    color: var(--pp-accent);
     font-family: var(--pp-heading-font);
-    font-size: clamp(34px, 3.854vw, 74px);
-    font-weight: 500;
-    letter-spacing: -0.011em;
-    line-height: 1.1;
+    font-size: 5cqh; /* 54/10,8 */
+    font-weight: 700;
+    letter-spacing: -0.1cqh; /* -1,08/10,8 */
+    line-height: 1.2;
 }
 
-/* Beschreibung — identisch zur Endscreen-Unterzeile */
+/* Beschreibung — identisch zum TaskBox-Fließtext */
 .detail-description {
-    margin: 24px 0 0;
+    margin: 2.222cqh 0 0; /* 24/10,8 */
     max-width: 457px;
-    color: #332c29;
+    color: var(--pp-ink);
     font-family: var(--pp-body-font);
-    font-size: clamp(17px, 1.5625vw, 30px);
-    font-weight: 500;
-    letter-spacing: -0.011em;
-    line-height: 1.5;
+    font-size: 2.5cqh; /* 27/10,8 */
+    font-weight: 600;
+    line-height: 3.889cqh; /* 42/10,8 */
 }
 
 .related-heading {
-    margin: 48px 0 0;
-    color: #332c29;
+    margin: 4.444cqh 0 0; /* 48/10,8 */
+    color: var(--pp-ink);
     font-family: var(--pp-body-font);
-    font-size: clamp(17px, 1.5625vw, 30px);
-    font-weight: 500;
-    letter-spacing: -0.011em;
-    line-height: 1.5;
+    font-size: 2.5cqh; /* 27/10,8 */
+    font-weight: 600;
+    line-height: 3.889cqh; /* 42/10,8 */
 }
 
 .related-pills {
     display: flex;
     flex-wrap: wrap;
-    gap: clamp(10px, 0.885vw, 17px);
-    margin-top: 24px;
+    gap: 1.111cqh; /* 12/10,8 */
+    margin-top: 2.222cqh; /* 24/10,8 */
 }
 
-/* Pill exakt nach dem Komponenten-Set „Pill" (FigCraft Node 1474) —
-   gleiche Größen wie die Endscreen-Pills: keine Füllung, 2px blauer
-   Rand + blauer Text; Hover füllt blau (300ms easeOut). */
+/* Pills entsprechend kleiner als die Endscreen-Pills (Höhe 45/Schrift 28):
+   Höhe 3,5cqh (38/10,8), Schrift 2cqh (~22/10,8). Stil wie das Pill-Set
+   „Pill" (FigCraft Node 1474): keine Füllung, 2px blauer Rand, Hover
+   füllt blau (300ms easeOut). */
 .related-pill {
     display: inline-flex;
     align-items: center;
-    height: clamp(38px, 2.344vw, 45px);
-    padding: 0 clamp(12px, 0.833vw, 16px);
+    height: 3.5cqh; /* 38/10,8 */
+    padding: 0 1.296cqh; /* 14/10,8 */
     border: 2px solid #0b27c6;
     border-radius: 100px;
     background: transparent;
     color: #0b27c6;
     font-family: var(--pp-heading-font);
-    font-size: clamp(18px, 1.458vw, 28px);
+    font-size: 2cqh; /* ~22/10,8 */
     font-weight: 700;
-    letter-spacing: 0.0036em;
     line-height: 1;
     cursor: pointer;
     transition:
@@ -135,14 +132,42 @@ const emit = defineEmits(["navigate", "expand"])
     outline-offset: 2px;
 }
 
-/* „Weiter geht's" unten zentriert, 56px über dem unteren Rand — ein
-   ganz normaler App-Button (BaseButton primary, Standardgröße), wie
-   alle anderen Buttons der Website. */
+/* „Weiter geht's" unten zentriert — identisch zum Game-Start-CTA
+   (ui/StartButton): orange Pille, 28px Extra Bold, Hover dunkler. */
 .detail-footer {
     margin-top: auto;
     display: flex;
     justify-content: center;
-    padding: 24px 0 56px;
+    padding: 2.222cqh 0 5.185cqh; /* 24 / 56 über dem unteren Rand */
+}
+
+.detail-continue {
+    padding: 2.222cqh 3.704cqh; /* 24/40 */
+    border: none;
+    border-radius: 999px;
+    background: var(--pp-accent);
+    color: #fff;
+    font-family: var(--pp-heading-font);
+    font-size: 2.593cqh; /* 28/10,8 */
+    font-weight: 800;
+    line-height: 2.87cqh; /* 31/10,8 */
+    letter-spacing: normal;
+    cursor: pointer;
+    transition:
+        background 0.15s ease,
+        transform 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+.detail-continue:hover {
+    background: #c9552e;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(224, 103, 60, 0.35);
+}
+
+.detail-continue:focus-visible {
+    outline: 2px solid #0b27c6;
+    outline-offset: 2px;
 }
 
 @media (max-width: 700px) {
