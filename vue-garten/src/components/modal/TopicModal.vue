@@ -8,6 +8,9 @@ import TopicDetails from "./TopicDetails.vue"
 import QuizView from "./QuizView.vue"
 import CompletionOverlay from "./CompletionOverlay.vue"
 import RelatedEndscreen from "./RelatedEndscreen.vue"
+// Spiel-Endscreen („Reflexion“-Zettel aus FigCraft) — Probelauf Thema 3:
+// erscheint nach dem Spiel VOR dem Belohnungs-Popup
+import GameEndScreen from "./GameEndScreen.vue"
 // Zentrale Overlay-Texte: Änderungen bitte in src/data/overlays.js vornehmen
 import { overlayTexts } from "@/data/overlays"
 // Fenster-Icons aus FigCraft (Node 185/194/178): Schließen, Verkleinern, Vergrößern
@@ -29,6 +32,11 @@ const progress = useProgressStore()
 const expanded = ref(false)
 const scrollArea = ref(null)
 const completionTopic = ref(null)
+// Spiel-Endscreen (nur Thema 3 im Probelauf): true, nachdem das Spiel
+// „completed" gemeldet hat — „Abschließen" öffnet dann das Popup,
+// „Nochmal spielen" startet das Spiel neu (Remount über gameRunKey).
+const showEndScreen = ref(false)
+const gameRunKey = ref(0)
 
 const related = computed(() => (props.topic ? getRelatedTopics(props.topic, topics) : []))
 const activeGame = computed(() => (props.topic ? gameRegistry[props.topic.id] ?? null : null))
@@ -116,6 +124,7 @@ watch(
     () => props.topic,
     () => {
         cancelRelatedScroll()
+        showEndScreen.value = false
         nextTick(() => scrollToStartInstant())
     },
 )
@@ -160,6 +169,7 @@ function onTrackMouseDown(event) {
 function close() {
     cancelRelatedScroll()
     completionTopic.value = null
+    showEndScreen.value = false
     emit("close")
 }
 
@@ -167,7 +177,26 @@ function handleSolved() {
     const topic = props.topic
     if (!topic || progress.isTopicCompleted(topic.id)) return
     progress.completeTopic(topic.id)
+    // Probelauf Endscreen: bisher nur Thema 3 (Game 3) — dort zuerst den
+    // Reflexions-Endscreen zeigen; „Abschließen“ führt dann ins Popup.
+    // Alle anderen Themen öffnen wie bisher direkt das Belohnungs-Popup.
+    if (topic.id === 3) {
+        showEndScreen.value = true
+        return
+    }
     completionTopic.value = topic
+}
+
+// Endscreen-Knöpfe (nur Thema 3):
+function handleEndScreenComplete() {
+    showEndScreen.value = false
+    completionTopic.value = props.topic
+}
+
+function handleEndScreenReplay() {
+    showEndScreen.value = false
+    // Spiel-Komponente remounten → Neustart ab Startscreen
+    gameRunKey.value += 1
 }
 
 function handlePanoNavigate(label) {
@@ -305,7 +334,7 @@ onBeforeUnmount(() => {
                             <component
                                 v-if="activeGame"
                                 :is="activeGame.component"
-                                :key="props.topic.id"
+                                :key="props.topic.id + '-' + gameRunKey"
                                 @completed="handleSolved"
                             />
                             <QuizView v-else :quiz="props.topic.quiz" @solved="handleSolved" />
@@ -320,6 +349,16 @@ onBeforeUnmount(() => {
                     </div>
                 </div>
             </div>
+
+            <!-- Spiel-Endscreen (Probelauf Thema 3): deckt die Große Ansicht,
+                 liegt unter den Fenster-Icons (z 10000). Nur in der
+                 expansierten Ansicht sichtbar wie das Spiel selbst. -->
+            <GameEndScreen
+                v-if="showEndScreen && expanded && props.topic && props.topic.id === 3"
+                :topic="props.topic"
+                @complete="handleEndScreenComplete"
+                @replay="handleEndScreenReplay"
+            />
 
             <CompletionOverlay
                 v-if="completionTopic"
