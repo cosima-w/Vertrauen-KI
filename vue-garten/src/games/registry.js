@@ -6,7 +6,6 @@ import Game4SycophancyGame from "@/components/games/Game4SycophancyGame.vue"
 import Game5BentoGame from "@/components/games/Game5BentoGame.vue"
 import Game6PatternGame from "@/components/games/Game6PatternGame.vue"
 import Game7SheepDetector from "@/components/games/Game7SheepDetector.vue"
-import Game7Panorama from "@/components/games/Game7Panorama.vue"
 import Game8BlackboxGame from "@/components/games/Game8BlackboxGame.vue"
 import Game9HumanWorkGame from "@/components/games/Game9HumanWorkGame.vue"
 import Game10FlashlightGame from "@/components/games/Game10FlashlightGame.vue"
@@ -23,7 +22,7 @@ export const gameRegistry = {
     4: { component: Game4SycophancyGame },
     5: { component: Game5BentoGame },
     6: { component: Game6PatternGame },
-    7: { component: Game7SheepDetector, panorama: Game7Panorama, icon: kopfImg },
+    7: { component: Game7SheepDetector, icon: kopfImg },
     // Technik 3: Blackbox-Schießbahn (verborgene Ablenkungsregel)
     8: { component: Game8BlackboxGame },
     // Technik 4: Menschliche Arbeit (CAPTCHA / Zuordnen / Objekte markieren)
