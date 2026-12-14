@@ -1,6 +1,6 @@
 @import './base.css';
 /* Design-Fonts aus Figma „Desktop - 54": Cabinet Grotesk (Headings) + Lora (Body) */
-@import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700&display=swap');
+@import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&display=swap');
 
 /* Design-Tokens (Figma-Palette/Typo), global verfügbar */

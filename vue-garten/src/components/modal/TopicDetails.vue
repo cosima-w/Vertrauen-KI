@@ -45,75 +45,74 @@ const emit = defineEmits(["navigate", "expand"])
 </template>
 
 <style scoped>
-/* Kleines Themen-Fenster im Größenkanon der Game-Startscreens
-   (ui/StartTitle, ui/TaskBox, ui/StartButton — Nutzer 12/2026):
-   Headline 5cqh Bold orange, Lora-Text 2,5cqh, „Weiter geht's" wie der
-   Start-CTA (orange Pille, 28px Extra Bold). cqh = 1 % der Fensterhöhe
-   (kein Container-Vorfahre im Modal → Viewport-Fallback), damit alles
-   wie bei den Games mit der Fensterhöhe mitwächst — im 1920×1080-Mock:
-   1cqh = 10,8px. Pills entsprechend kleiner (Höhe 3,5cqh / Schrift
-   2cqh). Vertikal kompakt, damit der Inhalt ohne Scrollen in die
-   screenhohe Fläche passt; alles im normalen Textfluss. */
+/* Kleines Themen-Fenster nach Design „Frame 7“ (FigCraft Node 1711,
+   600×1080) — ALLE Maße in cqh (1cqh = 1 % der Fensterhöhe; kein
+   Container-Vorfahre im Modal → Viewport-Fallback). Das Panel ist damit
+   an jeder Fensterhöhe ein proportional skaliertes 600×1080-Design:
+   bei 1080 exakt die Design-px (Headline 74, Lora-Text 30, Pills
+   28/45, Button 28), auf großen Screens entsprechend GRÖSSER, auf
+   kleinen entsprechend kleiner — ohne Scrollen (Nutzer 12/2026).
+   Die zugehörige Panel-Breite skaliert im TopicModal mit (55,56cqh). */
 .detail-panel {
     display: flex;
     flex-direction: column;
     min-height: 100%;
-    padding: 7.037vh 69px 0; /* Titel-Top wie bei den Startscreens: 76/1080 */
+    padding: 7.037cqh 6.389cqh 0; /* Titel-Top 76/1080, Seitenabstand 69/1080 */
 }
 
-/* Headline — identisch zu ui/StartTitle (Größe/Farbe/Schrift) */
+/* Headline — Design „Frame 7“: 74px Cabinet Grotesk Medium, orange,
+   Zeilenhöhe 110 %, Laufweite −1,1 % */
 .detail-title {
     margin: 0;
     color: var(--pp-accent);
     font-family: var(--pp-heading-font);
-    font-size: 5cqh; /* 54/10,8 */
-    font-weight: 700;
-    letter-spacing: -0.1cqh; /* -1,08/10,8 */
-    line-height: 1.2;
+    font-size: 6.852cqh; /* 74/10,8 */
+    font-weight: 500;
+    letter-spacing: -0.011em;
+    line-height: 1.1;
 }
 
-/* Beschreibung — identisch zum TaskBox-Fließtext */
+/* Beschreibung — Design: Lora Medium 30px, Zeilenhöhe 150 % */
 .detail-description {
     margin: 2.222cqh 0 0; /* 24/10,8 */
-    max-width: 457px;
+    max-width: 42.315cqh; /* 457/10,8 */
     color: var(--pp-ink);
     font-family: var(--pp-body-font);
-    font-size: 2.5cqh; /* 27/10,8 */
+    font-size: 2.778cqh; /* 30/10,8 */
     font-weight: 600;
-    line-height: 3.889cqh; /* 42/10,8 */
+    line-height: 1.5;
 }
 
+/* „Das sind die verwandten Themen:“ — gleiche Typo wie die Beschreibung */
 .related-heading {
     margin: 4.444cqh 0 0; /* 48/10,8 */
     color: var(--pp-ink);
     font-family: var(--pp-body-font);
-    font-size: 2.5cqh; /* 27/10,8 */
+    font-size: 2.778cqh; /* 30/10,8 */
     font-weight: 600;
-    line-height: 3.889cqh; /* 42/10,8 */
+    line-height: 1.5;
 }
 
 .related-pills {
     display: flex;
     flex-wrap: wrap;
-    gap: 1.111cqh; /* 12/10,8 */
+    gap: 1.574cqh; /* 17/10,8 */
     margin-top: 2.222cqh; /* 24/10,8 */
 }
 
-/* Pills entsprechend kleiner als die Endscreen-Pills (Höhe 45/Schrift 28):
-   Höhe 3,5cqh (38/10,8), Schrift 2cqh (~22/10,8). Stil wie das Pill-Set
-   „Pill" (FigCraft Node 1474): keine Füllung, 2px blauer Rand, Hover
-   füllt blau (300ms easeOut). */
+/* Pills — Komponenten-Set „Pill“ (FigCraft Node 1474): keine Füllung,
+   2px blauer Rand, 28px Bold, Höhe 45; Hover füllt blau (300ms easeOut). */
 .related-pill {
     display: inline-flex;
     align-items: center;
-    height: 3.5cqh; /* 38/10,8 */
-    padding: 0 1.296cqh; /* 14/10,8 */
+    height: 4.167cqh; /* 45/10,8 */
+    padding: 0 1.481cqh; /* 16/10,8 */
     border: 2px solid #0b27c6;
     border-radius: 100px;
     background: transparent;
     color: #0b27c6;
     font-family: var(--pp-heading-font);
-    font-size: 2cqh; /* ~22/10,8 */
+    font-size: 2.593cqh; /* 28/10,8 */
     font-weight: 700;
     line-height: 1;
     cursor: pointer;
@@ -132,8 +131,8 @@ const emit = defineEmits(["navigate", "expand"])
     outline-offset: 2px;
 }
 
-/* „Weiter geht's" unten zentriert — identisch zum Game-Start-CTA
-   (ui/StartButton): orange Pille, 28px Extra Bold, Hover dunkler. */
+/* „Weiter geht's“ unten zentriert, 56px über dem unteren Rand — wie der
+   Game-Start-CTA: orange Pille, 28px Extra Bold, Hover dunkler. */
 .detail-footer {
     margin-top: auto;
     display: flex;
