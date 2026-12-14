@@ -89,12 +89,31 @@ watch(
 .endscreen-wave {
     position: absolute;
     left: -0.05%;
-    /* bewusst unter das Maskottchen geschoben (Nutzerwunsch): die Welle
-       hängt ~140px (Designmaß) unter den unteren Rand, die Kurve läuft so
-       frei unter den Füßen des Maskottchens (Füße enden bei y659) */
-    bottom: -13%;
+    /* Koppelung an dieselbe Höhen-Skala wie das Maskottchen (top 25,28%):
+       die Wellen-Oberkante liegt konstant 336px (Designmaß 1920 = 17,5vw)
+       unter der Maskottchen-Oberkante. Welle und Maskottchen rücken bei
+       jeder Fensterhöhe GEMEINSAM — im Vollbild verrutscht nichts mehr.
+       Bei 1920×1080 entspricht das genau der freigegebenen Position. */
+    top: calc(25.28% + 17.5vw);
     width: 100.1%;
     height: auto;
+    z-index: 1;
+}
+
+/* Sicherheit für ungewöhnlich hohe Fenster: Ab dem tiefsten Punkt der
+   Wellenkurve (~14vw unter der Wellen-Oberkante) ist die Fläche durchgehend
+   orange — dieser Block verlängert sie bis zum unteren Rand, falls der
+   Wellen-SVG dort nicht mehr reicht. Bei 16:9 unsichtbar (gleiche Farbe
+   innerhalb der Welle). */
+.endscreen::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(25.28% + 31.5vw);
+    bottom: 0;
+    background: #ff9873;
+    z-index: 0;
 }
 
 .endscreen-content {
@@ -102,6 +121,7 @@ watch(
     left: 17.45%;
     top: 16.85%;
     max-width: 48%;
+    z-index: 1;
 }
 
 .endscreen-title {
@@ -173,6 +193,7 @@ watch(
     top: 25.28%;
     width: clamp(180px, 20.1vw, 386px);
     height: auto;
+    z-index: 1;
 }
 
 /* Kleine Bildschirme: Inhalt linksbündig mit Rand, Maskottchen
