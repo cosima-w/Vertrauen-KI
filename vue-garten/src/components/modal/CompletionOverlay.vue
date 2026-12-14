@@ -1,7 +1,12 @@
 <script setup>
-import { computed } from "vue"
+import { ref } from "vue"
 // Zentrale Overlay-Texte: Änderungen bitte in src/data/overlays.js vornehmen
-import { overlayTexts, fillOverlayText } from "@/data/overlays"
+import { overlayTexts } from "@/data/overlays"
+import { useProgressStore } from "@/stores/progress"
+import { topics } from "@/data/topics"
+// Maskottchen aus dem End-Screen (FigCraft „Masterarbeit - Desktop - 73",
+// Node 673 „Maskottchen-standard 2")
+import mascotUrl from "@/assets/maskottchen.png"
 
 const props = defineProps({
     topic: {
@@ -10,105 +15,164 @@ const props = defineProps({
     },
 })
 
-const emit = defineEmits(["close"])
+const emit = defineEmits(["close", "navigate"])
 
-const completionText = computed(() =>
-    fillOverlayText(overlayTexts.completion.text, { name: props.topic.name }),
-)
+const progress = useProgressStore()
+
+// Pills zeigen jeweils ANDERE Themen, die noch NICHT bearbeitet wurden —
+// zufällig gemischt, drei Stück. Das Overlay wird per v-if neu gemountet,
+// darum läuft die Auswahl bei jeder Anzeige erneut.
+const suggestions = ref([])
+function pickSuggestions() {
+    const pool = topics.filter(
+        (candidate) =>
+            candidate.id !== props.topic.id &&
+            !progress.completedTopics.includes(candidate.id),
+    )
+    for (let i = pool.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1))
+        ;[pool[i], pool[j]] = [pool[j], pool[i]]
+    }
+    suggestions.value = pool.slice(0, 3)
+}
+pickSuggestions()
 </script>
 
 <template>
-    <div class="completion-overlay" @click.self="emit('close')">
-        <div class="completion-card">
-            <div class="completion-stars">{{ overlayTexts.completion.stars }}</div>
-            <div class="completion-icon">{{ overlayTexts.completion.icon }}</div>
-            <h2>{{ overlayTexts.completion.title }}</h2>
-            <p>{{ completionText }}</p>
+    <div
+        class="endscreen"
+        role="dialog"
+        aria-modal="true"
+        :aria-label="overlayTexts.completion.closeLabel"
+        @click.self="emit('close')"
+    >
+        <div class="endscreen-content">
+            <h2 class="endscreen-title">{{ overlayTexts.completion.title }}</h2>
 
-            <div class="earned-badge">
-                <img :src="props.topic.badge.image" :alt="props.topic.badge.name" />
-                <div>
-                    <small>{{ overlayTexts.completion.badgeLabel }}</small>
-                    <strong>{{ props.topic.badge.name }}</strong>
+            <template v-if="suggestions.length">
+                <p class="endscreen-subtitle">{{ overlayTexts.completion.subtitle }}</p>
+                <div class="endscreen-pills">
+                    <button
+                        v-for="suggestion in suggestions"
+                        :key="suggestion.id"
+                        class="endscreen-pill"
+                        type="button"
+                        @click="emit('navigate', suggestion)"
+                    >
+                        {{ suggestion.name }}
+                    </button>
                 </div>
-            </div>
-
-            <button class="completion-close" type="button" @click="emit('close')">
-                {{ overlayTexts.completion.button }}
-            </button>
+            </template>
         </div>
+
+        <img class="endscreen-mascot" :src="mascotUrl" alt="" />
     </div>
 </template>
 
 <style scoped>
-.completion-overlay {
+/* Endscreen nach jedem Spiel — Vorlage: „End-Screen" aus FigCraft
+   (Node 655, 1920×1080). Prozente = design/1920 bzw. design/1080. */
+.endscreen {
     position: fixed;
     inset: 0;
     z-index: 10000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    background: rgba(0, 0, 0, 0.28);
-    backdrop-filter: blur(4px);
+    overflow: hidden;
+    background: #f2efe4;
+    animation: endscreen-in 0.3s ease-out;
 }
 
-.completion-card {
-    width: min(430px, 92vw);
-    padding: 35px;
-    text-align: center;
-    background: white;
-    border-radius: 22px;
-    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.22);
-    animation: completion-in 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-@keyframes completion-in {
+@keyframes endscreen-in {
     from {
         opacity: 0;
-        transform: scale(0.85);
     }
     to {
         opacity: 1;
-        transform: scale(1);
     }
 }
 
-.earned-badge {
+.endscreen-content {
+    position: absolute;
+    left: 17.45%;
+    top: 16.85%;
+    max-width: 48%;
+}
+
+.endscreen-title {
+    margin: 0;
+    color: #e56837;
+    font-family: var(--pp-heading-font);
+    font-size: clamp(34px, 3.85vw, 74px);
+    font-weight: 500;
+    letter-spacing: -0.011em;
+    line-height: 1.1;
+    white-space: pre-line;
+}
+
+.endscreen-subtitle {
+    margin: clamp(18px, 2.55vw, 49px) 0 0;
+    max-width: clamp(300px, 37.1vw, 713px);
+    color: #332c29;
+    font-family: var(--pp-body-font);
+    font-size: clamp(17px, 1.56vw, 30px);
+    font-weight: 500;
+    line-height: 1.5;
+    white-space: pre-line;
+}
+
+.endscreen-pills {
     display: flex;
-    align-items: center;
-    gap: 14px;
-    margin: 22px 0;
-    padding: 12px;
-    background: #f5f5f5;
-    border-radius: 14px;
-    text-align: left;
+    flex-wrap: wrap;
+    gap: clamp(10px, 0.73vw, 14px);
+    margin-top: clamp(14px, 1.6vw, 31px);
 }
 
-.earned-badge img {
-    width: 70px;
-    height: 70px;
-    object-fit: cover;
-    border-radius: 50%;
-}
-
-.earned-badge small,
-.earned-badge strong {
-    display: block;
-}
-
-.earned-badge small {
-    color: #888;
-    font-size: 10px;
-    letter-spacing: 0.08em;
-}
-
-.completion-close {
-    padding: 10px 24px;
-    border: none;
-    border-radius: 10px;
-    background: #222;
-    color: white;
+.endscreen-pill {
+    padding: clamp(5px, 0.31vw, 6px) clamp(12px, 0.83vw, 16px);
+    border: 2px solid #0b27c6;
+    border-radius: 100px;
+    background: #ffffff;
+    color: #0b27c6;
+    font-family: var(--pp-heading-font);
+    font-size: clamp(19px, 1.56vw, 30px);
+    font-weight: 700;
+    letter-spacing: 0.002em;
+    line-height: 1.05;
     cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.endscreen-pill:hover {
+    background: #eef1fd;
+}
+
+.endscreen-pill:focus-visible {
+    outline: 3px solid #0b27c6;
+    outline-offset: 2px;
+}
+
+.endscreen-mascot {
+    position: absolute;
+    left: 52.1%;
+    top: 25.3%;
+    width: clamp(180px, 20.1vw, 386px);
+    height: auto;
+}
+
+/* Kleine Bildschirme: Inhalt linksbündig mit Rand, Maskottchen
+   unten rechts statt in der Mitte */
+@media (max-width: 760px) {
+    .endscreen-content {
+        left: 8%;
+        top: 12%;
+        max-width: 84%;
+    }
+
+    .endscreen-mascot {
+        left: auto;
+        top: auto;
+        right: 5%;
+        bottom: 4%;
+        width: clamp(150px, 38vw, 240px);
+    }
 }
 </style>

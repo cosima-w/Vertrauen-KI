@@ -111,6 +111,13 @@ function handleCompletionClose() {
     }, 1500)
 }
 
+// Pill im Endscreen geklickt: Overlay weg und direkt zum gewählten Thema
+// springen (kein Auto-Scroll — der Themenwechsel rollt ohnehin zum Anfang)
+function handleCompletionNavigate(topic) {
+    completionTopic.value = null
+    emit("navigate", topic)
+}
+
 watch(
     () => props.topic,
     () => {
@@ -333,6 +340,7 @@ onBeforeUnmount(() => {
                 v-if="completionTopic"
                 :topic="completionTopic"
                 @close="handleCompletionClose"
+                @navigate="handleCompletionNavigate"
             />
         </div>
     </div>
