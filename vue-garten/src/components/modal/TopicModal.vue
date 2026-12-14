@@ -206,7 +206,11 @@ onBeforeUnmount(() => {
 <template>
     <div v-if="props.topic" class="modal-overlay" @click.self="close">
         <div class="modal-content" :class="{ expanded: expanded }">
+            <!-- Fenster-Icons (Schließen/Vergrößern/„Zum Spiel“) nur in der
+                 Großen Ansicht — das kleine Overlay zeigt sie nicht (Design
+                 „Frame 7“). Schließen dort: Klick daneben oder Escape. -->
             <button
+                v-if="expanded"
                 class="close-btn"
                 type="button"
                 :aria-label="overlayTexts.modal.closeLabel"
@@ -216,6 +220,7 @@ onBeforeUnmount(() => {
             </button>
 
             <button
+                v-if="expanded"
                 class="expand-btn"
                 type="button"
                 :title="expanded ? overlayTexts.modal.collapseLabel : overlayTexts.modal.expandLabel"
@@ -231,7 +236,7 @@ onBeforeUnmount(() => {
             </button>
 
             <button
-                v-if="!panoMode"
+                v-if="expanded && !panoMode"
                 class="game-jump-btn"
                 type="button"
                 :title="overlayTexts.modal.jumpTitle"
@@ -243,10 +248,9 @@ onBeforeUnmount(() => {
             <div class="modal-inner">
                 <TopicDetails
                     :topic="props.topic"
-                    :icon-src="activeGame?.icon || ''"
-                    :completed="progress.isTopicCompleted(props.topic.id)"
                     :related="related"
                     @navigate="emit('navigate', $event)"
+                    @expand="toggleExpand"
                 />
             </div>
 
@@ -339,7 +343,8 @@ onBeforeUnmount(() => {
 
 .modal-content {
     position: relative;
-    width: 430px;
+    /* Design „Frame 7" (FigCraft Node 1711): 600px schmal, Creme */
+    width: 600px;
     height: 100vh;
     background: #f2efe4;
     overflow: visible;
@@ -450,11 +455,12 @@ onBeforeUnmount(() => {
     z-index: 100000;
 }
 
+/* Padding übernimmt TopicDetails (Design-Maße „Frame 7": 103px oben,
+   69px seitlich) — hier bleibt nur der Scroll-Container. */
 .modal-inner {
     width: 100%;
     height: 100%;
     overflow-y: auto;
-    padding: 80px 28px 50px;
 }
 
 .horizontal-view {

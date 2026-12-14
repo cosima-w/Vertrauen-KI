@@ -1,5 +1,4 @@
 <script setup>
-import BaseButton from "@/components/ui/BaseButton.vue"
 // Zentrale Overlay-Texte: Änderungen bitte in src/data/overlays.js vornehmen
 import { overlayTexts } from "@/data/overlays"
 
@@ -8,108 +7,194 @@ const props = defineProps({
         type: Object,
         required: true,
     },
-    // Optional: Icon-Override (z. B. Burger aus dem Figma-Panorama bei Kernbereich 1)
-    iconSrc: {
-        type: String,
-        default: "",
-    },
-    completed: {
-        type: Boolean,
-        default: false,
-    },
     related: {
         type: Array,
         default: () => [],
     },
 })
 
-const emit = defineEmits(["navigate"])
+const emit = defineEmits(["navigate", "expand"])
 </script>
 
 <template>
-    <div class="detail-header">
-        <img
-            class="detail-main-image"
-            :src="props.iconSrc || props.topic.img"
-            :alt="props.topic.name"
-            @error="(event) => event.target.removeAttribute('src')"
-        />
-
-        <h2>{{ props.topic.name }}</h2>
+    <div class="detail-panel">
+        <h2 class="detail-title">{{ props.topic.name }}</h2>
 
         <p class="detail-description">{{ props.topic.description }}</p>
 
-        <div v-if="props.completed" class="completed-label">
-            {{ overlayTexts.details.completedLabel }}
-        </div>
-    </div>
+        <p class="related-heading">{{ overlayTexts.details.relatedHeading }}</p>
 
-    <div class="related-wrapper">
-        <BaseButton
-            v-for="relatedTopic in props.related"
-            :key="relatedTopic.id"
-            variant="pill"
-            size="sm"
-            @click="emit('navigate', relatedTopic)"
-        >
-            {{ relatedTopic.name }}
-        </BaseButton>
+        <div class="related-pills">
+            <button
+                v-for="relatedTopic in props.related"
+                :key="relatedTopic.id"
+                class="related-pill"
+                type="button"
+                @click="emit('navigate', relatedTopic)"
+            >
+                {{ relatedTopic.name }}
+            </button>
+        </div>
+
+        <div class="detail-footer">
+            <button class="detail-continue" type="button" @click="emit('expand')">
+                {{ overlayTexts.details.continueLabel }}
+            </button>
+        </div>
     </div>
 </template>
 
 <style scoped>
-/* Kleines Overlay im Figma-Design („Desktop - 54"): Creme, Cabinet Grotesk + Lora */
-.detail-header {
-    text-align: center;
-    padding-bottom: 20px;
+/* Kleines Themen-Fenster nach FigCraft „Frame 7" (Node 1711/1712,
+   600×1080): orange Cabinet-Grotesk-Headline (74px) über der
+   Lora-Beschreibung (30px, max. 457px), darunter der Verwandten-Block
+   mit Pills, unten zentriert der „Weiter geht's"-Knopf in die Große
+   Ansicht. Alles im normalen Textfluss — wird die Headline mehrzeilig,
+   rückt der folgende Text von selbst nach oben (Nutzerwunsch). */
+.detail-panel {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+    padding: 103px 69px 0;
 }
 
-.detail-main-image {
-    display: block;
-    width: 170px;
-    height: 170px;
-    margin: 0 auto 20px;
-    object-fit: contain;
-    border: none;
-    outline: none;
-    border-radius: 50%;
-    background: #fff8f4;
-    box-shadow: 0 6px 22px rgba(224, 103, 60, 0.16);
-}
-
-.detail-header h2 {
-    margin: 0 0 10px;
-    color: #e0673c;
+.detail-title {
+    margin: 0;
+    color: #e56837;
     font-family: var(--pp-heading-font);
-    font-size: 28px;
-    font-weight: 700;
-    letter-spacing: -0.3px;
+    font-size: 74px;
+    font-weight: 500;
+    letter-spacing: -0.011em;
+    line-height: 1.1;
 }
 
 .detail-description {
-    margin: 0 auto;
-    color: #4a382e;
+    margin: 32px 0 0;
+    max-width: 457px;
+    color: #332c29;
     font-family: var(--pp-body-font);
-    font-size: 15px;
-    line-height: 1.65;
+    font-size: 30px;
+    font-weight: 500;
+    letter-spacing: -0.011em;
+    line-height: 1.5;
 }
 
-.completed-label {
-    display: inline-block;
-    margin: 8px auto 12px;
-    padding: 6px 11px;
-    border-radius: 20px;
-    background: #ffece3;
-    color: #c4552e;
-    font-family: var(--pp-heading-font);
-    font-size: 12px;
-    font-weight: 600;
+.related-heading {
+    margin: 107px 0 0;
+    color: #332c29;
+    font-family: var(--pp-body-font);
+    font-size: 30px;
+    font-weight: 500;
+    letter-spacing: -0.011em;
+    line-height: 1.5;
 }
 
-.related-wrapper {
-    margin-top: 30px;
+.related-pills {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 18px 17px;
+    margin-top: 26px;
+}
+
+/* Pill exakt nach dem Komponenten-Set „Pill" (FigCraft Node 1474) —
+   gleicher Stil wie die Endscreen-Pills: keine Füllung, 2px blauer
+   Rand + blauer Text; Hover füllt blau (300ms easeOut). */
+.related-pill {
+    display: inline-flex;
+    align-items: center;
+    height: 45px;
+    padding: 0 16px;
+    border: 2px solid #0b27c6;
+    border-radius: 100px;
+    background: transparent;
+    color: #0b27c6;
+    font-family: var(--pp-heading-font);
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 0.0036em;
+    line-height: 1;
+    cursor: pointer;
+    transition:
+        background-color 0.3s ease-out,
+        color 0.3s ease-out;
+}
+
+.related-pill:hover {
+    background: #0b27c6;
+    color: #ffffff;
+}
+
+.related-pill:focus-visible {
+    outline: 3px solid #0b27c6;
+    outline-offset: 2px;
+}
+
+/* „Weiter geht's" unten zentriert, 56px über dem unteren Rand
+   (Design: y945 + h79 bei 1080) — orangefüllte Pille mit Extra-Bold-
+   Beschriftung, Hover wie der Game-Primary-Button. */
+.detail-footer {
+    margin-top: auto;
+    display: flex;
+    justify-content: center;
+    padding: 40px 0 56px;
+}
+
+.detail-continue {
+    padding: 24px 40px;
+    border: none;
+    border-radius: 999px;
+    background: var(--pp-accent);
+    color: #fff;
+    font-family: var(--pp-heading-font);
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 31px;
+    cursor: pointer;
+    transition:
+        background 0.15s ease,
+        transform 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+.detail-continue:hover {
+    background: #c9552e;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(224, 103, 60, 0.35);
+}
+
+.detail-continue:focus-visible {
+    outline: 2px solid #0b27c6;
+    outline-offset: 2px;
+}
+
+@media (max-width: 700px) {
+    .detail-panel {
+        padding: 64px 32px 0;
+    }
+
+    .detail-title {
+        font-size: 48px;
+    }
+
+    .detail-description,
+    .related-heading {
+        font-size: 20px;
+    }
+
+    .related-heading {
+        margin-top: 56px;
+    }
+
+    .related-pill {
+        height: 38px;
+        padding: 0 12px;
+        font-size: 18px;
+    }
+
+    .detail-continue {
+        padding: 16px 28px;
+        font-size: 20px;
+        line-height: 1.1;
+    }
 }
 </style>

@@ -64,11 +64,13 @@ export const overlayTexts = {
         closeLabel: "Abzeichen schließen",
     },
 
-    // Das kleine Themen-Fenster (Bild, Beschreibung, verwandte Themen —
-    // vor der „Großen Ansicht“)
+    // Das kleine Themen-Fenster (Titel, Beschreibung, verwandte Themen,
+    // „Weiter geht’s“-Knopf — vor der „Großen Ansicht“)
     details: {
-        // Kleiner Erfolgs-Stempel unter der Themenbeschreibung
-        completedLabel: "✓ Thema abgeschlossen",
+        // Einleitung über den Verwandten-Themen-Pills
+        relatedHeading: "Das sind die verwandten Themen:",
+        // Text auf dem Knopf, der die „Große Ansicht“ öffnet
+        continueLabel: "Weiter geht’s",
     },
 
     // Die kleinen Knöpfe am Rand des Themen-Fensters (Texte nur für
