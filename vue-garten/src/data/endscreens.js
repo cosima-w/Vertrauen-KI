@@ -34,11 +34,11 @@ export const endscreenContents = {
         blocks: [
             {
                 text: "Kim ist auf Platz 1, aber schau genau hin: Selbst mit perfekten Werten hätte Kim die Tennis-Bewerber nicht überholt. Erst das Hobby gab den Ausschlag.",
-                gap: "big",
             },
             {
                 text: "Die KI hat ein Muster erkannt, aber das Falsche gelernt.",
                 bold: true,
+                gap: "big",
             },
             {
                 text: "In den historischen Daten kam Tennis zufällig häufiger bei erfolgreichen Bewerbern vor. Die KI übernimmt das und bewertet statt der tatsächlichen Eignung Tennis als ein relevantes Merkmal .",

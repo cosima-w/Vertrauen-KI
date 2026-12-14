@@ -113,6 +113,9 @@ function scrollToRelated() {
 
 function handleCompletionClose() {
     completionTopic.value = null
+    // Endscreen (Probelauf Thema 3) erst nach dem Belohnungs-Popup
+    // ausblenden — während der Animation bleibt er als Hintergrund.
+    showEndScreen.value = false
     cancelRelatedScroll()
     relatedScrollTimer = setTimeout(() => {
         relatedScrollTimer = null
@@ -189,7 +192,9 @@ function handleSolved() {
 
 // Endscreen-Knöpfe (nur Thema 3):
 function handleEndScreenComplete() {
-    showEndScreen.value = false
+    // Endscreen bleibt als Hintergrund stehen — das Belohnungs-Popup
+    // (fixed, z 10000) spielt über ihm statt über dem Spiel-Screen.
+    // Ausgeblendet wird erst beim Schließen des Popups.
     completionTopic.value = props.topic
 }
 
