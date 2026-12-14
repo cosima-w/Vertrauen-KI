@@ -312,7 +312,6 @@ onBeforeUnmount(() => {
                                 :topic="props.topic"
                                 @navigate="emit('navigate', $event)"
                             />
-                            <span class="horizontal-number">04 / VERWANDTE THEMEN</span>
                         </section>
                     </div>
                 </div>
@@ -548,16 +547,13 @@ onBeforeUnmount(() => {
 }
 
 .horizontal-section.related {
-    /* Endscreen („End-Screen2" aus FigCraft) füllt die Sektion als
-       absolute Fläche — Hintergrund + Welle kommen aus der Komponente */
+    /* Endscreen füllt am Ende den KOMPLETTEN Screen (Design 1920×1080,
+       „End-Screen2" aus FigCraft, Node 860) — daher volle Viewport-Breite
+       statt 85vw; Hintergrund + Welle kommen aus der Komponente */
+    flex: 0 0 100vw;
+    width: 100vw;
+    padding: 0;
     background: #f2efe4;
-    padding: 14px;
-}
-
-.horizontal-section.related .horizontal-number {
-    /* Kleiner Wegweiser bleibt über dem Endscreen sichtbar */
-    z-index: 2;
-    color: #8a857e;
 }
 
 .horizontal-number {

@@ -74,10 +74,11 @@ watch(
 </template>
 
 <style scoped>
-/* Endscreen als Ersatz der Sektion „04 / Verwandte Themen“ — Vorlage:
-   „End-Screen2" aus FigCraft (Node 860, 1920×1080). Die Komponente füllt
-   ihre Sektion (position:absolute in .horizontal-section.related);
-   Größen in vw ≈ Designwert/1920, damit alles mit der Bühne skaliert. */
+/* Endscreen als Ersatz der Sektion „04 / Verwandte Themen" — Vorlage:
+   „End-Screen2" aus FigCraft (Node 860, 1920×1080). Die Sektion ist im
+   TopicModal volle Viewport-Breite, der Endscreen füllt sie komplett:
+   die Sektion ist also am Ende exakt 1920×1080 px. Größen in vw =
+   Designwert/19,2 (px→vw 1:1 aus dem Mock). */
 .endscreen {
     position: absolute;
     inset: 0;
@@ -104,7 +105,7 @@ watch(
     margin: 0;
     color: #e56837;
     font-family: var(--pp-heading-font);
-    font-size: clamp(30px, 3.27vw, 62px);
+    font-size: clamp(34px, 3.854vw, 74px);
     font-weight: 500;
     letter-spacing: -0.011em;
     line-height: 1.1;
@@ -112,11 +113,11 @@ watch(
 }
 
 .endscreen-subtitle {
-    margin: clamp(16px, 2.17vw, 42px) 0 0;
-    max-width: clamp(280px, 31.5vw, 606px);
+    margin: clamp(18px, 2.552vw, 49px) 0 0;
+    max-width: clamp(300px, 37.14vw, 713px);
     color: #332c29;
     font-family: var(--pp-body-font);
-    font-size: clamp(15px, 1.33vw, 26px);
+    font-size: clamp(17px, 1.5625vw, 30px);
     font-weight: 500;
     line-height: 1.5;
     white-space: pre-line;
@@ -125,27 +126,37 @@ watch(
 .endscreen-pills {
     display: flex;
     flex-wrap: wrap;
-    gap: clamp(9px, 0.62vw, 12px);
-    margin-top: clamp(12px, 1.36vw, 26px);
+    gap: clamp(10px, 0.885vw, 17px);
+    margin-top: clamp(14px, 1.615vw, 31px);
 }
 
+/* Pill exakt nach Komponenten-Set „Pill" (FigCraft Node 1474):
+   Default = KEINE Füllung, nur 2px blauer Rand + blauer Text;
+   Hover = volle Füllung #0b27c6, Text weiß (Variante „Property 1=Hover",
+   Übergang 300ms easeOut aus der onHover-Interaktion). */
 .endscreen-pill {
-    padding: clamp(5px, 0.31vw, 6px) clamp(11px, 0.83vw, 16px);
+    display: inline-flex;
+    align-items: center;
+    height: clamp(38px, 2.344vw, 45px);
+    padding: 0 clamp(12px, 0.833vw, 16px);
     border: 2px solid #0b27c6;
     border-radius: 100px;
-    background: #ffffff;
+    background: transparent;
     color: #0b27c6;
     font-family: var(--pp-heading-font);
-    font-size: clamp(16px, 1.33vw, 26px);
+    font-size: clamp(18px, 1.458vw, 28px);
     font-weight: 700;
-    letter-spacing: 0.002em;
-    line-height: 1.05;
+    letter-spacing: 0.0036em;
+    line-height: 1;
     cursor: pointer;
-    transition: background 0.15s ease;
+    transition:
+        background-color 0.3s ease-out,
+        color 0.3s ease-out;
 }
 
 .endscreen-pill:hover {
-    background: #eef1fd;
+    background: #0b27c6;
+    color: #ffffff;
 }
 
 .endscreen-pill:focus-visible {
@@ -155,9 +166,9 @@ watch(
 
 .endscreen-mascot {
     position: absolute;
-    left: 52.1%;
-    top: 25.3%;
-    width: clamp(150px, 17.1vw, 328px);
+    left: 52.14%;
+    top: 25.28%;
+    width: clamp(180px, 20.1vw, 386px);
     height: auto;
 }
 
