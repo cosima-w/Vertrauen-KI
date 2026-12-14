@@ -90,9 +90,9 @@ watch(
     position: absolute;
     left: -0.05%;
     /* bewusst unter das Maskottchen geschoben (Nutzerwunsch): die Welle
-       hängt ~70px (Designmaß) unter den unteren Rand, die Kurve läuft so
+       hängt ~140px (Designmaß) unter den unteren Rand, die Kurve läuft so
        frei unter den Füßen des Maskottchens (Füße enden bei y659) */
-    bottom: -6.5%;
+    bottom: -13%;
     width: 100.1%;
     height: auto;
 }
