@@ -1,5 +1,6 @@
 <script setup>
 // Zentrale Overlay-Texte: Änderungen bitte in src/data/overlays.js vornehmen
+import { computed } from "vue"
 import { overlayTexts } from "@/data/overlays"
 
 const props = defineProps({
@@ -14,13 +15,20 @@ const props = defineProps({
 })
 
 const emit = defineEmits(["navigate", "expand"])
+
+// Kleines Overlay: topics.js kann per optionalem Feld „overlayDescription"
+// einen eigenen (z. B. gekürzten) Beschreibungstext setzen — ohne Feld
+// gilt die normale Beschreibung (die Große Ansicht zeigt immer die volle).
+const displayDescription = computed(
+    () => props.topic?.overlayDescription ?? props.topic?.description ?? "",
+)
 </script>
 
 <template>
     <div class="detail-panel">
         <h2 class="detail-title">{{ props.topic.name }}</h2>
 
-        <p class="detail-description">{{ props.topic.description }}</p>
+        <p class="detail-description">{{ displayDescription }}</p>
 
         <p class="related-heading">{{ overlayTexts.details.relatedHeading }}</p>
 

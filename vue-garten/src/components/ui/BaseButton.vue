@@ -52,6 +52,9 @@ defineEmits(["click"])
 /* ── variant: primary (Game-Button) ── */
 .variant-primary {
     border-radius: 30px;
+    /* Orange Buttons überall mit Extra-Bold-Text — gleicher Schnitt wie
+       Start-CTA und Overlay-Knopf (Nutzer 12/2026) */
+    font-weight: 800;
     background: var(--pp-accent);
     color: #fff;
     box-shadow: 0 3px 10px rgba(224, 103, 60, 0.25);
