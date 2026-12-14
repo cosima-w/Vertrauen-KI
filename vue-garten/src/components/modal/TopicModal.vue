@@ -8,11 +8,14 @@ import TopicDetails from "./TopicDetails.vue"
 import QuizView from "./QuizView.vue"
 import CompletionOverlay from "./CompletionOverlay.vue"
 import RelatedEndscreen from "./RelatedEndscreen.vue"
-// Spiel-Endscreen („Reflexion“-Zettel aus FigCraft) — Probelauf Thema 3:
-// erscheint nach dem Spiel VOR dem Belohnungs-Popup
+// Spiel-Endscreen („Reflexion“-Zettel aus FigCraft): erscheint nach dem
+// Spiel VOR dem Belohnungs-Popup — für alle Spiele mit Eintrag in
+// src/data/endscreens.js (ausgerollt: Thema 1 und 3, siehe dort)
 import GameEndScreen from "./GameEndScreen.vue"
 // Zentrale Overlay-Texte: Änderungen bitte in src/data/overlays.js vornehmen
 import { overlayTexts } from "@/data/overlays"
+// Welche Themen den Reflexions-Endscreen bekommen (Schlüssel = Themen-ID)
+import { endscreenContents } from "@/data/endscreens"
 // Fenster-Icons aus FigCraft (Node 185/194/178): Schließen, Verkleinern, Vergrößern
 import iconCloseUrl from "@/assets/icons/close.svg"
 import iconMinimizeUrl from "@/assets/icons/minimize.svg"
@@ -32,9 +35,10 @@ const progress = useProgressStore()
 const expanded = ref(false)
 const scrollArea = ref(null)
 const completionTopic = ref(null)
-// Spiel-Endscreen (nur Thema 3 im Probelauf): true, nachdem das Spiel
-// „completed" gemeldet hat — „Abschließen" öffnet dann das Popup,
-// „Nochmal spielen" startet das Spiel neu (Remount über gameRunKey).
+// Spiel-Endscreen: true, nachdem ein Spiel mit Endscreen-Eintrag
+// (endscreens.js) „completed" gemeldet hat — „Abschließen" öffnet dann
+// das Popup, „Nochmal spielen" startet das Spiel neu (Remount über
+// gameRunKey; im Panorama-Modus zurück zum Panorama-Startscreen).
 const showEndScreen = ref(false)
 const gameRunKey = ref(0)
 
@@ -183,19 +187,20 @@ function handleSolved() {
     if (!topic) return
     const alreadyCompleted = progress.isTopicCompleted(topic.id)
     if (!alreadyCompleted) progress.completeTopic(topic.id)
-    // Probelauf Endscreen: bisher nur Thema 3 (Game 3) — der Reflexions-
-    // Endscreen erscheint bei JEDEM Spielabschluss, auch wenn das Thema
-    // schon bearbeitet war (z. B. nach „Nochmal spielen“). „Abschließen“
-    // führt dann ins Belohnungs-Popup, „Nochmal spielen“ startet neu.
-    // Alle anderen Themen öffnen nur beim ERSTEN Abschluss das Popup.
-    if (topic.id === 3) {
+    // Reflexions-Endscreen: für alle Spiele mit Endscreen-Eintrag
+    // (endscreens.js). Er erscheint bei JEDEM Spielabschluss, auch wenn
+    // das Thema schon bearbeitet war (z. B. nach „Nochmal spielen“).
+    // „Abschließen“ führt ins Belohnungs-Popup, „Nochmal spielen“
+    // startet neu. Alle anderen Themen öffnen nur beim ERSTEN Abschluss
+    // das Popup.
+    if (endscreenContents[topic.id]) {
         showEndScreen.value = true
         return
     }
     if (!alreadyCompleted) completionTopic.value = topic
 }
 
-// Endscreen-Knöpfe (nur Thema 3):
+// Endscreen-Knöpfe:
 function handleEndScreenComplete() {
     // Endscreen bleibt als Hintergrund stehen — das Belohnungs-Popup
     // (fixed, z 10000) spielt über ihm statt über dem Spiel-Screen.
@@ -360,11 +365,13 @@ onBeforeUnmount(() => {
                 </div>
             </div>
 
-            <!-- Spiel-Endscreen (Probelauf Thema 3): deckt die Große Ansicht,
-                 liegt unter den Fenster-Icons (z 10000). Nur in der
-                 expansierten Ansicht sichtbar wie das Spiel selbst. -->
+            <!-- Spiel-Endscreen: deckt die Große Ansicht, liegt unter den
+                 Fenster-Icons (z 10000). Nur in der expansierten Ansicht
+                 sichtbar wie das Spiel selbst; für welche Themen er gilt,
+                 steht in endscreenContents (die Komponente blendet sich
+                 selbst aus, wenn das Thema keinen Eintrag hat). -->
             <GameEndScreen
-                v-if="showEndScreen && expanded && props.topic && props.topic.id === 3"
+                v-if="showEndScreen && expanded && props.topic"
                 :topic="props.topic"
                 @complete="handleEndScreenComplete"
                 @replay="handleEndScreenReplay"

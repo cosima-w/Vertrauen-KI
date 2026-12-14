@@ -5,9 +5,11 @@ import BaseButton from "@/components/ui/BaseButton.vue"
 import { endscreenTexts, endscreenContents } from "@/data/endscreens"
 // Zettel-Zeichnungen aus FigCraft (je eine Variante pro Spiel, blauer
 // Handzeichnungs-Stil). Schlüssel = drawing-Feld in endscreenContents.
+import zettelGame1 from "@/assets/endscreens/zettel-game1.svg"
 import zettelGame3 from "@/assets/endscreens/zettel-game3.svg"
 
 const drawings = {
+    "zettel-game1": zettelGame1,
     "zettel-game3": zettelGame3,
 }
 
@@ -21,16 +23,39 @@ const props = defineProps({
 const emit = defineEmits(["complete", "replay"])
 
 const content = computed(() => endscreenContents[props.topic.id] ?? null)
+
+// Zettel- und Text-Geometrie pro Spiel, aus den FigCraft-Mock-Frames
+// („Game1"–„Game10", je 1920×1080): Der Zettel bekommt Größe und Top in
+// cqh (1 cqh = 10,8 Frame-px) und steht horizontal auf seiner Mock-Mitte
+// (Prozent der Frame-Breite, translateX(-50%)); der Auflösungstext liegt
+// in Prozent RELATIV zum Zettel. Fehlt ein Eintrag, gelten die
+// Game-3-Werte aus dem CSS unten.
+const geometries = {
+    "zettel-game1": {
+        zettel: { left: "50.034%", top: "9.427cqh", width: "99.847cqh", height: "79.446cqh" },
+        text: { left: "28.703%", top: "28.227%", width: "42.565%" },
+    },
+}
+
+const zettelStyle = computed(() => {
+    const geo = content.value ? geometries[content.value.drawing] : null
+    return geo ? geo.zettel : null
+})
+
+const textStyle = computed(() => {
+    const geo = content.value ? geometries[content.value.drawing] : null
+    return geo ? geo.text : null
+})
 </script>
 
 <template>
     <div v-if="content" class="game-end">
         <h2 class="game-end-headline">{{ endscreenTexts.headline }}</h2>
 
-        <div class="game-end-zettel">
+        <div class="game-end-zettel" :style="zettelStyle">
             <img class="game-end-drawing" :src="drawings[content.drawing]" alt="" />
 
-            <div class="game-end-text">
+            <div class="game-end-text" :style="textStyle">
                 <p
                     v-for="block in content.blocks"
                     :key="block.text"
@@ -59,11 +84,13 @@ const content = computed(() => endscreenContents[props.topic.id] ?? null)
 </template>
 
 <style scoped>
-/* Spiel-Endscreen — Vorlage: Frame „Game3" aus FigCraft (1920×1080).
-   1:1-Bühne wie die Spiel-Startscreens: Positionen als Prozentwerte des
-   Frames, Maße und Typografie in cqh (1 cqh = 1 % der Fensterhöhe =
-   10,8 Frame-px). Deckt die gesamte Große Ansicht (inset 0) und liegt
-   unter den Fenster-Icons und dem Belohnungs-Popup (z 10000). */
+/* Spiel-Endscreen — Vorlage: Frames „Game1"–„Game10" aus FigCraft
+   (1920×1080). 1:1-Bühne wie die Spiel-Startscreens: Positionen als
+   Prozentwerte des Frames, Maße und Typografie in cqh (1 cqh = 1 % der
+   Fensterhöhe = 10,8 Frame-px). Deckt die gesamte Große Ansicht (inset 0)
+   und liegt unter den Fenster-Icons und dem Belohnungs-Popup (z 10000).
+   Die Zettel-/Text-Geometrie pro Spiel steht oben in `geometries` —
+   die Werte hier unten sind der Game-3-Fallback. */
 .game-end {
     position: absolute;
     inset: 0;
@@ -95,8 +122,9 @@ const content = computed(() => endscreenContents[props.topic.id] ?? null)
     z-index: 1;
 }
 
-/* Zettel: weißes Papier 1244×995 mittig (x Mitte 960), oben 42/1080;
-   die blaue Handzeichnung (Rahmen + Pins) liegt als SVG darüber. */
+/* Zettel (Game-3-Fallback): weißes Papier 1244×995 mittig (x Mitte 960),
+   oben 42/1080; die blaue Handzeichnung (Rahmen + Pins) liegt als SVG
+   darüber. Andere Spiele überschreiben per Inline-Style aus `geometries`. */
 .game-end-zettel {
     position: absolute;
     left: 50%;
@@ -131,6 +159,9 @@ const content = computed(() => endscreenContents[props.topic.id] ?? null)
 
 .game-end-text p {
     margin: 0;
+    /* base.css setzt per Universal-Selektor font-weight: normal auf alle
+       Elemente — das schlägt die Vererbung. Mock: Lora Medium 500. */
+    font-weight: 500;
 }
 
 /* Leerzeile zwischen Absätzen (�� im Mock) — eine Zeilenhöhe bei 150 %. */

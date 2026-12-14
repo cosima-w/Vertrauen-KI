@@ -28,6 +28,25 @@ export const endscreenTexts = {
 }
 
 export const endscreenContents = {
+    // Thema 1 (Halluzinationen) — Zettel „zettel-sticker", Frame „Game1"
+    1: {
+        drawing: "zettel-game1",
+        blocks: [
+            {
+                text: "Merke dir:",
+                bold: true,
+            },
+            {
+                text: "Hier war das wahrscheinlichste Wort nicht immer das richtige.",
+            },
+            {
+                text: "Eine hohe Wahrscheinlichkeit ist keine Garantie für Richtigkeit.",
+            },
+            {
+                text: "Sprachmodelle wählen das plausibelste nächste Token. So können überzeugend klingende, aber falsche Antworten entstehen.",
+            },
+        ],
+    },
     // Thema 3 (Bias) — Zettel „zettel-4-pins", Frame „Game3"
     3: {
         drawing: "zettel-game3",
