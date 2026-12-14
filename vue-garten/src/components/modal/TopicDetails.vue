@@ -47,34 +47,39 @@ const emit = defineEmits(["navigate", "expand"])
 
 <style scoped>
 /* Kleines Themen-Fenster nach FigCraft „Frame 7" (Node 1711/1712,
-   600×1080): orange Cabinet-Grotesk-Headline (74px) über der
-   Lora-Beschreibung (30px, max. 457px), darunter der Verwandten-Block
-   mit Pills, unten zentriert der „Weiter geht's"-Knopf in die Große
-   Ansicht. Alles im normalen Textfluss — wird die Headline mehrzeilig,
-   rückt der folgende Text von selbst nach oben (Nutzerwunsch). */
+   600×1080). Headline, Beschreibung und Pills benutzen DIESELben
+   vw-clamp-Formeln wie der Endscreen („End-Screen2", RelatedEndscreen) —
+   sie sind damit bei jeder Fensterbreite exakt so groß wie dort und
+   schrumpfen mit dem Fenster mit. Die vertikalen Abstände sind kompakt
+   gehalten, damit der Inhalt ohne Scrollen in die screenhohe (100vh)
+   Fläche passt (Nutzerfeedback 12/2026); alles bleibt im normalen
+   Textfluss — eine mehrzeilige Headline schiebt den folgenden Text
+   von selbst nach oben. */
 .detail-panel {
     display: flex;
     flex-direction: column;
     min-height: 100%;
-    padding: 103px 69px 0;
+    padding: min(103px, 9vh) 69px 0;
 }
 
+/* Headline — identisch zur Endscreen-Titel-Typo */
 .detail-title {
     margin: 0;
     color: #e56837;
     font-family: var(--pp-heading-font);
-    font-size: 74px;
+    font-size: clamp(34px, 3.854vw, 74px);
     font-weight: 500;
     letter-spacing: -0.011em;
     line-height: 1.1;
 }
 
+/* Beschreibung — identisch zur Endscreen-Unterzeile */
 .detail-description {
-    margin: 32px 0 0;
+    margin: 24px 0 0;
     max-width: 457px;
     color: #332c29;
     font-family: var(--pp-body-font);
-    font-size: 30px;
+    font-size: clamp(17px, 1.5625vw, 30px);
     font-weight: 500;
     letter-spacing: -0.011em;
     line-height: 1.5;
@@ -84,7 +89,7 @@ const emit = defineEmits(["navigate", "expand"])
     margin: 48px 0 0;
     color: #332c29;
     font-family: var(--pp-body-font);
-    font-size: 30px;
+    font-size: clamp(17px, 1.5625vw, 30px);
     font-weight: 500;
     letter-spacing: -0.011em;
     line-height: 1.5;
@@ -93,24 +98,24 @@ const emit = defineEmits(["navigate", "expand"])
 .related-pills {
     display: flex;
     flex-wrap: wrap;
-    gap: 18px 17px;
-    margin-top: 26px;
+    gap: clamp(10px, 0.885vw, 17px);
+    margin-top: 24px;
 }
 
 /* Pill exakt nach dem Komponenten-Set „Pill" (FigCraft Node 1474) —
-   gleicher Stil wie die Endscreen-Pills: keine Füllung, 2px blauer
+   gleiche Größen wie die Endscreen-Pills: keine Füllung, 2px blauer
    Rand + blauer Text; Hover füllt blau (300ms easeOut). */
 .related-pill {
     display: inline-flex;
     align-items: center;
-    height: 45px;
-    padding: 0 16px;
+    height: clamp(38px, 2.344vw, 45px);
+    padding: 0 clamp(12px, 0.833vw, 16px);
     border: 2px solid #0b27c6;
     border-radius: 100px;
     background: transparent;
     color: #0b27c6;
     font-family: var(--pp-heading-font);
-    font-size: 28px;
+    font-size: clamp(18px, 1.458vw, 28px);
     font-weight: 700;
     letter-spacing: 0.0036em;
     line-height: 1;
@@ -137,31 +142,12 @@ const emit = defineEmits(["navigate", "expand"])
     margin-top: auto;
     display: flex;
     justify-content: center;
-    padding: 40px 0 56px;
+    padding: 24px 0 56px;
 }
 
 @media (max-width: 700px) {
     .detail-panel {
-        padding: 64px 32px 0;
-    }
-
-    .detail-title {
-        font-size: 48px;
-    }
-
-    .detail-description,
-    .related-heading {
-        font-size: 20px;
-    }
-
-    .related-heading {
-        margin-top: 56px;
-    }
-
-    .related-pill {
-        height: 38px;
-        padding: 0 12px;
-        font-size: 18px;
+        padding: 48px 32px 0;
     }
 }
 </style>
