@@ -3,8 +3,8 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // Diese Datei sammelt alle Texte der kleinen Overlay-Fenster der App:
 //
-//   completion — Endscreen nach abgeschlossenem Spiel/Quiz (Vollbild
-//                „Hier gibt’s noch mehr zu entdecken" mit Pills)
+//   completion — Belohnungs-Fenster nach abgeschlossenem Spiel/Quiz
+//                („Geschafft!“ mit dem neuen Abzeichen)
 //   badges     — Abzeichen-Übersicht (Trophäe oben rechts im Kopfbalken)
 //   details    — das kleine Themen-Fenster (Bild, Beschreibung, verwandte
 //                Themen), das sich beim Klick auf ein Beet öffnet
@@ -12,9 +12,8 @@
 //                „Zum Spiel“)
 //
 // Die Texte sind einfache Zeichenketten in Anführungszeichen — Text ändern,
-// speichern, fertig. \n erzeugt einen Zeilenumbruch. Wo ein Text einen
-// Platzhalter braucht (z. B. den Namen des Themas), steht der Platzhalter in
-// geschweiften Klammern:
+// speichern, fertig. Wo ein Text einen Platzhalter braucht (z. B. den Namen
+// des Themas), steht der Platzhalter in geschweiften Klammern:
 //
 //     "Du hast {name} abgeschlossen."
 //
@@ -23,17 +22,31 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const overlayTexts = {
-    // Endscreen (Vollbild) nach einem abgeschlossenen Spiel oder Quiz —
-    // Vorlage: „End-Screen" aus FigCraft (Node 655)
+    // Belohnungs-Fenster nach einem abgeschlossenen Spiel oder Quiz
     completion: {
+        // Deko über dem Titel (Sterne) und das Bild darunter (Emoji)
+        stars: "✦ ✨ ✦",
+        icon: "🏆",
+        // Titel des Fensters
+        title: "Geschafft!",
+        // {name} = Name des abgeschlossenen Themas
+        text: "Du hast {name} abgeschlossen.",
+        // Kleine Überschrift über dem Abzeichen
+        badgeLabel: "NEUES ABZEICHEN",
+        // Text auf dem Schließen-Knopf
+        button: "Weiter",
+    },
+
+    // Endscreen in der „Großen Ansicht“ — ersetzt die Sektion
+    // „04 / Verwandte Themen“ (Vorlage: „End-Screen2“ aus FigCraft,
+    // Node 860, mit der orangen Welle). Die Pills zeigen automatisch
+    // jeweils andere Themen aus Game 1–10, die noch NICHT bearbeitet
+    // wurden — hier ist kein Text nötig.
+    endscreen: {
         // Orange Haupt-Headline (\n = Zeilenumbruch)
         title: "Hier gibt’s noch mehr\nzu entdecken",
         // Einleitung über den Pills (\n = Zeilenumbruch)
         subtitle: "Sieh dir jetzt das nächste Thema an.\nHier gibt es mehr Infos zu:",
-        // Die Pills selbst brauchen hier keinen Text: sie zeigen automatisch
-        // jeweils andere Themen, die noch NICHT bearbeitet wurden.
-        // Hinweistext (Barrierefreiheit) für den ganzen Bildschirm
-        closeLabel: "Endscreen schließen",
     },
 
     // Abzeichen-Übersicht (Trophäe oben rechts)
@@ -70,8 +83,8 @@ export const overlayTexts = {
 }
 
 // Ersetzt {platzhalter} in einem Text durch echte Werte, z. B.
-// fillOverlayText(overlayTexts.badges.counter, { earned: 3, total: 20 })
-// → "3 von 20 Abzeichen gesammelt"
+// fillOverlayText(overlayTexts.completion.text, { name: "Kernbereich 1" })
+// → "Du hast Kernbereich 1 abgeschlossen."
 export function fillOverlayText(template, values = {}) {
     return String(template).replace(/\{(\w+)\}/g, (match, key) =>
         Object.prototype.hasOwnProperty.call(values, key) ? String(values[key]) : match,

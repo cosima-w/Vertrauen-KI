@@ -7,6 +7,7 @@ import { gameRegistry } from "@/games/registry"
 import TopicDetails from "./TopicDetails.vue"
 import QuizView from "./QuizView.vue"
 import CompletionOverlay from "./CompletionOverlay.vue"
+import RelatedEndscreen from "./RelatedEndscreen.vue"
 // Zentrale Overlay-Texte: Änderungen bitte in src/data/overlays.js vornehmen
 import { overlayTexts } from "@/data/overlays"
 // Fenster-Icons aus FigCraft (Node 185/194/178): Schließen, Verkleinern, Vergrößern
@@ -109,13 +110,6 @@ function handleCompletionClose() {
         relatedScrollTimer = null
         scrollToRelated()
     }, 1500)
-}
-
-// Pill im Endscreen geklickt: Overlay weg und direkt zum gewählten Thema
-// springen (kein Auto-Scroll — der Themenwechsel rollt ohnehin zum Anfang)
-function handleCompletionNavigate(topic) {
-    completionTopic.value = null
-    emit("navigate", topic)
 }
 
 watch(
@@ -314,23 +308,11 @@ onBeforeUnmount(() => {
                         </section>
 
                         <section class="horizontal-section related">
+                            <RelatedEndscreen
+                                :topic="props.topic"
+                                @navigate="emit('navigate', $event)"
+                            />
                             <span class="horizontal-number">04 / VERWANDTE THEMEN</span>
-
-                            <h2>Verwandte Themen</h2>
-
-                            <p>Entdecke weitere Themen aus deinem digitalen Garten.</p>
-
-                            <div class="related-wrapper">
-                                <button
-                                    v-for="relatedTopic in related"
-                                    :key="relatedTopic.id"
-                                    class="related-btn"
-                                    type="button"
-                                    @click="emit('navigate', relatedTopic)"
-                                >
-                                    {{ relatedTopic.name }}
-                                </button>
-                            </div>
                         </section>
                     </div>
                 </div>
@@ -340,7 +322,6 @@ onBeforeUnmount(() => {
                 v-if="completionTopic"
                 :topic="completionTopic"
                 @close="handleCompletionClose"
-                @navigate="handleCompletionNavigate"
             />
         </div>
     </div>
@@ -477,31 +458,6 @@ onBeforeUnmount(() => {
     padding: 80px 28px 50px;
 }
 
-.related-wrapper {
-    margin-top: 30px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-}
-
-.related-btn {
-    padding: 9px 16px;
-    background: #222;
-    color: white;
-    border: none;
-    border-radius: 30px;
-    cursor: pointer;
-    font-size: 12px;
-    transition:
-        background 0.2s ease,
-        transform 0.2s ease;
-}
-
-.related-btn:hover {
-    background: #555;
-    transform: translateY(-2px);
-}
-
 .horizontal-view {
     position: absolute;
     inset: 0;
@@ -592,7 +548,16 @@ onBeforeUnmount(() => {
 }
 
 .horizontal-section.related {
-    background: #f5f5f5;
+    /* Endscreen („End-Screen2" aus FigCraft) füllt die Sektion als
+       absolute Fläche — Hintergrund + Welle kommen aus der Komponente */
+    background: #f2efe4;
+    padding: 14px;
+}
+
+.horizontal-section.related .horizontal-number {
+    /* Kleiner Wegweiser bleibt über dem Endscreen sichtbar */
+    z-index: 2;
+    color: #8a857e;
 }
 
 .horizontal-number {
