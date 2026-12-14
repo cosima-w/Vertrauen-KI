@@ -90,11 +90,12 @@ watch(
     position: absolute;
     left: -0.05%;
     /* Koppelung an dieselbe Höhen-Skala wie das Maskottchen (top 25,28%):
-       die Wellen-Oberkante liegt konstant 336px (Designmaß 1920 = 17,5vw)
-       unter der Maskottchen-Oberkante. Welle und Maskottchen rücken bei
-       jeder Fensterhöhe GEMEINSAM — im Vollbild verrutscht nichts mehr.
-       Bei 1920×1080 entspricht das genau der freigegebenen Position. */
-    top: calc(25.28% + 17.5vw);
+       die Wellen-Oberkante liegt konstant 266px (Designmaß 1920 = 13,85vw)
+       unter der Maskottchen-Oberkante — höher als anfangs gewünscht, aber
+       deutlich über dem ersten zu-tief-Stand. Welle und Maskottchen rücken
+       bei jeder Fensterhöhe GEMEINSAM — im Vollbild verrutscht nichts.
+       Bei 1920×1080 liegt die Oberkante damit bei y≈539. */
+    top: calc(25.28% + 13.85vw);
     width: 100.1%;
     height: auto;
     z-index: 1;
@@ -110,7 +111,7 @@ watch(
     position: absolute;
     left: 0;
     right: 0;
-    top: calc(25.28% + 31.5vw);
+    top: calc(25.28% + 27.85vw);
     bottom: 0;
     background: #ff9873;
     z-index: 0;
