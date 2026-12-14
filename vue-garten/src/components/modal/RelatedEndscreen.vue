@@ -89,7 +89,10 @@ watch(
 .endscreen-wave {
     position: absolute;
     left: -0.05%;
-    bottom: -0.1%;
+    /* bewusst unter das Maskottchen geschoben (Nutzerwunsch): die Welle
+       hängt ~70px (Designmaß) unter den unteren Rand, die Kurve läuft so
+       frei unter den Füßen des Maskottchens (Füße enden bei y659) */
+    bottom: -6.5%;
     width: 100.1%;
     height: auto;
 }
