@@ -1,4 +1,5 @@
 <script setup>
+import BaseButton from "@/components/ui/BaseButton.vue"
 // Zentrale Overlay-Texte: Änderungen bitte in src/data/overlays.js vornehmen
 import { overlayTexts } from "@/data/overlays"
 
@@ -37,9 +38,9 @@ const emit = defineEmits(["navigate", "expand"])
         </div>
 
         <div class="detail-footer">
-            <button class="detail-continue" type="button" @click="emit('expand')">
+            <BaseButton variant="primary" @click="emit('expand')">
                 {{ overlayTexts.details.continueLabel }}
-            </button>
+            </BaseButton>
         </div>
     </div>
 </template>
@@ -80,7 +81,7 @@ const emit = defineEmits(["navigate", "expand"])
 }
 
 .related-heading {
-    margin: 107px 0 0;
+    margin: 48px 0 0;
     color: #332c29;
     font-family: var(--pp-body-font);
     font-size: 30px;
@@ -129,42 +130,14 @@ const emit = defineEmits(["navigate", "expand"])
     outline-offset: 2px;
 }
 
-/* „Weiter geht's" unten zentriert, 56px über dem unteren Rand
-   (Design: y945 + h79 bei 1080) — orangefüllte Pille mit Extra-Bold-
-   Beschriftung, Hover wie der Game-Primary-Button. */
+/* „Weiter geht's" unten zentriert, 56px über dem unteren Rand — ein
+   ganz normaler App-Button (BaseButton primary, Standardgröße), wie
+   alle anderen Buttons der Website. */
 .detail-footer {
     margin-top: auto;
     display: flex;
     justify-content: center;
     padding: 40px 0 56px;
-}
-
-.detail-continue {
-    padding: 24px 40px;
-    border: none;
-    border-radius: 999px;
-    background: var(--pp-accent);
-    color: #fff;
-    font-family: var(--pp-heading-font);
-    font-size: 28px;
-    font-weight: 800;
-    line-height: 31px;
-    cursor: pointer;
-    transition:
-        background 0.15s ease,
-        transform 0.15s ease,
-        box-shadow 0.15s ease;
-}
-
-.detail-continue:hover {
-    background: #c9552e;
-    transform: translateY(-2px);
-    box-shadow: 0 6px 14px rgba(224, 103, 60, 0.35);
-}
-
-.detail-continue:focus-visible {
-    outline: 2px solid #0b27c6;
-    outline-offset: 2px;
 }
 
 @media (max-width: 700px) {
@@ -189,12 +162,6 @@ const emit = defineEmits(["navigate", "expand"])
         height: 38px;
         padding: 0 12px;
         font-size: 18px;
-    }
-
-    .detail-continue {
-        padding: 16px 28px;
-        font-size: 20px;
-        line-height: 1.1;
     }
 }
 </style>
