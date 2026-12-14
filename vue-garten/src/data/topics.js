@@ -47,6 +47,7 @@ export const topics = [
         "y": 65,
         "img": "images/thema2.jpg",
         "description": "Der Knowledge Cutoff beschreibt den Zeitpunkt, an dem die Datensammlung stoppt, mit der die KI trainiert wurde. Das ist die Wissensgrenze. Alles, was nach diesem Zeitpunkt passiert, kennt das KI-Modell nicht aus den Trainingsdaten.",
+        "strikeSuffix": "Das ist die Wissensgrenze. Alles, was nach diesem Zeitpunkt passiert, kennt das KI-Modell nicht aus den Trainingsdaten.",
         "relatedIds": [7, 6, 1],
         "details": [
             {
@@ -211,7 +212,7 @@ export const topics = [
         "y": 330,
         "img": "images/thema6.jpg",
         "description": "Durch das Training lernen die KI-Modelle mit großen Datenmengen Sprachmuster und Zusammenhänge. Dadurch können sie beispielsweise Texte generieren und verschiedene Aufgaben bearbeiten.",
-        "relatedIds": [7, 9, 3, 8],
+        "relatedIds": [7, 8, 9, 3],
         "details": [
             {
                 "title": "Grundlagen",

@@ -1,5 +1,6 @@
 <script setup>
 // Zentrale Overlay-Texte: Änderungen bitte in src/data/overlays.js vornehmen
+import { computed } from "vue"
 import { overlayTexts } from "@/data/overlays"
 
 const props = defineProps({
@@ -14,13 +15,26 @@ const props = defineProps({
 })
 
 const emit = defineEmits(["navigate", "expand"])
+
+// Optionaler Durchstreichen-Anteil der Beschreibung: topics.js kann per
+// „strikeSuffix" den exakten Endabsatz markieren, der im Overlay
+// durchgestrichen erscheint (z. B. Knowledge Cutoff). Ohne Feld bleibt
+// alles normal.
+const strikeSplit = computed(() => {
+    const suffix = props.topic?.strikeSuffix
+    const desc = props.topic?.description ?? ""
+    if (suffix && desc.endsWith(suffix)) {
+        return { plain: desc.slice(0, desc.length - suffix.length), struck: suffix }
+    }
+    return { plain: desc, struck: "" }
+})
 </script>
 
 <template>
     <div class="detail-panel">
         <h2 class="detail-title">{{ props.topic.name }}</h2>
 
-        <p class="detail-description">{{ props.topic.description }}</p>
+        <p class="detail-description">{{ strikeSplit.plain }}<span v-if="strikeSplit.struck" class="detail-strike">{{ strikeSplit.struck }}</span></p>
 
         <p class="related-heading">{{ overlayTexts.details.relatedHeading }}</p>
 
@@ -79,8 +93,15 @@ const emit = defineEmits(["navigate", "expand"])
     color: var(--pp-ink);
     font-family: var(--pp-body-font);
     font-size: 2.778cqh; /* 30/10,8 */
-    font-weight: 600;
+    font-weight: 500;
     line-height: 1.5;
+}
+
+/* Durchgestrichener Beschreibungs-Anteil (topics.js „strikeSuffix“,
+   z. B. Knowledge Cutoff) — gleiche Typo, nur mit Linie. */
+.detail-strike {
+    text-decoration: line-through;
+    text-decoration-thickness: 0.06em;
 }
 
 /* „Das sind die verwandten Themen:“ — gleiche Typo wie die Beschreibung */
@@ -89,7 +110,7 @@ const emit = defineEmits(["navigate", "expand"])
     color: var(--pp-ink);
     font-family: var(--pp-body-font);
     font-size: 2.778cqh; /* 30/10,8 */
-    font-weight: 600;
+    font-weight: 500;
     line-height: 1.5;
 }
 
