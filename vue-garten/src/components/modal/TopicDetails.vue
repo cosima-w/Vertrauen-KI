@@ -139,8 +139,8 @@ const displayDescription = computed(
     outline-offset: 2px;
 }
 
-/* „Weiter geht's“ unten zentriert, 56px über dem unteren Rand — wie der
-   Game-Start-CTA: orange Pille, 28px Extra Bold, Hover dunkler. */
+/* „Weiter geht's" unten zentriert, 56px über dem unteren Rand — wie der
+   Game-Start-CTA: orange Pille, 28px Bold. */
 .detail-footer {
     margin-top: auto;
     display: flex;
@@ -156,7 +156,7 @@ const displayDescription = computed(
     color: #fff;
     font-family: var(--pp-heading-font);
     font-size: 2.593cqh; /* 28/10,8 */
-    font-weight: 800;
+    font-weight: 700;
     line-height: 2.87cqh; /* 31/10,8 */
     letter-spacing: normal;
     cursor: pointer;

@@ -921,7 +921,7 @@ defineExpose({ start })
     padding: 0 3.704cqh; /* 40/10,8 */
     border-radius: 999px;
     font-size: 2.593cqh; /* 28/10,8 */
-    font-weight: 800;
+    font-weight: 700;
 }
 
 /* Level 2 – Treffer-Prüfung */

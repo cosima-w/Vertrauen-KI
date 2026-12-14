@@ -14,7 +14,7 @@ defineEmits(["click"])
 </template>
 
 <style scoped>
-/* Orange-Pill 205×79, Text 28 Extrabold — Werte aus den Mocks
+/* Orange-Pill 205×79, Text 28 Bold — Werte aus den Mocks
    (z. B. Figma 23:42), vorher in 9 Games dupliziert. */
 .start-cta {
     position: absolute;
@@ -30,7 +30,7 @@ defineEmits(["click"])
     color: #fff;
     font-family: var(--pp-heading-font);
     font-size: 2.593cqh; /* 28/10,8 */
-    font-weight: 800;
+    font-weight: 700;
     line-height: 2.87cqh; /* 31/10,8 */
     letter-spacing: normal;
     cursor: pointer;
