@@ -12,8 +12,6 @@ import { game3Data } from "@/data/games/game3"
 const emit = defineEmits(["completed"])
 
 const view = ref("intro")
-const criteriaSelection = ref({})
-const criteriaChecked = ref(false)
 
 // ── Slider-Sandbox ──────────────────────────────────────────────────────────
 // Jedes historische Profil erhält Regler (1–5) für die Eigenschaften plus
@@ -92,32 +90,8 @@ watch(() => sliderRanked.value[0]?.id, (topId) => {
     }
 })
 
-function criteriaPassed() {
-    return game3Data.criteriaOptions.every(
-        (option) => Boolean(criteriaSelection.value[option.id]) === option.correct,
-    )
-}
-
-function toggleCriteria(optionId, checked) {
-    if (criteriaChecked.value && criteriaPassed()) return
-    criteriaSelection.value = { ...criteriaSelection.value, [optionId]: checked }
-}
-
-function checkCriteria() {
-    criteriaChecked.value = true
-}
-
-function criteriaOptionClass(option) {
-    if (!criteriaChecked.value) {
-        return { checked: Boolean(criteriaSelection.value[option.id]) }
-    }
-    return {
-        checked: Boolean(criteriaSelection.value[option.id]),
-        right: option.correct,
-        wrong: !option.correct,
-    }
-}
-
+// Auflösung: Der Reflexions-Endscreen (im Modal) ist die Auflösung —
+// der bisherige Bias-Moment-Screen mit Kriterien-Check ist entfallen.
 function finish() {
     emit("completed")
 }
@@ -205,82 +179,10 @@ function finish() {
                     {{ sliderSuccessText }}
                 </div>
                 <div class="game3-actions-row">
-                    <BaseButton variant="primary" size="md" @click="view = 'biasMoment'">
+                    <BaseButton variant="primary" size="md" @click="finish">
                         Zur Auflösung →
                     </BaseButton>
                 </div>
-            </template>
-        </div>
-
-        <div v-else-if="view === 'biasMoment'" class="game-screen game3-bias-moment">
-            <div class="bias-header-row">
-                <BackButton class="bias-back" label="Ranking" @click="view = 'sliders'" />
-            </div>
-
-            <div class="game-icon">⚖️</div>
-            <h2>{{ game3Data.biasMoment.title }}</h2>
-
-            <p
-                v-for="(text, index) in game3Data.biasMoment.paragraphs"
-                :key="index"
-                class="game3-intro-text"
-            >
-                {{ text }}
-            </p>
-
-            <div class="bias-warn-box">
-                <strong>⚠️ {{ game3Data.biasMoment.warning.title }}</strong>
-                {{ game3Data.biasMoment.warning.text }}
-            </div>
-
-            <h3 class="bias-reflection-title">
-                {{ game3Data.biasMoment.reflectionQuestion }}
-            </h3>
-            <p class="game3-intro-hint">Mehrfachauswahl möglich.</p>
-
-            <div class="bias-criteria-list">
-                <label
-                    v-for="option in game3Data.criteriaOptions"
-                    :key="option.id"
-                    class="bias-criteria-option"
-                    :class="criteriaOptionClass(option)"
-                >
-                    <input
-                        type="checkbox"
-                        :checked="Boolean(criteriaSelection[option.id])"
-                        :disabled="criteriaChecked && criteriaPassed()"
-                        @change="toggleCriteria(option.id, $event.target.checked)"
-                    >
-                    <span>{{ option.text }}</span>
-                </label>
-            </div>
-
-            <template v-if="!criteriaChecked">
-                <BaseButton variant="primary" size="md" @click="checkCriteria">
-                    Antworten prüfen
-                </BaseButton>
-            </template>
-            <template v-else-if="criteriaPassed()">
-                <div class="bias-success-box">
-                    <strong>✅ Genau richtig!</strong>
-                    Fähigkeiten, Erfahrung und nachweisbare Qualifikationen zählen. Ein
-                    Hobby, das zufällig häufig bei früheren Einstellungen vorkam, sagt
-                    nichts über die Eignung aus – genau solchen Merkmalen folgt eine naive
-                    KI.
-                </div>
-                <BaseButton variant="primary" size="md" @click="finish">
-                    Abschließen
-                </BaseButton>
-            </template>
-            <template v-else>
-                <div class="bias-hint-box">
-                    Noch nicht ganz: Welche Kriterien sagen etwas über die tatsächliche
-                    Eignung aus – und welches Merkmal war nur eine zufällige Korrelation
-                    in den alten Daten?
-                </div>
-                <BaseButton variant="primary" size="md" @click="checkCriteria">
-                    Erneut prüfen
-                </BaseButton>
             </template>
         </div>
     </div>
@@ -361,14 +263,6 @@ function finish() {
     margin: 6px auto;
     font-size: 14px;
     line-height: 1.45;
-}
-
-.game3-intro-hint {
-    max-width: 720px;
-    margin: 0 auto 12px;
-    color: #666;
-    font-size: 13px;
-    line-height: 1.5;
 }
 
 .bias-cards-grid {
@@ -491,20 +385,6 @@ function finish() {
 
 .bias-pattern-option.muted {
     opacity: 0.55;
-}
-
-.bias-hint-box {
-    max-width: 640px;
-    margin: 0 auto 12px;
-    padding: 9px 14px;
-    border: 1px dashed #d9a441;
-    border-radius: 12px;
-    background: #fff8e8;
-    color: #6b5312;
-    font-size: 13px;
-    line-height: 1.5;
-    text-align: left;
-    animation: biasShake 0.4s ease;
 }
 
 .bias-success-box {
@@ -669,78 +549,6 @@ function finish() {
     margin-bottom: 6px;
 }
 
-.bias-warn-box {
-    max-width: 720px;
-    margin: 6px auto;
-    padding: 8px 12px;
-    border: 1px solid #ecd9b0;
-    border-radius: 12px;
-    background: #fdf3e3;
-    color: #6b4d0e;
-    font-size: 12.5px;
-    line-height: 1.45;
-    text-align: left;
-}
-
-.bias-warn-box strong {
-    display: block;
-    margin-bottom: 3px;
-}
-
-.bias-reflection-title {
-    max-width: 720px;
-    margin: 8px auto 4px;
-    font-size: 14.5px;
-}
-
-.bias-criteria-list {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    max-width: 640px;
-    margin: 0 auto 10px;
-    text-align: left;
-}
-
-.bias-criteria-option {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 7px 12px;
-    border: 1px solid #dcdcdc;
-    border-radius: 12px;
-    background: #fff;
-    font-size: 13.5px;
-    cursor: pointer;
-    transition: border-color 0.15s ease, background 0.15s ease;
-}
-
-.bias-criteria-option:hover {
-    border-color: #9c9c9c;
-}
-
-.bias-criteria-option.checked {
-    border-color: #2563eb;
-    background: #eff6ff;
-}
-
-.bias-criteria-option.right {
-    border-color: #15803d;
-    background: #e7f6ec;
-}
-
-.bias-criteria-option.wrong {
-    border-color: #b91c1c;
-    background: #fdecec;
-}
-
-.bias-criteria-option input {
-    width: 16px;
-    height: 16px;
-    accent-color: #2563eb;
-    flex-shrink: 0;
-}
-
 /* ── Screen 2: Slider-Sandbox (dynamisches Ranking) ── */
 .game3-rank-rows {
     display: flex;
@@ -875,29 +683,6 @@ function finish() {
     100% {
         transform: scale(1);
         opacity: 1;
-    }
-}
-
-@keyframes biasShake {
-    0%,
-    100% {
-        transform: translateX(0);
-    }
-
-    20% {
-        transform: translateX(-6px);
-    }
-
-    40% {
-        transform: translateX(6px);
-    }
-
-    60% {
-        transform: translateX(-4px);
-    }
-
-    80% {
-        transform: translateX(4px);
     }
 }
 

@@ -113,12 +113,15 @@ function scrollToRelated() {
 
 function handleCompletionClose() {
     completionTopic.value = null
-    // Endscreen (Probelauf Thema 3) erst nach dem Belohnungs-Popup
-    // ausblenden — während der Animation bleibt er als Hintergrund.
-    showEndScreen.value = false
     cancelRelatedScroll()
+    // Endscreen (Probelauf Thema 3) bleibt nach dem Belohnungs-Popup
+    // zunächst stehen — „Weiter“ zeigt weiter den Reflexions-Screen.
+    // Ausgeblendet wird erst, wenn es nach ~1,5 s automatisch zu
+    // „Verwandte Themen“ weiterscrollt; der Spiel-Screen erscheint
+    // dazwischen nicht mehr.
     relatedScrollTimer = setTimeout(() => {
         relatedScrollTimer = null
+        showEndScreen.value = false
         scrollToRelated()
     }, 1500)
 }

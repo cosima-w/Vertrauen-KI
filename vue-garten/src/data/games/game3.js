@@ -114,47 +114,4 @@ export const game3Data = {
         successHobby: "Kim sitzt auf Platz 1 – aber schau genau: Selbst mit perfekten Werten wäre Kim an den Tennis-Bewerbern nicht vorbeigekommen. Erst das Hobby Tennis hat den Ausschlag gegeben. Die KI belohnt damit ein Merkmal, das mit der Eignung nichts zu tun hat.",
         successRaised: "Kim ist auf Platz 1 – durch ihre geänderten Profilwerte. Doch der Weg dorthin zeigt: Ohne die Bonus-Gewichtung des Hobbys wäre dieser Platz nicht möglich gewesen.",
     },
-
-    // --------------------------------------------------------
-    // Bias-Moment (Auflösung): Reflexionsfrage mit
-    // Mehrfachauswahl. Drei Kriterien sind sinnvoll,
-    // das Hobby ist bewusst die Falle – es war nur die
-    // zufällige Korrelation aus den historischen Daten.
-    // --------------------------------------------------------
-    criteriaOptions: [
-        {
-            id: "skills",
-            text: "Relevante Fähigkeiten",
-            correct: true
-        },
-        {
-            id: "career",
-            text: "Berufserfahrung",
-            correct: true
-        },
-        {
-            id: "hobby",
-            text: "Ein Hobby, das häufig bei früheren Einstellungen vorkam",
-            correct: false
-        },
-        {
-            id: "proof",
-            text: "Nachweisbare Qualifikationen",
-            correct: true
-        }
-    ],
-
-    biasMoment: {
-        title: "Die KI hat ein Muster erkannt. Aber hat sie das Richtige gelernt?",
-        paragraphs: [
-            "In historischen Daten kann Tennis zufällig häufiger bei Eingestellten vorkommen. Daraus folgt nicht, dass Tennis jemanden für den Job qualifiziert.",
-            "Übernimmt eine KI solche Korrelationen, bewertet sie irrelevante Merkmale – und reproduziert die Muster der Trainingsdaten, statt Eignung fair zu bewerten.",
-            "Auch die Regler-Aufgabe zeigt das: Damit Kim nach oben rutschte, musstest du an den Profilen drehen – vermutlich am effektivsten über das Hobby. In der Realität gibt es diese Regler nicht: Kim würde einfach abgelehnt, und die KI würde ihr Urteil mit vermeintlich objektivem Score begründen."
-        ],
-        warning: {
-            title: "Kernaussage: Korrelation ist nicht Qualifikation",
-            text: "Gemeinsamkeiten erfolgreicher Bewerbungen sind nicht automatisch relevant für die Eignung. Trainiert eine KI auf verzerrten Daten, setzt sie die Muster der Vergangenheit fort – scheinbar objektiv und im großen Stil."
-        },
-        reflectionQuestion: "Was sollte bei einer Bewerbung wirklich zählen?"
-    },
 }
