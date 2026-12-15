@@ -34,12 +34,6 @@ const props = defineProps({
         type: Object,
         required: true,
     },
-    // "left" = gleitet beim Schließen nach links raus (weiter zu „Verwandte
-    // Themen“), "right" = nach rechts zurück („Nochmal spielen“ zum Spiel).
-    closing: {
-        type: String,
-        default: null,
-    },
 })
 
 const emit = defineEmits(["complete", "replay"])
@@ -105,11 +99,7 @@ const textStyle = computed(() => {
 </script>
 
 <template>
-    <div
-        v-if="content"
-        class="game-end"
-        :class="{ 'is-closing-left': props.closing === 'left', 'is-closing-right': props.closing === 'right' }"
-    >
+    <div v-if="content" class="game-end">
         <h2 class="game-end-headline">{{ endscreenTexts.headline }}</h2>
 
         <div class="game-end-zettel" :style="zettelStyle">
@@ -147,59 +137,19 @@ const textStyle = computed(() => {
 /* Spiel-Endscreen — Vorlage: Frames „Game1"–„Game10" aus FigCraft
    (1920×1080). 1:1-Bühne wie die Spiel-Startscreens: Positionen als
    Prozentwerte des Frames, Maße und Typografie in cqh (1 cqh = 1 % der
-   Fensterhöhe = 10,8 Frame-px). Deckt die gesamte Große Ansicht (inset 0)
-   und liegt unter den Fenster-Icons und dem Belohnungs-Popup (z 10000).
+   Fensterhöhe = 10,8 Frame-px). Füllt seine eigene Sektion im
+   horizontalen Track (100vw × 100vh, siehe
+   .horizontal-section.game-end-section im TopicModal) — der automatische
+   Abschluss-Scroll landet exakt auf der Bühne. Das Belohnungs-Popup
+   (fixed, z 10000) und die Fenster-Icons liegen über ihr.
    Die Zettel-/Text-Geometrie pro Spiel steht oben in `geometries` —
    die Werte hier unten sind der Game-3-Fallback. */
 .game-end {
-    position: absolute;
-    inset: 0;
-    z-index: 9000;
+    position: relative;
+    width: 100%;
+    height: 100%;
     background: #ffffff;
     overflow: hidden;
-    /* Gleitet von rechts herein statt hart zu erscheinen — wirkt wie der
-       bekannte horizontale Sektions-Scroll (gleiche Kurve wie panel-in
-       des Modals). */
-    animation: game-end-in 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-@keyframes game-end-in {
-    from {
-        transform: translateX(100%);
-    }
-    to {
-        transform: translateX(0);
-    }
-}
-
-/* Schließen: nach links weiter zu „Verwandte Themen“ (nach dem Belohnungs-
-   Popup) bzw. nach rechts zurück zum Spiel („Nochmal spielen“) — wieder
-   als Gleitbewegung in Scrollrichtung; forwards hält die Endposition bis
-   die Komponente ausgehängt wird. */
-.game-end.is-closing-left {
-    animation: game-end-out-left 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.game-end.is-closing-right {
-    animation: game-end-out-right 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-@keyframes game-end-out-left {
-    from {
-        transform: translateX(0);
-    }
-    to {
-        transform: translateX(-100%);
-    }
-}
-
-@keyframes game-end-out-right {
-    from {
-        transform: translateX(0);
-    }
-    to {
-        transform: translateX(100%);
-    }
 }
 
 /* Kopfzeile „Reflexion“: Cabinet Grotesk Bold 54, orange, zentriert

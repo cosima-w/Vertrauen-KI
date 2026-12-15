@@ -35,17 +35,16 @@ const progress = useProgressStore()
 const expanded = ref(false)
 const scrollArea = ref(null)
 const completionTopic = ref(null)
-// Spiel-Endscreen: true, nachdem ein Spiel mit Endscreen-Eintrag
-// (endscreens.js) „completed" gemeldet hat — „Abschließen" öffnet dann
-// das Popup, „Nochmal spielen" startet das Spiel neu (Remount über
-// gameRunKey; im Panorama-Modus zurück zum Panorama-Startscreen).
-const showEndScreen = ref(false)
+// Reflexions-Endscreen: eigene Sektion im horizontalen Track (nach dem
+// Spiel) für alle Themen mit Eintrag in endscreens.js. Bei Spielabschluss
+// scrollt der Track automatisch dorthin (derselbe Sektions-Scroll wie bei
+// den anderen Übergängen); „Abschließen“ öffnet das Belohnungs-Popup,
+// „Nochmal spielen“ remountet das Spiel (gameRunKey) und scrollt zurück.
+// Themen ohne Eintrag (z. B. 11) bekommen keine Sektion.
+const hasEndscreen = computed(() =>
+    Boolean(props.topic && endscreenContents[props.topic.id]),
+)
 const gameRunKey = ref(0)
-// Slide-Richtung beim Schließen des Endscreens: "left" = gleitet nach
-// links weiter zu „Verwandte Themen“ (nach dem Belohnungs-Popup),
-// "right" = gleitet nach rechts zurück zum Spiel („Nochmal spielen“).
-// null = Endscreen steht (bzw. gleitet gerade von rechts herein).
-const endScreenClosing = ref(null)
 
 const related = computed(() => (props.topic ? getRelatedTopics(props.topic, topics) : []))
 const activeGame = computed(() => (props.topic ? gameRegistry[props.topic.id] ?? null : null))
@@ -98,28 +97,32 @@ function cancelRelatedScroll() {
     }
 }
 
+// Horizontal zur Sektion `selector` scrollen. behavior "auto" springt
+// ohne Animation, sonst weich (die bekannte Sektions-Bewegung). Gibt
+// false zurück, wenn es die Sektion (noch) nicht gibt.
+function scrollTrackTo(selector, behavior) {
+    const area = scrollArea.value
+    if (!area) return false
+    const target = area.querySelector(selector)
+    if (!target) return false
+    const delta = target.getBoundingClientRect().left - area.getBoundingClientRect().left
+    if (Math.abs(delta) < 1) return true
+    if (behavior === "auto") {
+        area.style.scrollBehavior = "auto"
+        area.scrollLeft = area.scrollLeft + delta
+        requestAnimationFrame(() => {
+            area.style.scrollBehavior = ""
+        })
+    } else {
+        area.scrollTo({ left: area.scrollLeft + delta, behavior: "smooth" })
+    }
+    return true
+}
+
 function scrollToRelated(behavior) {
     // Standard (Große Ansicht ohne Panorama): horizontal zur Sektion
-    // „04 / Verwandte Themen“ scrollen. behavior "auto" springt ohne
-    // Animation (wird genutzt, wenn der Sprung unter dem Endscreen-
-    // Deckel passiert und dessen Slide-out den Übergang visuell trägt).
-    const area = scrollArea.value
-    if (area) {
-        const target = area.querySelector(".horizontal-section.related")
-        if (!target) return
-        const delta = target.getBoundingClientRect().left - area.getBoundingClientRect().left
-        if (Math.abs(delta) < 1) return
-        if (behavior === "auto") {
-            area.style.scrollBehavior = "auto"
-            area.scrollLeft = area.scrollLeft + delta
-            requestAnimationFrame(() => {
-                area.style.scrollBehavior = ""
-            })
-        } else {
-            area.scrollTo({ left: area.scrollLeft + delta, behavior: "smooth" })
-        }
-        return
-    }
+    // „Verwandte Themen“ scrollen.
+    if (scrollTrackTo(".horizontal-section.related", behavior)) return
     // Panorama-Modus (expanded mit Panorama-Bühne, z. B. Kernbereich 1):
     // die verwandten Themen sind die letzten Screens der Panorama-Bühne —
     // bis ganz nach rechts rollen. Welche Screens das genau sind, ersetzt
@@ -141,27 +144,16 @@ function scrollToRelated(behavior) {
 function handleCompletionClose() {
     completionTopic.value = null
     cancelRelatedScroll()
-    // Endscreen (Reflexion): bleibt nach dem Belohnungs-Popup ~1,5 s
-    // stehen. Dann gleitet er als Ganzes nach links weg — wie ein
-    // weiterer Schritt des horizontalen Sektions-Scrolls. Den Übergang
-    // trägt der Slide: unter dem Deckel springt der Track ohne Animation
-    // zu „Verwandte Themen“ (scrollToRelated("auto")), während der
-    // Deckel nach links abzieht und die neue Sektion von rechts aufdeckt.
-    // Am Slide-Ende wird der Endscreen ausgehängt und das Spiel neu
-    // aufgesetzt (gameRunKey), damit der Abschluss-Screen des Spiels
-    // nicht stehen bleibt, wenn der Nutzer zurückscrollt.
+    // Spiel-Komponente remounten → der Abschluss-Screen des Spiels bleibt
+    // nicht stehen, wenn der Nutzer später zurückscrollt (er sieht den
+    // Startscreen). Das Remount passiert während das Spiel außerhalb des
+    // Sichtfelds liegt.
+    gameRunKey.value += 1
+    // Erst ~1,5 s auf dem Endscreen verweilen, dann automatisch zu
+    // „Verwandte Themen“ weiterscrollen (weicher Sektions-Scroll).
     relatedScrollTimer = setTimeout(() => {
         relatedScrollTimer = null
-        if (!showEndScreen.value || endScreenClosing.value) return
-        scrollToRelated("auto") // unsichtbarer Sprung unter dem Deckel
-        endScreenClosing.value = "left" // löst game-end-out-left aus
-        relatedScrollTimer = setTimeout(() => {
-            relatedScrollTimer = null
-            showEndScreen.value = false
-            endScreenClosing.value = null
-            // Spiel-Komponente remounten → Startscreen statt Abschluss-Screen
-            gameRunKey.value += 1
-        }, 600)
+        scrollToRelated()
     }, 1500)
 }
 
@@ -169,8 +161,6 @@ watch(
     () => props.topic,
     () => {
         cancelRelatedScroll()
-        showEndScreen.value = false
-        endScreenClosing.value = null
         nextTick(() => scrollToStartInstant())
     },
 )
@@ -215,8 +205,6 @@ function onTrackMouseDown(event) {
 function close() {
     cancelRelatedScroll()
     completionTopic.value = null
-    showEndScreen.value = false
-    endScreenClosing.value = null
     emit("close")
 }
 
@@ -232,7 +220,10 @@ function handleSolved() {
     // startet neu. Alle anderen Themen öffnen nur beim ERSTEN Abschluss
     // das Popup.
     if (endscreenContents[topic.id]) {
-        showEndScreen.value = true
+        // Reflexion: als eigene Sektion automatisch ansteuern — derselbe
+        // weiche Sektions-Scroll wie bei den anderen Übergängen. Sie bleibt
+        // im Track und ist später auch per Hand wieder erreichbar.
+        scrollTrackTo(".horizontal-section.game-end-section", "smooth")
         return
     }
     if (!alreadyCompleted) completionTopic.value = topic
@@ -240,24 +231,17 @@ function handleSolved() {
 
 // Endscreen-Knöpfe:
 function handleEndScreenComplete() {
-    // Endscreen bleibt als Hintergrund stehen — das Belohnungs-Popup
-    // (fixed, z 10000) spielt über ihm statt über dem Spiel-Screen.
+    // Endscreen-Sektion bleibt stehen — das Belohnungs-Popup (fixed,
+    // z 10000) spielt über ihr statt über dem Spiel-Screen.
     // Ausgeblendet wird erst beim Schließen des Popups.
     completionTopic.value = props.topic
 }
 
 function handleEndScreenReplay() {
-    if (endScreenClosing.value) return
-    // Spiel-Komponente remounten, WÄHREND der Endscreen noch als Deckel
-    // steht → wenn er nach rechts weggleitet, kommt der Spiel-Startscreen
-    // zum Vorschein statt des alten Abschluss-Screens.
+    // Spiel-Komponente remounten → Neustart ab Startscreen, und mit dem
+    // bekannten weichen Sektions-Scroll zurück zum Spiel.
     gameRunKey.value += 1
-    endScreenClosing.value = "right"
-    relatedScrollTimer = setTimeout(() => {
-        relatedScrollTimer = null
-        showEndScreen.value = false
-        endScreenClosing.value = null
-    }, 600)
+    scrollTrackTo(".horizontal-section.game", "smooth")
 }
 
 function handlePanoNavigate(label) {
@@ -401,6 +385,20 @@ onBeforeUnmount(() => {
                             <QuizView v-else :quiz="props.topic.quiz" @solved="handleSolved" />
                         </section>
 
+                        <!-- Reflexions-Endscreen als eigene Sektion: Bei
+                             Spielabschluss scrollt der Track automatisch
+                             hierher (handleSolved). -->
+                        <section
+                            v-if="hasEndscreen"
+                            class="horizontal-section game-end-section"
+                        >
+                            <GameEndScreen
+                                :topic="props.topic"
+                                @complete="handleEndScreenComplete"
+                                @replay="handleEndScreenReplay"
+                            />
+                        </section>
+
                         <section class="horizontal-section related">
                             <RelatedEndscreen
                                 :topic="props.topic"
@@ -410,19 +408,6 @@ onBeforeUnmount(() => {
                     </div>
                 </div>
             </div>
-
-            <!-- Spiel-Endscreen: deckt die Große Ansicht, liegt unter den
-                 Fenster-Icons (z 10000). Nur in der expansierten Ansicht
-                 sichtbar wie das Spiel selbst; für welche Themen er gilt,
-                 steht in endscreenContents (die Komponente blendet sich
-                 selbst aus, wenn das Thema keinen Eintrag hat). -->
-            <GameEndScreen
-                v-if="showEndScreen && expanded && props.topic"
-                :topic="props.topic"
-                :closing="endScreenClosing"
-                @complete="handleEndScreenComplete"
-                @replay="handleEndScreenReplay"
-            />
 
             <CompletionOverlay
                 v-if="completionTopic"
@@ -656,6 +641,16 @@ onBeforeUnmount(() => {
     width: 100vw;
     padding: 14px;
     justify-content: center;
+}
+
+/* Reflexions-Endscreen (GameEndScreen): eigene Sektion nach dem Spiel,
+   voll flächig wie das Spiel (100vw × 100vh) — der automatische
+   Sektions-Scroll landet exakt auf der 1:1-Bühne (1920×1080-Mock). */
+.horizontal-section.game-end-section {
+    flex: 0 0 100vw;
+    width: 100vw;
+    padding: 0;
+    background: #ffffff;
 }
 
 .horizontal-section.related {
