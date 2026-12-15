@@ -41,6 +41,11 @@ const completionTopic = ref(null)
 // gameRunKey; im Panorama-Modus zurück zum Panorama-Startscreen).
 const showEndScreen = ref(false)
 const gameRunKey = ref(0)
+// Slide-Richtung beim Schließen des Endscreens: "left" = gleitet nach
+// links weiter zu „Verwandte Themen“ (nach dem Belohnungs-Popup),
+// "right" = gleitet nach rechts zurück zum Spiel („Nochmal spielen“).
+// null = Endscreen steht (bzw. gleitet gerade von rechts herein).
+const endScreenClosing = ref(null)
 
 const related = computed(() => (props.topic ? getRelatedTopics(props.topic, topics) : []))
 const activeGame = computed(() => (props.topic ? gameRegistry[props.topic.id] ?? null : null))
@@ -93,16 +98,26 @@ function cancelRelatedScroll() {
     }
 }
 
-function scrollToRelated() {
+function scrollToRelated(behavior) {
     // Standard (Große Ansicht ohne Panorama): horizontal zur Sektion
-    // „04 / Verwandte Themen“ scrollen.
+    // „04 / Verwandte Themen“ scrollen. behavior "auto" springt ohne
+    // Animation (wird genutzt, wenn der Sprung unter dem Endscreen-
+    // Deckel passiert und dessen Slide-out den Übergang visuell trägt).
     const area = scrollArea.value
     if (area) {
         const target = area.querySelector(".horizontal-section.related")
         if (!target) return
         const delta = target.getBoundingClientRect().left - area.getBoundingClientRect().left
         if (Math.abs(delta) < 1) return
-        area.scrollTo({ left: area.scrollLeft + delta, behavior: "smooth" })
+        if (behavior === "auto") {
+            area.style.scrollBehavior = "auto"
+            area.scrollLeft = area.scrollLeft + delta
+            requestAnimationFrame(() => {
+                area.style.scrollBehavior = ""
+            })
+        } else {
+            area.scrollTo({ left: area.scrollLeft + delta, behavior: "smooth" })
+        }
         return
     }
     // Panorama-Modus (expanded mit Panorama-Bühne, z. B. Kernbereich 1):
@@ -111,42 +126,42 @@ function scrollToRelated() {
     // der Nutzer noch; der Sprung ans Bühnen-Ende bleibt davon unberührt.
     const pano = document.querySelector(".modal-content .pano-wrap")
     if (pano) {
-        pano.scrollTo({ left: pano.scrollWidth, behavior: "smooth" })
+        if (behavior === "auto") {
+            pano.style.scrollBehavior = "auto"
+            pano.scrollLeft = pano.scrollWidth
+            requestAnimationFrame(() => {
+                pano.style.scrollBehavior = ""
+            })
+        } else {
+            pano.scrollTo({ left: pano.scrollWidth, behavior: "smooth" })
+        }
     }
 }
 
 function handleCompletionClose() {
     completionTopic.value = null
     cancelRelatedScroll()
-    // Endscreen (Reflexion): bleibt nach dem Belohnungs-Popup sichtbar.
-    // Erst nach ~1,5 s zu „Verwandte Themen" scrollen — und der Endscreen
-    // bleibt dabei als Deckel stehen, sonst blitzt beim Ausblenden der
-    // Abschluss-Screen des Spiels auf (z. B. „Deine Sätze sind gebastelt“
-    // in Game 1). Erst am Scroll-Ziel hebt sich der Deckel; das Spiel
-    // dahinter wird neu aufgesetzt (gameRunKey), damit der Abschluss-
-    // Screen nicht stehen bleibt, wenn der Nutzer zurückscrollt.
+    // Endscreen (Reflexion): bleibt nach dem Belohnungs-Popup ~1,5 s
+    // stehen. Dann gleitet er als Ganzes nach links weg — wie ein
+    // weiterer Schritt des horizontalen Sektions-Scrolls. Den Übergang
+    // trägt der Slide: unter dem Deckel springt der Track ohne Animation
+    // zu „Verwandte Themen“ (scrollToRelated("auto")), während der
+    // Deckel nach links abzieht und die neue Sektion von rechts aufdeckt.
+    // Am Slide-Ende wird der Endscreen ausgehängt und das Spiel neu
+    // aufgesetzt (gameRunKey), damit der Abschluss-Screen des Spiels
+    // nicht stehen bleibt, wenn der Nutzer zurückscrollt.
     relatedScrollTimer = setTimeout(() => {
         relatedScrollTimer = null
-        const area = scrollArea.value
-        const target = area ? area.querySelector(".horizontal-section.related") : null
-        let hidden = false
-        const hideEndScreen = () => {
-            if (hidden) return
-            hidden = true
-            if (area) area.removeEventListener("scrollend", hideEndScreen)
-            showEndScreen.value = false
-            // Spiel-Komponente remounten → Startscreen statt Abschluss-Screen
-            gameRunKey.value += 1
-        }
-        if (area && target) {
-            area.addEventListener("scrollend", hideEndScreen, { once: true })
-        }
-        // Fallback, falls scrollend fehlt oder der Scroll ins Leere läuft
+        if (!showEndScreen.value || endScreenClosing.value) return
+        scrollToRelated("auto") // unsichtbarer Sprung unter dem Deckel
+        endScreenClosing.value = "left" // löst game-end-out-left aus
         relatedScrollTimer = setTimeout(() => {
             relatedScrollTimer = null
-            hideEndScreen()
-        }, 1100)
-        scrollToRelated()
+            showEndScreen.value = false
+            endScreenClosing.value = null
+            // Spiel-Komponente remounten → Startscreen statt Abschluss-Screen
+            gameRunKey.value += 1
+        }, 600)
     }, 1500)
 }
 
@@ -155,6 +170,7 @@ watch(
     () => {
         cancelRelatedScroll()
         showEndScreen.value = false
+        endScreenClosing.value = null
         nextTick(() => scrollToStartInstant())
     },
 )
@@ -200,6 +216,7 @@ function close() {
     cancelRelatedScroll()
     completionTopic.value = null
     showEndScreen.value = false
+    endScreenClosing.value = null
     emit("close")
 }
 
@@ -230,9 +247,17 @@ function handleEndScreenComplete() {
 }
 
 function handleEndScreenReplay() {
-    showEndScreen.value = false
-    // Spiel-Komponente remounten → Neustart ab Startscreen
+    if (endScreenClosing.value) return
+    // Spiel-Komponente remounten, WÄHREND der Endscreen noch als Deckel
+    // steht → wenn er nach rechts weggleitet, kommt der Spiel-Startscreen
+    // zum Vorschein statt des alten Abschluss-Screens.
     gameRunKey.value += 1
+    endScreenClosing.value = "right"
+    relatedScrollTimer = setTimeout(() => {
+        relatedScrollTimer = null
+        showEndScreen.value = false
+        endScreenClosing.value = null
+    }, 600)
 }
 
 function handlePanoNavigate(label) {
@@ -394,6 +419,7 @@ onBeforeUnmount(() => {
             <GameEndScreen
                 v-if="showEndScreen && expanded && props.topic"
                 :topic="props.topic"
+                :closing="endScreenClosing"
                 @complete="handleEndScreenComplete"
                 @replay="handleEndScreenReplay"
             />

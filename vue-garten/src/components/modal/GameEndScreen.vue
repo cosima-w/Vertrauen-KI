@@ -34,6 +34,12 @@ const props = defineProps({
         type: Object,
         required: true,
     },
+    // "left" = gleitet beim Schließen nach links raus (weiter zu „Verwandte
+    // Themen“), "right" = nach rechts zurück („Nochmal spielen“ zum Spiel).
+    closing: {
+        type: String,
+        default: null,
+    },
 })
 
 const emit = defineEmits(["complete", "replay"])
@@ -99,7 +105,11 @@ const textStyle = computed(() => {
 </script>
 
 <template>
-    <div v-if="content" class="game-end">
+    <div
+        v-if="content"
+        class="game-end"
+        :class="{ 'is-closing-left': props.closing === 'left', 'is-closing-right': props.closing === 'right' }"
+    >
         <h2 class="game-end-headline">{{ endscreenTexts.headline }}</h2>
 
         <div class="game-end-zettel" :style="zettelStyle">
@@ -147,6 +157,49 @@ const textStyle = computed(() => {
     z-index: 9000;
     background: #ffffff;
     overflow: hidden;
+    /* Gleitet von rechts herein statt hart zu erscheinen — wirkt wie der
+       bekannte horizontale Sektions-Scroll (gleiche Kurve wie panel-in
+       des Modals). */
+    animation: game-end-in 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes game-end-in {
+    from {
+        transform: translateX(100%);
+    }
+    to {
+        transform: translateX(0);
+    }
+}
+
+/* Schließen: nach links weiter zu „Verwandte Themen“ (nach dem Belohnungs-
+   Popup) bzw. nach rechts zurück zum Spiel („Nochmal spielen“) — wieder
+   als Gleitbewegung in Scrollrichtung; forwards hält die Endposition bis
+   die Komponente ausgehängt wird. */
+.game-end.is-closing-left {
+    animation: game-end-out-left 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.game-end.is-closing-right {
+    animation: game-end-out-right 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes game-end-out-left {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-100%);
+    }
+}
+
+@keyframes game-end-out-right {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(100%);
+    }
 }
 
 /* Kopfzeile „Reflexion“: Cabinet Grotesk Bold 54, orange, zentriert
