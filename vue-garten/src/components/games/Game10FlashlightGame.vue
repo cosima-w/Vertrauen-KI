@@ -6,6 +6,8 @@ import StartTitle from "@/components/ui/StartTitle.vue"
 import TaskBox from "@/components/ui/TaskBox.vue"
 import StartButton from "@/components/ui/StartButton.vue"
 import TipBox from "@/components/ui/TipBox.vue"
+import FeedbackToast from "@/components/ui/FeedbackToast.vue"
+import TipToggle from "@/components/ui/TipToggle.vue"
 import Game10StartArt from "./Game10StartArt.vue"
 import { game10Data } from "@/data/games/game10"
 // Blauer Haken (Check-circle) aus FigCraft (Node 209) für Lampen/Zonen-Marker
@@ -181,7 +183,7 @@ function submitAnswer() {
         // Erfolgs-Toast (Mock figcraft://node/5898) — nach kurzem Moment
         // geht es automatisch in die Belohnung weiter
         levelDone.value = true
-        toast.value = { kind: "ok", text: `✅ Alle ${zones.length} Bereiche gefunden!` }
+        toast.value = { kind: "ok", text: `Alle ${zones.length} Bereiche gefunden!` }
         doneTimer = window.setTimeout(finish, 2200)
     } else {
         // Fehl-/Teilversuch: Toast wie im Mock figcraft://node/5909
@@ -497,10 +499,11 @@ onBeforeUnmount(() => {
                 </svg>
             </div>
 
-            <!-- Rückmeldung nach „Absenden“ (Mock 5898: grün, 5909: rot) —
-                 ausgeblendet, solange das KI-Hilfe-Popover offen ist -->
-            <div v-if="toast && !tipOpen" class="game10-toast" :class="toast.kind">
-                {{ toast.text }}
+            <!-- Rückmeldung nach „Absenden“ (ui/FeedbackToast, Mock 5898:
+                 grün, 5909: rot) — ausgeblendet, solange das KI-Hilfe-
+                 Popover offen ist -->
+            <div v-if="toast && !tipOpen" class="game10-toast-slot">
+                <FeedbackToast :kind="toast.kind" :text="toast.text" />
             </div>
 
             <!-- „Absenden“: Positionen prüfen (Mock: kanonischer CTA mittig
@@ -515,15 +518,7 @@ onBeforeUnmount(() => {
             <!-- KI-Hilfe (Mechanik wie in Game 2): nach zu vielen Fehlversuchen,
                  unten rechts wie im Mock -->
             <div v-if="tipVisible" class="game10-tip-row">
-                <button
-                    type="button"
-                    class="game10-tip-toggle"
-                    :class="{ open: tipOpen }"
-                    :aria-expanded="tipOpen"
-                    @click="toggleTip"
-                >
-                    KI-Hilfe
-                </button>
+                <TipToggle :open="tipOpen" @click="toggleTip" />
                 <TipBox v-if="tipOpen" class="game10-tip-pop" :text="scene.tip.text" />
             </div>
         </div>
@@ -651,10 +646,6 @@ onBeforeUnmount(() => {
     cursor: pointer;
 }
 
-.game10-back:hover {
-    text-decoration: underline;
-}
-
 /* Titel (Mock: Cabinet Grotesk Bold 54, #E56837, zentriert) */
 .game10-root h2.game10-play-title {
     position: absolute;
@@ -740,43 +731,15 @@ onBeforeUnmount(() => {
     }
 }
 
-/* Rückmelde-Toast nach „Absenden“ (Mock „Rectangle 54“: korrekt
-   #DCFCE7, sonst #FFE3E3 — zentrierte Pille über dem CTA) */
-.game10-toast {
+/* Rückmelde-Toast nach „Absenden“ (ui/FeedbackToast, Mock „Rectangle 54“:
+   korrekt #DCFCE7, sonst #FFE3E3) — die Pille selbst ist position-frei,
+   hier steht nur ihre Spielposition: zentriert über dem CTA */
+.game10-toast-slot {
     position: absolute;
     top: 80.046cqh; /* 864.5/10,8 */
     left: 50%;
     transform: translateX(-50%);
     max-width: 96%;
-    padding: 0.83cqh 3.7cqh;
-    border-radius: 999px;
-    text-align: center;
-    font-family: var(--pp-body-font);
-    font-weight: 600;
-    font-size: 2.5cqh; /* 27/10,8 */
-    line-height: 1.2;
-    white-space: nowrap;
-    color: #2b2b2b;
-    animation: game10-toast-in 0.25s ease-out;
-}
-
-.game10-toast.ok {
-    background: #dcfce7;
-}
-
-.game10-toast.miss {
-    background: #ffe3e3;
-}
-
-@keyframes game10-toast-in {
-    from {
-        opacity: 0;
-        transform: translate(-50%, 0.6cqh);
-    }
-    to {
-        opacity: 1;
-        transform: translate(-50%, 0);
-    }
 }
 
 /* „Absenden“ (Mock: 205×79-Pill an y 942, mittig, Label 28 ExtraBold);
@@ -802,35 +765,14 @@ onBeforeUnmount(() => {
     letter-spacing: -0.01em;
 }
 
-/* KI-Hilfe-Pill (Mock: weiße Pill mit orangefarbenem Rand, unten rechts
-   an y 938) + Bubble, die nach oben aufklappt. TipBox misst selbst in
-   cqh — der Bühnen-Container (.game10-play) liefert jetzt den Maßstab. */
+/* KI-Hilfe (ui/TipToggle, Mock: weiße Pill mit orangefarbenem Rand,
+   unten rechts an y 938) + Bubble, die nach oben aufklappt. TipBox
+   misst selbst in cqh — der Bühnen-Container (.game10-play) liefert
+   jetzt den Maßstab. */
 .game10-tip-row {
     position: absolute;
     top: 86.852cqh; /* 938/10,8 */
     right: 6.667cqh; /* (1920−1848)/10,8 */
-}
-
-.game10-tip-toggle {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 16.02cqh; /* 173/10,8 */
-    height: 7.685cqh; /* 83/10,8 */
-    padding: 0;
-    border: 0.19cqh solid var(--pp-accent);
-    border-radius: 999px;
-    background: #fff;
-    font-family: var(--pp-heading-font);
-    font-weight: 800;
-    font-size: 2.593cqh; /* 28/10,8 */
-    color: var(--pp-accent);
-    cursor: pointer;
-}
-
-.game10-tip-toggle:hover,
-.game10-tip-toggle.open {
-    background: #fff3ec;
 }
 
 .game10-tip-pop {
