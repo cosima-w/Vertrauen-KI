@@ -6,11 +6,27 @@ import { endscreenTexts, endscreenContents } from "@/data/endscreens"
 // Zettel-Zeichnungen aus FigCraft (je eine Variante pro Spiel, blauer
 // Handzeichnungs-Stil). Schlüssel = drawing-Feld in endscreenContents.
 import zettelGame1 from "@/assets/endscreens/zettel-game1.svg"
+import zettelGame2 from "@/assets/endscreens/zettel-game2.svg"
 import zettelGame3 from "@/assets/endscreens/zettel-game3.svg"
+import zettelGame4 from "@/assets/endscreens/zettel-game4.svg"
+import zettelGame5 from "@/assets/endscreens/zettel-game5.svg"
+import zettelGame6 from "@/assets/endscreens/zettel-game6.svg"
+import zettelGame7 from "@/assets/endscreens/zettel-game7.svg"
+import zettelGame8 from "@/assets/endscreens/zettel-game8.svg"
+import zettelGame9 from "@/assets/endscreens/zettel-game9.svg"
+import zettelGame10 from "@/assets/endscreens/zettel-game10.svg"
 
 const drawings = {
     "zettel-game1": zettelGame1,
+    "zettel-game2": zettelGame2,
     "zettel-game3": zettelGame3,
+    "zettel-game4": zettelGame4,
+    "zettel-game5": zettelGame5,
+    "zettel-game6": zettelGame6,
+    "zettel-game7": zettelGame7,
+    "zettel-game8": zettelGame8,
+    "zettel-game9": zettelGame9,
+    "zettel-game10": zettelGame10,
 }
 
 const props = defineProps({
@@ -34,6 +50,40 @@ const geometries = {
     "zettel-game1": {
         zettel: { left: "50.034%", top: "9.427cqh", width: "99.847cqh", height: "79.446cqh" },
         text: { left: "28.703%", top: "28.227%", width: "42.565%" },
+    },
+    "zettel-game2": {
+        zettel: { left: "50.729%", top: "11.481cqh", width: "100.926cqh", height: "75cqh" },
+        text: { left: "24.679%", top: "31.358%", width: "52.936%" },
+    },
+    "zettel-game4": {
+        zettel: { left: "50%", top: "10.37cqh", width: "108.912cqh", height: "87.13cqh" },
+        text: { left: "19.904%", top: "30.499%", width: "67.673%" },
+    },
+    // Game 5: Zettel läuft im Mock oben über den Frame hinaus (top negativ)
+    "zettel-game5": {
+        zettel: { left: "50%", top: "-7.222cqh", width: "142.593cqh", height: "114.167cqh" },
+        text: { left: "19.156%", top: "41.687%", width: "59.286%" },
+    },
+    "zettel-game6": {
+        zettel: { left: "48.698%", top: "11.667cqh", width: "92.593cqh", height: "74.074cqh" },
+        text: { left: "21.1%", top: "24.5%", width: "56.5%" },
+    },
+    "zettel-game7": {
+        zettel: { left: "50%", top: "12.963cqh", width: "95.37cqh", height: "74.074cqh" },
+        text: { left: "11.748%", top: "28.5%", width: "79.709%" },
+    },
+    // Game 8: Zettel läuft im Mock oben und unten über den Frame hinaus
+    "zettel-game8": {
+        zettel: { left: "46.729%", top: "-4.559cqh", width: "118.018cqh", height: "100.881cqh" },
+        text: { left: "37.745%", top: "32.789%", width: "35.384%" },
+    },
+    "zettel-game9": {
+        zettel: { left: "50.313%", top: "14.167cqh", width: "92.593cqh", height: "68.519cqh" },
+        text: { left: "25.6%", top: "44.459%", width: "50.9%" },
+    },
+    "zettel-game10": {
+        zettel: { left: "50%", top: "11.852cqh", width: "92.593cqh", height: "74.074cqh" },
+        text: { left: "22.9%", top: "38.75%", width: "56.3%" },
     },
 }
 
