@@ -57,9 +57,4 @@ export const game10Data = {
         explain:
             "Eine KI erkennt Objekte über Merkmale, die an genau diesen Stellen stecken, Augen, Konturen, Muster, Proportionen. Erst werden Kanten und Farbverläufe gefunden, dann Formen wie Augen und Schnauze, am Ende das Ganze: „Hund, 97 %\".",
     },
-
-    debrief: {
-        title: "Aufklärung — Wie KI Bilder sieht",
-        text: "Für dich war die Aufgabe leicht. Nase, Fell, Pfoten — klar ein Hund. Eine KI „sieht\" aber keine Bilder, sondern nur Zahlen. Aus Millionen Beispielen lernt sie Muster. Genau die Bereiche, die du mit deinen Lichtkreisen aufgedeckt hast, sind die Stellen, an denen die KI ihre Beweise sammelt. Was eine KI erkennt, hat sie aus Beispielen gelernt. Gibt es davon zu wenige oder sind sie einseitig, entstehen Verzerrungen, wie du in den nächsten Spielen siehst.",
-    },
 }

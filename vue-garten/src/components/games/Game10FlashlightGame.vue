@@ -221,22 +221,6 @@ function startGame() {
     checkZones() // Startpositionen können bereits eine Zone beleuchten
 }
 
-function nextStep() {
-    view.value = "debrief"
-}
-
-function restart() {
-    lamps.value = scene.lamps.map((lamp) => ({
-        x: lamp.x * scene.viewW,
-        y: lamp.y * scene.viewH,
-    }))
-    lockedLamps.value = []
-    foundIds.value = []
-    levelDone.value = false
-    view.value = "play"
-    checkZones()
-}
-
 function finish() {
     emit("completed")
 }
@@ -568,38 +552,8 @@ onBeforeUnmount(detachPointerListeners)
                 <p class="game10-question">🔍 {{ scene.question }}</p>
                 <p><strong class="game10-answer">{{ scene.answer }}</strong></p>
                 <p>{{ scene.explain }}</p>
-                <BaseButton class="game10-cta" variant="primary" size="md" @click="nextStep">
-                    Zur Aufklärung →
-                </BaseButton>
-            </div>
-        </div>
-
-        <!-- ══ Aufklärung ══ -->
-        <div v-else class="game-screen game10-debrief">
-            <div class="game10-header-row">
-                <span class="game-progress">Aufklärung · 3 Bereiche entdeckt</span>
-                <BackButton icon="🔦" label="Nochmal suchen" @click="restart" />
-            </div>
-
-            <div class="game-icon">🔦</div>
-            <h2>{{ game10Data.debrief.title }}</h2>
-
-            <div class="game10-learn-box">
-                <strong>⚠️ Das Wichtigste</strong>
-                <span v-html="game10Data.debrief.text"></span>
-            </div>
-
-            <div class="game10-rules-box">
-                <strong>Deine Fundstellen im Rückblick:</strong>
-                <p v-for="zone in zones" :key="zone.id">✓ {{ zone.label }}</p>
-            </div>
-
-            <div class="game10-actions">
-                <BaseButton class="game10-cta" variant="primary" size="md" @click="restart">
-                    Nochmal spielen
-                </BaseButton>
                 <BaseButton class="game10-cta" variant="primary" size="md" @click="finish">
-                    Abschließen ✅
+                    Weiter
                 </BaseButton>
             </div>
         </div>
@@ -863,57 +817,5 @@ onBeforeUnmount(detachPointerListeners)
 .game10-answer {
     color: #0b27c6;
     font-family: var(--pp-heading-font);
-}
-
-/* ── Aufklärung ── */
-.game10-learn-box {
-    max-width: 700px;
-    margin: 6px auto 0;
-    padding: 10px 14px;
-    border: 1px solid var(--pp-pill);
-    border-left: 4px solid var(--pp-accent);
-    border-radius: 12px;
-    background: #ffece3;
-    text-align: left;
-    font-size: 13.5px;
-    line-height: 1.55;
-}
-
-.game10-learn-box strong {
-    display: block;
-    margin-bottom: 4px;
-    color: #c4552e;
-    font-family: var(--pp-heading-font);
-    font-weight: 700;
-}
-
-.game10-rules-box {
-    max-width: 700px;
-    margin: 10px auto 0;
-    padding: 10px 14px;
-    border: 1px dashed #e3c3ae;
-    border-radius: 12px;
-    background: #fdf8f3;
-    text-align: left;
-    font-size: 13px;
-}
-
-.game10-rules-box strong {
-    display: block;
-    margin-bottom: 4px;
-    font-family: var(--pp-heading-font);
-    color: #b45a33;
-}
-
-.game10-rules-box p {
-    margin: 3px 0;
-    line-height: 1.45;
-}
-
-.game10-actions {
-    display: flex;
-    justify-content: center;
-    gap: 10px;
-    margin-top: 6px;
 }
 </style>
