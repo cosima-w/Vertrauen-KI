@@ -181,8 +181,11 @@ function submitAnswer() {
     if (foundIds.value.length === zones.length) {
         // Alles gefunden: Bühne friert ein, die dunkle Fläche blendet frei,
         // Erfolgs-Toast (Mock figcraft://node/5898) — nach kurzem Moment
-        // geht es automatisch in die Belohnung weiter
+        // geht es automatisch in die Belohnung weiter. Die KI-Hilfe schließt
+        // sich mit — die offene Bubble würde den Toast sonst unterdrücken
+        // (ihre Zeile verschwindet ohnehin mit levelDone).
         levelDone.value = true
+        tipOpen.value = false
         toast.value = { kind: "ok", text: `Alle ${zones.length} Bereiche gefunden!` }
         doneTimer = window.setTimeout(finish, 2200)
     } else {
