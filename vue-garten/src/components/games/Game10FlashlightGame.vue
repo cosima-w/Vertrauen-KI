@@ -6,18 +6,21 @@ import BaseButton from "@/components/ui/BaseButton.vue"
 import StartTitle from "@/components/ui/StartTitle.vue"
 import TaskBox from "@/components/ui/TaskBox.vue"
 import StartButton from "@/components/ui/StartButton.vue"
+import TipBox from "@/components/ui/TipBox.vue"
 import Game10StartArt from "./Game10StartArt.vue"
 import { game10Data } from "@/data/games/game10"
 // Blauer Haken (Check-circle) aus FigCraft (Node 209) für Lampen/Zonen-Marker
 import checkCircleUrl from "@/assets/icons/check-circle.svg"
 
 // Mini-Game 10 „Bilderkennung": Ein Hundebild ist vollständig schwarz
-// verdeckt. Mit drei unabhängig beweglichen Lichtkreisen (Taschenlampen-Effekt,
-// umgesetzt als SVG-Maske mit radialen Gradienten) werden die drei Bereiche
-// aufgedeckt, an denen eine KI ein Objekt erkennt.
+// verdeckt. Die drei Taschenlampen (Taschenlampen-Effekt, umgesetzt als
+// SVG-Maske mit radialen Gradienten) werden frei positioniert und per
+// „Absenden“ geprüft — erst dann wird aufgedeckt, welche der großzügigen
+// Treffer-Zonen (Nase, Ohren, Fell) getroffen wurden. Nichts geht von
+// selbst beim Vorbeifahren verloren: Suchen → Positionieren → Absenden.
 //
-// Bild-Slot: images/game10/dog.png; fehlt die Datei, greift die
-// handgezeichnete SVG-Fallback-Szene (Image-Probe wie in Game 9).
+// Bild: images/game10/dog.jpg — Pexels-Foto aus dem Mock
+// figcraft://node/5882 (Nutzer-Freigabe, 15.12.2026).
 
 const emit = defineEmits(["completed"])
 
@@ -26,8 +29,7 @@ const levelDone = ref(false)
 
 const scene = game10Data.scene
 
-// ── Bild-Probe: existiert die Datei, wird sie benutzt — sonst Fallback ──
-const imgOk = ref(undefined) // Hundebild
+// ── Bild-Probe: existiert die Lampen-Illustration, wird sie benutzt ──
 const flashOk = ref(undefined) // Taschenlampen-Illustration
 
 function probeFile(file, target) {
@@ -42,7 +44,6 @@ function probeFile(file, target) {
 }
 
 onMounted(() => {
-    probeFile(scene.file, imgOk)
     probeFile(scene.flashFile, flashOk)
 })
 
@@ -57,26 +58,24 @@ const dragging = ref(null) // Index des gezogenen Kreises
 const lockedLamps = ref([]) // Kreise, die eine Zone gefunden haben (Fund-Lock)
 const stageRef = ref(null)
 
-// Zielzonen in ViewBox-Pixeln
+// Zielzonen mit großzügigen Treffer-Kreisen (in ViewBox-Pixeln)
 const zones = scene.zones.map((zone) => ({
     ...zone,
-    px: zone.x * scene.viewW,
-    py: zone.y * scene.viewH,
+    areas: zone.areas.map((area) => ({
+        ...area,
+        px: area.x * scene.viewW,
+        py: area.y * scene.viewH,
+    })),
 }))
 
 const foundIds = ref([])
+const foundMarkers = ref({}) // zoneId → {x, y}: Trefferposition (Puls-Ring + Haken)
+const attempts = ref(0) // „Absenden“-Klicks
+const tipOpen = ref(false)
 
 const foundCount = computed(() => foundIds.value.length)
 const isFound = (zone) => foundIds.value.includes(zone.id)
 const isLocked = (index) => lockedLamps.value.includes(index)
-
-// Die jeweils nächste freie Taschenlampe wird hervorgehoben — so weiß man,
-// welche Lampe als Nächstes dran ist, während gefundene eingefroren sind.
-const nextLampIndex = computed(() => {
-    if (levelDone.value) return -1
-    const free = [0, 1, 2].find((index) => !isLocked(index))
-    return free ?? -1
-})
 
 // ── Lichtkegel: Geometrie aus dem Lampenradius berechnet. Lokale
 // Koordinaten (Kreismittelpunkt = Ursprung, Lampe schient von schräg
@@ -129,7 +128,7 @@ function sceneCoords(event) {
 }
 
 function moveLamp(index, point) {
-    // Fund-Lock: Eine gefundene Lampe ist eingefroren und kann in keinem
+    // Gefundene Lampen sind eingefroren und können in keinem
     // Codepfad mehr verschoben werden
     if (isLocked(index)) return
     const copy = [...lamps.value]
@@ -138,31 +137,68 @@ function moveLamp(index, point) {
         y: clamp(point.y, 0, scene.viewH),
     }
     lamps.value = copy
-    checkZones()
 }
 
-function checkZones() {
+// ── „Absenden“: Erst der Klick wertet aus. Eine Lampe trifft eine Zone,
+// wenn ihre MITTE in einem der großzügigen Treffer-Kreise liegt (Ohren:
+// ein Kreis pro Ohr, Fell: mehrere Kreise — „überall korrekt“). Getroffene
+// Zonen leuchten dauerhaft (Loch in der Maske + Marker), die zugehörige
+// Lampe friert an der Fundposition ein; die übrigen bleiben frei beweglich.
+function lampHitsZone(lamp, zone) {
+    return zone.areas.some(
+        (area) => Math.hypot(lamp.x - area.px, lamp.y - area.py) <= area.r,
+    )
+}
+
+function submitAnswer() {
     if (levelDone.value) return
+    attempts.value++
+    const locked = [...lockedLamps.value]
+    const markers = { ...foundMarkers.value }
+    const hits = []
     zones.forEach((zone) => {
         if (foundIds.value.includes(zone.id)) return
-        // Strengere Erkennung: Der Lichtkreis muss die Zone deutlich
-        // überlappen — die Lampen-Mitte muss bis in die halbe Zonentiefe
-        // heranreichen, ein bloßer Randkontakt zählt nicht
-        const hitRadius = zone.r * 0.55
         const lampIndex = lamps.value.findIndex(
-            (lamp) => Math.hypot(lamp.x - zone.px, lamp.y - zone.py) <= hitRadius,
+            (lamp, index) => !locked.includes(index) && lampHitsZone(lamp, zone),
         )
-        if (lampIndex !== -1) {
-            foundIds.value = [...foundIds.value, zone.id]
-            // Fund-Lock: Diese Taschenlampe friert an ihrer Position ein
-            if (!lockedLamps.value.includes(lampIndex)) {
-                lockedLamps.value = [...lockedLamps.value, lampIndex]
-            }
-        }
+        if (lampIndex === -1) return
+        const lamp = lamps.value[lampIndex]
+        const area = zone.areas.find(
+            (a) => Math.hypot(lamp.x - a.px, lamp.y - a.py) <= a.r,
+        )
+        hits.push(zone.id)
+        locked.push(lampIndex)
+        markers[zone.id] = { x: area.px, y: area.py }
     })
+    if (hits.length) {
+        foundIds.value = [...foundIds.value, ...hits]
+        lockedLamps.value = locked
+        foundMarkers.value = markers
+    }
     if (foundIds.value.length === zones.length) {
         completeLevel()
     }
+}
+
+// Statuszeile: Phase abhängig von Versuchen und Funden
+const statusText = computed(() => {
+    if (attempts.value === 0) {
+        return "Noch dunkel — bewege die drei Taschenlampen und klicke auf „Absenden“!"
+    }
+    if (foundCount.value === 0) {
+        return `Leider leer — setz die Lampen über die vermuteten Merkmale und klicke erneut! (Versuche: ${attempts.value})`
+    }
+    return `${foundCount.value} von ${zones.length} Bereichen leuchten — verschiebe die übrigen Lampen und klicke erneut! (Versuche: ${attempts.value})`
+})
+
+// KI-Tipp (wie in Game 2): Nach zu vielen Fehlversuchen kommt die
+// KI-Stimme von selbst mit einem Hinweis
+const tipVisible = computed(
+    () => !levelDone.value && attempts.value >= (scene.tipAfterAttempts ?? 2),
+)
+
+function toggleTip() {
+    tipOpen.value = !tipOpen.value
 }
 
 // Pointer-Logik: Anfassen innerhalb eines (noch freien) Kreises greift genau
@@ -191,12 +227,6 @@ function onStagePointerDown(event) {
 
 function onPointerMove(event) {
     if (dragging.value === null) return
-    // Wurde die gezogene Lampe mitten im Ziehen gefunden (Fund-Lock),
-    // endet der Zug sofort — sie bleibt an der Fundposition stehen
-    if (isLocked(dragging.value)) {
-        onPointerUp()
-        return
-    }
     moveLamp(dragging.value, sceneCoords(event))
 }
 
@@ -217,8 +247,23 @@ function completeLevel() {
 }
 
 function startGame() {
+    resetRound()
     view.value = "play"
-    checkZones() // Startpositionen können bereits eine Zone beleuchten
+}
+
+// Neue Runde (auch nach Rücksprung zum Intro): Lampen, Funde und
+// Versuche zurücksetzen
+function resetRound() {
+    lamps.value = scene.lamps.map((lamp) => ({
+        x: lamp.x * scene.viewW,
+        y: lamp.y * scene.viewH,
+    }))
+    lockedLamps.value = []
+    foundIds.value = []
+    foundMarkers.value = {}
+    attempts.value = 0
+    tipOpen.value = false
+    levelDone.value = false
 }
 
 function finish() {
@@ -255,8 +300,8 @@ onBeforeUnmount(detachPointerListeners)
 
             <h2>Woran erkennt eine KI Objekte?</h2>
             <p class="game10-task">
-                Bewege die drei Lichtkreise und decke die Bereiche auf, an denen eine KI
-                wichtige Merkmale findet.
+                Bewege die drei Taschenlampen und decke die Bereiche auf, an denen eine KI
+                wichtige Merkmale im Bild findet. Klicke danach auf „Absenden“.
             </p>
 
             <div class="game10-stage" :class="{ done: levelDone }">
@@ -266,7 +311,7 @@ onBeforeUnmount(detachPointerListeners)
                     :class="{ grabbing: dragging !== null }"
                     :viewBox="`0 0 ${scene.viewW} ${scene.viewH}`"
                     role="img"
-                    aria-label="Schwarz verdecktes Hundebild mit drei Lichtkreisen"
+                    aria-label="Schwarz verdecktes Hundebild mit drei verschiebbaren Taschenlampen"
                     @pointerdown="onStagePointerDown"
                 >
                     <defs>
@@ -312,82 +357,15 @@ onBeforeUnmount(detachPointerListeners)
                         </linearGradient>
                     </defs>
 
-                    <!-- Eigenes Hundebild (falls vorhanden) -->
+                    <!-- Hundebild (Pexels-Foto aus dem Mock, vollständig
+                         vom schwarzen Schleier verdeckt) -->
                     <image
-                        v-if="imgOk"
                         :href="scene.file"
                         :xlink:href="scene.file"
                         :width="scene.viewW"
                         :height="scene.viewH"
                         preserveAspectRatio="none"
                     />
-
-                    <!-- Fallback: handgezeichneter Hund -->
-                    <g v-if="!imgOk">
-                        <rect :width="scene.viewW" height="460" fill="#fdf3e3" />
-                        <rect y="460" :width="scene.viewW" height="100" fill="#e8dccc" />
-                        <circle cx="120" cy="90" r="42" fill="#ffcc73" opacity="0.7" />
-                        <!-- Schwanz -->
-                        <path
-                            d="M615 300 Q 700 255 678 190"
-                            stroke="#c98a4b"
-                            stroke-width="24"
-                            stroke-linecap="round"
-                            fill="none"
-                        />
-                        <!-- Beine + Pfoten -->
-                        <g fill="#c98a4b" stroke="#8a5a2e" stroke-width="3">
-                            <rect x="368" y="370" width="26" height="95" rx="10" />
-                            <rect x="418" y="378" width="26" height="90" rx="10" />
-                            <rect x="528" y="378" width="26" height="90" rx="10" />
-                            <rect x="578" y="370" width="26" height="95" rx="10" />
-                        </g>
-                        <g fill="#f0d9b8" stroke="#8a5a2e" stroke-width="2">
-                            <ellipse cx="381" cy="468" rx="20" ry="9" />
-                            <ellipse cx="431" cy="471" rx="20" ry="9" />
-                            <ellipse cx="541" cy="471" rx="20" ry="9" />
-                            <ellipse cx="591" cy="468" rx="20" ry="9" />
-                        </g>
-                        <!-- Rumpf -->
-                        <ellipse
-                            cx="480"
-                            cy="310"
-                            rx="150"
-                            ry="92"
-                            fill="#d29a5b"
-                            stroke="#8a5a2e"
-                            stroke-width="3"
-                        />
-                        <ellipse cx="400" cy="330" rx="42" ry="32" fill="#f0d9b8" />
-                        <!-- Kopf -->
-                        <circle
-                            cx="270"
-                            cy="215"
-                            r="72"
-                            fill="#d29a5b"
-                            stroke="#8a5a2e"
-                            stroke-width="3"
-                        />
-                        <path d="M218 175 L198 95 L268 148 Z" fill="#b4763c" stroke="#8a5a2e" stroke-width="2" />
-                        <path d="M322 175 L342 95 L272 148 Z" fill="#b4763c" stroke="#8a5a2e" stroke-width="2" />
-                        <!-- Schnauze -->
-                        <ellipse cx="225" cy="242" rx="36" ry="27" fill="#f0d9b8" />
-                        <circle cx="204" cy="236" r="9" fill="#4a382e" />
-                        <path d="M204 245 Q 220 256 234 248" stroke="#4a382e" stroke-width="3" fill="none" />
-                        <!-- Augen -->
-                        <circle cx="252" cy="192" r="8" fill="#2c1f16" />
-                        <circle cx="302" cy="192" r="8" fill="#2c1f16" />
-                        <circle cx="255" cy="189" r="2.5" fill="#fff" />
-                        <circle cx="305" cy="189" r="2.5" fill="#fff" />
-                        <!-- Halsband -->
-                        <path
-                            d="M330 258 Q 356 284 350 306"
-                            stroke="#0b27c6"
-                            stroke-width="11"
-                            fill="none"
-                            stroke-linecap="round"
-                        />
-                    </g>
 
                     <!-- Dunkle Deckschicht mit den drei Lichtkreis-Löchern -->
                     <rect
@@ -464,32 +442,27 @@ onBeforeUnmount(detachPointerListeners)
 
                     <!-- Lichtkreis-Ringe + Nummern (Hinweis, was greifbar ist).
                          Gefundene Lampen sind eingefroren (durchgezogener Ring,
-                         ohne Füllung); die nächste freie Lampe pulsiert orange.
-                         Der blaue Check-circle sitzt einmalig am Zonen-Marker. -->
-                    <g
-                        v-for="(lamp, index) in lamps"
-                        :key="'ring-' + index"
-                        pointer-events="none"
-                        :class="{ 'game10-lamp-next': index === nextLampIndex }"
-                    >
+                         ohne Füllung) — der blaue Check-circle sitzt am
+                         Treffer-Marker der Zone. -->
+                    <g v-for="(lamp, index) in lamps" :key="'ring-' + index" pointer-events="none">
                         <circle
                             :cx="lamp.x"
                             :cy="lamp.y"
                             :r="scene.lampRadius"
                             fill="none"
-                            :stroke="isLocked(index) ? 'rgba(255, 255, 255, 0.55)' : index === nextLampIndex ? 'rgba(224, 103, 60, 0.85)' : 'rgba(255, 255, 255, 0.28)'"
+                            :stroke="isLocked(index) ? 'rgba(255, 255, 255, 0.55)' : 'rgba(255, 255, 255, 0.28)'"
                             stroke-width="2"
                             :stroke-dasharray="isLocked(index) ? undefined : '5 7'"
                         />
                         <!-- Freie Lampen: Nummern-Kreis. Verriegelte Lampen bleiben
                              ohne Füllung "eingefroren" (der durchgezogene Ring genügt) —
-                             der blaue Haken sitzt einmalig am Zonen-Marker. -->
+                             der blaue Haken sitzt am Zonen-Marker. -->
                         <template v-if="!isLocked(index)">
                             <circle
                                 :cx="lamp.x"
                                 :cy="lamp.y"
                                 r="13"
-                                :fill="index === nextLampIndex ? '#e0673c' : 'rgba(255, 255, 255, 0.85)'"
+                                fill="rgba(255, 255, 255, 0.85)"
                             />
                             <text
                                 :x="lamp.x"
@@ -497,18 +470,20 @@ onBeforeUnmount(detachPointerListeners)
                                 text-anchor="middle"
                                 font-size="15"
                                 font-weight="bold"
-                                :fill="index === nextLampIndex ? '#fff' : '#e0673c'"
+                                fill="#e0673c"
                             >{{ index + 1 }}</text>
                         </template>
                     </g>
 
-                    <!-- Gefundene Zonen: blauer Puls-Ring + Check-circle-Icon -->
+                    <!-- Gefundene Zonen: blauer Puls-Ring + Check-circle-Icon
+                         an der Trefferposition (auch wenn die Lampe später
+                         weggeklickt wirkt — das Loch bleibt in der Maske) -->
                     <g v-for="zone in zones" :key="'zone-' + zone.id" pointer-events="none">
-                        <g v-if="isFound(zone)">
+                        <g v-if="foundMarkers[zone.id]">
                             <circle
                                 class="game10-marker-pulse"
-                                :cx="zone.px"
-                                :cy="zone.py"
+                                :cx="foundMarkers[zone.id].x"
+                                :cy="foundMarkers[zone.id].y"
                                 r="30"
                                 fill="rgba(11, 39, 198, 0.16)"
                                 stroke="#0b27c6"
@@ -518,8 +493,8 @@ onBeforeUnmount(detachPointerListeners)
                             <image
                                 :href="checkCircleUrl"
                                 :xlink:href="checkCircleUrl"
-                                :x="zone.px - 14"
-                                :y="zone.py - 14"
+                                :x="foundMarkers[zone.id].x - 14"
+                                :y="foundMarkers[zone.id].y - 14"
                                 width="28"
                                 height="28"
                             />
@@ -540,11 +515,29 @@ onBeforeUnmount(detachPointerListeners)
                 </div>
             </div>
 
-            <p v-if="!levelDone" class="game10-status">
-                {{ foundCount === 0
-                    ? "Noch dunkel — beweg die orange Taschenlampe!"
-                    : `${foundCount} von ${zones.length} gefunden — weiter mit der nächsten Taschenlampe!` }}
-            </p>
+            <p v-if="!levelDone" class="game10-status">{{ statusText }}</p>
+
+            <!-- KI-Tipp (wie in Game 2): kommt nach zu vielen Fehlversuchen -->
+            <div v-if="tipVisible" class="game10-tip-row">
+                <button
+                    type="button"
+                    class="game10-tip-toggle"
+                    :class="{ open: tipOpen }"
+                    :aria-expanded="tipOpen"
+                    @click="toggleTip"
+                >
+                    KI-Tipp
+                </button>
+                <TipBox v-if="tipOpen" class="game10-tip-pop" :text="scene.tip.text" />
+            </div>
+
+            <!-- „Absenden“: Positionen prüfen (Mock: kanonischer CTA mittig
+                 unter dem Bild, figcraft://node/5882) -->
+            <div v-if="!levelDone" class="game10-actions">
+                <BaseButton class="game10-cta" variant="primary" size="md" @click="submitAnswer">
+                    Absenden
+                </BaseButton>
+            </div>
 
             <!-- Alle gefunden: Auflösung mit Fade-out der dunklen Fläche -->
             <div v-if="levelDone" class="game10-level-done game10-level-done--flow">
@@ -678,7 +671,7 @@ onBeforeUnmount(detachPointerListeners)
     max-width: 850px;
     margin: 0 auto;
     border: 1px solid var(--pp-pill);
-    border-radius: 18px;
+    border-radius: 20px; /* Mock figcraft://node/5882 */
     background: #0a0705;
     overflow: hidden;
 }
@@ -763,20 +756,57 @@ onBeforeUnmount(detachPointerListeners)
     color: #6b4a3a;
 }
 
-/* Die nächste freie Taschenlampe pulsiert sanft (Ring + Nummern-Badge) */
-.game10-lamp-next circle,
-.game10-lamp-next text {
-    animation: game10-lamp-pulse 1.8s ease-in-out infinite;
+/* Titel in Mock-Orange, Aufgabe zentriert (figcraft://node/5882) */
+.game10-play h2 {
+    color: var(--pp-accent);
 }
 
-@keyframes game10-lamp-pulse {
-    0%,
-    100% {
-        opacity: 0.55;
-    }
-    50% {
-        opacity: 1;
-    }
+/* „Absenden“ mittig unter dem Bild (kanonischer CTA-Platz wie Game 4/9) */
+.game10-actions {
+    margin-top: 14px;
+}
+
+/* KI-Tipp-Pill (Look wie Game 2) + Bubble */
+.game10-tip-row {
+    position: relative;
+    margin-top: 10px;
+}
+
+.game10-tip-toggle {
+    padding: 6px 14px;
+    border: 1.5px solid var(--pp-pill);
+    border-radius: 999px;
+    background: #fff;
+    font-family: var(--pp-heading-font);
+    font-weight: 700;
+    font-size: 12.5px;
+    color: #6b4a3a;
+    cursor: pointer;
+}
+
+.game10-tip-toggle:hover,
+.game10-tip-toggle.open {
+    border-color: var(--pp-accent);
+    color: var(--pp-accent);
+}
+
+.game10-tip-pop {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+    width: min(560px, 92%);
+    /* TipBox misst in cqh (Bühnen-Container) — im Fluss-Layout gibt es
+       keinen Size-Container, daher hier die Game-2-Maßstäbe in px */
+    padding: 11px 16px;
+    gap: 8px;
+    border-radius: 14px;
+    box-shadow: 0 6px 18px rgba(74, 56, 46, 0.16);
+}
+
+.game10-tip-pop :deep(.tip-text) {
+    font-size: 14px;
 }
 
 /* Level geschafft (Fluss-Variante) */

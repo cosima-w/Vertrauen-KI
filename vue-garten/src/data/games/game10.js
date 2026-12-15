@@ -1,13 +1,12 @@
 // Daten zum Mini-Game 10 „Bilderkennung" (Thema Bilderkennung): Das Bild eines
-// Hundes ist vollständig schwarz verdeckt. Mit drei unabhängig beweglichen
-// Lichtkreisen (Taschenlampen-Effekt) werden die drei Bereiche aufgedeckt, an
-// denen eine KI ein Objekt erkennt: Kopf (Augen & Schnauze), Rumpf (Fellmuster)
-// und Beine & Pfoten.
+// Hundes ist vollständig schwarz verdeckt. Die drei Taschenlampen werden frei
+// positioniert und per „Absenden" geprüft — erst dann wird aufgedeckt, welche
+// Bereiche eine KI erkennt: Kopf (Augen & Schnauze), Rumpf (Fellmuster) und
+// Beine & Pfoten.
 //
-// Bild-Slot: images/game10/dog.png — fehlt die Datei, zeigt das Spiel eine
-// handgezeichnete SVG-Fallback-Szene (Palette-Farben). Zonen und Lichtkreise
-// sind als Anteile an Breite/Höhe (0..1) angegeben und bei eigenem Bild
-// hier anpassbar.
+// Bild: images/game10/dog.jpg — Pexels-Foto aus dem Mock
+// figcraft://node/5882 (Nutzer-Freigabe). Zonen und Lichtkreise sind als
+// Anteile an Breite/Höhe (0..1) angegeben.
 export const game10Data = {
     title: "Licht ins Dunkel",
 
@@ -16,12 +15,12 @@ export const game10Data = {
     // Label-Baustein wie in Game 1–9 („Probiere es selbst aus!“).
     task: {
         label: "Probiere es selbst aus!",
-        text: "Unter dem schwarzen Schleier verbirgt sich ein Bild. Bewege die Taschenlampe und finde die Stellen, an denen eine KI Merkmale erkennt.",
+        text: "Unter dem schwarzen Schleier verbirgt sich ein Bild. Bewege die drei Taschenlampen zu den vermuteten Stellen und klicke auf „Absenden“.",
     },
 
     intro: {
         title: "Bilderkennung",
-        text: `Unter dem schwarzen Schleier verbirgt sich ein Bild. Mit drei Taschenlampen suchst du die Stellen, an denen eine KI ein Objekt erkennt. Welche drei Stellen sind es? Finde es heraus!`,
+        text: `Unter dem schwarzen Schleier verbirgt sich ein Bild. Mit drei Taschenlampen suchst du die Stellen, an denen eine KI ein Objekt erkennt. Positioniere die Lampen und klicke auf „Absenden“ — die richtigen Bereiche bleiben sichtbar. Welche drei Stellen sind es?`,
     },
 
     scene: {
@@ -43,14 +42,42 @@ export const game10Data = {
             { x: 0.88, y: 0.22 },
             { x: 0.14, y: 0.94 },
         ],
-        // Zielzonen: die Bereiche, an denen die KI Merkmale findet
-        // (Anteil an Breite/Höhe, r = Radius in ViewBox-Pixeln) —
-        // auf das Hundefoto abgestimmt: Nase, Ohren, Fell
+        // Zielzonen mit GROSSZÜGIGEN Treffer-Kreisen (Anteil an Breite/Höhe,
+        // r = Radius in ViewBox-Pixeln): Eine Lampe trifft, wenn ihre MITTE
+        // in einem der Kreise liegt — genau eine Stelle treffen ist nie
+        // nötig. Ohren: ein Kreis pro Ohr (beide zählen); Fell: mehrere
+        // große Kreise über dem ganzen Körper („überall korrekt“).
+        // Kalibriert auf dem Pexels-Hundefoto (Mock figcraft://node/5882).
         zones: [
-            { id: "nase", x: 0.36, y: 0.55, r: 55, label: "Nase" },
-            { id: "ohren", x: 0.55, y: 0.1, r: 70, label: "Ohren" },
-            { id: "fell", x: 0.65, y: 0.56, r: 90, label: "Fell" },
+            {
+                id: "nase",
+                label: "Nase",
+                areas: [{ x: 0.378, y: 0.54, r: 85 }],
+            },
+            {
+                id: "ohren",
+                label: "Ohren",
+                areas: [
+                    { x: 0.35, y: 0.11, r: 75 },
+                    { x: 0.6, y: 0.12, r: 75 },
+                ],
+            },
+            {
+                id: "fell",
+                label: "Fell",
+                areas: [
+                    { x: 0.72, y: 0.38, r: 105 },
+                    { x: 0.58, y: 0.78, r: 105 },
+                    { x: 0.87, y: 0.52, r: 105 },
+                ],
+            },
         ],
+        // KI-Tipp (wie in Game 2): Nach so vielen Fehlversuchen kommt die
+        // KI-Stimme von selbst mit einem Hinweis
+        tipAfterAttempts: 2,
+        tip: {
+            text: "Ich erkenne Dinge immer an ganz bestimmten Stellen: am Kopf — Augen, Nase, Ohren —, am Fell des Körpers und an den Pfoten. Schau genau dort nach!",
+        },
         // Text beim Auflösen
         question: "Hast du erkannt, um was es sich handelt?",
         answer: "KI kann mit diesen drei Merkmalen erkennen, dass es sich um einen Hund handelt.",
