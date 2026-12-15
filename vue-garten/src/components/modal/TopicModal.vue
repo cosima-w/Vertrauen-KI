@@ -118,13 +118,34 @@ function scrollToRelated() {
 function handleCompletionClose() {
     completionTopic.value = null
     cancelRelatedScroll()
-    // Endscreen (Probelauf Thema 3): bleibt nach dem Belohnungs-Popup
-    // sichtbar — der Spiel-Screen erscheint nicht dazwischen. Erst wenn
-    // es nach ~1,5 s wie bei allen anderen Spielen automatisch zu
-    // „Verwandte Themen“ weiterscrollt, geht der Reflexions-Screen zu.
+    // Endscreen (Reflexion): bleibt nach dem Belohnungs-Popup sichtbar.
+    // Erst nach ~1,5 s zu „Verwandte Themen" scrollen — und der Endscreen
+    // bleibt dabei als Deckel stehen, sonst blitzt beim Ausblenden der
+    // Abschluss-Screen des Spiels auf (z. B. „Deine Sätze sind gebastelt“
+    // in Game 1). Erst am Scroll-Ziel hebt sich der Deckel; das Spiel
+    // dahinter wird neu aufgesetzt (gameRunKey), damit der Abschluss-
+    // Screen nicht stehen bleibt, wenn der Nutzer zurückscrollt.
     relatedScrollTimer = setTimeout(() => {
         relatedScrollTimer = null
-        showEndScreen.value = false
+        const area = scrollArea.value
+        const target = area ? area.querySelector(".horizontal-section.related") : null
+        let hidden = false
+        const hideEndScreen = () => {
+            if (hidden) return
+            hidden = true
+            if (area) area.removeEventListener("scrollend", hideEndScreen)
+            showEndScreen.value = false
+            // Spiel-Komponente remounten → Startscreen statt Abschluss-Screen
+            gameRunKey.value += 1
+        }
+        if (area && target) {
+            area.addEventListener("scrollend", hideEndScreen, { once: true })
+        }
+        // Fallback, falls scrollend fehlt oder der Scroll ins Leere läuft
+        relatedScrollTimer = setTimeout(() => {
+            relatedScrollTimer = null
+            hideEndScreen()
+        }, 1100)
         scrollToRelated()
     }, 1500)
 }
