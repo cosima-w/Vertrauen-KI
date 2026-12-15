@@ -79,10 +79,6 @@ function nextSituation() {
     }
 }
 
-function restart() {
-    startGame()
-}
-
 function finish() {
     emit("completed")
 }
@@ -188,7 +184,6 @@ function finish() {
 
         <!-- Debrief -->
         <div v-else class="game-screen game4-debrief">
-            <div class="game-icon">🧭</div>
             <h2>{{ game4Data.debrief.title }}</h2>
 
             <div class="syc-recap">
@@ -206,14 +201,8 @@ function finish() {
                 </div>
             </div>
 
-            <div class="syc-summary">
-                <strong>⚠️ Das Wichtigste</strong>
-                {{ game4Data.debrief.text }}
-            </div>
-
             <div class="syc-actions">
-                <BaseButton variant="pill" size="md" @click="restart">Nochmal spielen</BaseButton>
-                <BaseButton variant="primary" size="md" @click="finish">Abschließen</BaseButton>
+                <BaseButton variant="primary" size="md" @click="finish">Weiter</BaseButton>
             </div>
         </div>
     </div>
@@ -483,24 +472,6 @@ function finish() {
 
 .syc-recap-outcome {
     color: #555;
-}
-
-.syc-summary {
-    max-width: 560px;
-    margin: 6px auto 16px;
-    padding: 14px 16px;
-    border-radius: 12px;
-    background: #f0f4fb;
-    text-align: left;
-    color: #444;
-    font-size: var(--game-text);
-    line-height: 1.55;
-}
-
-.syc-summary strong {
-    display: block;
-    margin-bottom: 6px;
-    color: #333;
 }
 
 .syc-actions {

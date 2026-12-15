@@ -114,6 +114,5 @@ export const game4Data = {
 
     debrief: {
         title: "Deine Entscheidungen",
-        text: "Sycophancy bedeutet, dass eine KI ihre Antwort an die erwartete Meinung des Nutzers anpasst. Man erkennt sie an übertriebenem Lob, fehlenden Einwänden und schnellen Meinungswechseln, sobald der Nutzer widerspricht. Deshalb sind neutral formulierte Prompts oft die bessere Wahl.",
     },
 }
