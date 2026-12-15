@@ -121,8 +121,4 @@ export const game9Data = {
             rule: "Was dahintersteckt: Objekte markieren ist Handarbeit. Menschen zeichnen Rahmen um einzelne Objekte in Bildern. Erst diese mühsame Arbeit macht es KI-Möglich, Objekte selbstständig zu erkennen.",
         },
     ],
-    debrief: {
-        title: "Aufklärung — unsichtbare Arbeit",
-        text: "CAPTCHA-Klicken, Bildbeschreibungen und Objekt-Markierungen sind reale Aufgaben, mit denen Menschen Trainingsdaten für KI erzeugen. Die nächste Stufe: Menschen bewerten KI-Antworten mit Daumen hoch/runter, damit Modelle lernen, was Menschen als gute Antwort empfinden (RLHF). KI-Modelle sind also nie „menschenfrei\". Sie stecken voller menschlicher Arbeit.",
-    },
 }

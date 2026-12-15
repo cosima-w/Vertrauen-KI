@@ -44,7 +44,6 @@ onMounted(() => {
 })
 
 const currentLevel = computed(() => game9Data.levels[levelIndex.value])
-const isLastLevel = computed(() => levelIndex.value === game9Data.levels.length - 1)
 
 function completeLevel() {
     levelDone.value = true
@@ -413,15 +412,7 @@ function startGame() {
 }
 
 function nextStep() {
-    if (isLastLevel.value) {
-        view.value = "debrief"
-        return
-    }
     enterLevel(levelIndex.value + 1)
-}
-
-function restart() {
-    enterLevel(0)
 }
 
 function finish() {
@@ -630,7 +621,7 @@ onBeforeUnmount(() => {
                     </strong>
                     <p>{{ currentLevel.rule }}</p>
                     <BaseButton class="game9-cta" variant="primary" size="md" @click="nextStep">
-                        {{ isLastLevel ? "Zur Aufklärung →" : `Weiter zu Level ${currentLevel.id + 1}` }}
+                        Weiter zu Level {{ currentLevel.id + 1 }}
                     </BaseButton>
                 </div>
                 </div>
@@ -732,8 +723,8 @@ onBeforeUnmount(() => {
                             <template v-if="wrongClicks"> ({{ wrongClicks }} {{ wrongClicks === 1 ? "Fehlversuch" : "Fehlversuche" }})</template>!
                         </strong>
                         <p>{{ currentLevel.rule }}</p>
-                        <BaseButton class="game9-cta" variant="primary" size="md" @click="nextStep">
-                            {{ isLastLevel ? "Zur Aufklärung →" : `Weiter zu Level ${currentLevel.id + 1}` }}
+                        <BaseButton class="game9-cta" variant="primary" size="md" @click="finish">
+                            Weiter
                         </BaseButton>
                     </div>
                 </div>
@@ -746,33 +737,6 @@ onBeforeUnmount(() => {
 
                 </div>
             </template>
-        </div>
-
-        <!-- ══ Aufklärung ══ -->
-        <div v-else class="game-screen game9-debrief">
-            <div class="game9-header-row">
-                <BackButton
-                    label="Level 3"
-                    @click="enterLevel(game9Data.levels.length - 1)"
-                />
-            </div>
-
-            <div class="game-icon">🧑‍💻</div>
-            <h2>{{ game9Data.debrief.title }}</h2>
-
-            <div class="game9-learn-box">
-                <strong>⚠️ Das Wichtigste</strong>
-                {{ game9Data.debrief.text }}
-            </div>
-
-            <div class="game9-actions">
-                <BaseButton class="game9-cta" variant="primary" size="md" @click="restart">
-                    Nochmal spielen
-                </BaseButton>
-                <BaseButton class="game9-cta" variant="primary" size="md" @click="finish">
-                    Abschließen ✅
-                </BaseButton>
-            </div>
         </div>
     </div>
 </template>
@@ -857,17 +821,6 @@ onBeforeUnmount(() => {
     container-type: size;
     margin: 0 auto;
     text-align: center;
-}
-
-.game9-header-row {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    max-width: 850px;
-    margin-left: auto;
-    margin-right: auto;
-    margin-top: 26px;
-    margin-bottom: 10px;
 }
 
 /* Linke Navigationssäule — Mock-Maße (Frame-px ÷ 10,8 = cqh):
@@ -1370,35 +1323,6 @@ onBeforeUnmount(() => {
     transform: none;
     width: min(680px, 100%);
     margin: 12px auto 0;
-}
-
-/* ── Aufklärung ── */
-.game9-learn-box {
-    max-width: 700px;
-    margin: 6px auto 0;
-    padding: 10px 14px;
-    border: 1px solid var(--pp-pill);
-    border-left: 4px solid var(--pp-accent);
-    border-radius: 12px;
-    background: #ffece3;
-    text-align: left;
-    font-size: 13.5px;
-    line-height: 1.55;
-}
-
-.game9-learn-box strong {
-    display: block;
-    margin-bottom: 4px;
-    color: #c4552e;
-    font-family: var(--pp-heading-font);
-    font-weight: 700;
-}
-
-.game9-actions {
-    display: flex;
-    justify-content: center;
-    gap: 10px;
-    margin-top: 6px;
 }
 
 @media (max-width: 760px) {
