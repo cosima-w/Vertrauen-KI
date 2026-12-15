@@ -49,14 +49,9 @@ export const game10Data = {
         // große Kreise über dem ganzen Körper („überall korrekt“).
         // Kalibriert auf dem Pexels-Hundefoto (Mock figcraft://node/5882).
         zones: [
-            {
-                id: "nase",
-                label: "Nase",
-                areas: [{ x: 0.378, y: 0.54, r: 85 }],
-            },
+            { id: "nase", areas: [{ x: 0.378, y: 0.54, r: 85 }] },
             {
                 id: "ohren",
-                label: "Ohren",
                 areas: [
                     { x: 0.35, y: 0.11, r: 75 },
                     { x: 0.6, y: 0.12, r: 75 },
@@ -64,7 +59,6 @@ export const game10Data = {
             },
             {
                 id: "fell",
-                label: "Fell",
                 areas: [
                     { x: 0.72, y: 0.38, r: 105 },
                     { x: 0.58, y: 0.78, r: 105 },
@@ -78,10 +72,5 @@ export const game10Data = {
         tip: {
             text: "Ich erkenne Dinge immer an ganz bestimmten Stellen: am Kopf — Augen, Nase, Ohren —, am Fell des Körpers und an den Pfoten. Schau genau dort nach!",
         },
-        // Text beim Auflösen
-        question: "Hast du erkannt, um was es sich handelt?",
-        answer: "KI kann mit diesen drei Merkmalen erkennen, dass es sich um einen Hund handelt.",
-        explain:
-            "Eine KI erkennt Objekte über Merkmale, die an genau diesen Stellen stecken, Augen, Konturen, Muster, Proportionen. Erst werden Kanten und Farbverläufe gefunden, dann Formen wie Augen und Schnauze, am Ende das Ganze: „Hund, 97 %\".",
     },
 }

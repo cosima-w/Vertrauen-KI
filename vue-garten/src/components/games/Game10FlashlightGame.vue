@@ -1,7 +1,6 @@
 <script setup>
 import { ref, computed, onMounted, onBeforeUnmount } from "vue"
 import "@/assets/game-shared.css"
-import BackButton from "@/components/ui/BackButton.vue"
 import BaseButton from "@/components/ui/BaseButton.vue"
 import StartTitle from "@/components/ui/StartTitle.vue"
 import TaskBox from "@/components/ui/TaskBox.vue"
@@ -70,11 +69,13 @@ const zones = scene.zones.map((zone) => ({
 
 const foundIds = ref([])
 const foundMarkers = ref({}) // zoneId → {x, y}: Trefferposition (Puls-Ring + Haken)
-const attempts = ref(0) // „Absenden“-Klicks
+const attempts = ref(0) // „Absenden“-Klicks (intern, steuert den KI-Tipp)
 const tipOpen = ref(false)
+// Rückmeldung nach „Absenden“ als Toast-Pille (Mock 5898 korrekt /
+// 5909 sonst): { kind: "ok" | "miss", text }
+const toast = ref(null)
+let doneTimer = null // Auto-Weiter nach dem Erfolgs-Toast
 
-const foundCount = computed(() => foundIds.value.length)
-const isFound = (zone) => foundIds.value.includes(zone.id)
 const isLocked = (index) => lockedLamps.value.includes(index)
 
 // ── Lichtkegel: Geometrie aus dem Lampenradius berechnet. Lokale
@@ -176,20 +177,20 @@ function submitAnswer() {
         foundMarkers.value = markers
     }
     if (foundIds.value.length === zones.length) {
-        completeLevel()
+        // Alles gefunden: Bühne friert ein, die dunkle Fläche blendet frei,
+        // Erfolgs-Toast (Mock figcraft://node/5898) — nach kurzem Moment
+        // geht es automatisch in die Belohnung weiter
+        levelDone.value = true
+        toast.value = { kind: "ok", text: `✅ Alle ${zones.length} Bereiche gefunden!` }
+        doneTimer = window.setTimeout(finish, 2200)
+    } else {
+        // Fehl-/Teilversuch: Toast wie im Mock figcraft://node/5909
+        toast.value = {
+            kind: "miss",
+            text: `${foundIds.value.length} von ${zones.length} Bereiche korrekt. Verschiebe die übrigen Lampen und prüfe erneut!`,
+        }
     }
 }
-
-// Statuszeile: Phase abhängig von Versuchen und Funden
-const statusText = computed(() => {
-    if (attempts.value === 0) {
-        return "Noch dunkel — bewege die drei Taschenlampen und klicke auf „Absenden“!"
-    }
-    if (foundCount.value === 0) {
-        return `Leider leer — setz die Lampen über die vermuteten Merkmale und klicke erneut! (Versuche: ${attempts.value})`
-    }
-    return `${foundCount.value} von ${zones.length} Bereichen leuchten — verschiebe die übrigen Lampen und klicke erneut! (Versuche: ${attempts.value})`
-})
 
 // KI-Tipp (wie in Game 2): Nach zu vielen Fehlversuchen kommt die
 // KI-Stimme von selbst mit einem Hinweis
@@ -242,8 +243,11 @@ function detachPointerListeners() {
 }
 
 // ── Fortschritt / Navigation ───────────────────────────────────────────────
-function completeLevel() {
-    levelDone.value = true
+function clearDoneTimer() {
+    if (doneTimer) {
+        window.clearTimeout(doneTimer)
+        doneTimer = null
+    }
 }
 
 function startGame() {
@@ -264,6 +268,8 @@ function resetRound() {
     attempts.value = 0
     tipOpen.value = false
     levelDone.value = false
+    toast.value = null
+    clearDoneTimer()
 }
 
 function finish() {
@@ -271,10 +277,15 @@ function finish() {
 }
 
 function backToIntro() {
+    clearDoneTimer()
+    toast.value = null
     view.value = "intro"
 }
 
-onBeforeUnmount(detachPointerListeners)
+onBeforeUnmount(() => {
+    detachPointerListeners()
+    clearDoneTimer()
+})
 </script>
 
 <template>
@@ -292,16 +303,18 @@ onBeforeUnmount(detachPointerListeners)
             </StartButton>
         </div>
 
-        <!-- ══ Spiel ══ -->
-        <div v-else-if="view === 'play'" class="game-screen game10-play">
-            <div class="game10-header-row">
-                <BackButton label="Intro" @click="backToIntro" />
-            </div>
+        <!-- ══ Spiel: 1:1-Bühne nach den Mock-Frames figcraft://node/5882,
+             5898 (korrekt) und 5909 (sonst) — alles in einem 16:9-View,
+             nichts scrollt ══ -->
+        <div v-else-if="view === 'play'" class="game10-play">
+            <button type="button" class="game10-back" @click="backToIntro">
+                ← zur Intro
+            </button>
 
-            <h2>Woran erkennt eine KI Objekte?</h2>
-            <p class="game10-task">
-                Bewege die drei Taschenlampen und decke die Bereiche auf, an denen eine KI
-                wichtige Merkmale im Bild findet. Klicke danach auf „Absenden“.
+            <h2 class="game10-play-title">Woran erkennt eine KI Objekte?</h2>
+            <p class="game10-play-task">
+                Bewege die drei Taschenlampen und decke die Bereiche auf, an denen
+                eine KI wichtige Merkmale im Bild findet. Klicke danach auf „Absenden“.
             </p>
 
             <div class="game10-stage" :class="{ done: levelDone }">
@@ -310,6 +323,7 @@ onBeforeUnmount(detachPointerListeners)
                     class="game10-svg"
                     :class="{ grabbing: dragging !== null }"
                     :viewBox="`0 0 ${scene.viewW} ${scene.viewH}`"
+                    preserveAspectRatio="none"
                     role="img"
                     aria-label="Schwarz verdecktes Hundebild mit drei verschiebbaren Taschenlampen"
                     @pointerdown="onStagePointerDown"
@@ -440,10 +454,9 @@ onBeforeUnmount(detachPointerListeners)
                         </g>
                     </g>
 
-                    <!-- Lichtkreis-Ringe + Nummern (Hinweis, was greifbar ist).
-                         Gefundene Lampen sind eingefroren (durchgezogener Ring,
-                         ohne Füllung) — der blaue Check-circle sitzt am
-                         Treffer-Marker der Zone. -->
+                    <!-- Lichtkreis-Ringe (greifbarer Bereich). Gefundene Lampen
+                         sind eingefroren (durchgezogener Ring); der blaue
+                         Check-circle sitzt am Treffer-Marker der Zone. -->
                     <g v-for="(lamp, index) in lamps" :key="'ring-' + index" pointer-events="none">
                         <circle
                             :cx="lamp.x"
@@ -454,25 +467,6 @@ onBeforeUnmount(detachPointerListeners)
                             stroke-width="2"
                             :stroke-dasharray="isLocked(index) ? undefined : '5 7'"
                         />
-                        <!-- Freie Lampen: Nummern-Kreis. Verriegelte Lampen bleiben
-                             ohne Füllung "eingefroren" (der durchgezogene Ring genügt) —
-                             der blaue Haken sitzt am Zonen-Marker. -->
-                        <template v-if="!isLocked(index)">
-                            <circle
-                                :cx="lamp.x"
-                                :cy="lamp.y"
-                                r="13"
-                                fill="rgba(255, 255, 255, 0.85)"
-                            />
-                            <text
-                                :x="lamp.x"
-                                :y="lamp.y + 5"
-                                text-anchor="middle"
-                                font-size="15"
-                                font-weight="bold"
-                                fill="#e0673c"
-                            >{{ index + 1 }}</text>
-                        </template>
                     </g>
 
                     <!-- Gefundene Zonen: blauer Puls-Ring + Check-circle-Icon
@@ -501,23 +495,25 @@ onBeforeUnmount(detachPointerListeners)
                         </g>
                     </g>
                 </svg>
-
-                <!-- Fund-Checkliste (Zonen bleiben geheim — Auflösung im Debrief) -->
-                <div class="game10-zones">
-                    <span
-                        v-for="(zone, index) in zones"
-                        :key="zone.id"
-                        class="game10-zone-chip"
-                        :class="{ found: isFound(zone) }"
-                    >
-                        {{ isFound(zone) ? "✓" : "○" }} Geheimbereich {{ index + 1 }}
-                    </span>
-                </div>
             </div>
 
-            <p v-if="!levelDone" class="game10-status">{{ statusText }}</p>
+            <!-- Rückmeldung nach „Absenden“ (Mock 5898: grün, 5909: rot) —
+                 ausgeblendet, solange das KI-Hilfe-Popover offen ist -->
+            <div v-if="toast && !tipOpen" class="game10-toast" :class="toast.kind">
+                {{ toast.text }}
+            </div>
 
-            <!-- KI-Tipp (wie in Game 2): kommt nach zu vielen Fehlversuchen -->
+            <!-- „Absenden“: Positionen prüfen (Mock: kanonischer CTA mittig
+                 unter dem Bild, figcraft://node/5882) — im Erfolgszustand
+                 sichtbar, aber inaktiv; das Spiel geht automatisch weiter -->
+            <div class="game10-actions">
+                <BaseButton class="game10-cta" variant="primary" size="md" @click="submitAnswer">
+                    Absenden
+                </BaseButton>
+            </div>
+
+            <!-- KI-Hilfe (Mechanik wie in Game 2): nach zu vielen Fehlversuchen,
+                 unten rechts wie im Mock -->
             <div v-if="tipVisible" class="game10-tip-row">
                 <button
                     type="button"
@@ -526,28 +522,9 @@ onBeforeUnmount(detachPointerListeners)
                     :aria-expanded="tipOpen"
                     @click="toggleTip"
                 >
-                    KI-Tipp
+                    KI-Hilfe
                 </button>
                 <TipBox v-if="tipOpen" class="game10-tip-pop" :text="scene.tip.text" />
-            </div>
-
-            <!-- „Absenden“: Positionen prüfen (Mock: kanonischer CTA mittig
-                 unter dem Bild, figcraft://node/5882) -->
-            <div v-if="!levelDone" class="game10-actions">
-                <BaseButton class="game10-cta" variant="primary" size="md" @click="submitAnswer">
-                    Absenden
-                </BaseButton>
-            </div>
-
-            <!-- Alle gefunden: Auflösung mit Fade-out der dunklen Fläche -->
-            <div v-if="levelDone" class="game10-level-done game10-level-done--flow">
-                <strong>✅ Alle {{ zones.length }} Bereiche gefunden!</strong>
-                <p class="game10-question">🔍 {{ scene.question }}</p>
-                <p><strong class="game10-answer">{{ scene.answer }}</strong></p>
-                <p>{{ scene.explain }}</p>
-                <BaseButton class="game10-cta" variant="primary" size="md" @click="finish">
-                    Weiter
-                </BaseButton>
             </div>
         </div>
     </div>
@@ -579,10 +556,6 @@ onBeforeUnmount(detachPointerListeners)
     color: var(--pp-accent);
     font-weight: 600;
     letter-spacing: -0.3px;
-}
-
-.game10-cta {
-    margin-top: 14px;
 }
 
 /* ── Startscreen: 1:1-Bühne wie bei Game 2/3/4/6/7/8/9 ──
@@ -645,33 +618,83 @@ onBeforeUnmount(detachPointerListeners)
     margin: 10px auto 0;
 }
 
-.game10-header-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin-top: 26px;
-    margin-bottom: 10px;
-}
-
-/* Spiel-Ansicht ohne Zähler: Zurück-Pille bleibt rechts (stand vorher
-   neben „Gefunden …“) */
-.game10-header-row:last-child {
-    justify-content: flex-end;
-}
-
-.game10-task {
-    max-width: 680px;
-    margin: 0 auto 12px;
-    font-size: 14px;
-}
-
-/* ── Szene ── */
-.game10-stage {
-    max-width: 850px;
+/* ── Spiel-Bühne: Mock figcraft://node/5882/5898/5909 (1920×1080) ──
+   Wie der Startscreen eine cqh-Bühne (1 cqh = 1 % der Bühnenhöhe =
+   10,8 Mock-px): Titel, Aufgabe, Bild, Toast, CTA und KI-Hilfe stehen
+   an ihren Mock-Positionen — alles passt in einen View, nichts
+   scrollt. */
+.game10-play {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1920 / 1080;
+    max-height: calc(calc(100vh - 28px) / 1.05);
+    max-width: calc(calc(calc(100vh - 28px) / 1.05) * 1.77778);
     margin: 0 auto;
-    border: 1px solid var(--pp-pill);
-    border-radius: 20px; /* Mock figcraft://node/5882 */
+    container-type: size;
+}
+
+/* „← zur Intro“ (Mock: schlichter oranger Text, links auf Höhe der
+   Bildoberkante) */
+.game10-back {
+    position: absolute;
+    top: 23.663cqh; /* 255.56/10,8 */
+    left: 18.118cqh; /* 195.67/10,8 */
+    padding: 0;
+    border: none;
+    background: none;
+    font-family: var(--pp-heading-font);
+    font-weight: 700;
+    font-size: 2.222cqh; /* 24/10,8 */
+    line-height: 1;
+    letter-spacing: -0.01em;
+    color: var(--pp-accent);
+    cursor: pointer;
+}
+
+.game10-back:hover {
+    text-decoration: underline;
+}
+
+/* Titel (Mock: Cabinet Grotesk Bold 54, #E56837, zentriert) */
+.game10-root h2.game10-play-title {
+    position: absolute;
+    top: 6.25cqh; /* 67.5/10,8 */
+    left: 0;
+    width: 100%;
+    margin: 0;
+    text-align: center;
+    font-family: var(--pp-heading-font);
+    font-weight: 700;
+    font-size: 5cqh; /* 54/10,8 */
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+
+/* Aufgabe (Mock: Lora SemiBold 27, #2B2B2B, Breite 1245, zentriert) */
+.game10-play-task {
+    position: absolute;
+    top: 12.778cqh; /* 138/10,8 */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 115.278cqh; /* 1245/10,8 */
+    margin: 0;
+    text-align: center;
+    font-family: var(--pp-body-font);
+    font-weight: 600;
+    font-size: 2.5cqh; /* 27/10,8 */
+    line-height: 1.556; /* 42/27 */
+    color: #2b2b2b;
+}
+
+/* Bild: Mock-Maße 853.33×568.89 an x 533.33 / y 255.56, Radius 20 */
+.game10-stage {
+    position: absolute;
+    top: 23.663cqh; /* 255.56/10,8 */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 79.012cqh; /* 853.33/10,8 */
+    height: 52.675cqh; /* 568.89/10,8 */
+    border-radius: 1.852cqh; /* 20/10,8 */
     background: #0a0705;
     overflow: hidden;
 }
@@ -679,7 +702,7 @@ onBeforeUnmount(detachPointerListeners)
 .game10-svg {
     display: block;
     width: 100%;
-    height: auto;
+    height: 100%;
     cursor: crosshair;
     touch-action: none;
     user-select: none;
@@ -717,135 +740,105 @@ onBeforeUnmount(detachPointerListeners)
     }
 }
 
-/* Fund-Checkliste */
-.game10-zones {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    justify-content: center;
-    padding: 10px 12px 12px;
-    background: #fdf8f3;
-}
-
-.game10-zone-chip {
-    padding: 5px 12px;
-    border: 1.5px solid var(--pp-pill);
+/* Rückmelde-Toast nach „Absenden“ (Mock „Rectangle 54“: korrekt
+   #DCFCE7, sonst #FFE3E3 — zentrierte Pille über dem CTA) */
+.game10-toast {
+    position: absolute;
+    top: 80.046cqh; /* 864.5/10,8 */
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: 96%;
+    padding: 0.83cqh 3.7cqh;
     border-radius: 999px;
-    background: #fff;
-    color: #8a7a70;
-    font-family: var(--pp-heading-font);
-    font-weight: 700;
-    font-size: 12px;
-}
-
-.game10-zone-chip.found {
-    border-color: #0b27c6;
-    background: rgba(11, 39, 198, 0.08);
-    color: #0b27c6;
-}
-
-.game10-status {
-    max-width: 680px;
-    margin: 12px auto 0;
-    padding: 5px 12px;
-    border: 1px dashed #e3c3ae;
-    border-radius: 10px;
-    background: #fdf8f3;
     text-align: center;
-    font-size: 13.5px;
-    color: #6b4a3a;
+    font-family: var(--pp-body-font);
+    font-weight: 600;
+    font-size: 2.5cqh; /* 27/10,8 */
+    line-height: 1.2;
+    white-space: nowrap;
+    color: #2b2b2b;
+    animation: game10-toast-in 0.25s ease-out;
 }
 
-/* Titel in Mock-Orange, Aufgabe zentriert (figcraft://node/5882) */
-.game10-play h2 {
-    color: var(--pp-accent);
+.game10-toast.ok {
+    background: #dcfce7;
 }
 
-/* „Absenden“ mittig unter dem Bild (kanonischer CTA-Platz wie Game 4/9) */
+.game10-toast.miss {
+    background: #ffe3e3;
+}
+
+@keyframes game10-toast-in {
+    from {
+        opacity: 0;
+        transform: translate(-50%, 0.6cqh);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}
+
+/* „Absenden“ (Mock: 205×79-Pill an y 942, mittig, Label 28 ExtraBold);
+   Selektorkette schlägt die BaseButton-eigenen Maße */
 .game10-actions {
-    margin-top: 14px;
+    position: absolute;
+    top: 87.222cqh; /* 942/10,8 */
+    left: 50%;
+    transform: translateX(-50%);
 }
 
-/* KI-Tipp-Pill (Look wie Game 2) + Bubble */
+.game10-play .game10-actions .game10-cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 18.981cqh; /* 205/10,8 */
+    height: 7.315cqh; /* 79/10,8 */
+    padding: 0;
+    border-radius: 999px;
+    font-family: var(--pp-heading-font);
+    font-weight: 800;
+    font-size: 2.593cqh; /* 28/10,8 */
+    letter-spacing: -0.01em;
+}
+
+/* KI-Hilfe-Pill (Mock: weiße Pill mit orangefarbenem Rand, unten rechts
+   an y 938) + Bubble, die nach oben aufklappt. TipBox misst selbst in
+   cqh — der Bühnen-Container (.game10-play) liefert jetzt den Maßstab. */
 .game10-tip-row {
-    position: relative;
-    margin-top: 10px;
+    position: absolute;
+    top: 86.852cqh; /* 938/10,8 */
+    right: 6.667cqh; /* (1920−1848)/10,8 */
 }
 
 .game10-tip-toggle {
-    padding: 6px 14px;
-    border: 1.5px solid var(--pp-pill);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 16.02cqh; /* 173/10,8 */
+    height: 7.685cqh; /* 83/10,8 */
+    padding: 0;
+    border: 0.19cqh solid var(--pp-accent);
     border-radius: 999px;
     background: #fff;
     font-family: var(--pp-heading-font);
-    font-weight: 700;
-    font-size: 12.5px;
-    color: #6b4a3a;
+    font-weight: 800;
+    font-size: 2.593cqh; /* 28/10,8 */
+    color: var(--pp-accent);
     cursor: pointer;
 }
 
 .game10-tip-toggle:hover,
 .game10-tip-toggle.open {
-    border-color: var(--pp-accent);
-    color: var(--pp-accent);
+    background: #fff3ec;
 }
 
 .game10-tip-pop {
     position: absolute;
-    top: calc(100% + 8px);
-    left: 50%;
-    transform: translateX(-50%);
+    bottom: calc(100% + 0.9cqh);
+    right: 0;
     z-index: 5;
-    width: min(560px, 92%);
-    /* TipBox misst in cqh (Bühnen-Container) — im Fluss-Layout gibt es
-       keinen Size-Container, daher hier die Game-2-Maßstäbe in px */
-    padding: 11px 16px;
-    gap: 8px;
-    border-radius: 14px;
-    box-shadow: 0 6px 18px rgba(74, 56, 46, 0.16);
+    width: 51.85cqh; /* 560/10,8 */
 }
 
-.game10-tip-pop :deep(.tip-text) {
-    font-size: 14px;
-}
-
-/* Level geschafft (Fluss-Variante) */
-.game10-level-done--flow {
-    width: min(680px, 100%);
-    margin: 12px auto 0;
-    padding: 12px 16px;
-    border: 1px solid var(--pp-pill);
-    border-left: 4px solid var(--pp-accent);
-    border-radius: 14px;
-    background: #ffece3;
-    text-align: left;
-}
-
-.game10-level-done--flow strong {
-    display: block;
-    margin-bottom: 4px;
-    color: #c4552e;
-    font-family: var(--pp-heading-font);
-    font-weight: 700;
-}
-
-.game10-level-done--flow p {
-    margin: 0 0 2px;
-    font-size: 12.5px;
-    line-height: 1.45;
-    color: #6b4a3a;
-}
-
-.game10-question {
-    color: #c4552e !important;
-    font-family: var(--pp-heading-font);
-    font-weight: 700;
-    font-size: 14px !important;
-    margin-bottom: 4px !important;
-}
-
-.game10-answer {
-    color: #0b27c6;
-    font-family: var(--pp-heading-font);
-}
 </style>
