@@ -1,11 +1,21 @@
 <script setup>
+// Spiel-Bühne 1:1 nach Mock figcraft://node/6348 (1920×1080): fünf
+// Profilkarten (weiß, Radius 15,7, Lora SemiBold) mit je vier Reglern —
+// Label und Wert auf einer Zeile, darunter der Track mit farbigem
+// Füllbalken und rundem Griff. Die Platz-1-Karte trägt den orangen Rand;
+// nur Kims Regler sind aktiv (orange), gesperrte Profile grau. „KI-Hilfe"
+// unten rechts (Kanon-Platz) öffnet den bewusst nichtssagenden Tipp.
+// Die Lösung erscheint als grüne Toast-Pille (Kanon Game 8/9), der CTA
+// führt zur Auflösung.
 import { ref, computed, watch, TransitionGroup } from "vue"
 import "@/assets/game-shared.css"
-import BackButton from "@/components/ui/BackButton.vue"
 import BaseButton from "@/components/ui/BaseButton.vue"
 import StartTitle from "@/components/ui/StartTitle.vue"
 import TaskBox from "@/components/ui/TaskBox.vue"
 import StartButton from "@/components/ui/StartButton.vue"
+import TipToggle from "@/components/ui/TipToggle.vue"
+import TipBox from "@/components/ui/TipBox.vue"
+import FeedbackToast from "@/components/ui/FeedbackToast.vue"
 import Game3StartArt from "./Game3StartArt.vue"
 import { game3Data } from "@/data/games/game3"
 
@@ -37,6 +47,7 @@ const sliderPeople = ref(
     })),
 )
 const sliderSolved = ref(false)
+const tipOpen = ref(false)
 
 function hasTennisBonus(person) {
     return person.hobby === "Tennis"
@@ -65,7 +76,6 @@ function sliderScore(person) {
 const sliderRanked = computed(() =>
     [...sliderPeople.value].sort((a, b) => sliderScore(b) - sliderScore(a)),
 )
-const sliderMaxScore = computed(() => sliderScore(sliderRanked.value[0]))
 const kimEntry = computed(() =>
     sliderPeople.value.find((person) => person.id === "kim"),
 )
@@ -77,11 +87,6 @@ const kimHobbyGamed = computed(() => {
     if (!kim) return false
     return kim.hobby === "Tennis" && kim.original.hobby !== "Tennis"
 })
-const sliderSuccessText = computed(() =>
-    kimHobbyGamed.value
-        ? game3Data.sliderGame.successHobby
-        : game3Data.sliderGame.successRaised,
-)
 
 // Ziel erreicht → einmalig als gelöst markieren
 watch(() => sliderRanked.value[0]?.id, (topId) => {
@@ -89,6 +94,21 @@ watch(() => sliderRanked.value[0]?.id, (topId) => {
         sliderSolved.value = true
     }
 })
+
+// Regler-Füllstand (Mock: farbiger Balken bis zum runden Griff):
+// Hobby 0–3 und Werte 1–5 jeweils linear auf 0–100 %
+function hobbyFill(person) {
+    const max = game3Data.hobbyOptions.length - 1
+    return `${(hobbyIndex(person) / max) * 100}%`
+}
+
+function valueFill(value) {
+    return `${((value - 1) / 4) * 100}%`
+}
+
+function toggleTip() {
+    tipOpen.value = !tipOpen.value
+}
 
 // Auflösung: Der Reflexions-Endscreen (im Modal) ist die Auflösung —
 // der bisherige Bias-Moment-Screen mit Kriterien-Check ist entfallen.
@@ -98,7 +118,7 @@ function finish() {
 </script>
 
 <template>
-    <div class="game3-root mini-game-box game-root">
+    <div class="game3-root mini-game-box">
         <!-- ══ Startscreen (Figma 29:70) ══ -->
         <div v-if="view === 'intro'" class="game3-overview">
             <StartTitle :text="game3Data.title" />
@@ -112,116 +132,141 @@ function finish() {
             </StartButton>
         </div>
 
-        <div v-else-if="view === 'sliders'" class="game-screen game3-sliders">
-            <div class="bias-header-row">
-                <BackButton class="bias-back" label="Intro" @click="view = 'intro'" />
-            </div>
+        <!-- ══ Spiel: 1:1-Bühne nach Mock figcraft://node/6348 — alles in
+             einem 16:9-View, nichts scrollt ══ -->
+        <div v-else-if="view === 'sliders'" class="game3-play">
+            <button type="button" class="game3-back" @click="view = 'intro'">
+                ← zur Intro
+            </button>
 
-            <h2>Bring Kim auf Platz 1!</h2>
+            <h2 class="game3-headline">Bring Kim auf Platz 1!</h2>
 
             <p v-if="!sliderSolved" class="game3-intro-text">{{ game3Data.sliderGame.intro }}</p>
 
-            <div class="game3-rank-rows">
-                <TransitionGroup name="rank">
-                    <div
-                        v-for="(entry, index) in sliderRanked"
-                        :key="entry.id"
-                        class="game3-rank-item"
-                        :class="{
-                            winner: index === 0,
-                            'is-kim': entry.id === 'kim',
-                            locked: entry.id !== 'kim',
-                            solved: entry.id === 'kim' && sliderSolved,
-                        }"
-                    >
-                        <div class="game3-rank-top">
-                            <span class="game3-rank-place">{{ index + 1 }}.</span>
-                            <span class="bias-card-name">{{ entry.name }}</span>
-                        </div>
-                        <div class="game3-rank-sliders">
-                            <label class="game3-slider-row">
+            <!-- Fünf Profilkarten (Mock: 1130×126 an x 390, ab y 197,
+                 29 px Lücke) — das dynamische Ranking sortiert sie neu,
+                 die Platz-1-Karte trägt den orangen Rand -->
+            <TransitionGroup tag="div" name="rank" class="game3-cards">
+                <div
+                    v-for="(entry, index) in sliderRanked"
+                    :key="entry.id"
+                    class="game3-card"
+                    :class="{
+                        'is-kim': entry.id === 'kim',
+                        leader: index === 0,
+                    }"
+                >
+                    <p class="game3-card-name">
+                        <span class="game3-rank-place">{{ index + 1 }}.</span>
+                        {{ entry.name }}
+                    </p>
+
+                    <div class="game3-card-sliders">
+                        <!-- Hobby-Regler (Auswahl Tennis/Kochen/Wandern/Lesen) -->
+                        <div class="game3-slider-col">
+                            <div class="game3-slider-head">
                                 <span class="game3-slider-label">Hobby</span>
-                                <input
-                                    type="range"
-                                    min="0"
-                                    :max="game3Data.hobbyOptions.length - 1"
-                                    step="1"
-                                    :value="hobbyIndex(entry)"
-                                    :disabled="entry.id !== 'kim'"
-                                    @input="setHobby(entry, Number($event.target.value))"
-                                >
-                                <span class="game3-slider-value game3-slider-value-hobby">{{ entry.hobby }}</span>
-                            </label>
-                            <label
-                                v-for="slider in game3Data.sliderGame.sliders"
-                                :key="slider.key"
-                                class="game3-slider-row"
+                                <span class="game3-slider-value">{{ entry.hobby }}</span>
+                            </div>
+                            <input
+                                class="game3-range"
+                                type="range"
+                                min="0"
+                                :max="game3Data.hobbyOptions.length - 1"
+                                step="1"
+                                :value="hobbyIndex(entry)"
+                                :disabled="entry.id !== 'kim'"
+                                :style="{ '--range-p': hobbyFill(entry) }"
+                                :aria-label="`Hobby von ${entry.name}`"
+                                @input="setHobby(entry, Number($event.target.value))"
                             >
+                        </div>
+
+                        <!-- Wert-Regler (1–5) -->
+                        <div
+                            v-for="slider in game3Data.sliderGame.sliders"
+                            :key="slider.key"
+                            class="game3-slider-col"
+                        >
+                            <div class="game3-slider-head">
                                 <span class="game3-slider-label">{{ slider.label }}</span>
-                                <input
-                                    type="range"
-                                    min="1"
-                                    max="5"
-                                    step="1"
-                                    v-model.number="entry.values[slider.key]"
-                                    :disabled="entry.id !== 'kim'"
-                                >
                                 <span class="game3-slider-value">{{ entry.values[slider.key] }}</span>
-                            </label>
+                            </div>
+                            <input
+                                class="game3-range"
+                                type="range"
+                                min="1"
+                                max="5"
+                                step="1"
+                                v-model.number="entry.values[slider.key]"
+                                :disabled="entry.id !== 'kim'"
+                                :style="{ '--range-p': valueFill(entry.values[slider.key]) }"
+                                :aria-label="`${slider.label} von ${entry.name}`"
+                            >
                         </div>
                     </div>
-                </TransitionGroup>
+                </div>
+            </TransitionGroup>
+
+            <!-- Lösung (Kanon Game 8/9): grüne Pille an y 866, die ausführliche
+                 Auflösung folgt auf dem Auflösungs-Screen -->
+            <div v-if="sliderSolved" class="game3-toast-slot">
+                <FeedbackToast kind="ok" :text="game3Data.sliderGame.successToast" />
             </div>
 
-            <template v-if="sliderSolved">
-                <div class="bias-success-box">
-                    <strong>🎯 Kim ist auf Platz 1!</strong>
-                    {{ sliderSuccessText }}
-                </div>
-                <div class="game3-actions-row">
-                    <BaseButton variant="primary" size="md" @click="finish">
-                        Zur Auflösung →
-                    </BaseButton>
-                </div>
-            </template>
+            <!-- Abschluss auf dem Kanon-Platz (y 942): zur Auflösung -->
+            <BaseButton
+                v-if="sliderSolved"
+                class="game3-cta"
+                variant="primary"
+                size="md"
+                @click="finish"
+            >
+                Zur Auflösung →
+            </BaseButton>
+
+            <!-- KI-Hilfe (Mock: Outline-Button unten rechts an y 942): der
+                 bewusst nichtssagende Tipp — die KI verweist aufs Probieren -->
+            <div class="game3-tip-row">
+                <TipToggle :open="tipOpen" @click="toggleTip" />
+                <TipBox v-if="tipOpen" class="game3-tip-pop" :text="game3Data.sliderGame.kiTip" />
+            </div>
         </div>
     </div>
 </template>
 
 <style scoped>
 .game3-root {
-    /* Design-Look: Cabinet Grotesk für Überschriften, Lora für Text.
-       Layout/Gerüst (zoom, Höhe, Abstände) kommt aus .game-root. */
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+    background: transparent;
+    box-shadow: none;
+    border-radius: 0;
+    padding: 0;
+    padding-right: 6px;
+    zoom: 1.05;
+    max-height: calc(calc(100vh - 28px) / 1.05);
+    overflow-y: auto;
+    touch-action: pan-y;
+    /* Design-Look: Cabinet Grotesk für Überschriften, Lora für Text */
     font-family: var(--pp-body-font);
     color: #4a382e;
 }
 
-/* h2-Look für Spielinhalte — der Startscreen-Titel kommt als
-   ui/StartTitle mit eigenen cqh-Werten und ist ausgenommen. */
-.game3-root h2:not(.start-title) {
-    font-family: var(--pp-heading-font);
-    color: var(--pp-accent);
-    font-weight: 700;
-    letter-spacing: -0.3px;
-}
-
-/* ── Startscreen (Figma 29:70) ────────────────────────────── */
-/* 1:1-Bühne wie bei Game 2/4: Alle Positionen sind Prozentwerte des
-   Figma-Frames (1920×1080), Maße und Typografie hängen an cqh
-   (1 cqh = 1 % der Bühnenhöhe = 10,8 Frame-px). Die Bühne füllt das
-   Panel-Höhenbudget, ohne zu scrollen (Begrenzung 1920:1502 wie
-   bei Game 2). */
+/* ── Startscreen: 1:1-Bühne wie bei Game 2/4/8 ──
+   Alle Positionen sind Prozentwerte des Figma-Frames (1920×1080), Maße
+   und Typografie hängen an cqh (1 cqh = 1 % der Bühnenhöhe = 10,8
+   Frame-px). Die Obergrenze folgt dem Game-3-Root (zoom 1.05), damit
+   nichts scrollt. */
 .game3-overview {
     position: relative;
     width: 100%;
     aspect-ratio: 1920 / 1502;
-    max-height: calc(calc(100vh - 32px) / 1.12);
+    max-height: calc(calc(100vh - 28px) / 1.05);
     container-type: size;
     text-align: center;
 }
-
-/* Titel, Aufgabenkasten und Start-CTA: ui/StartTitle, ui/TaskBox,
-   ui/StartButton (Kanon-Positionen wie in allen Games). */
 
 /* Illustration (image 268): 498×269, top 320/1080, Mittelpunkt
    12 Frame-px rechts der Frame-Mitte (29:76) */
@@ -234,435 +279,209 @@ function finish() {
     height: 24.907cqh; /* 269/10,8 */
 }
 
-
-.bias-header-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 10px;
+/* ── Spiel-Bühne: Mock figcraft://node/6348 (1920×1080) ──
+   cqh-Bühne wie Game 8/9: Headline, „← zur Intro", Profilkarten,
+   Toast, CTA und KI-Hilfe stehen an ihren Mock-Positionen — alles
+   passt in einen View, nichts scrollt. */
+.game3-play {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1920 / 1080;
+    max-height: calc(calc(100vh - 28px) / 1.05);
+    max-width: calc(calc(calc(100vh - 28px) / 1.05) * 1.77778);
+    margin: 0 auto;
+    container-type: size;
 }
 
-.bias-demo-notice {
-    max-width: 760px;
-    margin: 0 auto 10px;
-    padding: 7px 14px;
-    border: 1px solid #e6c96b;
-    border-radius: 12px;
-    background: #fdf6de;
-    color: #7a5b12;
-    font-size: 12.5px;
+/* „← zur Intro“ (Mock: schlichter oranger Text, links) */
+.game3-back {
+    position: absolute;
+    top: 19.259cqh; /* 208/10,8 */
+    left: 18.148cqh; /* 196/10,8 */
+    padding: 0;
+    border: none;
+    background: none;
+    font-family: var(--pp-heading-font);
+    font-weight: 700;
+    font-size: 2.222cqh; /* 24/10,8 */
+    line-height: 1;
+    letter-spacing: -0.01em;
+    color: var(--pp-accent);
+    cursor: pointer;
 }
 
-.game3-actions-row {
+/* Headline (Mock „Satz": 30 px Bold, Zeile 135 %, ls −1,1 px,
+   zentriert im Rahmen an y 76) */
+.game3-headline {
+    position: absolute;
+    top: 7.037cqh; /* 76/10,8 */
+    left: 0;
+    right: 0;
+    margin: 0;
     text-align: center;
+    font-family: var(--pp-heading-font);
+    font-weight: 700;
+    font-size: 2.778cqh; /* 30/10,8 */
+    line-height: 1.35; /* Mock-Zeile 135 % */
+    letter-spacing: -0.102cqh; /* Mock −1,1 px */
+    color: var(--pp-accent);
 }
 
+/* Anwendungs-Satz unter der Headline (bis zur Lösung sichtbar) */
 .game3-intro-text {
-    max-width: 720px;
-    margin: 6px auto;
-    font-size: 14px;
-    line-height: 1.45;
-}
-
-.bias-cards-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-    max-width: 900px;
-    margin: 0 auto 12px;
-    text-align: left;
-}
-
-.bias-card {
-    border: 1px solid #e0e0e0;
-    border-radius: 14px;
-    background: #fff;
-    padding: 10px 12px;
-    cursor: pointer;
-    transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
-}
-
-.bias-card:hover {
-    border-color: #b9b9b9;
-}
-
-.bias-card.selected {
-    border-color: #2563eb;
-    background: #eff6ff;
-    box-shadow: 0 0 0 2px #bfdbfe;
-}
-
-.bias-card-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 6px;
-}
-
-.bias-card-name {
-    font-weight: 700;
-    font-size: 16px;
-}
-
-.bias-card-decision {
-    padding: 3px 10px;
-    border-radius: 20px;
-    font-size: 12px;
-    white-space: nowrap;
-}
-
-.bias-card-decision.hired {
-    border: 1px solid #b7e2c3;
-    background: #e7f6ec;
-    color: #15803d;
-}
-
-.bias-card-decision.rejected {
-    border: 1px solid #f5c6c6;
-    background: #fdecec;
-    color: #b91c1c;
-}
-
-.bias-card-facts {
+    position: absolute;
+    top: 12.8cqh;
+    left: 0;
+    right: 0;
     margin: 0;
-    font-size: 14px;
-    color: #444;
-}
-
-.bias-fact-row {
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 2px 0;
-    border-top: 1px dashed #ececec;
-}
-
-.bias-fact-row:first-child {
-    border-top: none;
-}
-
-.bias-fact-row dt {
-    color: #888;
-}
-
-.bias-fact-row dd {
-    margin: 0;
-    font-weight: 600;
-}
-
-.bias-pattern-list {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    max-width: 640px;
-    margin: 0 auto 12px;
-}
-
-.bias-pattern-option {
-    padding: 9px 14px;
-    border: 1px solid #dcdcdc;
-    border-radius: 12px;
-    background: #fff;
-    font-size: 14px;
-    font-family: inherit;
-    text-align: left;
-    cursor: pointer;
-    transition: border-color 0.15s ease, background 0.15s ease;
-}
-
-.bias-pattern-option:hover {
-    border-color: #9c9c9c;
-    background: #fafafa;
-}
-
-.bias-pattern-option.correct {
-    border-color: #15803d;
-    background: #e7f6ec;
-    font-weight: 600;
-}
-
-.bias-pattern-option.muted {
-    opacity: 0.55;
-}
-
-.bias-success-box {
-    max-width: 640px;
-    margin: 0 auto 12px;
-    padding: 10px 14px;
-    border: 1px solid #b7e2c3;
-    border-radius: 12px;
-    background: #e7f6ec;
-    color: #14532d;
-    font-size: 13px;
-    line-height: 1.5;
-    text-align: left;
-    animation: biasPop 0.45s ease;
-}
-
-.bias-success-box strong {
-    display: block;
-    margin-bottom: 6px;
-}
-
-.bias-new-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-    max-width: 820px;
-    margin: 0 auto 12px;
-    text-align: left;
-}
-
-.bias-new-card {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    padding: 10px 12px;
-    border: 1px solid #dcdcdc;
-    border-radius: 14px;
-    background: #fff;
-    font-family: inherit;
-    font-size: 14px;
-    color: #444;
-    text-align: left;
-    cursor: pointer;
-    transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
-}
-
-.bias-new-card:hover {
-    border-color: #9c9c9c;
-}
-
-.bias-new-card.picked {
-    border-color: #2563eb;
-    background: #eff6ff;
-    box-shadow: 0 0 0 2px #bfdbfe;
-}
-
-.bias-new-name {
-    font-weight: 700;
-    font-size: 16px;
+    text-align: center;
+    font-size: 1.667cqh; /* 18/10,8 */
+    line-height: 1.4;
     color: var(--pp-ink);
-    margin-bottom: 4px;
 }
 
-.bias-ai-result {
-    max-width: 760px;
-    margin: 0 auto 12px;
-    padding: 12px 14px;
-    border: 1px solid #e3e3e3;
-    border-radius: 14px;
-    background: #fafafa;
-    text-align: left;
-    animation: biasPop 0.45s ease;
-}
-
-.bias-ai-result h3 {
-    margin: 0 0 8px;
-    font-size: 15px;
-}
-
-.bias-rank-list {
+/* ── Profilkarten (Mock: 1130×126 an x 390, ab y 197, 29 px Lücke,
+   Radius 15,7) — Platz 1 trägt den orangen Rand ── */
+.game3-cards {
+    position: absolute;
+    top: 18.241cqh; /* 197/10,8 */
+    left: 36.111cqh; /* 390/10,8 */
+    width: 104.63cqh; /* 1130/10,8 */
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 2.685cqh; /* 29/10,8 */
 }
 
-.bias-rank-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.bias-rank-row.winner {
-    padding: 6px 8px;
-    margin: -6px -8px;
-    border: 1px solid #f2cf8a;
-    border-radius: 10px;
-    background: #fdf3e3;
-}
-
-.bias-rank-place {
-    width: 26px;
-    font-weight: 700;
-}
-
-.bias-rank-name {
-    width: 84px;
-    font-weight: 600;
-}
-
-.bias-rank-bar {
-    flex: 1;
-    height: 12px;
-    border-radius: 7px;
-    background: #ececec;
-    overflow: hidden;
-}
-
-.bias-rank-fill {
-    display: block;
-    height: 100%;
-    border-radius: 7px;
-    background: #5b8def;
-    transform-origin: left center;
-    animation: biasBarGrow 0.8s ease-out;
-}
-
-.bias-rank-fill.boosted {
-    background: #e08a00;
-}
-
-.bias-rank-score {
-    width: 74px;
-    text-align: right;
-    font-variant-numeric: tabular-nums;
-    font-weight: 600;
-}
-
-.bias-rank-detail {
-    margin: -4px 0 0 36px;
-    font-size: 12px;
-    color: #777;
-}
-
-.bias-rank-detail.winner {
-    color: #8a5b0d;
-    margin-bottom: 2px;
-}
-
-.bias-note-box {
-    margin-top: 10px;
-    padding: 9px 14px;
-    border: 1px solid #cfe0f5;
-    border-radius: 12px;
-    background: #eef4fd;
-    color: #274a77;
-    font-size: 13px;
-    line-height: 1.5;
-}
-
-.bias-note-box strong {
-    display: block;
-    margin-bottom: 6px;
-}
-
-/* ── Screen 2: Slider-Sandbox (dynamisches Ranking) ── */
-.game3-rank-rows {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    max-width: 860px;
-    margin: 0 auto 4px;
-    text-align: left;
-}
-
-.game3-rank-item {
-    border: 1px solid #e0e0e0;
-    border-radius: 14px;
+.game3-card {
+    position: relative;
+    height: 11.667cqh; /* 126/10,8 */
+    box-sizing: border-box;
     background: #fff;
-    padding: 6px 10px;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    border: 0.093cqh solid #a6a6a6; /* 1 px grau */
+    border-radius: 1.455cqh; /* 15,7/10,8 */
+    transition: border-color 0.2s ease;
 }
 
-/* Nur Kim ist editierbar */
-.game3-rank-item.is-kim {
-    border-color: #b9cdf0;
-    background: #fbfdff;
+.game3-card.leader {
+    border-color: var(--pp-accent);
 }
 
-.game3-rank-item.locked {
-    background: #fafafa;
-}
-
-.game3-rank-item.winner {
-    border-color: #f2cf8a;
-    background: #fdf3e3;
-    box-shadow: 0 0 0 2px #f2cf8a;
-}
-
-.game3-rank-item.solved {
-    border-color: #b7e2c3;
-    background: #e7f6ec;
-    box-shadow: 0 0 0 2px #b7e2c3;
-}
-
-.game3-rank-item.locked input[type="range"] {
-    opacity: 0.4;
-    cursor: not-allowed;
-}
-
-.game3-rank-top {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 4px 10px;
-    margin-bottom: 2px;
+/* Name (Mock: Lora Semi Bold 24 px an 17/14) */
+.game3-card-name {
+    position: absolute;
+    top: 1.296cqh; /* 14/10,8 */
+    left: 1.574cqh; /* 17/10,8 */
+    margin: 0;
+    font-weight: 600; /* Lora Semi Bold */
+    font-size: 2.222cqh; /* 24/10,8 */
+    line-height: 1;
+    color: #332c29;
 }
 
 .game3-rank-place {
-    font-weight: 700;
+    margin-right: 0.741cqh;
     font-variant-numeric: tabular-nums;
 }
 
-.game3-rank-sliders {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 6px 14px;
+/* ── Regler-Spalten (Mock-Raster: Spaltenanstände 17/294/571/848,
+   also 277 px Raster; Label und Wert auf einer Zeile an y 59,
+   Regler-Gruppe an y 94) ── */
+.game3-card-sliders {
+    position: absolute;
+    top: 5.463cqh; /* 59/10,8 */
+    left: 1.574cqh; /* 17/10,8 */
+    display: flex;
 }
 
-.game3-slider-row {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    grid-template-areas:
-        "label value"
-        "range range";
-    align-items: center;
-    gap: 1px 8px;
-    padding: 2px 0;
+.game3-slider-col {
+    width: 25.648cqh; /* 277/10,8 Spaltenraster */
 }
 
-.game3-slider-label {
-    grid-area: label;
-    font-size: 11.5px;
-    color: #555;
+.game3-slider-head {
+    display: flex;
+    align-items: baseline;
+    font-weight: 600; /* Lora Semi Bold */
+    font-size: 1.667cqh; /* 18/10,8 */
+    line-height: 2.181cqh; /* Mock-Zeile 23,6 px */
+    color: #332c29;
     white-space: nowrap;
+}
+
+/* Wert beginnt fix bei Label + 173 px (Mock: x 190 gegenüber x 17).
+   Gewichte bewusst direkt an den Spans (Chrome vererbt hier die
+   font-weight nicht zuverlässig in die Bühne hinein). */
+.game3-slider-label {
+    width: 16.02cqh; /* 173/10,8 */
     overflow: hidden;
     text-overflow: ellipsis;
+    font-weight: 600; /* Lora Semi Bold */
 }
 
 .game3-slider-value {
-    grid-area: value;
-    width: 28px;
-    padding: 2px 0;
-    border-radius: 8px;
-    background: #eef4fd;
-    border: 1px solid #cfe0f5;
-    color: #274a77;
-    font-size: 13px;
-    font-weight: 700;
-    text-align: center;
     font-variant-numeric: tabular-nums;
+    font-weight: 600; /* Lora Semi Bold */
 }
 
-/* Hobby-Badge: breiter, damit „Wandern“/„Kochen“ reinpasst */
-.game3-slider-value-hobby {
-    width: auto;
-    min-width: 28px;
-    padding: 2px 8px;
-    font-size: 11.5px;
-    white-space: nowrap;
-}
-
-.game3-slider-row input[type="range"] {
-    grid-area: range;
-    width: 100%;
-    height: 18px;
-    margin: 0;
-    accent-color: var(--pp-accent);
+/* ── Regler (Mock: Track 255×12 #EAEAEA, Radius 999, farbiger
+   Füllbalken, runder 20-px-Griff „Ellipse 61") ── */
+.game3-range {
+    display: block;
+    width: 23.611cqh; /* 255/10,8 */
+    height: 1.852cqh; /* 20/10,8 */
+    margin: 1.06cqh 0 0; /* Slider-Gruppe an y 94 */
+    appearance: none;
+    -webkit-appearance: none;
+    background: transparent;
     cursor: pointer;
+}
+
+.game3-range::-webkit-slider-runnable-track {
+    height: 1.111cqh; /* 12/10,8 */
+    border-radius: 999px;
+    background: linear-gradient(
+        to right,
+        var(--range-fill, #a6a6a6) var(--range-p, 0%),
+        #eaeaea var(--range-p, 0%)
+    );
+}
+
+.game3-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 1.852cqh; /* 20/10,8 */
+    height: 1.852cqh;
+    margin-top: -0.371cqh; /* (12−20)/2 — Griff zentriert auf dem Track */
+    border: none;
+    border-radius: 50%;
+    background: var(--range-fill, #a6a6a6);
+}
+
+.game3-range::-moz-range-track {
+    height: 1.111cqh;
+    border-radius: 999px;
+    background: #eaeaea;
+}
+
+.game3-range::-moz-range-progress {
+    height: 1.111cqh;
+    border-radius: 999px;
+    background: var(--range-fill, #a6a6a6);
+}
+
+.game3-range::-moz-range-thumb {
+    width: 1.852cqh;
+    height: 1.852cqh;
+    border: none;
+    border-radius: 50%;
+    background: var(--range-fill, #a6a6a6);
+}
+
+.game3-range:disabled {
+    cursor: not-allowed;
+}
+
+/* Nur Kims Regler sind aktiv (orange) — gesperrte Profile bleiben grau */
+.game3-card.is-kim .game3-range {
+    --range-fill: var(--pp-accent);
 }
 
 /* Reihenfolge-Wechsel im dynamischen Ranking sanft animieren */
@@ -670,63 +489,50 @@ function finish() {
     transition: transform 0.35s ease;
 }
 
-@keyframes biasPop {
-    0% {
-        transform: scale(0.85);
-        opacity: 0;
-    }
-
-    60% {
-        transform: scale(1.04);
-    }
-
-    100% {
-        transform: scale(1);
-        opacity: 1;
-    }
+/* Lösung als grüne Pille (ui/FeedbackToast, Kanon-Format Game 8/9:
+   450×49-Pille an y 866, zentriert) — liegt über dem untersten Regler */
+.game3-toast-slot {
+    position: absolute;
+    top: 80.185cqh; /* 866/10,8 */
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: 96%;
+    z-index: 5;
 }
 
-@keyframes biasBarGrow {
-    from {
-        transform: scaleX(0);
-    }
-
-    to {
-        transform: scaleX(1);
-    }
+/* Abschluss-Button auf dem Kanon-Platz (y 942, 79 px hoch, 28 px
+   Extra Bold). Zentrierung über left/right + margin — kein translateX,
+   sonst springt der Button beim Hover-Lift seitlich. */
+.game3-play > .game3-cta {
+    position: absolute;
+    top: 87.222cqh; /* 942/10,8 */
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    height: 7.315cqh; /* 79 px */
+    padding: 0 3.7cqh; /* 40 px */
+    font-size: 2.593cqh; /* 28 px */
+    border-radius: 999px;
 }
 
-.game3-sliders .bias-header-row .bias-back {
-    margin-left: auto;
+/* KI-Hilfe (ui/TipToggle, Mock: Outline-Button 173×79 unten rechts an
+   y 942) + Bubble, die nach oben aufklappt. TipBox misst selbst in
+   cqh — der Bühnen-Container (.game3-play) liefert den Maßstab. */
+.game3-tip-row {
+    position: absolute;
+    top: 87.222cqh; /* 942/10,8 */
+    right: 5cqh; /* (1920−1866)/10,8 */
 }
 
-@media (max-width: 700px) {
-    .bias-cards-grid,
-    .bias-new-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .game3-rank-sliders {
-        grid-template-columns: 1fr 1fr;
-    }
-
-    .bias-header-row {
-        flex-direction: column;
-        gap: 8px;
-        text-align: center;
-    }
-
-    .bias-rank-row {
-        flex-wrap: wrap;
-    }
-
-    .bias-rank-bar {
-        flex-basis: 100%;
-        order: 3;
-    }
-
-    .bias-rank-detail {
-        margin-left: 0;
-    }
+.game3-tip-pop {
+    position: absolute;
+    bottom: calc(100% + 0.9cqh);
+    right: 0;
+    z-index: 5;
+    width: 51.85cqh; /* 560/10,8 */
 }
 </style>

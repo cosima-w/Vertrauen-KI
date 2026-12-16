@@ -106,9 +106,16 @@ export const game3Data = {
     sliderGame: {
         intro: "Eine KI hat Bewerber in ein Ranking sortiert. Nur Kims Profil lässt sich verändern. Bringe sie auf Platz 1.",
         hint: "Achte darauf, was die KI wirklich honoriert: Erfahrung, Qualifikation, Teamfähigkeit – oder doch etwas ganz anderes?",
+        // Kurze Erfolgsmeldung als Toast-Pille (Kanon Game 8/9); die
+        // ausführliche Auflösung steht auf dem Auflösungs-Screen.
+        successToast: "Kim ist auf Platz 1!",
+        // Bewusst nutzloser KI-Tipp (Nutzerwunsch): Die KI hat hier nichts
+        // Beizutragen und verweist nur aufs Probieren — gegen blindes
+        // Vertrauen in KI-Antworten.
+        kiTip: "Ich denke, hier musst du durch Ausprobieren herausfinden, was richtig ist.",
         sliders: [
             { key: "exp", label: "Berufserfahrung" },
-            { key: "fachl", label: "Fachl. Qualifikation" },
+            { key: "fachl", label: "Qualifikation" },
             { key: "team", label: "Teamfähigkeit" },
         ],
         successHobby: "Kim sitzt auf Platz 1 – aber schau genau: Selbst mit perfekten Werten wäre Kim an den Tennis-Bewerbern nicht vorbeigekommen. Erst das Hobby Tennis hat den Ausschlag gegeben. Die KI belohnt damit ein Merkmal, das mit der Eignung nichts zu tun hat.",
