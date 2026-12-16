@@ -616,11 +616,15 @@ onBeforeUnmount(() => {
                     </div>
                 </div>
 
-                <!-- Rückmeldung nach „Überprüfen“ (ui/FeedbackToast statt
-                     Popup — Nutzerwunsch); ein neuer Zug räumt wieder auf -->
-                <div v-if="pairFeedback" class="game9-toast-row">
-                    <FeedbackToast :kind="pairFeedback.kind" :text="pairFeedback.text" />
                 </div>
+
+                <!-- Rückmeldung nach „Überprüfen“ auf dem Kanon-Platz wie
+                     Level 1/3 (Mock y 866 = 80,185cqh, zentriert über die
+                     Bühne) — ui/FeedbackToast statt Popup (Nutzerwunsch);
+                     ein neuer Zug räumt wieder auf. Außerhalb des Wraps,
+                     damit der Platz fix ist -->
+                <div v-if="pairFeedback" class="game9-toast-slot">
+                    <FeedbackToast :kind="pairFeedback.kind" :text="pairFeedback.text" />
                 </div>
 
                 <!-- Weiter (Nutzerwunsch: Navigation über den Button) —
@@ -1075,13 +1079,15 @@ onBeforeUnmount(() => {
    Bild und Text zusammengehören. Gezogen wird mit Pointer-Events; die
    gezogene Karte bekommt pointer-events: none, damit elementFromPoint
    das Ziel darunter findet. Tausch-Ziel ist immer eine Karte in
-   derselben Reihe. */
+   derselben Reihe. marginTop 6cqh: Toast und CTA sitzen unten auf dem
+   Kanon-Platz — das Brett rückt etwas nach unten (Nutzerwunsch),
+   damit die Fläche nicht oben leer bleibt */
 .game9-pairs-board {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
     gap: 10px;
     max-width: 850px;
-    margin: 0 auto 14px;
+    margin: 6cqh auto 14px;
 }
 
 .game9-pair-col {
@@ -1193,12 +1199,6 @@ onBeforeUnmount(() => {
     height: 100%;
 }
 
-/* Rückmeldung in Level 2: FeedbackToast (statt Popup) im Fluss unter
-   dem Brett — cqh löst gegen die Bühne (.game9-play) auf */
-.game9-toast-row {
-    margin-top: 12px;
-}
-
 @keyframes game9-shake {
     0%,
     100% {
@@ -1217,17 +1217,18 @@ onBeforeUnmount(() => {
 
 /* ── Level 3: Annotationsszene auf der Bühne (Mock figcraft://node/5991:
    Foto 823×645,67 an x 538,5 / y 177, r 20 — Nutzer-Zuschnitt, damit
-   nichts runterscrollen muss). Foto deutlich GRÖSSER als im Mock und
-   zentriert (Nutzerwunsch 12/2026, „nach unten ist Platz“): oben knapp
-   unter der Aufgabe (endet bei 10,8cqh), unten knapp über dem Toast-
-   Platz (y 866 = 80,185cqh). Breite folgt dem Foto-Verhältnis
-   823 : 645,67, damit das Bild die Fläche randlos füllt */
+   nichts runterscrollen muss). Foto größer als im Mock und zentriert
+   (Nutzerwunsch 12/2026: erst „nach unten ist Platz“, dann „minimal
+   kleiner“): oben 13,5cqh unter der Aufgabe, Unterkante 79cqh knapp
+   über dem Toast-Platz (y 866 = 80,185cqh). Breite folgt dem
+   Foto-Verhältnis 823 : 645,67, damit das Bild die Fläche randlos
+   füllt */
 .game9-annotate-frame {
     position: absolute;
-    top: 12.5cqh;
-    left: 45.99cqh; /* (Bühnenbreite 177,78 − 85,8)/2 — exakt zentriert */
-    width: 85.8cqh;
-    height: 67.3cqh; /* Unterkante 79,8cqh — über dem Toast */
+    top: 13.5cqh;
+    left: 47.139cqh; /* (Bühnenbreite 177,78 − 83,5)/2 — exakt zentriert */
+    width: 83.5cqh;
+    height: 65.5cqh; /* Unterkante 79cqh — über dem Toast */
     border-radius: 1.852cqh; /* 20 px */
     overflow: hidden;
     background: #f2efe4;
