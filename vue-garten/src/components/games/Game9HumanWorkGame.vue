@@ -544,7 +544,7 @@ onBeforeUnmount(() => {
                          (Mock figcraft://node/5929); kein Popup -->
                     <BaseButton
                         v-if="levelDone"
-                        class="game9-l1-cta"
+                        class="game9-stage-cta"
                         variant="primary"
                         @click="nextStep"
                     >
@@ -552,7 +552,7 @@ onBeforeUnmount(() => {
                     </BaseButton>
                     <BaseButton
                         v-else-if="tiles.length > 0"
-                        class="game9-l1-cta"
+                        class="game9-stage-cta"
                         variant="primary"
                         @click="submitCaptcha"
                         :disabled="selectedTiles.length === 0"
@@ -621,14 +621,18 @@ onBeforeUnmount(() => {
                 <div v-if="pairFeedback" class="game9-toast-row">
                     <FeedbackToast :kind="pairFeedback.kind" :text="pairFeedback.text" />
                 </div>
+                </div>
 
                 <!-- Weiter (Nutzerwunsch: Navigation über den Button) —
-                     nach dem Erfolg „Nächstes Level“ statt Popup-Box -->
+                     nach dem Erfolg „Nächstes Level“ statt Popup-Box.
+                     Die Buttons liegen BEWUSST außerhalb des scrollbaren
+                     Wraps (direkte Kinder der Bühne): Sie stehen damit
+                     immer auf dem kanonischen CTA-Platz wie Level 1/3
+                     (y 942 / 79 px hoch), egal wie lang der Inhalt ist -->
                 <BaseButton
                     v-if="!levelDone"
-                    class="game9-cta"
+                    class="game9-stage-cta"
                     variant="primary"
-                    size="md"
                     :disabled="!!dragging"
                     @click="checkPairs"
                 >
@@ -636,14 +640,12 @@ onBeforeUnmount(() => {
                 </BaseButton>
                 <BaseButton
                     v-else
-                    class="game9-cta"
+                    class="game9-stage-cta"
                     variant="primary"
-                    size="md"
                     @click="nextStep"
                 >
                     Nächstes Level
                 </BaseButton>
-                </div>
             </template>
 
             <!-- ── Level 3: Objekte umranden (1:1-Bühne nach Mock
@@ -653,8 +655,9 @@ onBeforeUnmount(() => {
                     <!-- Aufgabe (Mock: Satz oben mittig, y 76, 30 px Bold) -->
                     <h2 class="game9-l1-task game9-l3-task">{{ scene.task }}</h2>
 
-                    <!-- Foto (Mock: 823×645,67 an x 538,5 / y 177, r 20) —
-                         zugeschnitten, damit nichts runterscrollt -->
+                    <!-- Foto — deutlich größer als im Mock (Nutzerwunsch)
+                         und zentriert; zugeschnitten, damit nichts
+                         runterscrollt -->
                     <div class="game9-annotate-frame">
                         <svg
                             ref="svgRef"
@@ -749,7 +752,7 @@ onBeforeUnmount(() => {
                          solange Töpfe fehlen; nach dem grünen Toast
                          beendet der Klick das Spiel -->
                     <BaseButton
-                        class="game9-l1-cta"
+                        class="game9-stage-cta"
                         variant="primary"
                         @click="submitScene"
                     >
@@ -788,10 +791,6 @@ onBeforeUnmount(() => {
     color: var(--pp-accent);
     font-weight: 600;
     letter-spacing: -0.3px;
-}
-
-.game9-cta {
-    margin-top: 14px;
 }
 
 /* ── Startscreen: 1:1-Bühne wie bei Game 2/3/4/6/7/8 ──
@@ -1027,11 +1026,14 @@ onBeforeUnmount(() => {
     animation: game9-shake 0.3px ease;
 }
 
-/* Absenden (Mock: y 942–1021 = 79 px hoch, 205 px breit inkl. 40 px
-   Seiten-Polster, 28 px Extra Bold). CTA-Kanon-Platz wie Game 4;
+/* CTA auf dem Kanon-Platz (Mock: y 942–1021 = 79 px hoch, 28 px Extra
+   Bold) — Level 1/3 innerhalb ihres Bühnen-Layers, Level 2 als direktes
+   Kind der Bühne (außerhalb des scrollbaren Wraps, damit der Button
+   unabhängig von der Inhaltshöhe immer an derselben Stelle steht).
    Zentrierung über left/right + margin — kein translateX, sonst
    springt der Button beim Hover-Lift der BaseButton seitlich. */
-.game9-l1-stage :deep(.game9-l1-cta) {
+.game9-l1-stage :deep(.game9-stage-cta),
+.game9-play > .game9-stage-cta {
     position: absolute;
     top: 87.222cqh; /* 942/10,8 */
     left: 0;
@@ -1215,15 +1217,17 @@ onBeforeUnmount(() => {
 
 /* ── Level 3: Annotationsszene auf der Bühne (Mock figcraft://node/5991:
    Foto 823×645,67 an x 538,5 / y 177, r 20 — Nutzer-Zuschnitt, damit
-   nichts runterscrollen muss). Foto etwas GRÖSSER als im Mock und
-   zentriert (Nutzerwunsch) — oben bleibt Luft zur Aufgabe, unten zum
-   Toast (y 866 = 80,185cqh) */
+   nichts runterscrollen muss). Foto deutlich GRÖSSER als im Mock und
+   zentriert (Nutzerwunsch 12/2026, „nach unten ist Platz“): oben knapp
+   unter der Aufgabe (endet bei 10,8cqh), unten knapp über dem Toast-
+   Platz (y 866 = 80,185cqh). Breite folgt dem Foto-Verhältnis
+   823 : 645,67, damit das Bild die Fläche randlos füllt */
 .game9-annotate-frame {
     position: absolute;
-    top: 13.9cqh;
-    left: 47.889cqh; /* (Bühnenbreite 177,78 − 82)/2 — exakt zentriert */
-    width: 82cqh; /* Mock: 76,2 */
-    height: 64.327cqh; /* Mock-Verhältnis 823 : 645,67 */
+    top: 12.5cqh;
+    left: 45.99cqh; /* (Bühnenbreite 177,78 − 85,8)/2 — exakt zentriert */
+    width: 85.8cqh;
+    height: 67.3cqh; /* Unterkante 79,8cqh — über dem Toast */
     border-radius: 1.852cqh; /* 20 px */
     overflow: hidden;
     background: #f2efe4;
