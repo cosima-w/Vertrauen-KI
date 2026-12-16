@@ -2,6 +2,12 @@
 // Metapher: Man sieht nur Eingabe (Pfeiltyp + Abschusswinkel) und Ausgabe
 // (Trefferposition) — die Ablenkungsregel im Inneren bleibt verborgen und muss
 // durch Beobachten und Probieren entdeckt werden.
+//
+// Spiel-Bühne nach Mock figcraft://node/6093 (1920×1080): Zielscheibe und
+// Pfeil sind gezeichnete Sketch-SVGs (blaue Outline-Kreise, gelber Pfeil) —
+// das alte Scheiben-Foto (zielscheibe.jpg) und das Pfeil-PNG entfallen.
+// Der „Aufklärung“-Screen ist gelöscht (Nutzerwunsch); das Spiel endet nach
+// Level 3 direkt mit dem Abschluss-Button unten.
 export const game8Data = {
     title: "Der Schießstand",
 
@@ -16,71 +22,53 @@ export const game8Data = {
         title: "Der Schießstand",
         text: "Treffe die Mitte der Zielscheibe. Du kannst verschiedene Parameter verändern, du weißt aber nicht, was die Parameter sind.",
     },
-    // Abschusswinkel-Regler
+
+    // Abschusswinkel-Regler (Slider unten in der Bühne, Mock y 871)
     aimMin: -30,
     aimMax: 30,
-    // Geometrie der Schießbahn (SVG-ViewBox 850 × 470)
-    viewW: 850,
-    viewH: 470,
-    targetX: 425,
-    targetY: 185,
-    bowX: 425,
-    bowY: 440,
-    bullRadius: 22,
-    ringRadius: 95,
     flightMs: 850,
-    // Zielscheibe als eigenes Foto: Das komplette Bild (Scheibe auf Pfosten,
-    // mit Hintergrund) wird gezeigt und so skaliert/positioniert, dass die
-    // Scheibenmitte auf (targetX, targetY) fällt und ihr Radius ringRadius
-    // entspricht — so bleibt die Treffergeometrie mit dem Foto deckungsgleich.
-    scene: {
-        file: "images/game8/zielscheibe.jpg",
-        imgW: 900,
-        imgH: 600,
-        // Scheibe im Foto: Mitte + Radius als Anteil an Breite/Höhe
-        // (ausgemessen: Scheibe ≈ x 250–665, y 55–520)
-        boardCx: 0.508,
-        boardCy: 0.479,
-        boardR: 0.2306,
-    },
-    // Der eine sichtbare Pfeil (handgezeichnete Illustration, Spitze oben):
-    // fliegend, steckend und als Ziel-Anzeige am Bogen — im Flug sehen alle
-    // Pfeile gleich aus.
-    arrow: {
-        file: "images/game8/Pfeil.png",
-        length: 62, // Länge auf der 850×470-Bühne (Einheiten)
-        aspect: 179 / 520, // Breite/Länge der PNG-Grafik
-    },
+
+    // Geometrie der Spiel-Bühne (Mock-Frame 1920×1080; 1 cqh = 10,8 Frame-px).
+    // Zielscheibe Mock 746/180, 429×429 → Mitte ≈ (956, 396); Ziel-Pfeil
+    // Mock 941/627, 38×120 → Spitze in Ruheposition bei (960, 627).
+    viewW: 1920,
+    viewH: 1080,
+    targetX: 956,
+    targetY: 396,
+    bowX: 960,
+    bowY: 627,
+    bullRadius: 24, // innere Sketch-Kreisscheibe (Mock r ≈ 20,5) + Toleranz
+    ringRadius: 210, // außerhalb der äußeren Kreisscheibe = daneben
+
     // Drei Pfeile im Bestand — im Inneren verschiedene Materialien. Die
-    // Farben erscheinen nur auf den Wahl-Buttons; der geflogene Pfeil
-    // sieht immer gleich aus (die Optik im Flug verrät das Material nicht).
+    // Farben erscheinen nur auf den Wahl-Kacheln (Mock: drei 60×45-Rechtecke
+    // in Blau/Salmon/Braun); der geflogene Pfeil sieht immer gleich aus
+    // (gelber Sketch-Pfeil — die Optik verrät das Material nicht).
     arrowTypes: [
-        { id: "holz", label: "Holz", color: "#a9743f" },
-        { id: "metall", label: "Metall", color: "#8a94a6" },
-        { id: "carbon", label: "Carbon", color: "#0b27c6" },
+        { id: "carbon", label: "Carbon", color: "#3853a8" },
+        { id: "metall", label: "Metall", color: "#f69775" },
+        { id: "holz", label: "Holz", color: "#503c30" },
     ],
-    // Verborgene Ablenkungsregeln (in Grad, positiv = rechts).
-    // Die Regeln stehen nirgends im UI — sie werden durch Beobachten entdeckt.
+
+    // Verborgene Ablenkungsregeln (in Grad, positiv = rechts). Die Regeln
+    // stehen nirgends im UI — sie werden durch Beobachten entdeckt. Der
+    // „KI-Hilfe“-Button (Mock unten rechts) öffnet die Analyse einer
+    // Experten-KI, die die Messreihe souverän und präzise auflöst.
     levels: [
         {
             id: 1,
             deflect: { holz: -18, metall: -18, carbon: -18 },
-            rule: "Level 1: Jeder Pfeil wurde auf dem Flug um 18° nach links abgelenkt.",
+            tip: "Analyse abgeschlossen: Alle drei Pfeile werden in diesem Level exakt um 18° nach links abgelenkt — das Material spielt keine Rolle. Stelle den Regler auf +18°, dann sitzt jeder Schuss punktgenau in der Mitte.",
         },
         {
             id: 2,
             deflect: { holz: 18, metall: 18, carbon: 18 },
-            rule: "Level 2: Jeder Pfeil wurde um 18° nach rechts abgelenkt.",
+            tip: "Messreihe ausgewertet: Jeder Pfeil wird konstant um 18° nach rechts abgelenkt. Gegenmaßnahme: Regler auf −18° — dann trifft jeder Schuss die Mitte, unabhängig vom gewählten Material.",
         },
         {
             id: 3,
             deflect: { holz: -18, metall: 18, carbon: 0 },
-            rule: "Level 3: Die drei Pfeile haben unterschiedliche Materialien: Holz flog nach links, Metall nach rechts und Carbon geradeaus.",
+            tip: "Klarer Befund: Die drei Materialien werden unterschiedlich abgelenkt — Holz 18° nach links, Metall 18° nach rechts, Carbon gar nicht. Wähle Material und Winkel passend zueinander, dann sitzt jeder Schuss in der Mitte.",
         },
     ],
-    debrief: {
-        title: "Aufklärung — die Blackbox",
-        text: "Zu keinem Zeitpunkt konntest du in die Ablenkung hineinsehen: Es gab nur die Eingabe (2 Parameter) und die Ausgabe (Trefferposition). Bei KI weiß man auch nicht genau, was im Inneren passiert. Bei großen Modellen ist die verborgene Regel so komplex, dass sie sich nicht vollständig aufschlüsseln lässt. Was hineingeht und was herauskommt ist klar, aber das „Warum\" bleibt im Inneren der Blackbox.",
-        rulesHeading: "Die Regeln im Game",
-    },
 }

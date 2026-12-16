@@ -1,11 +1,13 @@
 <script setup>
-import { ref, computed, onMounted, onBeforeUnmount } from "vue"
+import { ref, computed, onBeforeUnmount } from "vue"
 import "@/assets/game-shared.css"
-import BackButton from "@/components/ui/BackButton.vue"
 import BaseButton from "@/components/ui/BaseButton.vue"
 import StartTitle from "@/components/ui/StartTitle.vue"
 import TaskBox from "@/components/ui/TaskBox.vue"
 import StartButton from "@/components/ui/StartButton.vue"
+import TipToggle from "@/components/ui/TipToggle.vue"
+import TipBox from "@/components/ui/TipBox.vue"
+import FeedbackToast from "@/components/ui/FeedbackToast.vue"
 import Game8StartArt from "./Game8StartArt.vue"
 import { game8Data } from "@/data/games/game8"
 
@@ -14,59 +16,29 @@ import { game8Data } from "@/data/games/game8"
 // die verborgene Ablenkungsregel wird pro Level geändert und muss durch
 // Beobachten entdeckt werden. Die Trefferposition wird rein berechnet, die
 // Fluganimation folgt exakt dieser Berechnung (Bezier-Kurve).
+//
+// Spiel-Bühne 1:1 nach Mock figcraft://node/6093 (1920×1080): Zielscheibe und
+// Pfeile als Sketch-SVG (blaue Outline-Kreise, gelber Pfeil — kein Foto/PNG
+// mehr), Pfeilwahl als drei Farbkacheln, Abschusswinkel als Slider, CTA
+// „Schießen" auf dem Kanon-Platz (y 942), „KI-Hilfe" unten rechts. Rückmeldung
+// kommt als Toast (ui/FeedbackToast); der Aufklärungs-Screen ist gelöscht —
+// nach Level 3 schließt der Button unten das Spiel ab.
 
 const emit = defineEmits(["completed"])
 
 const view = ref("intro")
 const levelIndex = ref(0)
 const aimDeg = ref(0)
-const arrowType = ref("holz")
+const arrowType = ref(game8Data.arrowTypes[0].id)
 const attemptsThisLevel = ref(0)
-const attemptsTotal = ref(0)
 const flying = ref(false)
 const flyingArrow = ref(null) // { x, y, angle }
 const stuck = ref([]) // { x, y, angle }
-const result = ref(null) // { kind: "bull"|"ring"|"miss", distance, direction }
 const levelDone = ref(false)
-
-// Einheitliche Pfeil-Grafik: Spitze oben. Verankert wird am Kurven- bzw.
-// Trefferpunkt mit der SPITZE (image y=0), der Schaft zeigt nach hinten —
-// so liegt die Spitze exakt auf dem berechneten Trefferpunkt.
-const arrowSprite = computed(() => {
-    const { file, length, aspect } = game8Data.arrow
-    return { file, w: Math.round(length * aspect * 10) / 10, h: length }
-})
-
-// Bild-Probe: existiert die Zielscheiben-Fotodatei, wird sie benutzt —
-// sonst gezeichnete Fallback-Scheibe
-const imgOk = ref(undefined)
-
-function probeImage() {
-    if (imgOk.value !== undefined) return
-    const probe = new Image()
-    probe.onload = () => {
-        imgOk.value = true
-    }
-    probe.onerror = () => {
-        imgOk.value = false
-    }
-    probe.src = game8Data.scene.file
-}
-
-onMounted(probeImage)
-
-// Foto-Platzierung: Skalierung so, dass der Scheibenradius im Foto dem
-// Spiel-Ringradius entspricht; Mitte des Foto-Bords auf (targetX, targetY)
-const targetImage = computed(() => {
-    const { scene, targetX, targetY, ringRadius } = game8Data
-    const scale = ringRadius / (scene.boardR * scene.imgW)
-    return {
-        x: targetX - scene.boardCx * scene.imgW * scale,
-        y: targetY - scene.boardCy * scene.imgH * scale,
-        w: scene.imgW * scale,
-        h: scene.imgH * scale,
-    }
-})
+const tipOpen = ref(false)
+// Rückmeldung nach dem Schuss als Toast-Pille: { kind: "ok" | "fail", text }
+const toast = ref(null)
+let toastTimer = null
 
 // Freigeschaltetes Level — bewusst NICHT persistiert: Jeder Besuch startet
 // bei Level 1, Freischaltungen gelten nur innerhalb der Sitzung.
@@ -75,15 +47,59 @@ const unlocked = ref(1)
 const currentLevel = computed(() => game8Data.levels[levelIndex.value])
 const isLastLevel = computed(() => levelIndex.value === game8Data.levels.length - 1)
 
+// Der eine Button unten (Mock „Schießen“, Kanon-Platz y 942): im Spiel der
+// Abschuss, nach geschafftem Level der Spritz zum nächsten Level bzw. — nach
+// Level 3 — der Abschluss (Aufklärungs-Screen ist gelöscht).
+const ctaLabel = computed(() => {
+    if (!levelDone.value) return "Schießen"
+    return isLastLevel.value
+        ? "Abschließen"
+        : `Weiter zu Level ${currentLevel.value.id + 1}`
+})
+
+// Slider-Füllung links vom Griff (Mock: orange Track-Füllung bis zum Griff)
+const aimFill = computed(() => {
+    const pct =
+        ((aimDeg.value - game8Data.aimMin) /
+            (game8Data.aimMax - game8Data.aimMin)) * 100
+    return `${Math.min(100, Math.max(0, pct))}%`
+})
+
 function deflectFor(typeId) {
     const table = currentLevel.value.deflect || {}
     const value = table[typeId]
     return typeof value === "number" ? value : 0
 }
 
+// ── Toast ──────────────────────────────────────────────────────────────────
+// Fehlversuche räumen sich nach 6 s selbst ab (der Toast sitzt über dem
+// Slider — sobald der Spieler weiterprobiert, ist die Fläche wieder frei);
+// der Erfolgs-Toast bleibt stehen, bis der Button unten weiterklickt.
+function setToast(entry) {
+    if (toastTimer) {
+        clearTimeout(toastTimer)
+        toastTimer = null
+    }
+    toast.value = entry
+    if (!levelDone.value) {
+        toastTimer = setTimeout(() => {
+            toast.value = null
+        }, 6000)
+    }
+}
+
+function clearToast() {
+    if (toastTimer) {
+        clearTimeout(toastTimer)
+        toastTimer = null
+    }
+    toast.value = null
+}
+
 // ── Geometrie ──────────────────────────────────────────────────────────────
-// Quadratische Bezier: P0 = Bogen, P2 = berechneter Treffer, P1 = Kontroll-
-// punkt — der Ablenkungs-versatz knickt die Flugbahn in die Regel-Richtung.
+// Quadratische Bezier: P0 = Ruheposition der Pfeilspitze, P2 = berechneter
+// Treffer, P1 = Kontrollpunkt — der Ablenkungsversatz knickt die Flugbahn
+// in die Regel-Richtung.
 
 function flightPoints(totalDeg) {
     const { bowX, bowY, targetX, targetY } = game8Data
@@ -107,7 +123,7 @@ function bezierAt(points, t) {
     }
 }
 
-// Sprite zeigt nach oben → Rotation aus Tangente (Rechtsdrehung = positiv)
+// Pfeil-Sprite zeigt nach oben → Rotation aus Tangente (Rechtsdrehung = positiv)
 function tangentAngle(points, t) {
     const { dx, dy } = bezierAt(points, t)
     return (Math.atan2(dx, -dy) * 180) / Math.PI
@@ -118,6 +134,7 @@ let rafId = null
 
 function shoot() {
     if (flying.value || levelDone.value) return
+    clearToast()
     const totalDeg = aimDeg.value + deflectFor(arrowType.value)
     const points = flightPoints(totalDeg)
     const end = bezierAt(points, 1)
@@ -130,9 +147,7 @@ function shoot() {
               : "miss"
 
     attemptsThisLevel.value += 1
-    attemptsTotal.value += 1
     flying.value = true
-    result.value = null
 
     const duration = game8Data.flightMs
     const start = performance.now()
@@ -158,22 +173,44 @@ function shoot() {
                 angle: tangentAngle(points, 1),
             },
         ]
-        result.value = {
-            kind,
-            distance,
-            direction: end.x >= game8Data.targetX ? "rechts" : "links",
+        const direction = end.x >= game8Data.targetX ? "rechts" : "links"
+        if (kind === "bull") {
+            completeLevel()
+            setToast({
+                kind: "ok",
+                text: `Level ${currentLevel.value.id} geschafft — nach ${attemptsThisLevel.value} ${attemptsThisLevel.value === 1 ? "Versuch" : "Versuchen"}!`,
+            })
+        } else if (kind === "ring") {
+            setToast({
+                kind: "fail",
+                text: `Ring! Der Pfeil saß ${direction} neben der Mitte.`,
+            })
+        } else {
+            setToast({
+                kind: "fail",
+                text: `Daneben! ${direction} an der Scheibe vorbei.`,
+            })
         }
-        if (kind === "bull") completeLevel()
     }
     rafId = requestAnimationFrame(frame)
 }
 
 function completeLevel() {
     levelDone.value = true
+    tipOpen.value = false
     const next = Math.min(game8Data.levels.length, levelIndex.value + 2)
     if (next > unlocked.value) {
         unlocked.value = next
     }
+}
+
+function onCta() {
+    if (levelDone.value) {
+        if (isLastLevel.value) finish()
+        else nextStep()
+        return
+    }
+    shoot()
 }
 
 // ── Navigation ─────────────────────────────────────────────────────────────
@@ -183,9 +220,10 @@ function enterLevel(index) {
     levelIndex.value = index
     aimDeg.value = 0
     stuck.value = []
-    result.value = null
     levelDone.value = false
     attemptsThisLevel.value = 0
+    tipOpen.value = false
+    clearToast()
     view.value = "play"
 }
 
@@ -195,16 +233,7 @@ function startGame() {
 }
 
 function nextStep() {
-    if (isLastLevel.value) {
-        view.value = "debrief"
-        return
-    }
     enterLevel(levelIndex.value + 1)
-}
-
-function restart() {
-    attemptsTotal.value = 0
-    enterLevel(0)
 }
 
 function finish() {
@@ -212,16 +241,27 @@ function finish() {
 }
 
 function backToIntro() {
+    clearToast()
     view.value = "intro"
+}
+
+// Regler bewegt: Die Rückmeldung des letzten Schusses ist veraltet
+function onAimInput() {
+    if (!levelDone.value) clearToast()
+}
+
+function toggleTip() {
+    tipOpen.value = !tipOpen.value
 }
 
 onBeforeUnmount(() => {
     if (rafId !== null) cancelAnimationFrame(rafId)
+    if (toastTimer) clearTimeout(toastTimer)
 })
 </script>
 
 <template>
-    <div class="game8-root mini-game-box game-root">
+    <div class="game8-root mini-game-box">
         <!-- ══ Startscreen („Der Schießstand“) ══ -->
         <div v-if="view === 'intro'" class="game8-overview">
             <StartTitle :text="game8Data.title" />
@@ -235,253 +275,185 @@ onBeforeUnmount(() => {
             </StartButton>
         </div>
 
-        <!-- ══ Spiel (Ego-Perspektive) ══ -->
-        <div v-else-if="view === 'play'" class="game-screen game8-play">
-            <div class="game8-header-row">
-                <div class="game8-level-chips">
-                    <button
-                        v-for="(level, index) in game8Data.levels"
-                        :key="level.id"
-                        type="button"
-                        class="game8-chip"
-                        :class="{
-                            current: index === levelIndex,
-                            locked: index + 1 > unlocked,
-                        }"
-                        :disabled="index + 1 > unlocked"
-                        @click="enterLevel(index)"
-                    >
-                        {{ index + 1 > unlocked ? "🔒" : "" }} Level {{ level.id }}
-                    </button>
-                </div>
-                <span class="game8-attempts">
-                    Versuche: {{ attemptsThisLevel }} · Insgesamt: {{ attemptsTotal }}
-                </span>
-                <BackButton label="Intro" @click="backToIntro" />
+        <!-- ══ Spiel: 1:1-Bühne nach Mock figcraft://node/6093 — alles in
+             einem 16:9-View, nichts scrollt ══ -->
+        <div v-else-if="view === 'play'" class="game8-play">
+            <button type="button" class="game8-back" @click="backToIntro">
+                ← zur Intro
+            </button>
+
+            <div class="game8-level-chips">
+                <button
+                    v-for="(level, index) in game8Data.levels"
+                    :key="level.id"
+                    type="button"
+                    class="game8-chip"
+                    :class="{
+                        current: index === levelIndex,
+                        locked: index + 1 > unlocked,
+                    }"
+                    :disabled="index + 1 > unlocked"
+                    @click="enterLevel(index)"
+                >
+                    Level {{ level.id }}
+                </button>
             </div>
 
-            <!-- Schießbahn: feste Zielscheibe, Bogen unten, Flugbahn -->
-            <div class="game8-stage">
-                <svg
-                    class="game8-svg"
-                    :viewBox="`0 0 ${game8Data.viewW} ${game8Data.viewH}`"
-                    role="img"
-                    aria-label="Schießbahn mit Zielscheibe"
-                >
-                    <!-- Zielscheibe (feste Position): eigenes Foto, komplett
-                         sichtbar; ohne Datei gezeichnete Fallback-Scheibe -->
-                    <g>
-                        <template v-if="imgOk">
-                            <image
-                                :href="game8Data.scene.file"
-                                :xlink:href="game8Data.scene.file"
-                                :x="targetImage.x"
-                                :y="targetImage.y"
-                                :width="targetImage.w"
-                                :height="targetImage.h"
-                                preserveAspectRatio="none"
-                            />
-                        </template>
-                        <template v-else>
-                            <line
-                                :x1="game8Data.targetX"
-                                :y1="game8Data.targetY + game8Data.ringRadius + 4"
-                                :x2="game8Data.targetX"
-                                :y2="game8Data.targetY + game8Data.ringRadius + 40"
-                                stroke="#d9c9bd"
-                                stroke-width="8"
-                                stroke-linecap="round"
-                            />
-                            <circle
-                                :cx="game8Data.targetX"
-                                :cy="game8Data.targetY"
-                                :r="game8Data.ringRadius"
-                                fill="#ffd8c9"
-                                stroke="#e0673c"
-                                stroke-width="3"
-                            />
-                            <circle
-                                :cx="game8Data.targetX"
-                                :cy="game8Data.targetY"
-                                :r="game8Data.bullRadius + 36"
-                                fill="#ff9873"
-                                stroke="#e0673c"
-                                stroke-width="2"
-                            />
-                            <circle
-                                :cx="game8Data.targetX"
-                                :cy="game8Data.targetY"
-                                :r="game8Data.bullRadius"
-                                fill="#e0673c"
-                                stroke="#fff"
-                                stroke-width="2"
-                            />
-                        </template>
-                        <circle
-                            :cx="game8Data.targetX"
-                            :cy="game8Data.targetY"
-                            r="7"
-                            fill="#0b27c6"
-                        />
-                    </g>
+            <!-- Versuche-Zähler (Mock: „Versuche: 0“, oben mittig) -->
+            <p class="game8-attempts">Versuche: {{ attemptsThisLevel }}</p>
 
-                    <!-- Steckende Pfeile (berechnete Trefferpositionen) -->
-                    <g
-                        v-for="(hit, index) in stuck"
-                        :key="index"
-                        class="game8-arrow"
-                        :transform="`translate(${hit.x} ${hit.y}) rotate(${hit.angle})`"
-                    >
-                        <image
-                            :href="arrowSprite.file"
-                            :xlink:href="arrowSprite.file"
-                            :x="-arrowSprite.w / 2"
-                            :y="0"
-                            :width="arrowSprite.w"
-                            :height="arrowSprite.h"
-                        />
-                    </g>
-
-                    <!-- Fliegender Pfeil (Animation entlang berechneter Kurve) -->
-                    <g v-if="flyingArrow" class="game8-arrow flying">
-                        <g
-                            :transform="`translate(${flyingArrow.x} ${flyingArrow.y}) rotate(${flyingArrow.angle})`"
-                        >
-                            <image
-                                :href="arrowSprite.file"
-                                :xlink:href="arrowSprite.file"
-                                :x="-arrowSprite.w / 2"
-                                :y="0"
-                                :width="arrowSprite.w"
-                                :height="arrowSprite.h"
-                            />
-                        </g>
-                    </g>
-
-                    <!-- Bogen unten mittig + Pfeil (bewusst OHNE Winkel-Anzeige:
-                         der Regler soll nicht als Winkelsteuerung erkennbar sein) -->
-                    <g v-if="!flying">
-                        <g :transform="`translate(${game8Data.bowX} ${game8Data.bowY - 40})`">
-                            <image
-                                class="game8-aim-arrow"
-                                :href="arrowSprite.file"
-                                :xlink:href="arrowSprite.file"
-                                :x="-arrowSprite.w / 2"
-                                :y="-arrowSprite.h"
-                                :width="arrowSprite.w"
-                                :height="arrowSprite.h"
-                            />
-                        </g>
+            <!-- Schießbahn: Zielscheibe + Pfeile als Sketch-SVG. Der Pfeil
+                 steht in Ruheposition unter der Scheibe; beim Schuss fliegt er
+                 entlang der berechneten Kurve und bleibt als steckender Pfeil
+                 an der Trefferposition stehen (bewusst OHNE Winkel-Anzeige:
+                 der Regler soll nicht als Winkelsteuerung erkennbar sein). -->
+            <svg
+                class="game8-svg"
+                :viewBox="`0 0 ${game8Data.viewW} ${game8Data.viewH}`"
+                role="img"
+                aria-label="Zielscheibe mit Pfeil"
+            >
+                <defs>
+                    <!-- Sketch-Pfeil (Mock „pfeil-klein“, Spitze oben):
+                         gelbe Fläche, blaue Outline, leicht wackelige Kanten -->
+                    <g id="game8-arrow-shape">
                         <path
-                            :d="`M ${game8Data.bowX - 16} ${game8Data.bowY + 6} Q ${game8Data.bowX} ${game8Data.bowY + 26} ${game8Data.bowX + 16} ${game8Data.bowY + 6}`"
-                            stroke="#b45a33"
-                            stroke-width="5"
-                            stroke-linecap="round"
-                            fill="none"
+                            d="M 0 0 L 3.4 21.5 Q 0.2 20.6 -3.2 20.9 Z"
+                            fill="#ffcc73"
+                            stroke="#0b27c6"
+                            stroke-width="1.6"
+                            stroke-linejoin="round"
+                        />
+                        <path
+                            d="M -7 21 L 7 20.6 L 7.2 85 L -7.1 85.4 Z"
+                            fill="#ffcc73"
+                            stroke="#0b27c6"
+                            stroke-width="1.6"
+                            stroke-linejoin="round"
+                        />
+                        <path
+                            d="M -7 85 C -13 92 -18 103 -17.4 119 C -13 114 -9.5 111 -7 110.5 Z"
+                            fill="#ffcc73"
+                            stroke="#0b27c6"
+                            stroke-width="1.6"
+                            stroke-linejoin="round"
+                        />
+                        <path
+                            d="M 7 85 C 13 92 18 103 17.4 119 C 13 114 9.5 111 7 110.5 Z"
+                            fill="#ffcc73"
+                            stroke="#0b27c6"
+                            stroke-width="1.6"
+                            stroke-linejoin="round"
+                        />
+                        <path
+                            d="M -2.6 110.5 L 2.6 110.3 L 2.4 119.4 L -2.5 119.6 Z"
+                            fill="#ffcc73"
+                            stroke="#0b27c6"
+                            stroke-width="1.6"
+                            stroke-linejoin="round"
                         />
                     </g>
-                </svg>
+                </defs>
 
-                <!-- Ergebnis nach dem Schuss -->
-                <div v-if="result" class="game8-result" :class="`is-${result.kind}`">
-                    <template v-if="result.kind === 'bull'">
-                        🎯 <strong>Volltreffer!</strong> Der Pfeil saß genau in der Mitte.
-                    </template>
-                    <template v-else-if="result.kind === 'ring'">
-                        ⭕ <strong>Ring!</strong> Der Pfeil saß {{ result.direction }} neben der Mitte.
-                    </template>
-                    <template v-else>
-                        💨 <strong>Daneben!</strong> {{ result.direction }} an der Scheibe vorbei.
-                    </template>
-                </div>
+                <!-- Zielscheibe (Mock „zielscheibe“: fünf handgesetzte Kreise,
+                     bewusst minimal gegeneinander versetzt) -->
+                <g fill="none" stroke="#0b27c6" stroke-width="2">
+                    <ellipse :cx="game8Data.targetX + 2" :cy="game8Data.targetY" rx="210" ry="206" />
+                    <ellipse :cx="game8Data.targetX - 1" :cy="game8Data.targetY - 1" rx="163.3" ry="158.4" transform="rotate(-1.5 955 395)" />
+                    <ellipse :cx="game8Data.targetX + 0.5" :cy="game8Data.targetY + 0.5" rx="118.3" ry="114" transform="rotate(1 956.5 396.5)" />
+                    <ellipse :cx="game8Data.targetX - 2" :cy="game8Data.targetY + 1" rx="73.9" ry="67.9" transform="rotate(-2 954 397)" />
+                    <ellipse :cx="game8Data.targetX" :cy="game8Data.targetY - 0.5" rx="20.6" ry="20.2" />
+                    <!-- Sketch-Ticks: kurze Versatzstriche wie im Mock -->
+                    <line :x1="game8Data.targetX + 205" :y1="game8Data.targetY - 26" :x2="game8Data.targetX + 212" :y2="game8Data.targetY - 28" />
+                    <line :x1="game8Data.targetX - 206" :y1="game8Data.targetY + 17" :x2="game8Data.targetX - 213" :y2="game8Data.targetY + 20" />
+                    <line :x1="game8Data.targetX - 6" :y1="game8Data.targetY - 207" :x2="game8Data.targetX - 4" :y2="game8Data.targetY - 214" />
+                    <line :x1="game8Data.targetX + 161" :y1="game8Data.targetY + 117" :x2="game8Data.targetX + 166" :y2="game8Data.targetY + 122" />
+                    <line :x1="game8Data.targetX - 155" :y1="game8Data.targetY - 127" :x2="game8Data.targetX - 160" :y2="game8Data.targetY - 132" />
+                    <line :x1="game8Data.targetX + 112" :y1="game8Data.targetY - 1" :x2="game8Data.targetX + 118" :y2="game8Data.targetY" />
+                    <line :x1="game8Data.targetX - 71" :y1="game8Data.targetY - 62" :x2="game8Data.targetX - 75" :y2="game8Data.targetY - 66" />
+                    <line :x1="game8Data.targetX + 5" :y1="game8Data.targetY - 19" :x2="game8Data.targetX + 6" :y2="game8Data.targetY - 24" />
+                </g>
+                <circle :cx="game8Data.targetX" :cy="game8Data.targetY - 0.5" r="3" fill="#0b27c6" />
 
-                <!-- Level geschafft (Regel-Texte erscheinen erst gesammelt
-                     in der Aufklärung) -->
-                <div v-if="levelDone" class="game8-level-done">
-                    <strong>
-                        ✅ Level {{ currentLevel.id }} geschafft — nach
-                        {{ attemptsThisLevel }} {{ attemptsThisLevel === 1 ? "Versuch" : "Versuchen" }}!
-                    </strong>
-                    <BaseButton class="game8-cta" variant="primary" size="md" @click="nextStep">
-                        {{ isLastLevel ? "Zur Aufklärung →" : `Weiter zu Level ${currentLevel.id + 1}` }}
-                    </BaseButton>
-                </div>
-            </div>
-
-            <!-- Steuerung: Pfeilwahl (farbige Buttons, der geflogene Pfeil
-                 sieht immer gleich aus), Winkel + Schießen -->
-            <div class="game8-controls">
-                <div class="game8-arrow-picker" role="group" aria-label="Pfeil wählen">
-                    <button
-                        v-for="type in game8Data.arrowTypes"
-                        :key="type.id"
-                        type="button"
-                        class="game8-type-button"
-                        :class="{ selected: arrowType === type.id }"
-                        :style="{ '--type-color': type.color }"
-                        :disabled="flying"
-                        :aria-label="type.label"
-                        @click="arrowType = type.id"
-                    >
-                        <span class="game8-type-dot" aria-hidden="true"></span>
-                    </button>
-                </div>
-
-                <div class="game8-aim-row">
-                    <input
-                        id="game8-aim"
-                        v-model.number="aimDeg"
-                        type="range"
-                        aria-label="Abschusswinkel"
-                        :min="game8Data.aimMin"
-                        :max="game8Data.aimMax"
-                        step="1"
-                        :disabled="flying"
-                    />
-                </div>
-
-                <BaseButton
-                    class="game8-shoot"
-                    variant="primary"
-                    size="md"
-                    :disabled="flying || levelDone"
-                    @click="shoot"
+                <!-- Steckende Pfeile (berechnete Trefferpositionen) -->
+                <g
+                    v-for="(hit, index) in stuck"
+                    :key="index"
+                    class="game8-arrow"
+                    :transform="`translate(${hit.x} ${hit.y}) rotate(${hit.angle})`"
                 >
-                    🏹 Schießen
-                </BaseButton>
+                    <use href="#game8-arrow-shape" xlink:href="#game8-arrow-shape" />
+                </g>
+
+                <!-- Fliegender Pfeil (Animation entlang berechneter Kurve) -->
+                <g v-if="flyingArrow" class="game8-arrow flying">
+                    <g
+                        :transform="`translate(${flyingArrow.x} ${flyingArrow.y}) rotate(${flyingArrow.angle})`"
+                    >
+                        <use href="#game8-arrow-shape" xlink:href="#game8-arrow-shape" />
+                    </g>
+                </g>
+
+                <!-- Ziel-Pfeil in Ruheposition (Mock: unter der Scheibe) -->
+                <g v-if="!flying" :transform="`translate(${game8Data.bowX} ${game8Data.bowY})`">
+                    <use href="#game8-arrow-shape" xlink:href="#game8-arrow-shape" />
+                </g>
+            </svg>
+
+            <!-- Pfeilwahl: drei farbige Kacheln (Mock: 60×45-Rechtecke),
+                 der geflogene Pfeil sieht immer gleich aus -->
+            <div class="game8-types" role="group" aria-label="Pfeil wählen">
+                <button
+                    v-for="type in game8Data.arrowTypes"
+                    :key="type.id"
+                    type="button"
+                    class="game8-type"
+                    :class="{ selected: arrowType === type.id }"
+                    :style="{ '--type-color': type.color }"
+                    :disabled="flying || levelDone"
+                    :aria-label="type.label"
+                    @click="arrowType = type.id"
+                ></button>
             </div>
-        </div>
 
-        <!-- ══ Aufklärung / Debrief ══ -->
-        <div v-else class="game-screen game8-debrief">
-            <div class="game8-header-row">
-                <BackButton
-                    label="Level 3"
-                    @click="enterLevel(game8Data.levels.length - 1)"
-                />
+            <!-- Abschusswinkel-Regler (Mock: Track 614×12 an y 871, orange
+                 Füllung bis zum runden Griff) -->
+            <input
+                id="game8-aim"
+                class="game8-aim"
+                v-model.number="aimDeg"
+                type="range"
+                aria-label="Abschusswinkel"
+                :min="game8Data.aimMin"
+                :max="game8Data.aimMax"
+                step="1"
+                :disabled="flying || levelDone"
+                :style="{ '--aim-fill': aimFill }"
+                @input="onAimInput"
+            />
+
+            <!-- Rückmeldung nach dem Schuss (ui/FeedbackToast) -->
+            <div v-if="toast" class="game8-toast-slot">
+                <FeedbackToast :kind="toast.kind" :text="toast.text" />
             </div>
 
-            <div class="game-icon">📦</div>
-            <h2>{{ game8Data.debrief.title }}</h2>
+            <!-- Ein Button unten (Mock „Schießen“): Abschuss, danach der
+                 Sprung zum nächsten Level bzw. der Abschluss -->
+            <BaseButton
+                class="game8-cta"
+                variant="primary"
+                size="md"
+                :disabled="flying"
+                @click="onCta"
+            >
+                {{ ctaLabel }}
+            </BaseButton>
 
-            <div class="game8-learn-box">
-                <strong>⚠️ Das Wichtigste</strong>
-                {{ game8Data.debrief.text }}
-            </div>
-
-            <!-- Regeln kompakt (bewusst ohne Kasten-Optik) -->
-            <h3 class="game8-rules-heading">{{ game8Data.debrief.rulesHeading }}</h3>
-            <div class="game8-rules-list">
-                <p v-for="level in game8Data.levels" :key="level.id">{{ level.rule }}</p>
-            </div>
-
-            <div class="game8-actions">
-                <BaseButton class="game8-cta" variant="primary" size="md" @click="restart">
-                    Nochmal spielen
-                </BaseButton>
-                <BaseButton class="game8-cta" variant="primary" size="md" @click="finish">
-                    Abschließen
-                </BaseButton>
+            <!-- KI-Hilfe: die Experten-KI analysiert die Messreihe (Mock:
+                 Outline-Button unten rechts, Bubble klappt nach oben) -->
+            <div class="game8-tip-row">
+                <TipToggle :open="tipOpen" @click="toggleTip" />
+                <TipBox v-if="tipOpen" class="game8-tip-pop" :text="currentLevel.tip" />
             </div>
         </div>
     </div>
@@ -489,8 +461,19 @@ onBeforeUnmount(() => {
 
 <style scoped>
 .game8-root {
-    /* Design-Look: Cabinet Grotesk für Überschriften, Lora für Text.
-       Layout/Gerüst (zoom, Höhe, Abstände) kommt aus .game-root. */
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+    background: transparent;
+    box-shadow: none;
+    border-radius: 0;
+    padding: 0;
+    padding-right: 6px;
+    zoom: 1.05;
+    max-height: calc(calc(100vh - 28px) / 1.05);
+    overflow-y: auto;
+    touch-action: pan-y;
+    /* Design-Look: Cabinet Grotesk für Überschriften, Lora für Text */
     font-family: var(--pp-body-font);
     color: #4a382e;
 }
@@ -505,21 +488,19 @@ onBeforeUnmount(() => {
     letter-spacing: -0.3px;
 }
 
-/* 1:1-Bühne wie bei Game 2/3/4/6/7: Alle Positionen sind Prozentwerte
-   des Figma-Frames (1920×1080), Maße und Typografie hängen an cqh
-   (1 cqh = 1 % der Bühnenhöhe = 10,8 Frame-px). Die Obergrenze folgt
-   dem Game-8-Root (.game-root, zoom 1.12), damit nichts scrollt. */
+/* ── Startscreen: 1:1-Bühne wie bei Game 2/3/4/6/7/9/10 ──
+   Alle Positionen sind Prozentwerte des Figma-Frames (1920×1080),
+   Maße und Typografie hängen an cqh (1 cqh = 1 % der Bühnenhöhe =
+   10,8 Frame-px). Die Obergrenze folgt dem Game-8-Root (zoom 1.05),
+   damit nichts scrollt. */
 .game8-overview {
     position: relative;
     width: 100%;
     aspect-ratio: 1920 / 1502;
-    max-height: calc(calc(100vh - 28px) / 1.12);
+    max-height: calc(calc(100vh - 28px) / 1.05);
     container-type: size;
     text-align: center;
 }
-
-/* Titel, Aufgabenkasten und Start-CTA: ui/StartTitle, ui/TaskBox,
-   ui/StartButton (Kanon-Positionen wie in allen Games). */
 
 /* Illustration: 276×448, top 178/1080, exakt mittig — aus dem
    Frame-PNG vermessen und gegen die SVG-Ebenen (Scheibe/Pfeil)
@@ -533,278 +514,243 @@ onBeforeUnmount(() => {
     height: 41.481cqh; /* 448/10,8 */
 }
 
-
-
-/* CTA-Buttons (BaseButton variant="primary") im Spielverlauf */
-.game8-cta {
-    margin-top: 14px;
+/* ── Spiel-Bühne: Mock figcraft://node/6093 (1920×1080) ──
+   Wie Game 9/10 eine cqh-Bühne (1 cqh = 1 % der Bühnenhöhe =
+   10,8 Mock-px): Versuche-Zähler, Seitennavi, Scheibe, Pfeilwahl,
+   Slider, Toast, CTA und KI-Hilfe stehen an ihren Mock-Positionen —
+   alles passt in einen View, nichts scrollt. */
+.game8-play {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1920 / 1080;
+    max-height: calc(calc(100vh - 28px) / 1.05);
+    max-width: calc(calc(calc(100vh - 28px) / 1.05) * 1.77778);
+    margin: 0 auto;
+    container-type: size;
 }
 
-.game8-header-row {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-top: 26px;
-    margin-bottom: 10px;
+/* „← zur Intro“ (Mock: schlichter oranger Text, links) */
+.game8-back {
+    position: absolute;
+    top: 19.259cqh; /* 208/10,8 */
+    left: 18.148cqh; /* 196/10,8 */
+    padding: 0;
+    border: none;
+    background: none;
+    font-family: var(--pp-heading-font);
+    font-weight: 700;
+    font-size: 2.222cqh; /* 24/10,8 */
+    line-height: 1;
+    letter-spacing: -0.01em;
+    color: var(--pp-accent);
+    cursor: pointer;
 }
 
+/* Level-Labels links (Mock: x 242, Zeilen an y 324/384/444 — gleiche
+   Säule wie Game 9): aktiv orange, gesperrt grau */
 .game8-level-chips {
+    position: absolute;
+    top: 30cqh; /* 324/10,8 */
+    left: 22.407cqh; /* 242/10,8 */
     display: flex;
-    gap: 6px;
-    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3.704cqh; /* 60 px zwischen den Labels (Zeile 20 px) */
 }
 
 .game8-chip {
-    padding: 5px 12px;
-    border: 1.5px solid var(--pp-pill);
-    border-radius: 999px;
-    background: #fff;
+    padding: 0;
+    border: none;
+    background: none;
     color: #b45a33;
     font-family: var(--pp-heading-font);
     font-weight: 700;
-    font-size: var(--game-chip);
+    font-size: 2.222cqh; /* 24 px */
+    line-height: 1.852cqh; /* Mock-Zeilenhöhe 20 px */
     cursor: pointer;
 }
 
 .game8-chip:hover:not(:disabled) {
-    background: #ffece3;
+    color: var(--pp-accent);
 }
 
 .game8-chip.current {
-    border-color: var(--pp-accent);
-    background: var(--pp-accent);
-    color: #fff;
+    color: var(--pp-accent);
 }
 
 .game8-chip.locked {
-    opacity: 0.55;
+    color: #a6a6a6;
     cursor: not-allowed;
 }
 
+/* Versuche-Zähler (Mock: y 85, exakt mittig, 30 px Bold, #2b2b2b) */
 .game8-attempts {
+    position: absolute;
+    top: 7.87cqh; /* 85/10,8 */
+    left: 0;
+    right: 0;
+    margin: 0;
+    text-align: center;
     font-family: var(--pp-heading-font);
     font-weight: 700;
-    font-size: var(--game-chip);
-    color: #8a7a70;
-    white-space: nowrap;
+    font-size: 2.778cqh; /* 30/10,8 */
+    line-height: 1.4; /* Mock-Zeile 42 px */
+    color: #2b2b2b;
 }
 
-/* ── Schießbahn ── */
-.game8-stage {
-    position: relative;
-    max-width: 850px;
-    margin: 0 auto;
-    border: 1px solid var(--pp-pill);
-    border-radius: 18px;
-    background:
-        radial-gradient(ellipse at 50% 30%, #fdf8f3 0%, #f6ede4 70%, #f0e3d6 100%);
-    overflow: hidden;
-}
-
+/* ── Schießbahn-Grafik: füllt die ganze Bühne, rein dekorativ ── */
 .game8-svg {
-    display: block;
+    position: absolute;
+    inset: 0;
     width: 100%;
-    height: auto;
+    height: 100%;
+    pointer-events: none;
 }
 
 .game8-arrow.flying {
     filter: drop-shadow(0 3px 4px rgba(74, 56, 46, 0.25));
 }
 
-/* Ziel-Anzeige am Bogen: der gleiche Pfeil, dezent zurückgenommen */
-.game8-aim-arrow {
-    opacity: 0.85;
-}
-
-/* Ergebnis-Zeile */
-.game8-result {
+/* ── Pfeilwahl: drei Farbkacheln (Mock: 60×45 an y 799, Spaltenabstand
+   13 px) — ausgewählt = gefüllt ── */
+.game8-types {
     position: absolute;
-    left: 50%;
-    bottom: 10px;
-    transform: translateX(-50%);
-    max-width: calc(100% - 24px);
-    padding: 6px 14px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.94);
-    border: 1.5px solid var(--pp-pill);
-    font-size: var(--game-chip);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-.game8-result strong {
-    font-family: var(--pp-heading-font);
-    font-weight: 700;
-}
-
-.game8-result.is-bull {
-    border-color: #0b27c6;
-    color: #0b27c6;
-}
-
-.game8-result.is-ring {
-    border-color: var(--pp-accent);
-    color: #b45a33;
-}
-
-.game8-result.is-miss {
-    color: #8a7a70;
-}
-
-/* Level-geschafft-Box */
-.game8-level-done {
-    position: absolute;
-    left: 50%;
-    bottom: 46px;
-    transform: translateX(-50%);
-    width: min(520px, calc(100% - 32px));
-    padding: 12px 16px;
-    border: 1px solid var(--pp-pill);
-    border-left: 4px solid var(--pp-accent);
-    border-radius: 14px;
-    background: #ffece3;
-    text-align: left;
-}
-
-.game8-level-done strong {
-    display: block;
-    margin-bottom: 4px;
-    color: #c4552e;
-    font-family: var(--pp-heading-font);
-    font-weight: 700;
-}
-
-.game8-level-done p {
-    margin: 0 0 2px;
-    font-size: var(--game-chip);
-    line-height: 1.45;
-    color: #6b4a3a;
-}
-
-/* ── Steuerung ── */
-.game8-controls {
-    max-width: 850px;
-    margin: 12px auto 0;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
-.game8-arrow-picker {
+    top: 73.981cqh; /* 799/10,8 */
+    left: 0;
+    right: 0;
     display: flex;
     justify-content: center;
-    gap: 10px;
-    flex-wrap: wrap;
+    gap: 1.204cqh; /* 13/10,8 */
 }
 
-.game8-type-button {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 9px 14px;
-    border: 2px solid var(--type-color);
-    border-radius: 999px;
+.game8-type {
+    width: 5.556cqh; /* 60/10,8 */
+    height: 4.167cqh; /* 45/10,8 */
+    padding: 0;
     background: #fff;
-    color: #4a382e;
-    font-family: var(--pp-heading-font);
-    font-weight: 700;
-    font-size: var(--game-text);
+    border: 0.185cqh solid var(--type-color); /* 2 px */
     cursor: pointer;
-    transition:
-        background 0.15s ease,
-        color 0.15s ease,
-        transform 0.15s ease;
 }
 
-.game8-type-button:hover:not(:disabled) {
-    transform: translateY(-2px);
+.game8-type:hover:not(:disabled) {
+    box-shadow: 0 0.278cqh 0.741cqh rgba(74, 56, 46, 0.18);
 }
 
-.game8-type-button.selected {
+.game8-type.selected {
     background: var(--type-color);
-    color: #f2efe4;
 }
 
-.game8-type-dot {
-    width: 10px;
-    height: 10px;
+.game8-type:disabled {
+    cursor: default;
+}
+
+/* ── Abschusswinkel-Regler (Mock: Track 614×12 an y 871–883, orange
+   Füllung bis zum runden 20-px-Griff „Ellipse 61“ an y 866) ── */
+.game8-aim {
+    position: absolute;
+    top: 80.093cqh; /* (877−10)/10,8 — Griffmittelpunkt auf Track-Mitte 877 */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 56.852cqh; /* 614/10,8 */
+    height: 1.852cqh; /* 20/10,8 — Kasten = Griff, Track darinnen */
+    margin: 0;
+    appearance: none;
+    -webkit-appearance: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+.game8-aim::-webkit-slider-runnable-track {
+    height: 1.111cqh; /* 12/10,8 */
+    border-radius: 999px;
+    background: linear-gradient(
+        to right,
+        var(--pp-accent) var(--aim-fill, 50%),
+        #eaeaea var(--aim-fill, 50%)
+    );
+}
+
+.game8-aim::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 1.852cqh; /* 20/10,8 */
+    height: 1.852cqh;
+    margin-top: -0.371cqh; /* (12−20)/2 — Griff zentriert auf dem Track */
+    border: none;
     border-radius: 50%;
-    background: var(--type-color);
-    box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.6);
+    background: var(--pp-accent);
 }
 
-.game8-type-button.selected .game8-type-dot {
-    background: #f2efe4;
+.game8-aim::-moz-range-track {
+    height: 1.111cqh;
+    border-radius: 999px;
+    background: #eaeaea;
 }
 
-.game8-aim-row {
+.game8-aim::-moz-range-progress {
+    height: 1.111cqh;
+    border-radius: 999px;
+    background: var(--pp-accent);
+}
+
+.game8-aim::-moz-range-thumb {
+    width: 1.852cqh;
+    height: 1.852cqh;
+    border: none;
+    border-radius: 50%;
+    background: var(--pp-accent);
+}
+
+.game8-aim:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
+/* Rückmelde-Toast nach dem Schuss (ui/FeedbackToast, Mock-Format wie
+   Game 9/10: 450×49-Pille an y 866, zentriert) — liegt über dem Slider
+   und räumt sich bei Fehlversuchen nach 6 s selbst ab */
+.game8-toast-slot {
+    position: absolute;
+    top: 80.185cqh; /* 866/10,8 */
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: 96%;
+    z-index: 5;
+}
+
+/* Ein Button unten auf dem Kanon-Platz (Mock „Schießen“: y 942, 79 px
+   hoch, 28 px Extra Bold) — im geschafften Zustand „Weiter zu Level N“
+   bzw. „Abschließen“. Zentrierung über left/right + margin — kein
+   translateX, sonst springt der Button beim Hover-Lift seitlich. */
+.game8-play > .game8-cta {
+    position: absolute;
+    top: 87.222cqh; /* 942/10,8 */
+    left: 0;
+    right: 0;
+    margin: 0 auto;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 12px;
+    width: fit-content;
+    height: 7.315cqh; /* 79 px */
+    padding: 0 3.7cqh; /* 40 px */
+    font-size: 2.593cqh; /* 28 px */
+    border-radius: 999px;
 }
 
-.game8-aim-row input[type="range"] {
-    width: min(320px, 55vw);
-    accent-color: var(--pp-accent);
-    cursor: pointer;
+/* KI-Hilfe (ui/TipToggle, Mock: Outline-Button 173×79 unten rechts an
+   y 942) + Bubble, die nach oben aufklappt. TipBox misst selbst in
+   cqh — der Bühnen-Container (.game8-play) liefert den Maßstab. */
+.game8-tip-row {
+    position: absolute;
+    top: 87.222cqh; /* 942/10,8 */
+    right: 5cqh; /* (1920−1866)/10,8 */
 }
 
-.game8-shoot {
-    align-self: center;
-    min-width: 190px;
-}
-
-/* ── Aufklärung ── */
-.game8-learn-box {
-    max-width: 700px;
-    margin: 6px auto 0;
-    padding: 10px 14px;
-    border: 1px solid var(--pp-pill);
-    border-left: 4px solid var(--pp-accent);
-    border-radius: 12px;
-    background: #ffece3;
-    text-align: left;
-    font-size: var(--game-text-sm);
-    line-height: 1.55;
-}
-
-.game8-learn-box strong {
-    display: block;
-    margin-bottom: 4px;
-    color: #c4552e;
-    font-family: var(--pp-heading-font);
-    font-weight: 700;
-}
-
-.game8-rules-heading {
-    max-width: 700px;
-    margin: 10px auto 0;
-    text-align: left;
-    font-size: var(--game-text);
-    font-family: var(--pp-heading-font);
-    font-weight: 700;
-    color: #b45a33;
-}
-
-.game8-rules-list {
-    max-width: 700px;
-    margin: 6px auto 0;
-    text-align: left;
-    font-size: var(--game-text-sm);
-    color: #6b5a50;
-}
-
-.game8-rules-list p {
-    margin: 3px 0;
-    line-height: 1.45;
-}
-
-.game8-actions {
-    display: flex;
-    justify-content: center;
-    gap: 10px;
-    margin-top: 6px;
+.game8-tip-pop {
+    position: absolute;
+    bottom: calc(100% + 0.9cqh);
+    right: 0;
+    z-index: 5;
+    width: 51.85cqh; /* 560/10,8 */
 }
 </style>
