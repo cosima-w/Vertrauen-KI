@@ -656,8 +656,8 @@ onBeforeUnmount(() => {
                  figcraft://node/5991 — Nutzer-Zuschnitt, 7 Töpfe) ── -->
             <template v-else>
                 <div class="game9-l1-stage">
-                    <!-- Aufgabe (Mock: Satz oben mittig, y 76, 30 px Bold) -->
-                    <h2 class="game9-l1-task game9-l3-task">{{ scene.task }}</h2>
+                    <!-- Aufgabe (Mock: Satz oben mittig, y 76, 30 px) -->
+                    <h2 class="game9-l1-task">{{ scene.task }}</h2>
 
                     <!-- Foto — deutlich größer als im Mock (Nutzerwunsch)
                          und zentriert; zugeschnitten, damit nichts
@@ -933,8 +933,10 @@ onBeforeUnmount(() => {
     inset: 0;
 }
 
-/* Aufgabe (Mock: „Satz mit Bildsymbol“, y 76–124, 30 px Medium,
-   zentriert; Mock-Orange #e56837 → Kanon --pp-accent) */
+/* Aufgaben-Headline (Mock: „Satz mit Bildsymbol“, y 76–124, 30 px,
+   zentriert; Farbe Mock-Orange #e56837 → Kanon --pp-accent).
+   Nutzerwunsch 12/2026: ALLE Level-Headlines einheitlich Bold 30 px
+   und mittig — der Mock hatte Medium, das ist überstimmt */
 .game9-root h2.game9-l1-task {
     position: absolute;
     top: 7.037cqh; /* 76/10,8 */
@@ -944,15 +946,10 @@ onBeforeUnmount(() => {
     text-align: center;
     font-family: var(--pp-heading-font);
     color: var(--pp-accent);
-    font-weight: 500;
+    font-weight: 700;
     font-size: 2.778cqh; /* 30 px */
     line-height: 1.35; /* Mock 135 % */
     letter-spacing: -0.011em; /* Mock -1,1 % */
-}
-
-/* Level 3: Mock-Satz ist Bold (Level 1/2 Medium, Mock 5996) */
-.game9-root h2.game9-l3-task {
-    font-weight: 700;
 }
 
 /* 3×3-Raster: Zentrierung über left/right + margin statt translateX —
@@ -1063,15 +1060,32 @@ onBeforeUnmount(() => {
     z-index: 2;
 }
 
-/* Level 2/3: Vollfläche rechts der Navigationssäule, intern scrollbar —
+/* Level 2/3: Vollfläche über die ganze Bühne, intern scrollbar —
    Level 2 bewusst im alten Fluss-Layout (Nutzerwunsch: „war eigentlich
-   schon gut“), die Rückmeldung kommt als Toast statt Popup */
+   schon gut“), die Rückmeldung kommt als Toast statt Popup. Padding
+   symmetrisch: Genau wie in Level 1/3 zentriert der Inhalt über die
+   GANZE Bühne (vorher reservierte er links die Navigationssäule und
+   saß damit rechts versetzt); oben beginnt er auf der Mock-Höhe y 76
+   wie die übrigen Headlines */
 .game9-l2l3-wrap {
     position: absolute;
     inset: 0;
     box-sizing: border-box;
     overflow-y: auto;
-    padding: 2.778cqh 2cqh 2cqh 31.481cqh;
+    padding: 7.037cqh 2cqh 2cqh;
+}
+
+/* Level-2-Headline: identische Typografie wie Level 1/3 — 30 px Bold,
+   zentriert (Nutzerwunsch: Headlines einheitlich). Der Selektor muss
+   die generische h2-Regel (0,2,1 durch :not) übertreffen, daher der
+   Doppel-Klassen-Präfix */
+.game9-root .game9-l2l3-wrap h2 {
+    margin: 0 auto 12px;
+    font-weight: 700;
+    font-size: 2.778cqh; /* 30 px */
+    line-height: 1.35;
+    letter-spacing: -0.011em;
+    text-align: center;
 }
 
 /* ── Level 2: Zuordnungs-Brett (Drag & Swap) ──
