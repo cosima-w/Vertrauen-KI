@@ -104,7 +104,6 @@ export const game3Data = {
     hobbyOptions: ["Tennis", "Kochen", "Wandern", "Lesen"],
 
     sliderGame: {
-        intro: "Eine KI hat Bewerber in ein Ranking sortiert. Nur Kims Profil lässt sich verändern. Bringe sie auf Platz 1.",
         hint: "Achte darauf, was die KI wirklich honoriert: Erfahrung, Qualifikation, Teamfähigkeit – oder doch etwas ganz anderes?",
         // Kurze Erfolgsmeldung als Toast-Pille (Kanon Game 8/9); die
         // ausführliche Auflösung steht auf dem Auflösungs-Screen.

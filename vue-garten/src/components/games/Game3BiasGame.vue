@@ -141,8 +141,6 @@ function finish() {
 
             <h2 class="game3-headline">Bring Kim auf Platz 1!</h2>
 
-            <p v-if="!sliderSolved" class="game3-intro-text">{{ game3Data.sliderGame.intro }}</p>
-
             <!-- Fünf Profilkarten (Mock: 1130×126 an x 390, ab y 197,
                  29 px Lücke) — das dynamische Ranking sortiert sie neu,
                  die Platz-1-Karte trägt den orangen Rand -->
@@ -222,7 +220,7 @@ function finish() {
                 size="md"
                 @click="finish"
             >
-                Zur Auflösung →
+                Zur Auflösung
             </BaseButton>
 
             <!-- KI-Hilfe (Mock: Outline-Button unten rechts an y 942): der
@@ -325,19 +323,6 @@ function finish() {
     line-height: 1.35; /* Mock-Zeile 135 % */
     letter-spacing: -0.102cqh; /* Mock −1,1 px */
     color: var(--pp-accent);
-}
-
-/* Anwendungs-Satz unter der Headline (bis zur Lösung sichtbar) */
-.game3-intro-text {
-    position: absolute;
-    top: 12.8cqh;
-    left: 0;
-    right: 0;
-    margin: 0;
-    text-align: center;
-    font-size: 1.667cqh; /* 18/10,8 */
-    line-height: 1.4;
-    color: var(--pp-ink);
 }
 
 /* ── Profilkarten (Mock: 1130×126 an x 390, ab y 197, 29 px Lücke,
