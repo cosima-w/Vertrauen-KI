@@ -4,8 +4,9 @@
 // durch Beobachten und Probieren entdeckt werden.
 //
 // Spiel-Bühne nach Mock figcraft://node/6093 (1920×1080): Zielscheibe und
-// Pfeil sind gezeichnete Sketch-SVGs (blaue Outline-Kreise, gelber Pfeil) —
-// das alte Scheiben-Foto (zielscheibe.jpg) und das Pfeil-PNG entfallen.
+// Pfeil sind die Nutzer-exportierten Sketch-SVGs (zielscheibe.svg,
+// pfeil-klein.svg) — das alte Scheiben-Foto (zielscheibe.jpg) und das
+// Pfeil-PNG entfallen.
 // Der „Aufklärung“-Screen ist gelöscht (Nutzerwunsch); das Spiel endet nach
 // Level 3 direkt mit dem Abschluss-Button unten.
 export const game8Data = {
@@ -29,15 +30,25 @@ export const game8Data = {
     flightMs: 850,
 
     // Geometrie der Spiel-Bühne (Mock-Frame 1920×1080; 1 cqh = 10,8 Frame-px).
-    // Zielscheibe Mock 746/180, 429×429 → Mitte ≈ (956, 396); Ziel-Pfeil
-    // Mock 941/627, 38×120 → Spitze in Ruheposition bei (960, 627).
+    // Grafik: Nutzer-SVGs (images/game8 → public/images/game8/) —
+    // zielscheibe.svg (ViewBox 600×600, Mock „zielscheibe 1": 429×429 an
+    // 746/180 → Mitte 960.5/394.5) und pfeil-klein.svg (ViewBox 38×120,
+    // Mock „pfeil-klein 1" an 941/627 → Spitze oben mittig bei 960/627).
     viewW: 1920,
     viewH: 1080,
-    targetX: 956,
-    targetY: 396,
+    targetX: 960.5,
+    targetY: 394.5,
+    targetW: 429,
+    targetH: 429,
     bowX: 960,
     bowY: 627,
-    bullRadius: 24, // innere Sketch-Kreisscheibe (Mock r ≈ 20,5) + Toleranz
+    // Pfeil-Sprite (pfeil-klein.svg): 38×120, Spitze sitzt bei (19, 0) —
+    // alle Transformationen (Ruheposition, Flug, Treffer) drehen um die
+    // Spitze, damit sie exakt auf der berechneten Trefferposition sitzt.
+    arrowW: 38,
+    arrowH: 120,
+    arrowTipX: 19,
+    bullRadius: 24, // innere Scheibe + Toleranz (handgezeichnete Wackler)
     ringRadius: 210, // außerhalb der äußeren Kreisscheibe = daneben
 
     // Drei Pfeile im Bestand — im Inneren verschiedene Materialien. Die

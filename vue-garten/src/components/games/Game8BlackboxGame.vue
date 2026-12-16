@@ -18,8 +18,9 @@ import { game8Data } from "@/data/games/game8"
 // Fluganimation folgt exakt dieser Berechnung (Bezier-Kurve).
 //
 // Spiel-Bühne 1:1 nach Mock figcraft://node/6093 (1920×1080): Zielscheibe und
-// Pfeile als Sketch-SVG (blaue Outline-Kreise, gelber Pfeil — kein Foto/PNG
-// mehr), Pfeilwahl als drei Farbkacheln, Abschusswinkel als Slider, CTA
+// Pfeile als Nutzer-SVGs (public/images/game8/zielscheibe.svg +
+// pfeil-klein.svg — kein Foto/PNG mehr), Pfeilwahl als drei Farbkacheln,
+// Abschusswinkel als Slider, CTA
 // „Schießen" auf dem Kanon-Platz (y 942), „KI-Hilfe" unten rechts. Rückmeldung
 // kommt als Toast (ui/FeedbackToast); der Aufklärungs-Screen ist gelöscht —
 // nach Level 3 schließt der Button unten das Spiel ab.
@@ -302,78 +303,29 @@ onBeforeUnmount(() => {
             <!-- Versuche-Zähler (Mock: „Versuche: 0“, oben mittig) -->
             <p class="game8-attempts">Versuche: {{ attemptsThisLevel }}</p>
 
-            <!-- Schießbahn: Zielscheibe + Pfeile als Sketch-SVG. Der Pfeil
-                 steht in Ruheposition unter der Scheibe; beim Schuss fliegt er
-                 entlang der berechneten Kurve und bleibt als steckender Pfeil
-                 an der Trefferposition stehen (bewusst OHNE Winkel-Anzeige:
-                 der Regler soll nicht als Winkelsteuerung erkennbar sein). -->
+            <!-- Schießbahn: Zielscheibe + Pfeile als Nutzer-SVGs
+                 (public/images/game8/zielscheibe.svg + pfeil-klein.svg).
+                 Der Pfeil steht in Ruheposition unter der Scheibe; beim
+                 Schuss fliegt er entlang der berechneten Kurve und bleibt
+                 als steckender Pfeil an der Trefferposition stehen (bewusst
+                 OHNE Winkel-Anzeige: der Regler soll nicht als
+                 Winkelsteuerung erkennbar sein). Alle Pfeil-Instanzen
+                 drehen um die Spitze (Sprite-lokal bei 19/0). -->
             <svg
                 class="game8-svg"
                 :viewBox="`0 0 ${game8Data.viewW} ${game8Data.viewH}`"
                 role="img"
                 aria-label="Zielscheibe mit Pfeil"
             >
-                <defs>
-                    <!-- Sketch-Pfeil (Mock „pfeil-klein“, Spitze oben):
-                         gelbe Fläche, blaue Outline, leicht wackelige Kanten -->
-                    <g id="game8-arrow-shape">
-                        <path
-                            d="M 0 0 L 3.4 21.5 Q 0.2 20.6 -3.2 20.9 Z"
-                            fill="#ffcc73"
-                            stroke="#0b27c6"
-                            stroke-width="1.6"
-                            stroke-linejoin="round"
-                        />
-                        <path
-                            d="M -7 21 L 7 20.6 L 7.2 85 L -7.1 85.4 Z"
-                            fill="#ffcc73"
-                            stroke="#0b27c6"
-                            stroke-width="1.6"
-                            stroke-linejoin="round"
-                        />
-                        <path
-                            d="M -7 85 C -13 92 -18 103 -17.4 119 C -13 114 -9.5 111 -7 110.5 Z"
-                            fill="#ffcc73"
-                            stroke="#0b27c6"
-                            stroke-width="1.6"
-                            stroke-linejoin="round"
-                        />
-                        <path
-                            d="M 7 85 C 13 92 18 103 17.4 119 C 13 114 9.5 111 7 110.5 Z"
-                            fill="#ffcc73"
-                            stroke="#0b27c6"
-                            stroke-width="1.6"
-                            stroke-linejoin="round"
-                        />
-                        <path
-                            d="M -2.6 110.5 L 2.6 110.3 L 2.4 119.4 L -2.5 119.6 Z"
-                            fill="#ffcc73"
-                            stroke="#0b27c6"
-                            stroke-width="1.6"
-                            stroke-linejoin="round"
-                        />
-                    </g>
-                </defs>
-
-                <!-- Zielscheibe (Mock „zielscheibe“: fünf handgesetzte Kreise,
-                     bewusst minimal gegeneinander versetzt) -->
-                <g fill="none" stroke="#0b27c6" stroke-width="2">
-                    <ellipse :cx="game8Data.targetX + 2" :cy="game8Data.targetY" rx="210" ry="206" />
-                    <ellipse :cx="game8Data.targetX - 1" :cy="game8Data.targetY - 1" rx="163.3" ry="158.4" transform="rotate(-1.5 955 395)" />
-                    <ellipse :cx="game8Data.targetX + 0.5" :cy="game8Data.targetY + 0.5" rx="118.3" ry="114" transform="rotate(1 956.5 396.5)" />
-                    <ellipse :cx="game8Data.targetX - 2" :cy="game8Data.targetY + 1" rx="73.9" ry="67.9" transform="rotate(-2 954 397)" />
-                    <ellipse :cx="game8Data.targetX" :cy="game8Data.targetY - 0.5" rx="20.6" ry="20.2" />
-                    <!-- Sketch-Ticks: kurze Versatzstriche wie im Mock -->
-                    <line :x1="game8Data.targetX + 205" :y1="game8Data.targetY - 26" :x2="game8Data.targetX + 212" :y2="game8Data.targetY - 28" />
-                    <line :x1="game8Data.targetX - 206" :y1="game8Data.targetY + 17" :x2="game8Data.targetX - 213" :y2="game8Data.targetY + 20" />
-                    <line :x1="game8Data.targetX - 6" :y1="game8Data.targetY - 207" :x2="game8Data.targetX - 4" :y2="game8Data.targetY - 214" />
-                    <line :x1="game8Data.targetX + 161" :y1="game8Data.targetY + 117" :x2="game8Data.targetX + 166" :y2="game8Data.targetY + 122" />
-                    <line :x1="game8Data.targetX - 155" :y1="game8Data.targetY - 127" :x2="game8Data.targetX - 160" :y2="game8Data.targetY - 132" />
-                    <line :x1="game8Data.targetX + 112" :y1="game8Data.targetY - 1" :x2="game8Data.targetX + 118" :y2="game8Data.targetY" />
-                    <line :x1="game8Data.targetX - 71" :y1="game8Data.targetY - 62" :x2="game8Data.targetX - 75" :y2="game8Data.targetY - 66" />
-                    <line :x1="game8Data.targetX + 5" :y1="game8Data.targetY - 19" :x2="game8Data.targetX + 6" :y2="game8Data.targetY - 24" />
-                </g>
-                <circle :cx="game8Data.targetX" :cy="game8Data.targetY - 0.5" r="3" fill="#0b27c6" />
+                <!-- Zielscheibe (Mock „zielscheibe 1": 429×429 an 746/180) -->
+                <image
+                    class="game8-target-art"
+                    :x="game8Data.targetX - game8Data.targetW / 2"
+                    :y="game8Data.targetY - game8Data.targetH / 2"
+                    :width="game8Data.targetW"
+                    :height="game8Data.targetH"
+                    href="/images/game8/zielscheibe.svg"
+                />
 
                 <!-- Steckende Pfeile (berechnete Trefferpositionen) -->
                 <g
@@ -382,7 +334,13 @@ onBeforeUnmount(() => {
                     class="game8-arrow"
                     :transform="`translate(${hit.x} ${hit.y}) rotate(${hit.angle})`"
                 >
-                    <use href="#game8-arrow-shape" xlink:href="#game8-arrow-shape" />
+                    <image
+                        :x="-game8Data.arrowTipX"
+                        y="0"
+                        :width="game8Data.arrowW"
+                        :height="game8Data.arrowH"
+                        href="/images/game8/pfeil-klein.svg"
+                    />
                 </g>
 
                 <!-- Fliegender Pfeil (Animation entlang berechneter Kurve) -->
@@ -390,13 +348,25 @@ onBeforeUnmount(() => {
                     <g
                         :transform="`translate(${flyingArrow.x} ${flyingArrow.y}) rotate(${flyingArrow.angle})`"
                     >
-                        <use href="#game8-arrow-shape" xlink:href="#game8-arrow-shape" />
+                        <image
+                            :x="-game8Data.arrowTipX"
+                            y="0"
+                            :width="game8Data.arrowW"
+                            :height="game8Data.arrowH"
+                            href="/images/game8/pfeil-klein.svg"
+                        />
                     </g>
                 </g>
 
                 <!-- Ziel-Pfeil in Ruheposition (Mock: unter der Scheibe) -->
                 <g v-if="!flying" :transform="`translate(${game8Data.bowX} ${game8Data.bowY})`">
-                    <use href="#game8-arrow-shape" xlink:href="#game8-arrow-shape" />
+                    <image
+                        :x="-game8Data.arrowTipX"
+                        y="0"
+                        :width="game8Data.arrowW"
+                        :height="game8Data.arrowH"
+                        href="/images/game8/pfeil-klein.svg"
+                    />
                 </g>
             </svg>
 
