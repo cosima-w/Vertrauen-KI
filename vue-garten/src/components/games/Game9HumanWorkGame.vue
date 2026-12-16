@@ -912,8 +912,11 @@ onBeforeUnmount(() => {
     cursor: not-allowed;
 }
 
+/* Erklärabsatz — gleiche Kappen-Logik wie das Brett: 680 px im
+   Vollbild, in kleineren Ansichten max. 104cqh, damit auch der
+   schmalere Textblock nie über die Level-Labels rutscht */
 .game9-task {
-    max-width: 680px;
+    max-width: min(680px, 104cqh);
     margin: 0 auto 12px;
     font-size: 14px;
 }
@@ -1100,7 +1103,13 @@ onBeforeUnmount(() => {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
     gap: 10px;
-    max-width: 850px;
+    /* Breite kappen: Zentriert auf der Bühne darf das Brett die
+       Level-Labels links (enden bei ~31cqh) nie überlagen. Im Voll-
+       bild greift weiterhin die 850-px-Grenze (Nutzer: „im Vollbild
+       passt es“); in kleineren Ansichten schrumpft das Brett auf
+       108cqh — linke Kante bei 34,9cqh, mit Luft rechts der Labels —
+       und bleibt dabei mittig statt nach rechts verschoben zu werden */
+    max-width: min(850px, 108cqh);
     margin: 6cqh auto 14px;
 }
 
