@@ -40,12 +40,10 @@ export const game9Data = {
         ],
     },
     // ── Level 2: Bild ↔ Beschreibung (eigene Illustrationen L2_*) ──
-    // Aufgabe/Toasts nach Mock figcraft://node/5959 („Absenden“ unten,
-    // roter Toast „4 der Bilder falsch zugeordnet.“); der Hinweis erklärt
-    // nur die Tausch-Steuerung (kein Erklärungstext — Nutzerwunsch)
+    // Rückmeldung als FeedbackToast statt Popup (Nutzerwunsch); das
+    // Fluss-Layout bleibt bewusst wie vor dem Mock-Umbau
+    // (Nutzer: „das war eigentlich schon gut“)
     matching: {
-        task: "Ordne jedes Bild der passende Beschreibung zu",
-        hint: "Klicke zwei Karten derselben Reihe nacheinander an oder ziehe eine Karte auf die andere, um sie zu tauschen.",
         okText: "Super! Du hast Level 2 geschafft.",
         failText: (wrong) => `${wrong} der Bilder falsch zugeordnet.`,
     },

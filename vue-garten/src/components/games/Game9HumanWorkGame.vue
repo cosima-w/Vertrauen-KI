@@ -562,86 +562,87 @@ onBeforeUnmount(() => {
                 </div>
             </template>
 
-            <!-- ── Level 2: Bild ↔ Beschreibung ziehen & prüfen
-                 (1:1-Bühne nach Mock figcraft://node/5959) ── -->
+            <!-- ── Level 2: Bild ↔ Beschreibung ziehen & prüfen ──
+                 Fluss-Layout wie vor dem Mock-Umbau (Nutzerwunsch:
+                 „war eigentlich schon gut“) — die Rückmeldung ist
+                 aber ein FeedbackToast statt Popup -->
             <template v-else-if="levelIndex === 1">
-                <div class="game9-l1-stage">
-                    <!-- Aufgabe (Mock: Satz oben mittig, y 76, 30 px Medium) -->
-                    <h2 class="game9-l1-task">{{ game9Data.matching.task }}</h2>
+                <div class="game9-l2l3-wrap">
+                <h2>Ordne jedes Bild über die passende Beschreibung.</h2>
+                <p class="game9-task">
+                    Die Bilder und deren passende Beschreibung gehören
+                    untereinander. Klicke zwei Karten derselben Reihe
+                    nacheinander an, um sie zu tauschen, oder ziehe eine Karte
+                    auf eine andere.
+                </p>
 
-                    <!-- Mechanik-Hinweis (nicht im Mock — eine Zeile für
-                         die Tausch-Steuerung; kein Erklärungstext) -->
-                    <p class="game9-l2-hint">{{ game9Data.matching.hint }}</p>
-
-                    <!-- Fünf Spalten: Bild (Mock y 184,5, 204 px, r 10) und
-                         Beschreibungskarte (y 399, weiß, Rand #4A4441) —
-                         getauscht wird per Klick oder Drag -->
-                    <div class="game9-pairs-board" :class="{ done: levelDone }">
-                        <div v-for="(imgPairId, col) in imgOrder" :key="col" class="game9-pair-col">
-                            <!-- Bild-Karte (obere Reihe) -->
-                            <div
-                                class="game9-card game9-drag-card is-img"
-                                :class="{ dragging: isDragging('img', col), selected: isSelected('img', col) }"
-                                :style="dragStyle('img', col)"
-                                data-drop="img"
-                                :data-col="col"
-                                @pointerdown="onDragStart($event, 'img', col)"
-                            >
-                                <img
-                                    v-if="imgOk[pairOf(imgPairId).file]"
-                                    :src="pairOf(imgPairId).file"
-                                    :alt="pairOf(imgPairId).label"
-                                />
-                                <span v-else class="game9-card-fallback" aria-hidden="true">
-                                    {{ pairOf(imgPairId).fallback }}
-                                </span>
-                                <span v-if="levelDone" class="game9-card-check" aria-hidden="true">
-                                    <img :src="checkCircleUrl" alt="" />
-                                </span>
-                            </div>
-                            <!-- Text-Karte (untere Reihe) -->
-                            <div
-                                class="game9-card game9-drag-card is-text"
-                                :class="{ dragging: isDragging('txt', col), selected: isSelected('txt', col) }"
-                                :style="dragStyle('txt', col)"
-                                data-drop="txt"
-                                :data-col="col"
-                                @pointerdown="onDragStart($event, 'txt', col)"
-                            >
-                                <span class="game9-card-text">{{ pairOf(txtOrder[col]).text }}</span>
-                                <span v-if="levelDone" class="game9-card-check" aria-hidden="true">
-                                    <img :src="checkCircleUrl" alt="" />
-                                </span>
-                            </div>
+                <div class="game9-pairs-board" :class="{ done: levelDone }">
+                    <div v-for="(imgPairId, col) in imgOrder" :key="col" class="game9-pair-col">
+                        <!-- Bild-Karte (obere Reihe) -->
+                        <div
+                            class="game9-card game9-drag-card is-img"
+                            :class="{ dragging: isDragging('img', col), selected: isSelected('img', col) }"
+                            :style="dragStyle('img', col)"
+                            data-drop="img"
+                            :data-col="col"
+                            @pointerdown="onDragStart($event, 'img', col)"
+                        >
+                            <img
+                                v-if="imgOk[pairOf(imgPairId).file]"
+                                :src="pairOf(imgPairId).file"
+                                :alt="pairOf(imgPairId).label"
+                            />
+                            <span v-else class="game9-card-fallback" aria-hidden="true">
+                                {{ pairOf(imgPairId).fallback }}
+                            </span>
+                            <span v-if="levelDone" class="game9-card-check" aria-hidden="true">
+                                <img :src="checkCircleUrl" alt="" />
+                            </span>
+                        </div>
+                        <!-- Text-Karte (untere Reihe) -->
+                        <div
+                            class="game9-card game9-drag-card is-text"
+                            :class="{ dragging: isDragging('txt', col), selected: isSelected('txt', col) }"
+                            :style="dragStyle('txt', col)"
+                            data-drop="txt"
+                            :data-col="col"
+                            @pointerdown="onDragStart($event, 'txt', col)"
+                        >
+                            <span class="game9-card-text">{{ pairOf(txtOrder[col]).text }}</span>
+                            <span v-if="levelDone" class="game9-card-check" aria-hidden="true">
+                                <img :src="checkCircleUrl" alt="" />
+                            </span>
                         </div>
                     </div>
+                </div>
 
-                    <!-- Rückmeldung nach „Absenden“ (ui/FeedbackToast wie
-                         Level 1; Mock 5959: rot „4 der Bilder falsch
-                         zugeordnet.“) — Tausch räumt wieder auf -->
-                    <div v-if="pairFeedback" class="game9-toast-slot">
-                        <FeedbackToast :kind="pairFeedback.kind" :text="pairFeedback.text" />
-                    </div>
+                <!-- Rückmeldung nach „Überprüfen“ (ui/FeedbackToast statt
+                     Popup — Nutzerwunsch); ein neuer Zug räumt wieder auf -->
+                <div v-if="pairFeedback" class="game9-toast-row">
+                    <FeedbackToast :kind="pairFeedback.kind" :text="pairFeedback.text" />
+                </div>
 
-                    <!-- CTA unten (Mock: „Absenden“, y 942) — nach dem Erfolg
-                         „Nächstes Level“ an derselben Stelle; kein Popup -->
-                    <BaseButton
-                        v-if="levelDone"
-                        class="game9-l1-cta"
-                        variant="primary"
-                        @click="nextStep"
-                    >
-                        Nächstes Level
-                    </BaseButton>
-                    <BaseButton
-                        v-else
-                        class="game9-l1-cta"
-                        variant="primary"
-                        :disabled="!!dragging"
-                        @click="checkPairs"
-                    >
-                        Absenden
-                    </BaseButton>
+                <!-- Weiter (Nutzerwunsch: Navigation über den Button) —
+                     nach dem Erfolg „Nächstes Level“ statt Popup-Box -->
+                <BaseButton
+                    v-if="!levelDone"
+                    class="game9-cta"
+                    variant="primary"
+                    size="md"
+                    :disabled="!!dragging"
+                    @click="checkPairs"
+                >
+                    Überprüfen
+                </BaseButton>
+                <BaseButton
+                    v-else
+                    class="game9-cta"
+                    variant="primary"
+                    size="md"
+                    @click="nextStep"
+                >
+                    Nächstes Level
+                </BaseButton>
                 </div>
             </template>
 
@@ -787,6 +788,10 @@ onBeforeUnmount(() => {
     color: var(--pp-accent);
     font-weight: 600;
     letter-spacing: -0.3px;
+}
+
+.game9-cta {
+    margin-top: 14px;
 }
 
 /* ── Startscreen: 1:1-Bühne wie bei Game 2/3/4/6/7/8 ──
@@ -1052,45 +1057,35 @@ onBeforeUnmount(() => {
     z-index: 2;
 }
 
-/* ── Level 2: Zuordnungs-Brett (Drag & Swap) auf der 1:1-Bühne
-   (Mock figcraft://node/5959) ──
-   Fünf Spalten: oben Bild (y 184,5, 204 px, r 10), unten Beschreibungs-
-   karte (y 399, 204 px, weiß, Rand #4A4441, r 9,4). Richtig ist die
-   Spalte, deren Bild und Text zusammengehören; getauscht wird per
-   Klick oder Drag, geprüft wird über „Absenden“ (y 942). Gezogen wird
-   mit Pointer-Events; die gezogene Karte bekommt pointer-events: none,
-   damit elementFromPoint das Ziel darunter findet. Tausch-Ziel ist
-   immer eine Karte in derselben Reihe. */
-.game9-pairs-board {
+/* Level 2/3: Vollfläche rechts der Navigationssäule, intern scrollbar —
+   Level 2 bewusst im alten Fluss-Layout (Nutzerwunsch: „war eigentlich
+   schon gut“), die Rückmeldung kommt als Toast statt Popup */
+.game9-l2l3-wrap {
     position: absolute;
-    top: 17.086cqh; /* 184,53/10,8 */
-    left: 0;
-    right: 0;
-    margin: 0 auto;
-    width: fit-content;
-    display: grid;
-    grid-template-columns: repeat(5, 18.884cqh); /* 203,95 px */
-    column-gap: 1.511cqh; /* 16,3 px */
+    inset: 0;
+    box-sizing: border-box;
+    overflow-y: auto;
+    padding: 2.778cqh 2cqh 2cqh 31.481cqh;
 }
 
-/* Mechanik-Hinweis (nicht im Mock — eine Zeile zwischen Aufgabe und
-   Brett, damit die Tausch-Steuerung verständlich bleibt) */
-.game9-l2-hint {
-    position: absolute;
-    top: 12.13cqh;
-    left: 0;
-    right: 0;
-    margin: 0;
-    font-family: var(--pp-body-font);
-    font-size: 1.667cqh; /* 18 px */
-    line-height: 1.3;
-    color: #a38f80;
+/* ── Level 2: Zuordnungs-Brett (Drag & Swap) ──
+   Fünf Spalten: oben Bild, unten Text — richtig ist die Spalte, deren
+   Bild und Text zusammengehören. Gezogen wird mit Pointer-Events; die
+   gezogene Karte bekommt pointer-events: none, damit elementFromPoint
+   das Ziel darunter findet. Tausch-Ziel ist immer eine Karte in
+   derselben Reihe. */
+.game9-pairs-board {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    max-width: 850px;
+    margin: 0 auto 14px;
 }
 
 .game9-pair-col {
     display: flex;
     flex-direction: column;
-    gap: 0.974cqh; /* Bildkante 388,5 → Kartenoberkante 399: 10,5 px */
+    gap: 10px;
     min-width: 0;
 }
 
@@ -1129,13 +1124,12 @@ onBeforeUnmount(() => {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    width: 18.884cqh; /* 203,95 px — Mock-Kachel */
+    gap: 6px;
+    /* Quadratisch wie die 500×500-Bilder — so füllt jedes Bild die Karte */
     aspect-ratio: 1 / 1;
     padding: 0;
-    /* Bildkarte: Mock randlos (r 10); unsichtbarer Rand gibt der
-       blauen Auswahl-Umrandung Raum, ohne das Mock-Bild zu ändern */
-    border: 0.185cqh solid transparent;
-    border-radius: 0.926cqh; /* 10 px */
+    border: 2.5px solid #d9c9bd;
+    border-radius: 14px;
     background: #fff;
     cursor: pointer;
     overflow: hidden;
@@ -1146,10 +1140,8 @@ onBeforeUnmount(() => {
         box-shadow 0.15s ease;
 }
 
-.game9-card.is-text {
-    border-color: #4a4441; /* Mock: 2 px dunkler Rand */
-    border-radius: 0.873cqh; /* 9,4 px */
-    padding: 0.926cqh; /* 10 px Innenabstand für die Beschreibung */
+.game9-card.is-img {
+    padding: 0;
 }
 
 .game9-card img {
@@ -1161,38 +1153,48 @@ onBeforeUnmount(() => {
     pointer-events: none;
 }
 
+/* Textkarten behalten Innenabstand für die Beschreibung */
+.game9-card.is-text {
+    padding: 10px;
+}
+
 .game9-card-fallback {
-    font-size: 4.444cqh; /* 48 px */
+    font-size: 44px;
     line-height: 1;
 }
 
-/* Mock „Auflösung“: 24 px Semi Bold, #2B2B2B, zentriert */
 .game9-card-text {
     font-family: var(--pp-body-font);
-    font-weight: 600;
-    font-size: 2.222cqh;
-    line-height: 1.3;
-    color: #2b2b2b;
+    font-size: 13.5px;
+    line-height: 1.4;
+    color: #4a382e;
 }
 
 .game9-card:hover:not(:disabled) {
-    transform: translateY(-2px);
+    transform: translateY(-3px);
+    box-shadow: 0 4px 10px rgba(74, 56, 46, 0.12);
 }
 
 /* Karten-Häkchen: Check-circle-Icon (FigCraft Node 209) — der blaue
    Kreis mit weißem Haken ist im Icon selbst enthalten. */
 .game9-card-check {
     position: absolute;
-    top: 0.556cqh; /* 6 px */
-    right: 0.741cqh; /* 8 px */
-    width: 2.222cqh; /* 24 px */
-    height: 2.222cqh;
+    top: 6px;
+    right: 8px;
+    width: 22px;
+    height: 22px;
 }
 
 .game9-card-check img {
     display: block;
     width: 100%;
     height: 100%;
+}
+
+/* Rückmeldung in Level 2: FeedbackToast (statt Popup) im Fluss unter
+   dem Brett — cqh löst gegen die Bühne (.game9-play) auf */
+.game9-toast-row {
+    margin-top: 12px;
 }
 
 @keyframes game9-shake {
@@ -1213,13 +1215,15 @@ onBeforeUnmount(() => {
 
 /* ── Level 3: Annotationsszene auf der Bühne (Mock figcraft://node/5991:
    Foto 823×645,67 an x 538,5 / y 177, r 20 — Nutzer-Zuschnitt, damit
-   nichts runterscrollen muss) ── */
+   nichts runterscrollen muss). Foto etwas GRÖSSER als im Mock und
+   zentriert (Nutzerwunsch) — oben bleibt Luft zur Aufgabe, unten zum
+   Toast (y 866 = 80,185cqh) */
 .game9-annotate-frame {
     position: absolute;
-    top: 16.389cqh; /* 177/10,8 */
-    left: 49.861cqh; /* 538,5/10,8 */
-    width: 76.204cqh; /* 823 px */
-    height: 59.784cqh; /* 645,67 px */
+    top: 13.9cqh;
+    left: 47.889cqh; /* (Bühnenbreite 177,78 − 82)/2 — exakt zentriert */
+    width: 82cqh; /* Mock: 76,2 */
+    height: 64.327cqh; /* Mock-Verhältnis 823 : 645,67 */
     border-radius: 1.852cqh; /* 20 px */
     overflow: hidden;
     background: #f2efe4;
@@ -1237,5 +1241,15 @@ onBeforeUnmount(() => {
     touch-action: none;
     user-select: none;
     -webkit-user-select: none;
+}
+
+@media (max-width: 760px) {
+    .game9-pairs-board {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .game9-captcha-grid {
+        max-width: 100%;
+    }
 }
 </style>
