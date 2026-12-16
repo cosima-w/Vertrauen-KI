@@ -1,11 +1,11 @@
 <script setup>
 import { ref, computed, onMounted, onBeforeUnmount } from "vue"
 import "@/assets/game-shared.css"
-import BackButton from "@/components/ui/BackButton.vue"
 import BaseButton from "@/components/ui/BaseButton.vue"
 import StartTitle from "@/components/ui/StartTitle.vue"
 import TaskBox from "@/components/ui/TaskBox.vue"
 import StartButton from "@/components/ui/StartButton.vue"
+import FeedbackToast from "@/components/ui/FeedbackToast.vue"
 import Game9StartArt from "./Game9StartArt.vue"
 import { game9Data } from "@/data/games/game9"
 // Blauer Haken (Check-circle) aus FigCraft (Node 209) für die Topf-Marker
@@ -60,9 +60,6 @@ const tiles = ref((game9Data.captcha && game9Data.captcha.tiles) ? [...game9Data
 const selectedTiles = ref([])
 const captchaFeedback = ref(null) // { kind: "ok" | "fail", text }
 const flashingWrong = ref([])
-const correctCount = computed(() =>
-    game9Data.captcha.tiles.filter((tile) => tile.hasNumber).length,
-)
 
 function toggleTile(id) {
     if (levelDone.value) return
@@ -450,7 +447,9 @@ onBeforeUnmount(() => {
             <!-- Linke Navigationssäule (Mock: zurück oben,
                  Level 1–3 untereinander an der linken Kante) -->
             <div class="game9-side">
-                <BackButton label="Intro" @click="backToIntro" />
+                <button type="button" class="game9-back" @click="backToIntro">
+                    ← zur Intro
+                </button>
                 <div class="game9-level-chips">
                     <button
                         v-for="(level, index) in game9Data.levels"
@@ -506,20 +505,27 @@ onBeforeUnmount(() => {
                     </div>
                     <p v-else class="game9-task">Keine Kacheln zum Spielen vorhanden.</p>
 
-                    <!-- Fehlermeldung nach „Absenden“ mit falscher Auswahl
-                         (captchaFeedback fail — toggleTile räumt beim nächsten
-                         Klick wieder auf) -->
-                    <p
-                        v-if="captchaFeedback && captchaFeedback.kind === 'fail'"
-                        class="game9-l1-error"
-                        role="alert"
-                    >
-                        {{ captchaFeedback.text }}
-                    </p>
+                    <!-- Rückmeldung nach „Absenden“ (ui/FeedbackToast, Mock
+                         figcraft://node/5929: grün „Super! Du hast Level 1
+                         geschafft.“ — Fehlversuch rot). toggleTile räumt
+                         beim nächsten Klick wieder auf. -->
+                    <div v-if="captchaFeedback" class="game9-toast-slot">
+                        <FeedbackToast :kind="captchaFeedback.kind" :text="captchaFeedback.text" />
+                    </div>
 
-                    <!-- Absenden (Mock: y 942–1021 — kanonischer CTA-Platz) -->
+                    <!-- CTA unten (Mock 6005: „Absenden“, y 942) — nach dem
+                         Erfolg „Nächstes Level“ an derselben Stelle
+                         (Mock figcraft://node/5929); kein Popup -->
                     <BaseButton
-                        v-if="tiles.length > 0"
+                        v-if="levelDone"
+                        class="game9-l1-cta"
+                        variant="primary"
+                        @click="nextStep"
+                    >
+                        Nächstes Level
+                    </BaseButton>
+                    <BaseButton
+                        v-else-if="tiles.length > 0"
                         class="game9-l1-cta"
                         variant="primary"
                         @click="submitCaptcha"
@@ -527,18 +533,6 @@ onBeforeUnmount(() => {
                     >
                         Absenden
                     </BaseButton>
-
-                    <!-- Level geschafft: Auflösung + Weiter (Overlay) -->
-                    <div v-if="levelDone" class="game9-l1-done">
-                        <strong>
-                            ✅ Level {{ currentLevel.id }} geschafft — alle
-                            {{ correctCount }} Zahlen-Kacheln gefunden!
-                        </strong>
-                        <p>{{ currentLevel.rule }}</p>
-                        <BaseButton class="game9-cta" variant="primary" size="md" @click="nextStep">
-                            Weiter zu Level {{ currentLevel.id + 1 }}
-                        </BaseButton>
-                    </div>
                 </div>
             </template>
 
@@ -823,33 +817,45 @@ onBeforeUnmount(() => {
     text-align: center;
 }
 
-/* Linke Navigationssäule — Mock-Maße (Frame-px ÷ 10,8 = cqh):
-   „zurück“-Pille 106×40 bei x 208 / y 76 (gleiche Zeile wie der
-   Task-Satz), Level-Chips darunter mit 20 px Abstand, Label 20 px.
-   Aktueller Level = Orange (Mock #D93B0B → --pp-accent), gesperrte
-   Grau #A3A3A3 — beides Textlabels ohne Pillenrahmen wie im Mock. */
+/* Linke Navigationssäule — Mock-Maße 5929 (Frame-px ÷ 10,8 = cqh):
+   „← zur Intro“ 24 px Bold bei x 196 / y 208, Level-Chips 24 px Bold
+   bei x 242 auf y 324/384/444 (60 px Abstand). Aktueller Level =
+   Orange (Mock #E56837 → --pp-accent), gesperrt Grau #A6A6A6 —
+   Textlabels ohne Pillenrahmen wie im Mock (Stil wie .game10-back). */
 .game9-side {
     position: absolute;
-    top: 7.037cqh; /* 76/10,8 */
-    left: 19.259cqh; /* 208/10,8 */
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 7.13cqh; /* 77 px zwischen zurück und Level 1 */
+    inset: 0;
     z-index: 3;
+    pointer-events: none; /* Klicks nur auf die echten Elemente */
     text-align: left;
 }
 
-.game9-side :deep(.back-btn) {
-    font-size: 1.852cqh; /* 20 px Mock-Label */
-    padding: 0.741cqh 1.667cqh; /* Mock-Pille 40 px hoch */
+.game9-back {
+    position: absolute;
+    top: 19.259cqh; /* 208/10,8 */
+    left: 18.148cqh; /* 196/10,8 */
+    padding: 0;
+    border: none;
+    background: none;
+    font-family: var(--pp-heading-font);
+    font-weight: 700;
+    font-size: 2.222cqh; /* 24 px */
+    line-height: 1;
+    letter-spacing: -0.01em;
+    color: var(--pp-accent);
+    cursor: pointer;
+    pointer-events: auto;
 }
 
 .game9-level-chips {
+    position: absolute;
+    top: 30cqh; /* 324/10,8 */
+    left: 22.407cqh; /* 242/10,8 */
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 1.852cqh; /* 20 px Mock-Abstand */
+    gap: 3.704cqh; /* 60 px zwischen den Labels (Zeile 20 px) */
+    pointer-events: auto;
 }
 
 .game9-chip {
@@ -858,9 +864,9 @@ onBeforeUnmount(() => {
     background: none;
     color: #b45a33;
     font-family: var(--pp-heading-font);
-    font-weight: 600;
-    font-size: 1.852cqh; /* 20 px */
-    line-height: 3.704cqh; /* Mock-Zeilenhöhe 40 px */
+    font-weight: 700;
+    font-size: 2.222cqh; /* 24 px */
+    line-height: 1.852cqh; /* Mock-Zeilenhöhe 20 px */
     cursor: pointer;
 }
 
@@ -870,11 +876,10 @@ onBeforeUnmount(() => {
 
 .game9-chip.current {
     color: var(--pp-accent);
-    font-weight: 700;
 }
 
 .game9-chip.locked {
-    color: #a3a3a3;
+    color: #a6a6a6;
     cursor: not-allowed;
 }
 
@@ -927,7 +932,7 @@ onBeforeUnmount(() => {
     width: fit-content;
     display: grid;
     grid-template-columns: repeat(3, 18.885cqh); /* 204 px */
-    gap: 1.625cqh 1.5cqh; /* Zeilen 17,5 px / Spalten 16 px */
+    gap: 1.625cqh 1.542cqh; /* Zeilen 17,55 px / Spalten 16,65 px */
 }
 
 .game9-tile {
@@ -1008,56 +1013,16 @@ onBeforeUnmount(() => {
     border-radius: 999px;
 }
 
-/* Auflösung nach dem Lösen (nicht im Mock — App-Stil als Overlay
-   über dem Raster; px-Typografie bewusst wie die anderen Level) */
-.game9-l1-done {
+/* Rückmelde-Toast nach „Absenden“ (ui/FeedbackToast, Mock 5929
+   „Rectangle 54“: 450×49, r 40, #DCFCE7 an y 866, zentriert; Text
+   „Super! Du hast Level 1 geschafft.“) — die Pille selbst ist
+   position-frei, hier steht nur ihre Spielposition */
+.game9-toast-slot {
     position: absolute;
-    top: 28cqh;
-    left: 0;
-    right: 0;
-    margin: 0 auto;
-    box-sizing: border-box;
-    width: min(66cqh, calc(100% - 4cqh));
-    padding: 1.8cqh 2.4cqh;
-    border: 1px solid var(--pp-pill);
-    border-left: 4px solid var(--pp-accent);
-    border-radius: 14px;
-    background: #ffece3;
-    text-align: left;
-    z-index: 2;
-}
-
-.game9-l1-done strong {
-    display: block;
-    margin-bottom: 4px;
-    color: #c4552e;
-    font-family: var(--pp-heading-font);
-    font-weight: 700;
-}
-
-.game9-l1-done p {
-    margin: 0 0 2px;
-    font-size: 12.5px;
-    line-height: 1.45;
-    color: #6b4a3a;
-}
-
-/* Fehlermeldung nach „Absenden“ bei falscher Auswahl (nicht im Mock —
-   App-Stil im Mock-Spatium zwischen Raster-Ende y 824 und CTA y 942).
-   Verschwindet, sobald eine Kachel neu angeklickt wird (toggleTile). */
-.game9-l1-error {
-    position: absolute;
-    top: 81.5cqh; /* Mock-Lücke Raster → CTA: y ~883 */
-    left: 0;
-    right: 0;
-    margin: 0 auto;
-    width: fit-content;
-    max-width: 70%;
-    font-family: var(--pp-heading-font);
-    font-weight: 600;
-    font-size: 1.852cqh; /* 20 px */
-    line-height: 1.3;
-    color: #c4552e;
+    top: 80.185cqh; /* 866/10,8 */
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: 96%;
     z-index: 2;
 }
 

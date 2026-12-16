@@ -20,10 +20,10 @@ export const game9Data = {
     },
     // ── Level 1: CAPTCHA (eine Runde) ──
     captcha: {
-        task: "Wähle alle Bilder aus, auf denen eine Zahl zu sehen ist.",
-        okText: "✅ Richtig! Du hast alle Zahlen-Bilder gefunden.",
+        task: "Wähle alle Bilder aus, auf denen eine Zahl zu sehen ist",
+        okText: "Super! Du hast Level 1 geschafft.",
         failText: (missed, wrong) =>
-            `❌ Nicht ganz: ${missed} übersehen, ${wrong} fälschlich gewählt. Korrigiere deine Auswahl!`,
+            `Nicht ganz: ${missed} übersehen, ${wrong} fälschlich gewählt. Korrigiere deine Auswahl!`,
         // Eigene Kacheln: z_ = mit Zahl, oz_ = ohne Zahl. Die Reihenfolge
         // wird beim Levelstart zufällig gemischt (siehe Komponente).
         // hasNumber = gehört zur Lösung
