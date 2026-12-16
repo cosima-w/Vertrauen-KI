@@ -107,7 +107,7 @@ function submitCaptcha() {
 // ── Level 2: Bild ↔ Beschreibung ziehen oder anklicken und prüfen ──────────
 // Nutzerwunsch (12/2026): Karten ziehen statt Klick-Memory — Bild und
 // zugehöriger Text stehen untereinander, geprüft wird erst über den
-// „Überprüfen“-Button. Beide Reihen sind mischbar; getauscht wird,
+// „Absenden“-Button. Beide Reihen sind mischbar; getauscht wird,
 // indem eine Karte auf eine andere in derselben Reihe gezogen wird —
 // oder (Nutzerwunsch 12/2026) indem zwei Karten derselben Reihe
 // nacheinander angeklickt werden. Nach einer Prüfung wird NICHT
@@ -266,15 +266,17 @@ function checkPairs() {
         .map((_, col) => col)
         .filter((col) => imgOrder.value[col] !== txtOrder.value[col])
     if (wrong.length === 0) {
-        pairFeedback.value = null
+        // Erfolg: grüner Toast (Muster wie Level 1), kein Popup
+        pairFeedback.value = { kind: "ok", text: game9Data.matching.okText }
         completeLevel()
         return
     }
     // Nutzerwunsch 12/2026: nicht markieren, WELCHE Karten falsch sind —
-    // die Meldung nennt nur die Anzahl, keine Umrandungen/Shake mehr
+    // die Meldung nennt nur die Anzahl (Mock 5959: roter Toast
+    // „4 der Bilder falsch zugeordnet.“)
     pairFeedback.value = {
         kind: "fail",
-        text: `❌ Noch nicht ganz: ${wrong.length} ${wrong.length === 1 ? "Paar passt" : "Paare passen"} nicht. Tausche die Karten und prüfe erneut!`,
+        text: game9Data.matching.failText(wrong.length),
     }
 }
 
@@ -284,6 +286,7 @@ const foundIds = ref([]) // IDs der umrandeten Töpfe
 const userBoxes = ref([]) // { id, x, y, w, h } — aufgezogene Rechtecke (px)
 const wrongRect = ref(null) // { x, y, w, h } — Fehlversuch (blinkt rot)
 const wrongClicks = ref(0)
+const sceneFeedback = ref(null) // { kind: "ok" | "fail", text }
 const drawStart = ref(null)
 const drawRect = ref(null) // gerade gezogenes Rechteck
 
@@ -312,6 +315,8 @@ function onScenePointerDown(event) {
     if (levelDone.value || drawStart.value) return
     if (event.pointerType === "mouse" && event.button !== 0) return
     event.preventDefault()
+    // Neuer Zug → letzte Rückmeldung räumen (wie toggleTile in Level 1)
+    sceneFeedback.value = null
     drawStart.value = toSvgCoords(event)
     drawRect.value = { ...drawStart.value, w: 0, h: 0 }
     window.addEventListener("pointermove", onScenePointerMove)
@@ -365,7 +370,12 @@ function onScenePointerUp() {
     if (matched) {
         foundIds.value = [...foundIds.value, matched.id]
         userBoxes.value = [...userBoxes.value, { id: matched.id, ...rect }]
-        if (foundIds.value.length === pots.length) completeLevel()
+        if (foundIds.value.length === pots.length) {
+            // Alle Töpfe umrandet → grüner Toast (Mock 5991:
+            // „Alle 7 Blumentöpfe umrandet!“), kein Popup
+            sceneFeedback.value = { kind: "ok", text: scene.okText }
+            completeLevel()
+        }
         return
     }
     wrongClicks.value += 1
@@ -374,6 +384,21 @@ function onScenePointerUp() {
     wrongTimer = setTimeout(() => {
         wrongRect.value = null
     }, 600)
+}
+
+// „Abschließen“ (Mock 5991: 230×79 an y 942): solange Töpfe fehlen,
+// gibt es die rote Rückmeldung mit der Fehlenden-Zahl; nach dem Erfolg
+// (grüner Toast) beendet der Klick das Spiel
+function submitScene() {
+    if (levelDone.value) {
+        finish()
+        return
+    }
+    const missing = pots.length - foundIds.value.length
+    sceneFeedback.value = {
+        kind: "fail",
+        text: scene.failText(missing),
+    }
 }
 
 // ── Navigation ─────────────────────────────────────────────────────────────
@@ -399,6 +424,7 @@ function enterLevel(index) {
     drawStart.value = null
     drawRect.value = null
     wrongClicks.value = 0
+    sceneFeedback.value = null
     view.value = "play"
 }
 
@@ -536,199 +562,198 @@ onBeforeUnmount(() => {
                 </div>
             </template>
 
-            <!-- ── Level 2: Bild ↔ Beschreibung ziehen & prüfen ── -->
+            <!-- ── Level 2: Bild ↔ Beschreibung ziehen & prüfen
+                 (1:1-Bühne nach Mock figcraft://node/5959) ── -->
             <template v-else-if="levelIndex === 1">
-                <div class="game9-l2l3-wrap">
-                <h2>Ordne jedes Bild über die passende Beschreibung.</h2>
-                <p class="game9-task">
-                    Die Bilder und deren passende Beschreibung gehören
-                    untereinander. Klicke zwei Karten derselben Reihe
-                    nacheinander an, um sie zu tauschen, oder ziehe eine Karte
-                    auf eine andere.
-                </p>
+                <div class="game9-l1-stage">
+                    <!-- Aufgabe (Mock: Satz oben mittig, y 76, 30 px Medium) -->
+                    <h2 class="game9-l1-task">{{ game9Data.matching.task }}</h2>
 
-                <div class="game9-pairs-board" :class="{ done: levelDone }">
-                    <div v-for="(imgPairId, col) in imgOrder" :key="col" class="game9-pair-col">
-                        <!-- Bild-Karte (obere Reihe) -->
-                        <div
-                            class="game9-card game9-drag-card is-img"
-                            :class="{ dragging: isDragging('img', col), selected: isSelected('img', col) }"
-                            :style="dragStyle('img', col)"
-                            data-drop="img"
-                            :data-col="col"
-                            @pointerdown="onDragStart($event, 'img', col)"
-                        >
-                            <img
-                                v-if="imgOk[pairOf(imgPairId).file]"
-                                :src="pairOf(imgPairId).file"
-                                :alt="pairOf(imgPairId).label"
-                            />
-                            <span v-else class="game9-card-fallback" aria-hidden="true">
-                                {{ pairOf(imgPairId).fallback }}
-                            </span>
-                            <span v-if="levelDone" class="game9-card-check" aria-hidden="true">
-                                <img :src="checkCircleUrl" alt="" />
-                            </span>
-                        </div>
-                        <!-- Text-Karte (untere Reihe) -->
-                        <div
-                            class="game9-card game9-drag-card is-text"
-                            :class="{ dragging: isDragging('txt', col), selected: isSelected('txt', col) }"
-                            :style="dragStyle('txt', col)"
-                            data-drop="txt"
-                            :data-col="col"
-                            @pointerdown="onDragStart($event, 'txt', col)"
-                        >
-                            <span class="game9-card-text">{{ pairOf(txtOrder[col]).text }}</span>
-                            <span v-if="levelDone" class="game9-card-check" aria-hidden="true">
-                                <img :src="checkCircleUrl" alt="" />
-                            </span>
+                    <!-- Mechanik-Hinweis (nicht im Mock — eine Zeile für
+                         die Tausch-Steuerung; kein Erklärungstext) -->
+                    <p class="game9-l2-hint">{{ game9Data.matching.hint }}</p>
+
+                    <!-- Fünf Spalten: Bild (Mock y 184,5, 204 px, r 10) und
+                         Beschreibungskarte (y 399, weiß, Rand #4A4441) —
+                         getauscht wird per Klick oder Drag -->
+                    <div class="game9-pairs-board" :class="{ done: levelDone }">
+                        <div v-for="(imgPairId, col) in imgOrder" :key="col" class="game9-pair-col">
+                            <!-- Bild-Karte (obere Reihe) -->
+                            <div
+                                class="game9-card game9-drag-card is-img"
+                                :class="{ dragging: isDragging('img', col), selected: isSelected('img', col) }"
+                                :style="dragStyle('img', col)"
+                                data-drop="img"
+                                :data-col="col"
+                                @pointerdown="onDragStart($event, 'img', col)"
+                            >
+                                <img
+                                    v-if="imgOk[pairOf(imgPairId).file]"
+                                    :src="pairOf(imgPairId).file"
+                                    :alt="pairOf(imgPairId).label"
+                                />
+                                <span v-else class="game9-card-fallback" aria-hidden="true">
+                                    {{ pairOf(imgPairId).fallback }}
+                                </span>
+                                <span v-if="levelDone" class="game9-card-check" aria-hidden="true">
+                                    <img :src="checkCircleUrl" alt="" />
+                                </span>
+                            </div>
+                            <!-- Text-Karte (untere Reihe) -->
+                            <div
+                                class="game9-card game9-drag-card is-text"
+                                :class="{ dragging: isDragging('txt', col), selected: isSelected('txt', col) }"
+                                :style="dragStyle('txt', col)"
+                                data-drop="txt"
+                                :data-col="col"
+                                @pointerdown="onDragStart($event, 'txt', col)"
+                            >
+                                <span class="game9-card-text">{{ pairOf(txtOrder[col]).text }}</span>
+                                <span v-if="levelDone" class="game9-card-check" aria-hidden="true">
+                                    <img :src="checkCircleUrl" alt="" />
+                                </span>
+                            </div>
                         </div>
                     </div>
-                </div>
 
-                <div
-                    v-if="pairFeedback"
-                    class="game9-feedback"
-                    :class="pairFeedback.kind === 'ok' ? 'is-ok' : 'is-fail'"
-                >
-                    {{ pairFeedback.text }}
-                </div>
+                    <!-- Rückmeldung nach „Absenden“ (ui/FeedbackToast wie
+                         Level 1; Mock 5959: rot „4 der Bilder falsch
+                         zugeordnet.“) — Tausch räumt wieder auf -->
+                    <div v-if="pairFeedback" class="game9-toast-slot">
+                        <FeedbackToast :kind="pairFeedback.kind" :text="pairFeedback.text" />
+                    </div>
 
-                <BaseButton
-                    v-if="!levelDone"
-                    class="game9-cta"
-                    variant="primary"
-                    size="md"
-                    :disabled="!!dragging"
-                    @click="checkPairs"
-                >
-                    Überprüfen
-                </BaseButton>
-
-                <!-- Level geschafft: Auflösung + Weiter -->
-                <div v-if="levelDone" class="game9-level-done game9-level-done--flow">
-                    <strong>
-                        ✅ Level {{ currentLevel.id }} geschafft — alle
-                        {{ game9Data.pairs.length }} Paare nach
-                        {{ attempts }} {{ attempts === 1 ? "Versuch" : "Versuchen" }}!
-                    </strong>
-                    <p>{{ currentLevel.rule }}</p>
-                    <BaseButton class="game9-cta" variant="primary" size="md" @click="nextStep">
-                        Weiter zu Level {{ currentLevel.id + 1 }}
+                    <!-- CTA unten (Mock: „Absenden“, y 942) — nach dem Erfolg
+                         „Nächstes Level“ an derselben Stelle; kein Popup -->
+                    <BaseButton
+                        v-if="levelDone"
+                        class="game9-l1-cta"
+                        variant="primary"
+                        @click="nextStep"
+                    >
+                        Nächstes Level
                     </BaseButton>
-                </div>
+                    <BaseButton
+                        v-else
+                        class="game9-l1-cta"
+                        variant="primary"
+                        :disabled="!!dragging"
+                        @click="checkPairs"
+                    >
+                        Absenden
+                    </BaseButton>
                 </div>
             </template>
 
-            <!-- ── Level 3: Objekte umranden (Vollfläche in der Bühne) ── -->
+            <!-- ── Level 3: Objekte umranden (1:1-Bühne nach Mock
+                 figcraft://node/5991 — Nutzer-Zuschnitt, 7 Töpfe) ── -->
             <template v-else>
-                <div class="game9-l2l3-wrap">
-                <h2>Umrande das Objekt!</h2>
-                <p class="game9-task">{{ scene.task }}</p>
+                <div class="game9-l1-stage">
+                    <!-- Aufgabe (Mock: Satz oben mittig, y 76, 30 px Bold) -->
+                    <h2 class="game9-l1-task game9-l3-task">{{ scene.task }}</h2>
 
-                <div class="game9-stage">
-                    <svg
-                        ref="svgRef"
-                        class="game9-svg game9-annotate"
-                        :viewBox="`0 0 ${scene.viewW} ${scene.viewH}`"
-                        role="img"
-                        aria-label="Regal mit vielen Blumentöpfen"
-                        @pointerdown="onScenePointerDown"
-                    >
-                        <!-- Eigener Blumentopf-Foto-Slot -->
-                        <image
-                            v-if="imgOk[scene.file]"
-                            :href="scene.file"
-                            :xlink:href="scene.file"
-                            :width="scene.viewW"
-                            :height="scene.viewH"
-                            preserveAspectRatio="none"
-                        />
-                        <g v-if="!imgOk[scene.file]">
-                            <rect width="600" height="900" fill="#f2efe4" />
-                            <text
-                                x="300"
-                                y="450"
-                                text-anchor="middle"
-                                font-size="28"
-                                fill="#b45a33"
-                            >Bild fehlt</text>
-                        </g>
-
-                        <!-- Umrandete Töpfe: blauer Kasten + ✓ -->
-                        <g v-for="box in userBoxes" :key="'box-' + box.id" pointer-events="none">
-                            <rect
-                                :x="box.x"
-                                :y="box.y"
-                                :width="box.w"
-                                :height="box.h"
-                                rx="3"
-                                fill="rgba(11, 39, 198, 0.12)"
-                                stroke="#0b27c6"
-                                stroke-width="3"
-                            />
-                            <!-- Haken als Check-circle-Icon (FigCraft Node 209),
-                                 zentriert in der Box (26×26 wie vorher r=13) -->
+                    <!-- Foto (Mock: 823×645,67 an x 538,5 / y 177, r 20) —
+                         zugeschnitten, damit nichts runterscrollt -->
+                    <div class="game9-annotate-frame">
+                        <svg
+                            ref="svgRef"
+                            class="game9-svg game9-annotate"
+                            :viewBox="`0 0 ${scene.viewW} ${scene.viewH}`"
+                            role="img"
+                            aria-label="Regal mit sieben Blumentöpfen"
+                            @pointerdown="onScenePointerDown"
+                        >
+                            <!-- Eigener Blumentopf-Foto-Slot -->
                             <image
-                                :href="checkCircleUrl"
-                                :xlink:href="checkCircleUrl"
-                                :x="box.x + box.w / 2 - 13"
-                                :y="box.y + box.h / 2 - 13"
-                                width="26"
-                                height="26"
+                                v-if="imgOk[scene.file]"
+                                :href="scene.file"
+                                :xlink:href="scene.file"
+                                :width="scene.viewW"
+                                :height="scene.viewH"
+                                preserveAspectRatio="none"
                             />
-                        </g>
+                            <g v-else>
+                                <rect :width="scene.viewW" :height="scene.viewH" fill="#f2efe4" />
+                                <text
+                                    :x="scene.viewW / 2"
+                                    :y="scene.viewH / 2"
+                                    text-anchor="middle"
+                                    font-size="28"
+                                    fill="#b45a33"
+                                >Bild fehlt</text>
+                            </g>
 
-                        <!-- Live gezogenes Rechteck -->
-                        <rect
-                            v-if="drawRect"
-                            :x="drawRect.x"
-                            :y="drawRect.y"
-                            :width="drawRect.w"
-                            :height="drawRect.h"
-                            fill="rgba(255, 255, 255, 0.15)"
-                            stroke="#fff"
-                            stroke-width="2.5"
-                            stroke-dasharray="6 5"
-                            pointer-events="none"
-                        />
+                            <!-- Umrandete Töpfe: blauer Kasten + ✓ -->
+                            <g v-for="box in userBoxes" :key="'box-' + box.id" pointer-events="none">
+                                <rect
+                                    :x="box.x"
+                                    :y="box.y"
+                                    :width="box.w"
+                                    :height="box.h"
+                                    rx="3"
+                                    fill="rgba(11, 39, 198, 0.12)"
+                                    stroke="#0b27c6"
+                                    stroke-width="3"
+                                />
+                                <!-- Haken als Check-circle-Icon (FigCraft Node 209),
+                                     zentriert in der Box (26×26 wie vorher r=13) -->
+                                <image
+                                    :href="checkCircleUrl"
+                                    :xlink:href="checkCircleUrl"
+                                    :x="box.x + box.w / 2 - 13"
+                                    :y="box.y + box.h / 2 - 13"
+                                    width="26"
+                                    height="26"
+                                />
+                            </g>
 
-                        <!-- Fehl-Rechteck: blinkt kurz rot -->
-                        <rect
-                            v-if="wrongRect"
-                            :x="wrongRect.x"
-                            :y="wrongRect.y"
-                            :width="wrongRect.w"
-                            :height="wrongRect.h"
-                            rx="3"
-                            fill="rgba(224, 103, 60, 0.18)"
-                            stroke="#e0673c"
-                            stroke-width="3"
-                            pointer-events="none"
-                        />
-                    </svg>
+                            <!-- Live gezogenes Rechteck -->
+                            <rect
+                                v-if="drawRect"
+                                :x="drawRect.x"
+                                :y="drawRect.y"
+                                :width="drawRect.w"
+                                :height="drawRect.h"
+                                fill="rgba(255, 255, 255, 0.15)"
+                                stroke="#fff"
+                                stroke-width="2.5"
+                                stroke-dasharray="6 5"
+                                pointer-events="none"
+                            />
 
-                    <!-- Level geschafft -->
-                    <div v-if="levelDone" class="game9-level-done">
-                        <strong>
-                            ✅ Level {{ currentLevel.id }} geschafft — alle
-                            {{ pots.length }} Blumentöpfe umrandet
-                            <template v-if="wrongClicks"> ({{ wrongClicks }} {{ wrongClicks === 1 ? "Fehlversuch" : "Fehlversuche" }})</template>!
-                        </strong>
-                        <p>{{ currentLevel.rule }}</p>
-                        <BaseButton class="game9-cta" variant="primary" size="md" @click="finish">
-                            Weiter
-                        </BaseButton>
+                            <!-- Fehl-Rechteck: blinkt kurz rot -->
+                            <rect
+                                v-if="wrongRect"
+                                :x="wrongRect.x"
+                                :y="wrongRect.y"
+                                :width="wrongRect.w"
+                                :height="wrongRect.h"
+                                rx="3"
+                                fill="rgba(224, 103, 60, 0.18)"
+                                stroke="#e0673c"
+                                stroke-width="3"
+                                pointer-events="none"
+                            />
+                        </svg>
                     </div>
-                </div>
 
-                <div class="game9-status">
-                    Umrandet: {{ foundIds.length }} von {{ pots.length }}
-                    <template v-if="wrongClicks"> · Fehlversuche: {{ wrongClicks }}</template>
-                </div>
+                    <!-- Rückmeldung (ui/FeedbackToast wie Level 1/2; Mock
+                         5991: grün „Alle 7 Blumentöpfe umrandet!“) — ein
+                         neuer Zug räumt wieder auf -->
+                    <div v-if="sceneFeedback" class="game9-toast-slot">
+                        <FeedbackToast :kind="sceneFeedback.kind" :text="sceneFeedback.text" />
+                    </div>
 
-
+                    <!-- CTA (Mock: „Abschließen“, 230×79, y 942): prüft,
+                         solange Töpfe fehlen; nach dem grünen Toast
+                         beendet der Klick das Spiel -->
+                    <BaseButton
+                        class="game9-l1-cta"
+                        variant="primary"
+                        @click="submitScene"
+                    >
+                        Abschließen
+                    </BaseButton>
                 </div>
             </template>
         </div>
@@ -762,10 +787,6 @@ onBeforeUnmount(() => {
     color: var(--pp-accent);
     font-weight: 600;
     letter-spacing: -0.3px;
-}
-
-.game9-cta {
-    margin-top: 14px;
 }
 
 /* ── Startscreen: 1:1-Bühne wie bei Game 2/3/4/6/7/8 ──
@@ -921,6 +942,11 @@ onBeforeUnmount(() => {
     letter-spacing: -0.011em; /* Mock -1,1 % */
 }
 
+/* Level 3: Mock-Satz ist Bold (Level 1/2 Medium, Mock 5996) */
+.game9-root h2.game9-l3-task {
+    font-weight: 700;
+}
+
 /* 3×3-Raster: Zentrierung über left/right + margin statt translateX —
    die Kacheln haben einen Hover-Lift (Game-4-Lektion) */
 .game9-captcha-grid {
@@ -1026,56 +1052,45 @@ onBeforeUnmount(() => {
     z-index: 2;
 }
 
-/* Level 2/3: Vollfläche rechts der Navigationssäule, intern scrollbar —
-   links bleibt das Mock-Spatium der Säule frei (Level-3-Label endet
-   bei ~x 315 = 29,2 cqh) */
-.game9-l2l3-wrap {
-    position: absolute;
-    inset: 0;
-    box-sizing: border-box;
-    overflow-y: auto;
-    padding: 2.778cqh 2cqh 2cqh 31.481cqh;
-}
-
-.game9-feedback {
-    max-width: 560px;
-    margin: 12px auto 0;
-    padding: 8px 14px;
-    border-radius: 12px;
-    font-size: 13.5px;
-    text-align: center;
-}
-
-.game9-feedback.is-ok {
-    border: 1.5px solid #0b27c6;
-    background: rgba(11, 39, 198, 0.07);
-    color: #0b27c6;
-}
-
-.game9-feedback.is-fail {
-    border: 1.5px solid var(--pp-accent);
-    background: #ffece3;
-    color: #c4552e;
-}
-
-/* ── Level 2: Zuordnungs-Brett (Drag & Swap) ──
-   Fünf Spalten: oben Bild, unten Text — richtig ist die Spalte, deren
-   Bild und Text zusammengehören. Gezogen wird mit Pointer-Events; die
-   gezogene Karte bekommt pointer-events: none, damit elementFromPoint
-   das Ziel darunter findet. Tausch-Ziel ist immer eine Karte in
-   derselben Reihe. */
+/* ── Level 2: Zuordnungs-Brett (Drag & Swap) auf der 1:1-Bühne
+   (Mock figcraft://node/5959) ──
+   Fünf Spalten: oben Bild (y 184,5, 204 px, r 10), unten Beschreibungs-
+   karte (y 399, 204 px, weiß, Rand #4A4441, r 9,4). Richtig ist die
+   Spalte, deren Bild und Text zusammengehören; getauscht wird per
+   Klick oder Drag, geprüft wird über „Absenden“ (y 942). Gezogen wird
+   mit Pointer-Events; die gezogene Karte bekommt pointer-events: none,
+   damit elementFromPoint das Ziel darunter findet. Tausch-Ziel ist
+   immer eine Karte in derselben Reihe. */
 .game9-pairs-board {
+    position: absolute;
+    top: 17.086cqh; /* 184,53/10,8 */
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    width: fit-content;
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 10px;
-    max-width: 850px;
-    margin: 0 auto 14px;
+    grid-template-columns: repeat(5, 18.884cqh); /* 203,95 px */
+    column-gap: 1.511cqh; /* 16,3 px */
+}
+
+/* Mechanik-Hinweis (nicht im Mock — eine Zeile zwischen Aufgabe und
+   Brett, damit die Tausch-Steuerung verständlich bleibt) */
+.game9-l2-hint {
+    position: absolute;
+    top: 12.13cqh;
+    left: 0;
+    right: 0;
+    margin: 0;
+    font-family: var(--pp-body-font);
+    font-size: 1.667cqh; /* 18 px */
+    line-height: 1.3;
+    color: #a38f80;
 }
 
 .game9-pair-col {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 0.974cqh; /* Bildkante 388,5 → Kartenoberkante 399: 10,5 px */
     min-width: 0;
 }
 
@@ -1114,24 +1129,27 @@ onBeforeUnmount(() => {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 6px;
-    /* Quadratisch wie die 500×500-Bilder — so füllt jedes Bild die Karte */
+    width: 18.884cqh; /* 203,95 px — Mock-Kachel */
     aspect-ratio: 1 / 1;
     padding: 0;
-    border: 2.5px solid #d9c9bd;
-    border-radius: 14px;
+    /* Bildkarte: Mock randlos (r 10); unsichtbarer Rand gibt der
+       blauen Auswahl-Umrandung Raum, ohne das Mock-Bild zu ändern */
+    border: 0.185cqh solid transparent;
+    border-radius: 0.926cqh; /* 10 px */
     background: #fff;
     cursor: pointer;
     overflow: hidden;
     text-align: center;
     transition:
-        border-color 0.15px ease,
-        transform 0.15px ease,
-        box-shadow 0.15px ease;
+        border-color 0.15s ease,
+        transform 0.15s ease,
+        box-shadow 0.15s ease;
 }
 
-.game9-card.is-img {
-    padding: 0;
+.game9-card.is-text {
+    border-color: #4a4441; /* Mock: 2 px dunkler Rand */
+    border-radius: 0.873cqh; /* 9,4 px */
+    padding: 0.926cqh; /* 10 px Innenabstand für die Beschreibung */
 }
 
 .game9-card img {
@@ -1143,54 +1161,38 @@ onBeforeUnmount(() => {
     pointer-events: none;
 }
 
-/* Textkarten behalten Innenabstand für die Beschreibung */
-.game9-card.is-text {
-    padding: 10px;
-}
-
 .game9-card-fallback {
-    font-size: 44px;
+    font-size: 4.444cqh; /* 48 px */
     line-height: 1;
 }
 
+/* Mock „Auflösung“: 24 px Semi Bold, #2B2B2B, zentriert */
 .game9-card-text {
     font-family: var(--pp-body-font);
-    font-size: 13.5px;
-    line-height: 1.4;
-    color: #4a382e;
+    font-weight: 600;
+    font-size: 2.222cqh;
+    line-height: 1.3;
+    color: #2b2b2b;
 }
 
 .game9-card:hover:not(:disabled) {
-    transform: translateY(-3px);
-    box-shadow: 0 4px 10px rgba(74, 56, 46, 0.12);
+    transform: translateY(-2px);
 }
 
 /* Karten-Häkchen: Check-circle-Icon (FigCraft Node 209) — der blaue
    Kreis mit weißem Haken ist im Icon selbst enthalten. */
 .game9-card-check {
     position: absolute;
-    top: 6px;
-    right: 8px;
-    width: 22px;
-    height: 22px;
+    top: 0.556cqh; /* 6 px */
+    right: 0.741cqh; /* 8 px */
+    width: 2.222cqh; /* 24 px */
+    height: 2.222cqh;
 }
 
 .game9-card-check img {
     display: block;
     width: 100%;
     height: 100%;
-}
-
-.game9-status {
-    max-width: 680px;
-    margin: 12px auto 0;
-    padding: 5px 12px;
-    border: 1px dashed #e3c3ae;
-    border-radius: 10px;
-    background: #fdf8f3;
-    font-weight: 600;
-    text-align: center;
-    font-size: 13.5px;
 }
 
 @keyframes game9-shake {
@@ -1209,21 +1211,24 @@ onBeforeUnmount(() => {
     }
 }
 
-/* ── Level 3: Annotationsszene (Hochformat) ── */
-.game9-stage {
-    position: relative;
-    max-width: 560px;
-    margin: 0 auto;
-    border: 1px solid var(--pp-pill);
-    border-radius: 18px;
-    background: #fdf8f3;
+/* ── Level 3: Annotationsszene auf der Bühne (Mock figcraft://node/5991:
+   Foto 823×645,67 an x 538,5 / y 177, r 20 — Nutzer-Zuschnitt, damit
+   nichts runterscrollen muss) ── */
+.game9-annotate-frame {
+    position: absolute;
+    top: 16.389cqh; /* 177/10,8 */
+    left: 49.861cqh; /* 538,5/10,8 */
+    width: 76.204cqh; /* 823 px */
+    height: 59.784cqh; /* 645,67 px */
+    border-radius: 1.852cqh; /* 20 px */
     overflow: hidden;
+    background: #f2efe4;
 }
 
 .game9-svg {
     display: block;
     width: 100%;
-    height: auto;
+    height: 100%;
 }
 
 /* Rechtecke aufziehen: Fadenkreuz, kein Text-Markieren beim Ziehen */
@@ -1232,71 +1237,5 @@ onBeforeUnmount(() => {
     touch-action: none;
     user-select: none;
     -webkit-user-select: none;
-}
-
-.game9-marker-pulse {
-    animation: game9-pulse 1.6px ease-in-out infinite;
-    transform-box: fill-box;
-    transform-origin: center;
-}
-
-@keyframes game9-pulse {
-    0%,
-    100% {
-        transform: scale(1);
-        opacity: 1;
-    }
-    50% {
-        transform: scale(1.15);
-        opacity: 0.75;
-    }
-}
-
-.game9-level-done {
-    position: absolute;
-    left: 50%;
-    bottom: 14px;
-    transform: translateX(-50%);
-    width: min(520px, calc(100% - 32px));
-    padding: 12px 16px;
-    border: 1px solid var(--pp-pill);
-    border-left: 4px solid var(--pp-accent);
-    border-radius: 14px;
-    background: #ffece3;
-    text-align: left;
-    z-index: 2;
-}
-
-.game9-level-done strong {
-    display: block;
-    margin-bottom: 4px;
-    color: #c4552e;
-    font-family: var(--pp-heading-font);
-    font-weight: 700;
-}
-
-.game9-level-done p {
-    margin: 0 0 2px;
-    font-size: 12.5px;
-    line-height: 1.45;
-    color: #6b4a3a;
-}
-
-/* Fluss-Variante (Level 1/2): normal im Textfluss statt absolut */
-.game9-level-done--flow {
-    position: static;
-    transform: none;
-    width: min(680px, 100%);
-    margin: 12px auto 0;
-}
-
-@media (max-width: 760px) {
-    .game9-pairs-board {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .game9-captcha-grid {
-        max-width: 100%;
-    }
 }
 </style>

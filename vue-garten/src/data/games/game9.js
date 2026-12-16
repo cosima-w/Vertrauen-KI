@@ -40,60 +40,71 @@ export const game9Data = {
         ],
     },
     // ── Level 2: Bild ↔ Beschreibung (eigene Illustrationen L2_*) ──
+    // Aufgabe/Toasts nach Mock figcraft://node/5959 („Absenden“ unten,
+    // roter Toast „4 der Bilder falsch zugeordnet.“); der Hinweis erklärt
+    // nur die Tausch-Steuerung (kein Erklärungstext — Nutzerwunsch)
+    matching: {
+        task: "Ordne jedes Bild der passende Beschreibung zu",
+        hint: "Klicke zwei Karten derselben Reihe nacheinander an oder ziehe eine Karte auf die andere, um sie zu tauschen.",
+        okText: "Super! Du hast Level 2 geschafft.",
+        failText: (wrong) => `${wrong} der Bilder falsch zugeordnet.`,
+    },
     pairs: [
         {
             id: "coffee",
             file: "images/game9/L2_Kaffee.png",
             fallback: "☕",
             label: "Kaffeetasse",
-            text: "Ein guter Start in den Tag.",
+            text: "Ein guter Start in den Tag",
         },
         {
             id: "banana",
             file: "images/game9/L2_Banane.png",
             fallback: "🍌",
             label: "Banane",
-            text: "Für den schneller Hunger.",
+            text: "Für den Hunger zwischendurch",
         },
         {
             id: "sunset",
             file: "images/game9/L2_Sonnenuntergang.png",
             fallback: "🌅",
             label: "Sonnenuntergang",
-            text: "Stimmungsvolles Licht.",
+            text: "Stimmungs\u00ADvolles Licht",
         },
         {
             id: "bike",
             file: "images/game9/L2_Fahrrad.png",
             fallback: "🚲",
             label: "Fahrrad",
-            text: "Ein umweltfreundliches Fortbewegungsmittel.",
+            text: "Ein umwelt\u00ADfreundliches Fortbewegungs\u00ADmittel",
         },
         {
             id: "pizza",
             file: "images/game9/L2_Pizza.png",
             fallback: "🍕",
             label: "Pizza",
-            text: "Ein beliebtes italienisches Gericht.",
+            text: "Ein beliebtes italienisches Gericht",
         },
     ],
     // ── Level 3: Objekte markieren (Annotation) — Blumentöpfe umranden ──
+    // Foto: Nutzer-Zuschnitt (nur die zwei unteren Regalböden, 7 Töpfe —
+    // die Kanne mit Sukkulente zählt bewusst NICHT als Blumentopf),
+    // Mock figcraft://node/5991: 823×645,67 an x 538,5 / y 177, r 20
     scene: {
         task: "Ziehe mit der Maus ein Rechteck um jeden Blumentopf!",
         file: "images/game9/blumentopf.jpg",
-        // Bounding-Boxes der Blumentöpfe als Anteil an Breite/Höhe
-        // (x/y = linke obere Ecke). Auf das Foto abgestimmt.
+        // Bounding-Boxes der 7 Blumentöpfe als Anteil an Breite/Höhe
+        // (x/y = linke obere Ecke) — auf den Zuschnitt kalibriert; die
+        // Kästen fassen Topf + wenig Kopfraum, damit sowohl „nur Topf“
+        // als auch „Topf mit Pflanze“ als Treffer zählt
         pots: [
-            { id: "haengend", x: 0.45, y: 0.19, w: 0.26, h: 0.16 },  // hängender Topf
-            { id: "terracotta-oben", x: 0.65, y: 0.27, w: 0.15, h: 0.11 }, // Terrakotta hinter dem hängenden Topf
-            { id: "blau-oben", x: 0.8, y: 0.3, w: 0.16, h: 0.08 },   // blauer Topf mit Sukkulente
-            { id: "lila", x: 0.17, y: 0.52, w: 0.17, h: 0.1 },       // lila Topf mit Sukkulente
-            { id: "gruen", x: 0.35, y: 0.545, w: 0.12, h: 0.06 },    // grüner Topf
-            { id: "gelb", x: 0.52, y: 0.53, w: 0.13, h: 0.08 },      // gelber Ziertopf
-            { id: "klein-links", x: 0.05, y: 0.79, w: 0.1, h: 0.08 }, // kleiner dunkler Topf
-            { id: "dunkelgruen", x: 0.22, y: 0.77, w: 0.16, h: 0.1 }, // dunkelgrüner Topf
-            { id: "terracotta-aloe", x: 0.43, y: 0.76, w: 0.2, h: 0.12 }, // Terrakotta-Topf mit Aloe
-            { id: "blau-unten", x: 0.75, y: 0.76, w: 0.17, h: 0.11 }, // blauer Topf rechts unten
+            { id: "lila", x: 0.176, y: 0.255, w: 0.176, h: 0.143 },        // lila Topf mit Sukkulente (obere Ablage)
+            { id: "kaktus", x: 0.374, y: 0.193, w: 0.128, h: 0.201 },      // grüner Topf mit Kaktus
+            { id: "hellgruen", x: 0.525, y: 0.178, w: 0.167, h: 0.221 },   // hellgrüner Topf mit Sukkulenten
+            { id: "klein-links", x: 0.033, y: 0.727, w: 0.131, h: 0.178 }, // kleiner dunkler Topf links unten
+            { id: "dunkelgruen", x: 0.234, y: 0.588, w: 0.194, h: 0.333 }, // dunkelgrüner Geranien-Topf
+            { id: "terracotta", x: 0.447, y: 0.619, w: 0.249, h: 0.344 },  // Terrakotta-Topf mit Aloe
+            { id: "blau-rechts", x: 0.778, y: 0.611, w: 0.179, h: 0.321 }, // blauer Topf rechts unten
         ],
         // Rechtecke kleiner als dieser Wert (in ViewBox-px) gelten als
         // Klick/Frickel und werden ignoriert
@@ -102,23 +113,19 @@ export const game9Data = {
         // der Topffläche überlappen und darf nicht beliebig groß sein
         hitShare: 0.55,
         sizeShare: 3.5,
-        // SVG-ViewBox der Suchszene (Hochformat, passend zum Foto 2:3)
-        viewW: 600,
-        viewH: 900,
+        // SVG-ViewBox passend zum Foto (Querformat 823×646)
+        viewW: 823,
+        viewH: 646,
+        // Erfolg nach Mock 5991 („Alle 7 Blumentöpfe umrandet!“);
+        // „Abschließen“ zu früh → roter Toast mit der fehlenden Anzahl
+        okText: "Alle 7 Blumentöpfe umrandet!",
+        failText: (missing) =>
+            `Noch nicht ganz: ${missing} ${missing === 1 ? "Blumentopf fehlt" : "Blumentöpfe fehlen"} noch.`,
     },
-    // Auflösung nach jedem Level
+    // Drei Level — ohne Erklärungstexte (Nutzerwunsch: nur Toast + Button)
     levels: [
-        {
-            id: 1,
-            rule: "Was dahintersteckt: CAPTCHA-Antworten werden doppelt genutzt. Sie prüfen, ob du ein Mensch bist, und labeln gleichzeitig Bilder (Hausnummern, Ampeln, Preise …) als Trainingsdaten.",
-        },
-        {
-            id: 2,
-            rule: "Was dahintersteckt: Bildbeschreibungen entstehen millionenfach durch menschliche Handarbeit. Genau diese Beschreibungen brauchen KI-Modelle im Training.",
-        },
-        {
-            id: 3,
-            rule: "Was dahintersteckt: Objekte markieren ist Handarbeit. Menschen zeichnen Rahmen um einzelne Objekte in Bildern. Erst diese mühsame Arbeit macht es KI-Möglich, Objekte selbstständig zu erkennen.",
-        },
+        { id: 1 },
+        { id: 2 },
+        { id: 3 },
     ],
 }

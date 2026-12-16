@@ -33,12 +33,14 @@ defineProps({
     animation: feedback-toast-in 0.25s ease-out;
 }
 
-/* Mock „Rectangle 54“: korrekt #DCFCE7, sonst #FFE3E3 */
+/* Mock „Rectangle 54“: korrekt #DCFCE7, sonst #FFE3E3 — Game 9 nennt
+   die rote Variante „fail“, Game 10 „miss“ (beide erlaubt) */
 .feedback-toast.ok {
     background: #dcfce7;
 }
 
-.feedback-toast.miss {
+.feedback-toast.miss,
+.feedback-toast.fail {
     background: #ffe3e3;
 }
 
