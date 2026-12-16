@@ -458,7 +458,7 @@ defineExpose({ start })
                     ↩ Neue Runde
                 </BaseButton>
                 <BaseButton variant="primary" size="md" @click="finish">
-                    Abschließen ✅
+                    Abschließen
                 </BaseButton>
             </div>
         </div>

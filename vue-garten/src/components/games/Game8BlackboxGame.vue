@@ -480,7 +480,7 @@ onBeforeUnmount(() => {
                     Nochmal spielen
                 </BaseButton>
                 <BaseButton class="game8-cta" variant="primary" size="md" @click="finish">
-                    Abschließen ✅
+                    Abschließen
                 </BaseButton>
             </div>
         </div>

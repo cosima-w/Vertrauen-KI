@@ -437,7 +437,7 @@ function finish() {
 
             <div class="ptn-actions">
                 <button class="game-button" type="button" @click="restart">Nochmal spielen</button>
-                <button class="game-button" type="button" @click="finish">Abschließen ✅</button>
+                <button class="game-button" type="button" @click="finish">Abschließen</button>
             </div>
         </div>
     </div>
