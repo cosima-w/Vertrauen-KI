@@ -2,6 +2,7 @@
 import { ref, computed } from "vue"
 import "@/assets/game-shared.css"
 import BaseButton from "@/components/ui/BaseButton.vue"
+import BackButton from "@/components/ui/BackButton.vue"
 import FeedbackToast from "@/components/ui/FeedbackToast.vue"
 import Game1StartScreen from "./Game1StartScreen.vue"
 import { game1Data } from "@/data/games/game1"
@@ -16,7 +17,10 @@ const revealed = ref(false)
 const chosen = ref(null)
 const newTokenKey = ref(null)
 const roundPicks = ref([])
-const targetHits = ref(0)
+
+// Level-Navigation (Kanon Game 5/8/9): Freischaltungen gelten nur
+// innerhalb der Sitzung, Start bei Level 1.
+const unlocked = ref(1)
 
 // Runden-Ende: Kanon Game 9 — die Bühne hält an, der Weiter-Button
 // wird durch „Nächstes Level“ ersetzt und der Rückmelde-Toast
@@ -50,6 +54,15 @@ const totalSteps = computed(() =>
 const currentPicks = computed(() => roundPicks.value[currentRound.value] || [])
 const isLastRound = computed(() => currentRound.value === game1Data.rounds.length - 1)
 
+// Gesamt-Treffer immer aus den Runden-Picks abgeleitet — so stimmen
+// die Stats auch, wenn man per Level-Chip eine Runde wiederholt
+const targetHits = computed(() =>
+    roundPicks.value.reduce(
+        (sum, picks) => sum + (picks || []).filter((pick) => pick.isTarget).length,
+        0,
+    ),
+)
+
 // Panorama-Modus: Der Startscreen hängt außerhalb im Panorama
 // (Game1Panorama) – mit skipIntro startet die Komponente direkt in Runde 1.
 if (props.skipIntro) {
@@ -77,12 +90,24 @@ const finalQuote = computed(() => {
 })
 
 function startRounds() {
-    currentRound.value = 0
-    targetHits.value = 0
+    // Einstieg auf dem höchsten freigeschalteten Level (Kanon Game 8)
     roundPicks.value = []
     newTokenKey.value = null
+    enterLevel(unlocked.value - 1)
+}
+
+// ── Navigation (Kanon Game 5/8): Level-Chips + „← zur Intro“ ──
+function enterLevel(index) {
+    if (index < 0 || index >= game1Data.rounds.length) return
+    if (index + 1 > unlocked.value) return
     clearRoundFeedback()
+    currentRound.value = index
     startRound()
+}
+
+function backToIntro() {
+    clearRoundFeedback()
+    view.value = "intro"
 }
 
 function startRound() {
@@ -93,11 +118,6 @@ function startRound() {
     roundDone.value = false
     roundPicks.value[currentRound.value] = []
     view.value = "step"
-}
-
-function nextRound() {
-    currentRound.value++
-    startRound()
 }
 
 function optionClasses(index) {
@@ -131,17 +151,18 @@ function choose(optionIndex) {
         isTarget: !!option.target,
         targetWord: targetOption ? targetOption.word.trim() : "",
     })
-
-    if (option.target) {
-        targetHits.value++
-    }
 }
 
 function nextStep() {
     // Letzte Wahl der Runde: hier anhalten (Auflösung bleibt sichtbar),
-    // Rückmelde-Toast + „Nächstes Level“ an derselben Stelle (Game 9)
+    // nächste Stufe freischalten (Kanon Game 8), Rückmelde-Toast +
+    // „Nächstes Level“ an derselben Stelle
     if (currentStep.value + 1 >= currentRoundData.value.steps.length) {
         roundDone.value = true
+        const next = Math.min(game1Data.rounds.length, currentRound.value + 2)
+        if (next > unlocked.value) {
+            unlocked.value = next
+        }
         showRoundToast(currentRound.value)
         return
     }
@@ -154,13 +175,13 @@ function nextStep() {
 }
 
 function continueRound() {
-    clearRoundFeedback()
     if (isLastRound.value) {
         // Letzte Runde fertig — direkt zum Ergebnis
+        clearRoundFeedback()
         view.value = "final"
         return
     }
-    nextRound()
+    enterLevel(currentRound.value + 1)
 }
 
 function roundMatches(roundIndex) {
@@ -178,6 +199,25 @@ function roundMatches(roundIndex) {
         </div>
 
         <div v-else-if="view === 'step'" class="game-screen game1-step">
+            <!-- Kopfzeile (Kanon Game 5/11): klickbare Level-Chips links,
+                 „← Zur Intro“ rechts — Freischalten per Rundenabschluss -->
+            <div class="game1-header-row">
+                <div class="game1-level-chips">
+                    <button
+                        v-for="(round, index) in game1Data.rounds"
+                        :key="round.target"
+                        type="button"
+                        class="game1-chip"
+                        :class="{ current: index === currentRound, locked: index + 1 > unlocked }"
+                        :disabled="index + 1 > unlocked"
+                        @click="enterLevel(index)"
+                    >
+                        Level {{ index + 1 }}
+                    </button>
+                </div>
+                <BackButton label="Zur Intro" @click="backToIntro" />
+            </div>
+
             <div class="token-prompt-card">
                 <div class="token-prompt-label">Zielsatz – bastle ihn nach</div>
                 <p class="token-prompt-text">{{ currentRoundData.target }}</p>
@@ -297,7 +337,49 @@ function roundMatches(roundIndex) {
     color: #4a382e;
 }
 
-/* Runden-Rückmeldung + „Nächstes Level“ (Kanon Game 9): Der Toast
+/* ── Kopfzeile (Kanon Game 5/11): Level-Chips + Zurück-Pille ── */
+.game1-header-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.game1-level-chips {
+    display: flex;
+    gap: 6px;
+    flex: 1;
+    flex-wrap: wrap;
+}
+
+.game1-chip {
+    padding: 5px 12px;
+    border: 1.5px solid var(--pp-pill);
+    border-radius: 999px;
+    background: #fff;
+    color: #b45a33;
+    font-family: var(--pp-heading-font);
+    font-weight: 700;
+    font-size: 12.5px;
+    cursor: pointer;
+}
+
+.game1-chip:hover:not(:disabled) {
+    background: #ffece3;
+}
+
+.game1-chip.current {
+    border-color: var(--pp-accent);
+    background: var(--pp-accent);
+    color: #fff;
+}
+
+.game1-chip.locked {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/* ── Runden-Rückmeldung + „Nächstes Level“ (Kanon Game 9): Der Toast
    steht unten am Content-Ende direkt über dem Button. Game 1 hat
    keine cqh-Bühne (Fluss-Layout) — die Pille läuft daher im
    px-Maßstab des .game-root-Texttokens statt 2,5cqh. */
