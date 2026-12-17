@@ -30,7 +30,7 @@ function showRoundToast(roundIndex) {
     const perfect = picks.length > 0 && hits === picks.length
     toast.value = {
         kind: perfect ? "ok" : "miss",
-        text: `${game1Data.rounds[roundIndex].icon} Runde ${roundIndex + 1}: ${hits} von ${picks.length} Tokens am Zielsatz`,
+        text: `Runde ${roundIndex + 1}: ${hits} von ${picks.length} Tokens am Zielsatz`,
     }
 }
 
@@ -180,7 +180,7 @@ function roundMatches(roundIndex) {
         <div v-else-if="view === 'step'" class="game-screen game1-step">
             <div class="token-prompt-card">
                 <div class="token-prompt-label">Zielsatz – bastle ihn nach</div>
-                <p class="token-prompt-text">{{ currentRoundData.icon }} {{ currentRoundData.target }}</p>
+                <p class="token-prompt-text">{{ currentRoundData.target }}</p>
             </div>
 
             <div class="token-answer-card">
@@ -232,7 +232,7 @@ function roundMatches(roundIndex) {
 
             <template v-if="revealed">
                 <div v-if="currentStepData.options[chosen].p <= 10" class="token-rare-hint">
-                    ⚡ Sehr unwahrscheinliche Wahl – seltene Tokens lenken die Antwort in
+                    Sehr unwahrscheinliche Wahl – seltene Tokens lenken die Antwort in
                     unerwartete Richtungen.
                 </div>
 
@@ -252,7 +252,6 @@ function roundMatches(roundIndex) {
         </div>
 
         <div v-else class="game-screen game1-final">
-            <div class="game-icon">✅</div>
             <h2>Deine Sätze sind gebastelt</h2>
 
             <div
@@ -628,10 +627,6 @@ function roundMatches(roundIndex) {
 
 .game-screen p {
     font-family: var(--pp-body-font);
-}
-
-.game-icon {
-    font-size: 36px;
 }
 
 /* CTA-Button (BaseButton variant="primary"): Abstand wie beim alten .game-button */
