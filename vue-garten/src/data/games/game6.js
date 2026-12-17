@@ -75,14 +75,4 @@ export const game6Data = {
     },
 
     rounds: game6Rounds,
-
-    // --------------------------------------------------------
-    // Reflexions-Impulse (Screen 5, aufklappbar).
-    // --------------------------------------------------------
-    impulses: [
-        {
-            title: "Passt nicht manchmal mehr als eine Regel?",
-            text: "Je nach Bildern passen mehrere Sortierungen: Farbe, Motiv, Hintergrund. Du wählst die plausibelste – Modelle machen nichts anderes: Sie nehmen das Muster, das in den Trainingsdaten am häufigsten passt. Passen Daten zufällig gut zu einem falschen Muster, antwortet das Modell sicher und trotzdem falsch (siehe Game 1 und 2)."
-        }
-    ],
 }

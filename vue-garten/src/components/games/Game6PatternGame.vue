@@ -2,7 +2,6 @@
 import { ref, computed, onMounted, onBeforeUnmount } from "vue"
 import "@/assets/game-shared.css"
 import BaseButton from "@/components/ui/BaseButton.vue"
-import BackButton from "@/components/ui/BackButton.vue"
 import FeedbackToast from "@/components/ui/FeedbackToast.vue"
 import StartTitle from "@/components/ui/StartTitle.vue"
 import TaskBox from "@/components/ui/TaskBox.vue"
@@ -27,6 +26,8 @@ const checked = ref(false)
 const lastScore = ref(0)
 const solved = ref(game6Data.rounds.map(() => false))
 const startedRounds = ref(game6Data.rounds.map(() => false))
+// Höchstes freigeschaltete Level (1-basiert) — wie Game 8
+const unlocked = ref(1)
 
 const currentRound = computed(() => game6Data.rounds[roundIndex.value])
 const totalImages = computed(() => currentRound.value.images.length)
@@ -188,6 +189,7 @@ function checkSolution() {
     if (uniform(zoneGroups.A) && uniform(zoneGroups.B) && separated) {
         solved.value = solved.value.map((done, i) => (i === roundIndex.value ? true : done))
         checked.value = false
+        unlocked.value = Math.max(unlocked.value, roundIndex.value + 2)
     } else {
         // Teilscore: Bilder, die zur Mehrheits-Gruppe ihrer Zone gehören,
         // zählen als richtig zugeordnet.
@@ -217,28 +219,31 @@ function checkSolution() {
 
 function nextRound() {
     if (roundIndex.value < game6Data.rounds.length - 1) {
-        enterRound(roundIndex.value + 1)
+        const next = roundIndex.value + 1
+        // Begonnene (ggf. gelöste) Runden behalten ihren Stand
+        if (startedRounds.value[next]) {
+            roundIndex.value = next
+        } else {
+            enterRound(next)
+        }
     } else {
-        view.value = "reflection"
+        // Wie in den anderen Spielen: Der app-seitige Endscreen
+        // (TopicModal, endscreens.js Eintrag 6) zeigt die Reflexion.
+        finish()
     }
 }
 
-function backToLastRound() {
-    roundIndex.value = game6Data.rounds.length - 1
-    view.value = "round"
-}
-
-function restart() {
-    roundIndex.value = 0
-    placements.value = []
-    poolOrder.value = []
-    selectedTile.value = null
-    dragIndex.value = null
-    checked.value = false
-    lastScore.value = 0
-    solved.value = game6Data.rounds.map(() => false)
-    startedRounds.value = game6Data.rounds.map(() => false)
-    view.value = "intro"
+// Level-Spalte (Mock 6497): Freigeschaltete Level lassen sich anwählen —
+// begonnene Runden behalten ihren Stand (wie resumeOrEnterRound).
+function goToLevel(index) {
+    if (index < 0 || index >= game6Data.rounds.length) return
+    if (index + 1 > unlocked.value) return
+    if (startedRounds.value[index]) {
+        roundIndex.value = index
+        view.value = "round"
+    } else {
+        enterRound(index)
+    }
 }
 
 function finish() {
@@ -295,7 +300,7 @@ onBeforeUnmount(() => {
 
             <StartButton
                 v-if="solved.length > 0 && solved.every((done) => done)"
-                @click="view = 'reflection'"
+                @click="finish"
             >
                 Zur Reflexion
             </StartButton>
@@ -317,14 +322,20 @@ onBeforeUnmount(() => {
             </button>
 
             <!-- Level-Spalte (Mock: „Level 1/2/3“ an x 242, y 324/384/444;
-                 aktiv orange, inaktiv grau) -->
+                 klickbar wie in Game 8: aktuell orange, freigeschaltet
+                 #b45a33, gesperrt grau) -->
             <div class="g6-levels">
-                <span
+                <button
                     v-for="(round, i) in game6Data.rounds"
                     :key="round.id"
+                    type="button"
                     class="g6-level"
-                    :class="{ active: i === roundIndex }"
-                >Level {{ i + 1 }}</span>
+                    :class="{ current: i === roundIndex, locked: i + 1 > unlocked }"
+                    :disabled="i + 1 > unlocked"
+                    @click="goToLevel(i)"
+                >
+                    Level {{ i + 1 }}
+                </button>
             </div>
 
             <!-- Headline (Mock „Satz": 30 px Bold, Zeile 135 %, orange,
@@ -363,15 +374,11 @@ onBeforeUnmount(() => {
                         Alle Bilder haben eine Gruppe ✔
                     </div>
                 </template>
-                <!-- Gelöst: Der leere Pool zeigt die Auflösung — geheime
-                     Regel, Gruppen-Legende und Lektion -->
+                <!-- Gelöst: Der leere Pool zeigt nur den Regel-Satz
+                     (Nutzer: „nur ersten Satz zeigen“, ohne Icon, ohne
+                     Legende/Lektion) -->
                 <div v-else class="g6-reveal">
-                    <div class="g6-reveal-rule">🔑 Geheime Regel: {{ currentRound.rule }}</div>
-                    <div class="g6-legend">
-                        <span class="g6-chip">Gruppe A = {{ currentRound.groupA }}</span>
-                        <span class="g6-chip">Gruppe B = {{ currentRound.groupB }}</span>
-                    </div>
-                    <p class="g6-lesson">{{ currentRound.lesson }}</p>
+                    <p class="g6-reveal-rule">Geheime Regel: {{ currentRound.rule }}</p>
                 </div>
             </div>
 
@@ -460,6 +467,7 @@ onBeforeUnmount(() => {
             </BaseButton>
             <BaseButton
                 class="g6-btn g6-btn-check"
+                :class="{ 'g6-btn-solo': isSolved }"
                 variant="primary"
                 :disabled="!isSolved && !allAssigned"
                 @click="isSolved ? nextRound() : checkSolution()"
@@ -476,41 +484,6 @@ onBeforeUnmount(() => {
                     class="g6-tip-pop"
                     :text="currentRound.kiTip"
                 />
-            </div>
-        </div>
-
-        <div v-else-if="view === 'reflection'" class="game-screen game6-reflection">
-            <div class="ptn-header-row">
-                <BackButton label="Runde 3" @click="backToLastRound" />
-            </div>
-
-            <div class="game-icon">🧩</div>
-            <h2>Reflexion</h2>
-
-            <div class="token-learn-box warn">
-                <strong>⚠️ Das Wichtigste</strong>
-                KI-Modelle lernen Muster aus Trainingsdaten – nicht aus Regeln, die jemand
-                eintippt. Du hast es gerade selbst durchgespielt: Beispiele anschauen,
-                Hypothese bilden, prüfen, bei Fehlern umsortieren, erneut prüfen. Genau so
-                entsteht Vorhersage aus Daten: Das Muster steckt in den Beispielen – und
-                das Modell findet es nur, wenn es in den Daten deutlich genug enthalten
-                ist.
-            </div>
-
-            <div class="ptn-impulses">
-                <details
-                    v-for="(impulse, index) in game6Data.impulses"
-                    :key="index"
-                    class="ptn-impulse"
-                >
-                    <summary>{{ impulse.title }}</summary>
-                    <p>{{ impulse.text }}</p>
-                </details>
-            </div>
-
-            <div class="ptn-actions">
-                <button class="game-button" type="button" @click="restart">Nochmal spielen</button>
-                <button class="game-button" type="button" @click="finish">Abschließen</button>
             </div>
         </div>
     </div>
@@ -563,15 +536,6 @@ onBeforeUnmount(() => {
     height: 34.815cqh; /* 376/10,8 */
 }
 
-
-.ptn-header-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 10px;
-}
-
 /* ── Runde (Level-Screen, Mock figcraft://node/6497) ─────── */
 /* 1:1-Bühne wie Game 7: Alle Positionen sind Mock-px ÷ 10,8
    (1920×1080, 1 cqh = 10,8 Frame-px). Typo und Maße der Bausteine
@@ -622,16 +586,29 @@ onBeforeUnmount(() => {
 }
 
 .g6-level {
+    padding: 0;
+    border: none;
+    background: none;
     font-family: var(--pp-heading-font);
     font-weight: 700;
     font-size: 2.222cqh; /* 24/10,8 */
     line-height: 1;
     letter-spacing: 0.009cqh; /* Mock +0,1 px */
-    color: #a6a6a6;
+    color: #b45a33; /* freigeschaltet — wie die Level-Chips in Game 8 */
+    cursor: pointer;
 }
 
-.g6-level.active {
+.g6-level:hover:not(:disabled) {
     color: var(--pp-accent);
+}
+
+.g6-level.current {
+    color: var(--pp-accent);
+}
+
+.g6-level.locked {
+    color: #a6a6a6;
+    cursor: not-allowed;
 }
 
 /* Headline (Mock „Satz“: 30 px Bold, Zeile 135 %, orange,
@@ -726,36 +703,11 @@ onBeforeUnmount(() => {
 }
 
 .g6-reveal-rule {
+    margin: 0;
     font-size: 2.222cqh; /* 24/10,8 */
     font-weight: 600; /* Lora Semi Bold */
     line-height: 1.35;
     color: #332c29;
-}
-
-.g6-legend {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 0.741cqh; /* 8/10,8 */
-    margin-top: 1.111cqh; /* 12/10,8 */
-}
-
-.g6-chip {
-    border: 0.093cqh solid var(--pp-green);
-    border-radius: 999px;
-    padding: 0.278cqh 1.111cqh; /* 3/12 */
-    background: #fff;
-    font-size: 1.852cqh; /* 20/10,8 */
-    font-weight: 600;
-    color: #2f5b28;
-}
-
-.g6-lesson {
-    margin: 1.111cqh 0 0; /* 12/10,8 */
-    font-size: 1.852cqh; /* 20/10,8 */
-    font-style: italic;
-    line-height: 1.4;
-    color: #8a7a70;
 }
 
 /* Ablage-Zonen (Mock: 613×297 an 337/967, y 505, Radius 28,3,
@@ -887,6 +839,17 @@ onBeforeUnmount(() => {
     padding: 0 3.704cqh; /* 40/10,8 — Label 234 px in 314 */
 }
 
+/* Gelöst: Der Weiter-Button („Zur nächsten Runde“/„Zur Reflexion“)
+   steht allein — mittig zentrieren (Nutzer), auch nach Level 3.
+   width: fit-content ist nötig, sonst streckt left/right: 0 den
+   Button auf die volle Bühnenbreite. */
+.g6-stage :deep(.g6-btn-check.g6-btn-solo) {
+    left: 0;
+    right: 0;
+    width: fit-content;
+    margin: 0 auto;
+}
+
 /* KI-Hilfe (ui/TipToggle, Mock: Outline-Pill unten rechts an
    y 942) + Bubble, die nach oben aufklappt — Kanon-Platz wie
    Game 2/3/7/8. */
@@ -902,45 +865,5 @@ onBeforeUnmount(() => {
     right: 0;
     z-index: 40;
     width: 51.85cqh; /* 560/10,8 */
-}
-
-.ptn-impulses {
-    max-width: 640px;
-    margin: 12px auto 0;
-    text-align: left;
-}
-
-.ptn-impulse {
-    border: 1px solid #ddd;
-    border-radius: 10px;
-    background: #fff;
-    padding: 8px 12px;
-    margin-bottom: 6px;
-    font-size: 14px;
-}
-
-.ptn-impulse summary {
-    font-weight: 600;
-    cursor: pointer;
-}
-
-.ptn-impulse p {
-    margin: 6px 0 2px;
-    color: #555;
-    line-height: 1.5;
-}
-
-.ptn-actions {
-    display: flex;
-    justify-content: center;
-    gap: 12px;
-    margin-top: 12px;
-}
-
-@media (max-width: 700px) {
-    .ptn-actions {
-        flex-direction: column;
-        align-items: center;
-    }
 }
 </style>
