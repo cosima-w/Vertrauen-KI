@@ -130,10 +130,26 @@ export const endscreenContents = {
             },
         ],
     },
-    // Thema 7 (Shortcuts) — KEIN app-seitiger Reflexions-Endscreen:
-    // Game 7 zeigt seine Reflexion im Spiel selbst (In-Game-View in
-    // Game7SheepDetector, nach dem Lösen). Sonst erschien derselbe
-    // Zettel doppelt hintereinander (Nutzer 12/2026).
+    // Thema 7 (Shortcuts) — Zettel „zettel-pin", Frame „Game7".
+    // Die Reflexion läuft bewusst über den app-seitigen Endscreen
+    // (konsistent mit allen anderen Spielen — Nutzer 12/2026); das
+    // Spiel selbst meldet nach „Zur Auflösung" nur „completed".
+    7: {
+        drawing: "zettel-game7",
+        blocks: [
+            {
+                text: "Merke dir:",
+                bold: true,
+            },
+            {
+                text: "Die KI erkennt auch auf Bildern ohne Schaf ein Schaf, wenn eine Wiese zu sehen ist. Sie hat also den Hintergrund statt des Tieres gelernt. Schafe auf Schnee oder im Stall übersieht sie dagegen.",
+            },
+            {
+                text: "Der Grund dafür ist, dass die Trainingsdaten einseitig waren. Ausgewogene Trainingsdaten mit Schafen auf unterschiedlichen Hintergründen helfen, das zu vermeiden.",
+                gap: "big",
+            },
+        ],
+    },
     // Thema 8 (Blackbox) — Zettel „zettel-rund-pin", Frame „Game8"
     // (Mock ohne „Merke dir:", erste Zeile im Mock leer — daher gap am ersten Block)
     8: {

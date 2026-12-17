@@ -146,14 +146,10 @@ watch(isSolved, () => {
     openSelect.value = null
 })
 
-function restart() {
-    panels.value = game7Data.panels.map((panel) => ({ ...panel }))
-    view.value = "lab"
-    openSelect.value = null
-    tipOpen.value = false
-}
-
 function finish() {
+    // „Zur Auflösung“: Spiel abgeschlossen → der app-seitige
+    // Reflexions-Endscreen (endscreens.js) übernimmt, wie bei allen
+    // anderen Spielen.
     emit("completed")
 }
 </script>
@@ -299,8 +295,7 @@ function finish() {
                  Mock „Rectangle 54“: 370×49 an y 864) meldet „Alle 3
                  Zielbilder gefunden!“ — der Weiter-Button steht separat
                  in der CTA-Reihe (Nutzer: Button-Komponente statt
-                 handgerolltem Button im Toast, Auflösung bleibt
-                 eigener View) -->
+                 handgerolltem Button im Toast) -->
             <div v-if="isSolved" class="g7-toast-slot">
                 <FeedbackToast
                     kind="ok"
@@ -308,12 +303,16 @@ function finish() {
                 />
             </div>
 
+            <!-- „Zur Auflösung“ beendet das Spiel → der app-seitige
+                 Reflexions-Endscreen (endscreens.js, Zettel „zettel-pin“)
+                 erscheint — derselbe Ablauf wie bei den anderen Spielen
+                 (Nutzer: konsistent, kein doppelter Reflexions-Screen) -->
             <BaseButton
                 v-if="isSolved"
                 class="g7-solved-cta"
                 variant="primary"
                 size="md"
-                @click="view = 'reflection'"
+                @click="finish"
             >
                 Zur Auflösung
             </BaseButton>
@@ -334,56 +333,6 @@ function finish() {
                     class="g7-tip-pop"
                     :text="game7Data.kiTip"
                 />
-            </div>
-        </div>
-
-        <!-- ══ Reflexion (Mock figcraft://node/5423): Zettel mit Pin und
-             „Merke dir“-Text — direkt nach dem Lösen gezeigt (Nutzer:
-             „Auflösung: Die Trainingsdaten-Falle“-Screen entfernt). ══ -->
-        <div v-else-if="view === 'reflection'" class="game7-stage game7-reflection">
-            <h2 class="g7-reflection-headline">Reflexion</h2>
-
-            <!-- Zettel mit Pin (Mock-Vektorgrafik, als SVG exportiert);
-                 der Text sitzt wie im Mock auf dem Blatt -->
-            <div class="g7-note">
-                <img
-                    class="g7-note-art"
-                    src="/images/game7/zettel.svg"
-                    alt=""
-                    aria-hidden="true"
-                >
-                <div class="g7-note-text">
-                    <p>
-                        Merke dir:<br>
-                        Die KI erkennt auch auf Bildern ohne Schaf ein Schaf,
-                        wenn eine Wiese zu sehen ist. Sie hat also den
-                        Hintergrund statt des Tieres gelernt. Schafe auf Schnee
-                        oder im Stall übersieht sie dagegen.
-                    </p>
-                    <p>
-                        Der Grund dafür ist, dass die Trainingsdaten einseitig
-                        waren. Ausgewogene Trainingsdaten mit Schafen auf
-                        unterschiedlichen Hintergründen helfen, das zu
-                        vermeiden.
-                    </p>
-                </div>
-            </div>
-
-            <div class="g7-reflection-actions">
-                <BaseButton
-                    class="g7-restart-btn"
-                    variant="pill"
-                    @click="restart"
-                >
-                    Nochmal spielen
-                </BaseButton>
-                <BaseButton
-                    class="g7-finish-btn"
-                    variant="primary"
-                    @click="finish"
-                >
-                    Abschließen
-                </BaseButton>
             </div>
         </div>
     </div>
@@ -445,8 +394,7 @@ function finish() {
    #ffe4d5 (gewähltes Item) — das Orange ist als --pp-accent
    #e0673c vereinheitlicht (Nutzer-Entscheid 11/2026). */
 
-.game7-lab,
-.game7-reflection {
+.game7-lab {
     position: relative;
     width: 100%;
     aspect-ratio: 1920 / 1080;
@@ -781,93 +729,5 @@ function finish() {
     border-radius: 999px;
     font-size: 2.593cqh; /* 28/10,8 */
     z-index: 45;
-}
-
-/* ── Reflexions-View ─────────────────────────────────────── */
-/* Mock 5423: Große orange Headline, Zettel mit Pin (Mock-Vektor-
-   grafik, aus dem Mock als SVG konvertiert) mit „Merke dir“-Text,
-   darunter „Nochmal spielen“ (Outline) + „Abschließen“ (gefüllt). */
-.g7-reflection-headline {
-    position: absolute;
-    top: 6.25cqh; /* 67,5/10,8 — Mock-Textbox */
-    left: 0;
-    right: 0;
-    margin: 0;
-    text-align: center; /* Nutzer: mittig platzieren */
-    font-size: 5cqh; /* 54/10,8 */
-    line-height: 1.2; /* Mock 120 % */
-    letter-spacing: -0.02em; /* Mock −2 % */
-}
-
-/* Zettel (Mock „zettel-pin 1“: 1030×800 an 445/140) mit Textblock
-   (Mock: 821 breit an 566/368 — auf dem Blatt linksbündig) */
-.g7-note {
-    position: absolute;
-    top: 12.963cqh; /* 140/10,8 */
-    left: 41.204cqh; /* 445/10,8 */
-    width: 95.37cqh; /* 1030/10,8 */
-    height: 74.074cqh; /* 800/10,8 */
-}
-
-.g7-note-art {
-    display: block;
-    width: 100%;
-    height: 100%;
-}
-
-.g7-note-text {
-    position: absolute;
-    top: 21.111cqh; /* 228/10,8 — 368−140 */
-    left: 11.204cqh; /* 121/10,8 — 566−445 */
-    width: 76.02cqh; /* 821/10,8 */
-    text-align: left;
-    font-size: 2.778cqh; /* 30/10,8 */
-    line-height: 1.5; /* Mock 150 % */
-    letter-spacing: -0.011em; /* Mock −1,1 % */
-    color: #332c29;
-}
-
-.g7-note-text p {
-    margin: 0;
-}
-
-.g7-note-text p + p {
-    margin-top: 4.167cqh; /* 45/10,8 — Mock-Leerzeile */
-}
-
-/* Aktions-Reihe (Mock: y 945, Paar zentriert, 23 px Lücke):
-   „Nochmal spielen“ mit oranger Outline (Mock: Füllung aus,
-   Kontur #e56837), „Abschließen“ gefüllt — beide Weiter-
-   Schaltflächen-Maße: 79 hoch, Label Cabinet Grotesk Bold 28 px. */
-.g7-reflection-actions {
-    position: absolute;
-    top: 87.5cqh; /* 945/10,8 */
-    left: 0;
-    right: 0;
-    display: flex;
-    justify-content: center;
-    gap: 2.13cqh; /* 23/10,8 */
-}
-
-.game7-reflection :deep(.g7-restart-btn),
-.game7-reflection :deep(.g7-finish-btn) {
-    height: 7.315cqh; /* 79/10,8 */
-    border-radius: 999px;
-    font-size: 2.593cqh; /* 28/10,8 */
-}
-
-.game7-reflection :deep(.g7-restart-btn) {
-    padding: 0 3.98cqh; /* 43/10,8 — Label 201 px in 287 */
-    border: 0.185cqh solid var(--pp-accent);
-    color: var(--pp-accent);
-}
-
-.game7-reflection :deep(.g7-restart-btn:hover:not(:disabled)) {
-    background: var(--pp-accent);
-    color: #ffffff;
-}
-
-.game7-reflection :deep(.g7-finish-btn) {
-    padding: 0 3.704cqh; /* 40/10,8 — Label 150 px in 230 */
 }
 </style>
