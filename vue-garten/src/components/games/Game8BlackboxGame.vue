@@ -599,6 +599,7 @@ onBeforeUnmount(() => {
     padding: 0;
     background: #fff;
     border: 0.185cqh solid var(--type-color); /* 2 px */
+    border-radius: 0.926cqh; /* 10/10,8 — abgerundete Ecken (Nutzer) */
     cursor: pointer;
 }
 

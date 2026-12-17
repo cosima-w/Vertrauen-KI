@@ -56,7 +56,7 @@ export const game8Data = {
     // in Blau/Salmon/Braun); der geflogene Pfeil sieht immer gleich aus
     // (gelber Sketch-Pfeil — die Optik verrät das Material nicht).
     arrowTypes: [
-        { id: "carbon", label: "Carbon", color: "#3853a8" },
+        { id: "carbon", label: "Carbon", color: "#0b27c6" },
         { id: "metall", label: "Metall", color: "#f69775" },
         { id: "holz", label: "Holz", color: "#503c30" },
     ],
