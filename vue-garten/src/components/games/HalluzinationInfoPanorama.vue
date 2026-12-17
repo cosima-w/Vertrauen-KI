@@ -46,15 +46,16 @@ onBeforeUnmount(() => {
 // ---- Begriffs-Dropdowns (Design Node 6539, wie Tokens) --------------------
 // Marker-Farben exakt aus dem Mock: gelb #FFCC73 / orange #FF9873. Die
 // „LLM“-Begriffe (klein und groß) teilen sich die LLM-Erklärung aus der
-// Begriffs-Datei. Box-Positionen: unter dem jeweiligen Marker aufklappend.
-// Die Erklär-Box übernimmt die Marker-Farbe: orange Untermaldung → orange
-// Kasten, gelbe → gelber Kasten.
+// Begriffs-Datei. Box-Regel: klappt an der Marker-Unterkante auf und deckt
+// den Absatz des Begriffs in der Breite ab (+20px je Seite); z-index 30
+// hält sie über allen Textblöcken. Die Erklär-Box übernimmt die
+// Marker-Farbe: orange Untermaldung → orange Kasten, gelbe → gelber Kasten.
 const openTerm = ref(null)
 
 const terms = {
     llm: {
         marker: "orange",
-        box: { left: 3189, top: 239, width: 460 },
+        box: { left: 2936, top: 239, width: 600 },
         pad: { top: 35, right: 38, bottom: 26, left: 25 },
         fontSize: 25,
         fontWeight: 500,
@@ -62,7 +63,7 @@ const terms = {
     },
     sprachmodell: {
         marker: "yellow",
-        box: { left: 3245, top: 329, width: 480 },
+        box: { left: 2936, top: 329, width: 600 },
         pad: { top: 35, right: 38, bottom: 26, left: 25 },
         fontSize: 25,
         fontWeight: 500,
@@ -70,7 +71,7 @@ const terms = {
     },
     llms: {
         marker: "yellow",
-        box: { left: 3878, top: 190, width: 730 },
+        box: { left: 3883, top: 190, width: 840 },
         pad: { top: 36, right: 40, bottom: 36, left: 36 },
         fontSize: 35,
         fontWeight: 600,
@@ -78,7 +79,7 @@ const terms = {
     },
     token: {
         marker: "orange",
-        box: { left: 4052, top: 302, width: 730 },
+        box: { left: 3883, top: 302, width: 840 },
         pad: { top: 36, right: 40, bottom: 36, left: 36 },
         fontSize: 35,
         fontWeight: 600,
@@ -86,7 +87,7 @@ const terms = {
     },
     modell: {
         marker: "yellow",
-        box: { left: 5269, top: 134, width: 730 },
+        box: { left: 5038, top: 134, width: 867 },
         pad: { top: 36, right: 40, bottom: 36, left: 36 },
         fontSize: 35,
         fontWeight: 600,
@@ -94,7 +95,7 @@ const terms = {
     },
     llm2: {
         marker: "orange",
-        box: { left: 5285, top: 415, width: 640 },
+        box: { left: 5038, top: 415, width: 867 },
         pad: { top: 36, right: 40, bottom: 36, left: 36 },
         fontSize: 35,
         fontWeight: 600,

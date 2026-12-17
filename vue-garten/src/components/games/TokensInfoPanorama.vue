@@ -49,33 +49,35 @@ onBeforeUnmount(() => {
 // ---- Begriffs-Dropdowns (Design Node 6539) -------------------------------
 // Box-Koordinaten/Paddings aus dem Mock; „token“ zeigt bewusst die
 // Token-Erklärung aus der Begriffe-Datei (der Mock hatte dort fälschlich
-// den Modell-Text dupliziert).
+// den Modell-Text dupliziert). Box-Regel: klappt an der Marker-Unterkante
+// auf und deckt den Absatz des Begriffs in der Breite ab (+20px je Seite);
+// z-index 30 hält sie über allen Textblöcken.
 const openTerm = ref(null)
 
 const terms = {
     sprachmodell: {
-        box: { left: 1336, top: 282, width: 426.89 },
+        box: { left: 1325, top: 282, width: 518 },
         pad: { top: 35, right: 38, bottom: 26, left: 25 },
         fontSize: 25,
         fontWeight: 500,
         text: "Bei Sprachmodellen oder auch LLMs (Large Language Models) genannt, handelt es sich um KI-Modelle, die mit großen Textmengen trainiert wurden. Es können menschliche Sprache verarbeiten und Texte generieren. Ein bekanntes Beispiel ist ChatGPT.",
     },
     modell: {
-        box: { left: 2398.89, top: 284, width: 519 },
+        box: { left: 2393, top: 284, width: 549 },
         pad: { top: 35, right: 40, bottom: 26, left: 30 },
         fontSize: 25,
         fontWeight: 500,
         text: "Ein Modell ist eine vereinfachte Darstellung eines bestimmten Systems. Ein KI-Modell ist ein Computerprogramm, das mit großen Datenmengen trainiert wurde, um bestimmte Aufgaben zu lösen.",
     },
     token: {
-        box: { left: 4701, top: 281, width: 840 },
+        box: { left: 4707, top: 281, width: 867 },
         pad: { top: 36, right: 40, bottom: 36, left: 36 },
         fontSize: 35,
         fontWeight: 600,
         text: "Ein Token ist die kleinste Einheit, in die ein Text von einer KI zerlegt wird, um ihn zu verarbeiten.",
     },
     tokenizer: {
-        box: { left: 5898, top: 605, width: 441 },
+        box: { left: 5890, top: 605, width: 455 },
         pad: { top: 35, right: 34, bottom: 26, left: 26 },
         fontSize: 25,
         fontWeight: 500,

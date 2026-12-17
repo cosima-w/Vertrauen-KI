@@ -38,13 +38,15 @@ let resizeObserver = null
 // ---- Begriffs-Dropdowns (Design Node 6539, wie Tokens) --------------------
 // Beide Marker im Mock sind gelb (#FFCC73) → beide Boxen gelb. Beide
 // Begriffe sind Formen von „KI-Modell“ und teilen sich die Erklärung aus
-// der Begriffs-Datei. Box-Positionen: unter dem jeweiligen Marker.
+// der Begriffs-Datei. Box-Regel: klappt an der Marker-Unterkante auf und
+// deckt den Absatz des Begriffs in der Breite ab (+20px je Seite);
+// z-index 30 hält sie über allen Textblöcken.
 const openTerm = ref(null)
 
 const terms = {
     kiModell: {
         marker: "yellow",
-        box: { left: 420, top: 518, width: 480 },
+        box: { left: 88, top: 518, width: 639 },
         pad: { top: 35, right: 38, bottom: 26, left: 25 },
         fontSize: 25,
         fontWeight: 500,
@@ -52,7 +54,7 @@ const terms = {
     },
     kiModell2: {
         marker: "yellow",
-        box: { left: 4650, top: 612, width: 640 },
+        box: { left: 4230, top: 612, width: 816 },
         pad: { top: 36, right: 40, bottom: 36, left: 36 },
         fontSize: 35,
         fontWeight: 600,
