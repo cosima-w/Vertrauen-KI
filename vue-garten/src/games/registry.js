@@ -9,6 +9,10 @@ import Game8BlackboxGame from "@/components/games/Game8BlackboxGame.vue"
 import Game9HumanWorkGame from "@/components/games/Game9HumanWorkGame.vue"
 import Game10FlashlightGame from "@/components/games/Game10FlashlightGame.vue"
 import Game11DonutGame from "@/components/games/Game11DonutGame.vue"
+// Tokens-Bereich 01+02 als Design-Panorama (FigCraft Node 7390) mit
+// Begriffs-Dropdowns (Node 6539) — ersetzt im TopicModal die beiden
+// generischen Sektionen „01 / THEMA“ + „02 / INFORMATION“ für Thema 5.
+import TokensInfoPanorama from "@/components/games/TokensInfoPanorama.vue"
 // Burger-Illustration aus dem Figma-Panorama (Node 1:63 „image 68") — Icon für Kernbereich 1
 import burgerImg from "@/assets/game1-panorama/image-68.png"
 // Kopf-Doodle aus dem Figma-Panorama „Desktop - 58" (Node 13:55 „image 111") — Icon für Technik 2
@@ -19,7 +23,9 @@ export const gameRegistry = {
     2: { component: Game2CutoffGame },
     3: { component: Game3BiasGame },
     4: { component: Game4SycophancyGame },
-    5: { component: Game5BentoGame },
+    // infoPanorama: optionale Komponente, die im erweiterten Modal die
+    // Sektionen 01/02 ersetzt (bisher nur Thema 5 „Tokens“)
+    5: { component: Game5BentoGame, infoPanorama: TokensInfoPanorama },
     6: { component: Game6PatternGame },
     7: { component: Game7SheepDetector, icon: kopfImg },
     // Technik 3: Blackbox-Schießbahn (verborgene Ablenkungsregel)

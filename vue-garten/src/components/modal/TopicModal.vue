@@ -49,6 +49,12 @@ const gameRunKey = ref(0)
 const related = computed(() => (props.topic ? getRelatedTopics(props.topic, topics) : []))
 const activeGame = computed(() => (props.topic ? gameRegistry[props.topic.id] ?? null : null))
 const panoMode = computed(() => Boolean(expanded.value && activeGame.value?.panorama))
+// Design-Panorama statt der Sektionen 01/02 (bisher nur Thema 5 „Tokens“,
+// siehe gameRegistry) — der Rest des Tracks (Spiel, Endscreen, Verwandte)
+// bleibt unverändert.
+const infoPanorama = computed(() =>
+    props.topic ? activeGame.value?.infoPanorama ?? null : null,
+)
 
 function scrollToStartInstant() {
     const element = scrollArea.value
@@ -344,36 +350,46 @@ onBeforeUnmount(() => {
                     @mousedown="onTrackMouseDown"
                 >
                     <div class="horizontal-track">
-                        <section class="horizontal-section intro">
-                            <span class="horizontal-number">01 / THEMA</span>
-
-                            <img
-                                class="horizontal-intro-image"
-                                :src="props.topic.img"
-                                :alt="props.topic.name"
+                        <!-- Thema mit infoPanorama (Tokens): Design-Canvas
+                             (FigCraft Node 7390) statt 01/THEMA + 02/INFO -->
+                        <section v-if="infoPanorama" class="horizontal-section info-panorama">
+                            <component
+                                :is="infoPanorama"
+                                :key="'info-pano-' + props.topic.id"
                             />
-
-                            <h1>{{ props.topic.name }}</h1>
-
-                            <p>{{ props.topic.description }}</p>
                         </section>
+                        <template v-else>
+                            <section class="horizontal-section intro">
+                                <span class="horizontal-number">01 / THEMA</span>
 
-                        <section class="horizontal-section info">
-                            <span class="horizontal-number">02 / INFORMATION</span>
+                                <img
+                                    class="horizontal-intro-image"
+                                    :src="props.topic.img"
+                                    :alt="props.topic.name"
+                                />
 
-                            <h2>Entdecke das Thema</h2>
+                                <h1>{{ props.topic.name }}</h1>
 
-                            <div class="info-grid">
-                                <article
-                                    v-for="detail in props.topic.details"
-                                    :key="detail.title"
-                                    class="info-card"
-                                >
-                                    <h3>{{ detail.title }}</h3>
-                                    <p>{{ detail.text }}</p>
-                                </article>
-                            </div>
-                        </section>
+                                <p>{{ props.topic.description }}</p>
+                            </section>
+
+                            <section class="horizontal-section info">
+                                <span class="horizontal-number">02 / INFORMATION</span>
+
+                                <h2>Entdecke das Thema</h2>
+
+                                <div class="info-grid">
+                                    <article
+                                        v-for="detail in props.topic.details"
+                                        :key="detail.title"
+                                        class="info-card"
+                                    >
+                                        <h3>{{ detail.title }}</h3>
+                                        <p>{{ detail.text }}</p>
+                                    </article>
+                                </div>
+                            </section>
+                        </template>
 
                         <section class="horizontal-section game">
                             <component
@@ -748,6 +764,18 @@ onBeforeUnmount(() => {
         width: 100vw;
         padding: 70px 30px;
     }
+}
+
+/* Tokens-Info-Panorama (Design FigCraft Node 7390, 8545×1080): Sektion in
+   exakter Design-Proportion — Höhe = Fensterhöhe, Breite = 8545/1080 davon.
+   Die Komponente skaliert ihren Canvas auf die Sektionshöhe (siehe
+   TokensInfoPanorama.vue); am Ende der Datei, damit sie die Mobile-
+   Regeln oben übersteht. */
+.horizontal-section.info-panorama {
+    flex: 0 0 calc(8545 / 1080 * 100vh);
+    width: calc(8545 / 1080 * 100vh);
+    padding: 0;
+    background: #f2efe4;
 }
 
 /* Panorama-Modus (großes scrollbares Overlay, Design: Figma Desktop - 54)
