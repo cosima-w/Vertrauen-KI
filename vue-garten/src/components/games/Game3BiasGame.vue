@@ -326,10 +326,11 @@ function finish() {
 }
 
 /* ── Profilkarten (Mock: 1130×126 an x 390, ab y 197, 29 px Lücke,
-   Radius 15,7) — Platz 1 trägt den orangen Rand ── */
+   Radius 15,7) — Platz 1 trägt den orangen Rand. Stapel auf Nutzer-
+   wunsch etwas nach oben gerückt (Mock 18.241cqh − 3cqh). ── */
 .game3-cards {
     position: absolute;
-    top: 18.241cqh; /* 197/10,8 */
+    top: 15.241cqh; /* 197/10,8 − 3 */
     left: 36.111cqh; /* 390/10,8 */
     width: 104.63cqh; /* 1130/10,8 */
     display: flex;
