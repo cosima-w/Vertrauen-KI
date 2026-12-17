@@ -520,7 +520,7 @@ function finish() {
    vermessen). Höhen/Boden-Offsets rechnen den Cutout an die
    Mock-Position — vom Mock-Ausmaß mehrfach vom Nutzer verkleinert:
    Schaf ≈ 34 % Foto-Höhe, Füße leicht über der Unterkante; Pferd
-   ≈ 64 % Foto-Höhe, Füße auf der Unterkante. */
+   ≈ 59 % Foto-Höhe, etwas über der Unterkante schwebend. */
 .g7-animal {
     position: absolute;
     left: 50%;
@@ -536,8 +536,8 @@ function finish() {
 }
 
 .g7-animal-pferd {
-    height: 155%; /* Motiv ≈ 64 % Foto-Höhe (Nutzer: noch etwas kleiner) */
-    bottom: -9.3cqh; /* Füße auf der Unterkante */
+    height: 145%; /* Motiv ≈ 59 % Foto-Höhe (Nutzer: etwas kleiner) */
+    bottom: -6.5cqh; /* Nutzer: etwas höher platziert */
 }
 
 /* KI-Meldung (Mock: Outline-Pille 40 hoch, Radius 100 — blau
@@ -554,7 +554,7 @@ function finish() {
     border-radius: 999px;
     background: #ffffff;
     font-family: var(--pp-heading-font);
-    font-size: 1.667cqh; /* 18/10,8 */
+    font-size: 2.222cqh; /* 24/10,8 — Nutzer: wie die Pills-/Rest-Typo */
     font-weight: 700;
     line-height: 1;
     white-space: nowrap;
@@ -790,10 +790,10 @@ function finish() {
 .g7-reflection-headline {
     position: absolute;
     top: 6.25cqh; /* 67,5/10,8 — Mock-Textbox */
-    left: 14.074cqh; /* 152/10,8 */
-    width: 149.63cqh; /* 1616/10,8 */
+    left: 0;
+    right: 0;
     margin: 0;
-    text-align: left; /* Mock: Textbox links bei x 152 */
+    text-align: center; /* Nutzer: mittig platzieren */
     font-size: 5cqh; /* 54/10,8 */
     line-height: 1.2; /* Mock 120 % */
     letter-spacing: -0.02em; /* Mock −2 % */
