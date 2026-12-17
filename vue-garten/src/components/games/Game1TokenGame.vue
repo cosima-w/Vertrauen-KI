@@ -355,9 +355,9 @@ function roundMatches(roundIndex) {
     flex: 0 0 auto;
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: flex-end; /* rechtsbündig aneinander (Nutzer) */
     gap: 28px;
-    text-align: left;
+    text-align: right;
 }
 
 .game1-back {
@@ -375,9 +375,9 @@ function roundMatches(roundIndex) {
 .game1-levels {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: flex-end;
     gap: 14px;
-    text-align: left;
+    text-align: right;
 }
 
 .game1-level {
