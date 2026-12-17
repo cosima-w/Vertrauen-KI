@@ -409,8 +409,8 @@ function finish() {
 .game4-prompt-text {
     margin-top: 0.46cqh; /* Ink-Gap 17 px */
     color: #2b2b2b;
-    font-size: 2.22cqh; /* 24 px */
-    line-height: 1.75; /* 42 px Zeilenraster wie im Mock */
+    font-size: 2.78cqh; /* 30 px — wie die Beschreibungstexte (Nutzer) */
+    line-height: 1.4; /* 42 px Zeilenraster — unverändert (24 × 1,75) */
 }
 
 /* CTA (Mock: y 942–1020 = 79 px hoch, x 848–1072 = 224 px breit,
