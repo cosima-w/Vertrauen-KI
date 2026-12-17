@@ -44,7 +44,6 @@ function buildAnswer(round, picks) {
     return text
 }
 
-const summaryAnswer = computed(() => buildAnswer(currentRoundData.value, currentPicks.value))
 const finalQuote = computed(() => {
     if (targetHits.value >= Math.ceil(totalSteps.value * 0.7)) {
         return "Du bist eng am Zielsatz entlanggehangelt: Fast alle deine Tokens waren Ziel-Tokens – auch dort, wo das wahrscheinlichste Wort nicht das richtige war."
@@ -122,15 +121,11 @@ function nextStep() {
 
     if (currentStep.value < currentRoundData.value.steps.length) {
         view.value = "step"
-    } else {
-        view.value = "summary"
-    }
-}
-
-function continueFromSummary() {
-    if (isLastRound.value) {
+    } else if (isLastRound.value) {
+        // Letzte Runde fertig — direkt zum Ergebnis
         view.value = "final"
     } else {
+        // Runde fertig — ohne „Runde X geschafft“-Screen direkt weiter
         nextRound()
     }
 }
@@ -210,40 +205,6 @@ function roundMatches(roundIndex) {
 
                 <BaseButton class="game1-cta" variant="primary" size="md" @click="nextStep">Weiter</BaseButton>
             </template>
-        </div>
-
-        <div v-else-if="view === 'summary'" class="game-screen game1-round-summary">
-            <div class="game-icon">{{ currentRoundData.icon }}</div>
-            <h2>Runde {{ currentRound + 1 }} geschafft</h2>
-
-            <p class="token-summary-answer">„{{ summaryAnswer }}“</p>
-
-            <div class="token-summary-list">
-                <div
-                    v-for="(pick, pickIndex) in currentPicks"
-                    :key="pickIndex"
-                    class="token-summary-row"
-                    :class="{ 'off-top': !pick.isTarget }"
-                >
-                    <span class="token-summary-step">{{ pickIndex + 1 }}</span>
-                    <span class="token-summary-word">
-                        {{ pick.option.word.trim() }}
-                        <span v-if="!pick.isTarget" class="token-summary-alt">
-                            Ziel-Token wäre gewesen: „{{ pick.targetWord }}"
-                        </span>
-                    </span>
-                    <span class="token-summary-p">{{ pick.option.p }} %</span>
-                </div>
-            </div>
-
-            <div class="token-learn-box">
-                <strong>💡 Merke dir</strong>
-                {{ currentRoundData.takeaway }}
-            </div>
-
-            <BaseButton class="game1-cta" variant="primary" size="md" @click="continueFromSummary">
-                {{ isLastRound ? "Zum Ergebnis" : "Nächste Runde" }}
-            </BaseButton>
         </div>
 
         <div v-else class="game-screen game1-final">
@@ -541,60 +502,6 @@ function roundMatches(roundIndex) {
     font-size: 13px;
 }
 
-.token-summary-answer {
-    max-width: 720px;
-    margin: 0 auto;
-    font-size: 16px;
-    font-weight: 600;
-    line-height: 1.5;
-}
-
-.token-summary-list {
-    max-width: 720px;
-    margin: 12px auto;
-    text-align: left;
-}
-
-.token-summary-row {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 6px;
-    padding: 7px 12px;
-    border: 1px solid #e6e6e6;
-    border-radius: 10px;
-    background: #fff;
-}
-
-.token-summary-step {
-    width: 22px;
-    color: #999;
-    font-weight: 700;
-}
-
-.token-summary-word {
-    flex: 1;
-    font-size: 15px;
-    font-weight: 600;
-}
-
-.token-summary-alt {
-    display: block;
-    margin-top: 4px;
-    color: #8a6d1f;
-    font-size: 12.5px;
-    font-weight: 400;
-}
-
-.token-summary-p {
-    color: var(--pp-green);
-    font-weight: 700;
-}
-
-.token-summary-row.off-top .token-summary-p {
-    color: #b3701f;
-}
-
 .token-final-answer {
     max-width: 760px;
     margin: 10px auto;
@@ -766,22 +673,6 @@ function roundMatches(roundIndex) {
     border-color: var(--pp-pill);
     background: #fff6f0;
     color: #7a4a33;
-}
-
-.token-summary-answer {
-    color: #4a382e;
-}
-
-.token-summary-row {
-    border-color: #f3ded3;
-}
-
-.token-summary-p {
-    color: var(--pp-accent);
-}
-
-.token-summary-alt {
-    color: #a5761c;
 }
 
 .token-final-answer {
