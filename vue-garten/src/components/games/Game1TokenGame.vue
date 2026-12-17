@@ -274,11 +274,6 @@ function roundMatches(roundIndex) {
             </div>
 
             <template v-if="revealed">
-                <div v-if="currentStepData.options[chosen].p <= 10" class="token-rare-hint">
-                    Sehr unwahrscheinliche Wahl – seltene Tokens lenken die Antwort in
-                    unerwartete Richtungen.
-                </div>
-
                 <!-- Runde fertig: Rückmelde-Toast über dem Button, der
                      Weiter-Button wird zu „Nächstes Level“ (Kanon Game 9);
                      in der letzten Runde führt er zum Ergebnis -->
@@ -319,14 +314,6 @@ function roundMatches(roundIndex) {
             </div>
 
             <p class="token-final-quote">{{ finalQuote }}</p>
-
-            <div class="token-learn-box warn">
-                <strong>⚠️ Das Wichtigste</strong>
-                Eine hohe Wahrscheinlichkeit bedeutet nicht, dass eine Aussage wahr ist.
-                Sprachmodelle setzen fortlaufend das plausibelste Token ein – deshalb können
-                überzeugend klingende Fehler entstehen (Halluzinationen). Prüfe KI-Antworten
-                immer nach, bevor du sie weiterverwendest.
-            </div>
 
             <BaseButton class="game1-cta" variant="primary" size="md" @click="emit('completed')">Abschließen</BaseButton>
         </div>
@@ -663,16 +650,6 @@ function roundMatches(roundIndex) {
     opacity: 0.55;
 }
 
-.token-rare-hint {
-    max-width: 760px;
-    margin: 10px auto 0;
-    padding: 8px 12px;
-    border-radius: 10px;
-    background: #fdf3e3;
-    color: #8a6d1f;
-    font-size: 13px;
-}
-
 .token-final-answer {
     max-width: 760px;
     margin: 10px auto;
@@ -829,17 +806,6 @@ function roundMatches(roundIndex) {
 
 .token-option.top:not(.selected) {
     box-shadow: inset 0 0 0 2px var(--pp-pill);
-}
-
-.token-rare-hint {
-    background: #fff4e2;
-    color: #a5761c;
-}
-
-.token-learn-box {
-    border-color: var(--pp-pill);
-    background: #fff6f0;
-    color: #7a4a33;
 }
 
 .token-final-answer {

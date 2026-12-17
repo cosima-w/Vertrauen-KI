@@ -69,27 +69,3 @@
     opacity: 0.7;
 }
 
-/* Learn-Kasten (aus Game-1-Block, wird von mehreren Spielen genutzt). */
-.token-learn-box {
-    max-width: 760px;
-    margin: 10px auto 0;
-    padding: 10px 14px;
-    border: 1px solid #dbe6d6;
-    border-radius: 14px;
-    background: #f4f7ef;
-    color: #3c4a38;
-    font-size: 13.5px;
-    line-height: 1.5;
-    text-align: left;
-}
-
-.token-learn-box strong {
-    display: block;
-    margin-bottom: 4px;
-}
-
-.token-learn-box.warn {
-    border-color: #ecd9b0;
-    background: #fdf3e3;
-    color: #6b5320;
-}
