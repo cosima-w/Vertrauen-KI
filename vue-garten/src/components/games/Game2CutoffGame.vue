@@ -340,7 +340,7 @@ defineExpose({ start })
 
             <div class="kc-truth-box">
                 <div class="kc-truth-label">
-                    Was stimmt? ({{ l2PickQuestion.truth.asOf }})
+                    Was stimmt?
                 </div>
                 <p class="kc-truth-answer">{{ l2PickQuestion.truth.answer }}</p>
                 <p class="kc-truth-explanation">{{ l2PickQuestion.explanation }}</p>
