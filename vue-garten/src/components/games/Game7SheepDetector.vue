@@ -17,7 +17,6 @@ const view = ref("intro")
 const panels = ref(
     game7Data.panels.map((panel) => ({ ...panel })),
 )
-const debriefShown = ref(false)
 
 // ------------------------------------------------------------
 // Spiellogik: Die simulierte KI schaut nur auf den Hintergrund —
@@ -143,15 +142,13 @@ onBeforeUnmount(() => {
     document.removeEventListener("keydown", onDocumentKeydown)
 })
 
-watch(isSolved, (solved) => {
-    if (solved && !debriefShown.value) {
-        debriefShown.value = true
-    }
+watch(isSolved, () => {
+    openSelect.value = null
 })
 
 function restart() {
     panels.value = game7Data.panels.map((panel) => ({ ...panel }))
-    debriefShown.value = false
+    view.value = "lab"
     openSelect.value = null
     tipOpen.value = false
 }
@@ -298,6 +295,19 @@ function finish() {
                 />
             </div>
 
+            <!-- Gelöst: grüner Erfolgs-Toast mit Button „Zur Auflösung"
+                 (Nutzer: Popup entfernt — Auflösung ist ein eigener View) -->
+            <div v-if="isSolved" class="g7-toast-slot">
+                <div class="g7-solved-toast">
+                    <span class="g7-solved-text">Richtig! Auf allen drei Bildern meldet die KI „Schaf erkannt“.</span>
+                    <button
+                        type="button"
+                        class="g7-solved-cta"
+                        @click="view = 'resolution'"
+                    >Zur Auflösung</button>
+                </div>
+            </div>
+
             <!-- Fortschritt (Mock „Rectangle 54“: 284×49, Radius 40,
                  #fff7e3, unten mittig an y 976) -->
             <div class="g7-progress" :class="{ solved: isSolved }">
@@ -314,33 +324,40 @@ function finish() {
                     :text="game7Data.kiTip"
                 />
             </div>
+        </div>
 
-            <!-- Aufklärung, sobald alle drei Zielbilder stehen (Overlay
-                 auf der Bühne — Inhalt wie gehabt, Auftritt im Kanon-Look) -->
-            <div v-if="debriefShown" class="g7-debrief-overlay">
-                <div class="g7-debrief-box">
-                    <strong>⚠️ Aufklärung – die Trainingsdaten-Falle</strong>
-                    <p>
-                        Auch auf dem Pferde-Foto und auf dem leeren Foto meldet die KI
-                        „Schaf erkannt“, obwohl dort kein Schaf zu sehen ist. Das
-                        KI-Modell hat nicht gelernt, Schafe zu erkennen, sondern den
-                        Hintergrund. Das liegt daran, dass die Trainingsdaten schlecht
-                        und einseitig waren. Sie hat gelernt: „Wiese = Schaf“.
-                    </p>
-                    <p class="g7-debrief-extra">
-                        Umgekehrt übersieht sie Schafe auf Stall oder Schnee komplett.
-                        Ausgewogene Trainingsdaten helfen hier, nämlich Schafe auf
-                        möglichst vielen verschiedenen Hintergründen.
-                    </p>
-                    <div class="g7-debrief-actions">
-                        <BaseButton variant="primary" size="md" @click="restart">
-                            Nochmal spielen
-                        </BaseButton>
-                        <BaseButton variant="primary" size="md" @click="finish">
-                            Abschließen
-                        </BaseButton>
-                    </div>
-                </div>
+        <!-- ══ Auflösung (eigener View statt Popup — wie Game 2s
+             „Level 2 – Auflösung“): klärt die Trainingsdaten-Falle auf,
+             sobald alle drei Zielbilder stehen. ══ -->
+        <div v-else-if="view === 'resolution'" class="game7-stage game7-resolution">
+            <button type="button" class="game7-back" @click="view = 'lab'">
+                ← zum Labor
+            </button>
+
+            <h2 class="game7-headline">Auflösung: Die Trainingsdaten-Falle</h2>
+
+            <div class="g7-resolution-card">
+                <p>
+                    Auch auf dem Pferde-Foto und auf dem leeren Foto meldet die KI
+                    „Schaf erkannt“, obwohl dort kein Schaf zu sehen ist. Das
+                    KI-Modell hat nicht gelernt, Schafe zu erkennen, sondern den
+                    Hintergrund. Das liegt daran, dass die Trainingsdaten schlecht
+                    und einseitig waren. Sie hat gelernt: „Wiese = Schaf“.
+                </p>
+                <p class="g7-resolution-extra">
+                    Umgekehrt übersieht sie Schafe auf Stall oder Schnee komplett.
+                    Ausgewogene Trainingsdaten helfen hier, nämlich Schafe auf
+                    möglichst vielen verschiedenen Hintergründen.
+                </p>
+            </div>
+
+            <div class="g7-resolution-actions">
+                <BaseButton variant="primary" size="md" @click="restart">
+                    Nochmal spielen
+                </BaseButton>
+                <BaseButton variant="primary" size="md" @click="finish">
+                    Abschließen
+                </BaseButton>
             </div>
         </div>
     </div>
@@ -402,7 +419,8 @@ function finish() {
    #ffe4d5 (gewähltes Item) — das Orange ist als --pp-accent
    #e0673c vereinheitlicht (Nutzer-Entscheid 11/2026). */
 
-.game7-lab {
+.game7-lab,
+.game7-resolution {
     position: relative;
     width: 100%;
     aspect-ratio: 1920 / 1080;
@@ -472,11 +490,11 @@ function finish() {
 }
 
 /* Tier-Cutout: Die PNGs (500×800) tragen das Motiv mittig mit
-   Rand (Schaf: y 55–92 %, Pferd: y 42–83 % der Canvas-Höhe —
+   Rand (Schaf: Motiv y 55–92 %, Pferd: y 42–83 % der Canvas-Höhe —
    vermessen). Höhen/Boden-Offsets rechnen den Cutout an die
-   Mock-Position: Schaf ~47 % Foto-Höhe, Füße leicht über der
-   Unterkante; Pferd deutlich größer (~87 %), Füße auf der
-   Unterkante (Mock: 495×330, ragt seitlich über). */
+   Mock-Position — vom Mock-Ausmaß mehrfach vom Nutzer verkleinert:
+   Schaf ≈ 34 % Foto-Höhe, Füße leicht über der Unterkante; Pferd
+   ≈ 64 % Foto-Höhe, Füße auf der Unterkante. */
 .g7-animal {
     position: absolute;
     left: 50%;
@@ -487,13 +505,13 @@ function finish() {
 }
 
 .g7-animal-schaf {
-    height: 110%; /* Motiv ≈ 40 % Foto-Höhe (Nutzer: etwas kleiner) */
-    bottom: 2.06cqh; /* Füße unverändert über der Unterkante */
+    height: 94%; /* Motiv ≈ 34 % Foto-Höhe (Nutzer: noch etwas kleiner) */
+    bottom: 2.51cqh; /* Füße bleiben an der alten Stelle über der Unterkante */
 }
 
 .g7-animal-pferd {
-    height: 180%; /* Motiv ≈ 74 % Foto-Höhe (Nutzer: etwas kleiner) */
-    bottom: -10.79cqh; /* Füße auf der Unterkante */
+    height: 155%; /* Motiv ≈ 64 % Foto-Höhe (Nutzer: noch etwas kleiner) */
+    bottom: -9.3cqh; /* Füße auf der Unterkante */
 }
 
 /* KI-Meldung (Mock: Outline-Pille 40 hoch, Radius 100 — blau
@@ -542,10 +560,13 @@ function finish() {
    sichtbar). Die offene Liste folgt dem Mock: weißes Panel mit
    grauem Rand, gewähltes Item var(--pp-pill-selected) #ffe4d5 +
    oranes ✓, übrige Items in derselben Lora-Typo. Kein Fill beim
-   Hovern auf dem Control (Nutzer-Regel aus Game 2). */
+   Hovern auf dem Control (Nutzer-Regel aus Game 2).
+   Typo 24 px wie Game 2 (Nutzer) — dafür ist das Feld über die
+   Mock-Breite (139) auf 160 px gewachsen; das Paar füllt damit
+   exakt die Foto-Breite (340 px). */
 .g7-select {
     position: relative;
-    width: 12.87cqh; /* 139/10,8 */
+    width: 14.815cqh; /* 160/10,8 */
 }
 
 .g7-select-control {
@@ -565,7 +586,7 @@ function finish() {
 .g7-select-value {
     flex: 1 1 auto;
     min-width: 0;
-    font-size: 1.667cqh; /* 18/10,8 — Lora Semi Bold */
+    font-size: 2.222cqh; /* 24/10,8 — wie Game 2 (Lora Semi Bold) */
     font-weight: 600;
     color: #332c29;
     white-space: nowrap;
@@ -594,12 +615,14 @@ function finish() {
 
 /* Offene Liste (Mock „Optionen": weiß, Rand #a6a6a6, Radius 16,
    9 px unter dem Feld; Optionen 47 hoch, Radius 11, 2 px Lücke).
-   Sie schwebt über dem Foto — max-height fängt Font-Varianten ab. */
+   Sie schwebt über dem Foto — max-height fängt Font-Varianten ab.
+   4 px breiter als das Control, damit „Kein Tier“ + ✓ bei 24 px
+   in die gewählte Zeile passen (Nutzer-Typo wie Game 2). */
 .g7-select-list {
     position: absolute;
     top: calc(100% + 0.833cqh); /* 9/10,8 */
-    left: 0;
-    right: 0;
+    left: -0.37cqh; /* ±4/10,8 über das Control hinaus */
+    right: -0.37cqh;
     z-index: 40;
     margin: 0;
     padding: 0.648cqh; /* 7/10,8 */
@@ -621,7 +644,7 @@ function finish() {
     gap: 0.741cqh; /* 8/10,8 */
     width: 100%;
     height: 4.352cqh; /* 47/10,8 */
-    padding: 0 1.296cqh; /* 14/10,8 */
+    padding: 0 0.556cqh; /* 6/10,8 — Platz für Name + ✓ bei 24 px */
     border: none;
     border-radius: 1.019cqh; /* 11/10,8 */
     background: transparent;
@@ -642,8 +665,8 @@ function finish() {
 .g7-option-name {
     flex: 1 1 auto;
     min-width: 0;
-    font-size: 1.667cqh; /* 18/10,8 — wie im Control (Lora) */
-    font-weight: 600; /* Lora Semi Bold */
+    font-size: 2.222cqh; /* 24/10,8 — wie Game 2 (Lora Semi Bold) */
+    font-weight: 600;
     color: #332c29;
     white-space: nowrap;
     overflow: hidden;
@@ -652,7 +675,7 @@ function finish() {
 
 .g7-option-check {
     flex: 0 0 auto;
-    font-size: 1.667cqh; /* 18/10,8 */
+    font-size: 2.222cqh; /* 24/10,8 — wie die List-Typo */
     font-weight: 700;
     color: var(--pp-accent);
 }
@@ -711,59 +734,89 @@ function finish() {
     width: 51.85cqh; /* 560/10,8 */
 }
 
-/* ── Aufklärungs-Overlay ──────────────────────────────────── */
-/* Sobald alle drei Zielbilder stehen: weiße Box im Kanon-Look
-   (Radius 20, heller Orangerand) auf abgedunkelter Bühne. */
-.g7-debrief-overlay {
-    position: absolute;
-    inset: 0;
-    z-index: 50;
+/* ── Erfolgs-Toast (gelöst) ───────────────────────────────── */
+/* Grüner Kanon-Toast (#DCFCE7, Radius 999) an der Toast-Position
+   y 866 — meldet „korrekt“ und trägt den Button „Zur Auflösung“
+   (Nutzer: kein Popup mehr, die Aufklärung ist ein eigener View). */
+.g7-solved-toast {
     display: flex;
     align-items: center;
-    justify-content: center;
-    background: rgba(255, 250, 246, 0.82);
-    backdrop-filter: blur(2px);
+    gap: 1.667cqh; /* 18/10,8 */
+    padding: 0.83cqh 0.83cqh 0.83cqh 3.7cqh; /* 9/9/9/40 — rechts sitzt der Button */
+    border-radius: 999px;
+    background: #dcfce7;
+    font-family: var(--pp-body-font);
+    font-weight: 500; /* Lora Medium */
+    font-size: 2.5cqh; /* 27/10,8 — Kanon-Toast wie ui/FeedbackToast */
+    line-height: 1.2;
+    white-space: nowrap;
+    color: #2b2b2b;
+    animation: g7-toast-in 0.25s ease-out;
 }
 
-.g7-debrief-box {
-    width: 87.963cqh; /* 950/10,8 */
-    max-height: 88cqh;
-    overflow-y: auto;
+@keyframes g7-toast-in {
+    from {
+        opacity: 0;
+        transform: translateY(0.6cqh);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.g7-solved-cta {
+    flex: 0 0 auto;
+    height: 3.889cqh; /* 42/10,8 */
+    padding: 0 2.222cqh; /* 24/10,8 */
+    border: none;
+    border-radius: 999px;
+    background: var(--pp-accent);
+    color: #ffffff;
+    font-family: var(--pp-heading-font);
+    font-weight: 700;
+    font-size: 1.852cqh; /* 20/10,8 */
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.g7-solved-cta:hover {
+    background: #c9552e; /* Hover wie BaseButton primary */
+}
+
+/* ── Auflösungs-View ─────────────────────────────────────── */
+/* Eigener View (Muster: Game 2s „Level 2 – Auflösung“): klärt die
+   Trainingsdaten-Falle auf, sobald alle drei Zielbilder stehen —
+   Karte im Kanon-Look (Radius 20, heller Orangerand) statt Popup. */
+.g7-resolution-card {
+    width: 111.111cqh; /* 1200/10,8 */
+    margin: 18.5cqh auto 0;
     padding: 3.241cqh 3.704cqh; /* 35/40 */
     border: 0.185cqh solid #f69775;
     border-radius: 1.852cqh; /* 20/10,8 */
     background: #ffffff;
     box-shadow: 0 1.852cqh 5.556cqh rgba(74, 56, 46, 0.22);
+    box-sizing: border-box;
     text-align: left;
 }
 
-.g7-debrief-box strong {
-    display: block;
-    margin-bottom: 1.111cqh; /* 12/10,8 */
-    font-family: var(--pp-heading-font);
-    font-size: 1.852cqh; /* 20/10,8 */
-    color: var(--pp-accent);
-}
-
-.g7-debrief-box p {
+.g7-resolution-card p {
     margin: 0.926cqh 0; /* 10/10,8 */
-    font-size: 1.574cqh; /* 17/10,8 */
-    line-height: 1.5;
+    font-size: 1.944cqh; /* 21/10,8 */
+    line-height: 1.55;
     color: #332c29;
 }
 
-.g7-debrief-extra {
+.g7-resolution-extra {
     color: #8a7a70;
 }
 
-.g7-debrief-actions {
+.g7-resolution-actions {
     display: flex;
     justify-content: center;
     gap: 1.5cqh;
-    margin-top: 2.315cqh; /* 25/10,8 */
-}
-
-.g7-debrief-actions .game7-cta {
-    margin-top: 0;
+    margin-top: 3.241cqh; /* 35/10,8 */
 }
 </style>
