@@ -13,19 +13,30 @@ import Game11DonutGame from "@/components/games/Game11DonutGame.vue"
 // Begriffs-Dropdowns (Node 6539) — ersetzt im TopicModal die beiden
 // generischen Sektionen „01 / THEMA“ + „02 / INFORMATION“ für Thema 5.
 import TokensInfoPanorama from "@/components/games/TokensInfoPanorama.vue"
+// Halluzinationen-Bereich 01+02 als Design-Panorama (FigCraft Node 11266,
+// „Desktop - 99“) mit denselben Begriffs-Dropdowns — für Thema 1.
+import HalluzinationInfoPanorama from "@/components/games/HalluzinationInfoPanorama.vue"
 // Burger-Illustration aus dem Figma-Panorama (Node 1:63 „image 68") — Icon für Kernbereich 1
 import burgerImg from "@/assets/game1-panorama/image-68.png"
 // Kopf-Doodle aus dem Figma-Panorama „Desktop - 58" (Node 13:55 „image 111") — Icon für Technik 2
 import kopfImg from "@/assets/game7-panorama/image-111.png"
 
 export const gameRegistry = {
-    1: { component: Game1TokenGame, icon: burgerImg },
+    // infoPanorama: optionale Komponente, die im erweiterten Modal die
+    // Sektionen 01/02 ersetzt; infoPanoramaWidth = Design-Breite in px
+    // (Sektionsbreite = Breite / 1080 * Fensterhöhe)
+    1: {
+        component: Game1TokenGame,
+        icon: burgerImg,
+        infoPanorama: HalluzinationInfoPanorama,
+        infoPanoramaWidth: 6218,
+    },
     2: { component: Game2CutoffGame },
     3: { component: Game3BiasGame },
     4: { component: Game4SycophancyGame },
     // infoPanorama: optionale Komponente, die im erweiterten Modal die
-    // Sektionen 01/02 ersetzt (bisher nur Thema 5 „Tokens“)
-    5: { component: Game5BentoGame, infoPanorama: TokensInfoPanorama },
+    // Sektionen 01/02 ersetzt (Thema 1 „Halluzinationen“, Thema 5 „Tokens“)
+    5: { component: Game5BentoGame, infoPanorama: TokensInfoPanorama, infoPanoramaWidth: 8545 },
     6: { component: Game6PatternGame },
     7: { component: Game7SheepDetector, icon: kopfImg },
     // Technik 3: Blackbox-Schießbahn (verborgene Ablenkungsregel)

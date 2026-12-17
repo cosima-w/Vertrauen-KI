@@ -55,6 +55,11 @@ const panoMode = computed(() => Boolean(expanded.value && activeGame.value?.pano
 const infoPanorama = computed(() =>
     props.topic ? activeGame.value?.infoPanorama ?? null : null,
 )
+// Design-Breite des Panoramas (px bei 1080 Höhe) — bestimmt die
+// Sektionsbreite im Track (siehe .info-panorama unten)
+const infoPanoramaWidth = computed(() =>
+    props.topic ? activeGame.value?.infoPanoramaWidth ?? null : null,
+)
 
 function scrollToStartInstant() {
     const element = scrollArea.value
@@ -350,9 +355,13 @@ onBeforeUnmount(() => {
                     @mousedown="onTrackMouseDown"
                 >
                     <div class="horizontal-track">
-                        <!-- Thema mit infoPanorama (Tokens): Design-Canvas
-                             (FigCraft Node 7390) statt 01/THEMA + 02/INFO -->
-                        <section v-if="infoPanorama" class="horizontal-section info-panorama">
+                        <!-- Thema mit infoPanorama (Halluzinationen, Tokens):
+                             Design-Canvas statt 01/THEMA + 02/INFO -->
+                        <section
+                            v-if="infoPanorama"
+                            class="horizontal-section info-panorama"
+                            :style="{ '--pano-ratio': infoPanoramaWidth / 1080 }"
+                        >
                             <component
                                 :is="infoPanorama"
                                 :key="'info-pano-' + props.topic.id"
@@ -766,14 +775,14 @@ onBeforeUnmount(() => {
     }
 }
 
-/* Tokens-Info-Panorama (Design FigCraft Node 7390, 8545×1080): Sektion in
-   exakter Design-Proportion — Höhe = Fensterhöhe, Breite = 8545/1080 davon.
-   Die Komponente skaliert ihren Canvas auf die Sektionshöhe (siehe
-   TokensInfoPanorama.vue); am Ende der Datei, damit sie die Mobile-
-   Regeln oben übersteht. */
+/* Tokens-/Halluzinationen-Info-Panorama (Design FigCraft, Höhe 1080):
+   Sektion in exakter Design-Proportion — Breite = --pano-ratio (Design-
+   Breite/1080, aus der Registry) × Fensterhöhe. Die Komponente skaliert
+   ihren Canvas auf die Sektionshöhe; am Ende der Datei, damit sie die
+   Mobile-Regeln oben übersteht. */
 .horizontal-section.info-panorama {
-    flex: 0 0 calc(8545 / 1080 * 100vh);
-    width: calc(8545 / 1080 * 100vh);
+    flex: 0 0 calc(100vh * var(--pano-ratio, 8545 / 1080));
+    width: calc(100vh * var(--pano-ratio, 8545 / 1080));
     padding: 0;
     background: #f2efe4;
 }
