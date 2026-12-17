@@ -4,6 +4,7 @@ import "@/assets/game-shared.css"
 import BackButton from "@/components/ui/BackButton.vue"
 import BaseButton from "@/components/ui/BaseButton.vue"
 import TipBox from "@/components/ui/TipBox.vue"
+import TipToggle from "@/components/ui/TipToggle.vue"
 import StartTitle from "@/components/ui/StartTitle.vue"
 import TaskBox from "@/components/ui/TaskBox.vue"
 import StartButton from "@/components/ui/StartButton.vue"
@@ -13,6 +14,10 @@ import { game2Data } from "@/data/games/game2"
 const emit = defineEmits(["completed"])
 
 const view = ref("overview")
+
+// Mock-Headline (node 6311): nur der erste Satz der Aufgabe —
+// „Welche Sprachmodelle können die ausgewählte Frage beantworten?"
+const taskHeadline = game2Data.task.text.split("\n")[0]
 
 // ------------------------------------------------------------
 // Level 2 – einzige Spielstufe: Vier Modell-Slots (freie
@@ -156,7 +161,7 @@ function onDocumentClick(event) {
         typeof target.closest === "function" &&
         target.closest(selector)
     // Klicks im Dropdown bzw. am Tipp schließen das jeweils andere nicht mit.
-    if (inside(".game2-select") || inside(".game2-tip-toggle, .game2-tip-pop")) return
+    if (inside(".game2-select") || inside(".tip-toggle, .game2-tip-pop")) return
     l2OpenSlot.value = null
     l2TipOpen.value = false
 }
@@ -242,7 +247,7 @@ defineExpose({ start })
 </script>
 
 <template>
-    <div class="game2-root mini-game-box game-root" :class="{ 'is-l2': view === 'l2' }">
+    <div class="game2-root mini-game-box game-root">
         <!-- ══ Startscreen (Figma 23:40) ══ -->
         <div v-if="view === 'overview'" class="game2-overview">
             <StartTitle :text="game2Data.title" />
@@ -257,39 +262,30 @@ defineExpose({ start })
         </div>
 
         <!-- ══ Level 2 – Team zusammenstellen & Frage wählen ══
-             1:1-Bühne nach Figma-Mock (images/game2/Game2.png, 1920×1080) ══ -->
+             1:1-Bühne nach Mock figcraft://node/6311 (1920×1080):
+             orangefarbene Frage-Headline oben, Frage mittig (im Mock ohne
+             Pill-Füllung), „andere Frage" rechts daneben, vier Rand-lose
+             Modell-Felder im 2×2-Raster, „Überprüfen" unten mittig und
+             „KI-Hilfe" unten rechts (Kanon-Platz wie Game 3) ══ -->
         <div v-else-if="view === 'l2' && l2ActiveQuestion" class="game2-stage game2-l2">
-            <BackButton variant="stage" label="Intro" @click="showOverview" />
+            <button type="button" class="game2-back" @click="showOverview">
+                ← zur Intro
+            </button>
 
-            <h2 class="game2-l2-title">{{ game2Data.title }}</h2>
+            <h2 class="game2-headline">{{ taskHeadline }}</h2>
 
-            <p class="game2-l2-instruction">{{ game2Data.task.text }}</p>
-
-            <div class="game2-l2-question">
-                <div class="game2-question-pill">{{ l2ActiveQuestion.question }}</div>
-                <div class="game2-pill-actions">
-                    <button
-                        type="button"
-                        class="game2-tip-toggle"
-                        :class="{ open: l2TipOpen }"
-                        :aria-expanded="l2TipOpen"
-                        @click="toggleTip"
-                    >
-                        KI-Tipp
-                    </button>
-                    <button
-                        type="button"
-                        class="game2-question-cycle"
-                        @click="cycleL2Question"
-                    >
-                        andere Frage
-                    </button>
-                </div>
-                <TipBox
-                    v-if="l2TipOpen"
-                    class="game2-tip-pop"
-                    :text="l2ActiveQuestion.tip?.text ?? ''"
-                />
+            <!-- Frage (Mock „Auswahlfeld" 560×88 an y 257, Füllung im Mock
+                 ausgeschaltet — erscheint als schlichter Text) + „andere
+                 Frage" (250×79, 20 px rechts heraus) -->
+            <div class="game2-question-row">
+                <p class="game2-question">{{ l2ActiveQuestion.question }}</p>
+                <button
+                    type="button"
+                    class="game2-question-cycle"
+                    @click="cycleL2Question"
+                >
+                    andere Frage
+                </button>
             </div>
 
             <div class="game2-model-grid">
@@ -308,8 +304,8 @@ defineExpose({ start })
                         >
                             <span class="game2-select-name">{{ slot.model.name }}</span>
                             <span class="game2-select-cutoff">Cutoff {{ cutoffShort(slot.model) }}</span>
-                            <svg class="game2-select-chevron" viewBox="0 0 24 24" aria-hidden="true">
-                                <path d="M5 9l7 7 7-7" />
+                            <svg class="game2-select-chevron" viewBox="0 0 22 11" aria-hidden="true">
+                                <path d="M2 1.5 L11 8.5 L20 1.5" />
                             </svg>
                         </button>
 
@@ -340,8 +336,19 @@ defineExpose({ start })
             </div>
 
             <BaseButton class="game2-send-cta" variant="primary" size="md" @click="showL2Reveal">
-                Senden
+                Überprüfen
             </BaseButton>
+
+            <!-- KI-Hilfe (Mock: Outline-Button unten rechts an y 942): öffnet
+                 den Tipp der aktuellen Frage -->
+            <div class="game2-tip-row">
+                <TipToggle :open="l2TipOpen" @click="toggleTip" />
+                <TipBox
+                    v-if="l2TipOpen"
+                    class="game2-tip-pop"
+                    :text="l2ActiveQuestion.tip?.text ?? ''"
+                />
+            </div>
         </div>
 
         <!-- ══ Level 2 – Auflösung ══ -->
@@ -578,185 +585,153 @@ defineExpose({ start })
 }
 
 /* ── Level 2 ──────────────────────────────────────────────── */
-/* 1:1-Bühne nach Figma-Mock (images/game2/Game2.png, 1920×1080):
-   Positionen sind Prozentwerte des Frames, Maße und Typografie
-   hängen an cqh (1 cqh = 1 % der Bühnenhöhe). Die Bühne füllt die
-   volle Panel-Höhe (Nutzer) und skaliert ohne Scrollen. Palette
-   aus dem Mock: #fff5ef (Control), #ffe4d5 (gewähltes Item),
-   #ffd8c8 (Frage-Pill), #e56837 (Orange), #2b2b2b (Text) — das
-   Orange ist seit 11/2026 als --pp-accent #e0673c vereinheitlicht
-   (Nutzer-Entscheid, absichtlich dunkler als im Mock). */
+/* 1:1-Bühne nach Mock figcraft://node/6311 (1920×1080): Positionen
+   sind Prozentwerte des Frames, Maße und Typografie hängen an cqh
+   (1 cqh = 1 % der Bühnenhöhe = 10,8 Frame-px). Palette aus dem
+   Mock: #ffffff (Bühne + Felder ohne Rand), #332c29 (Lora-Text),
+   #ffd8c8 (Frage-Feld-Füllung — im Mock ausgeschaltet, erscheint
+   als schlichter Text), #e56837 (Orange) — das Orange ist seit
+   11/2026 als --pp-accent #e0673c vereinheitlicht (Nutzer-
+   Entscheidung, absichtlich dunkler als im Mock). */
 
-/* Der gemeinsame Game-Root zoomt (1.12) und begrenzt die Höhe über
-   vh-Formeln — genau daraus kamen Scrollen und eine zu kleine Bühne.
-   Für Level 2 heben wir den Zoom auf und geben dem Root die echte
-   Panel-Höhe: Die Bühne als Flex-Kind füllt sie exakt. */
-.game-root.is-l2 {
-    display: flex;
-    flex-direction: column;
-    zoom: 1;
-    height: calc(100vh - 28px);
-    max-height: calc(100vh - 28px);
-}
-
+/* Bühne wie Game 3 (.game3-play), oben durch den game-root-Zoom
+   (1.12) begrenzt, damit nichts scrollt. */
 .game2-l2 {
     position: relative;
-    flex: 1 1 auto;
-    min-height: 0;
     width: 100%;
+    aspect-ratio: 1920 / 1080;
+    max-height: calc(calc(100vh - 28px) / 1.12);
+    max-width: calc(calc(calc(100vh - 28px) / 1.12) * 1.77778);
+    margin: 0 auto;
     container-type: size;
     text-align: center;
 }
 
-/* Zurück oben rechts (nicht Teil des Mocks) */
-/* Titel: Mock-BBox y 79..125, mittig (Cabinet Grotesk Bold ~50) */
-.game2-l2-title {
+/* „← zur Intro“ (Mock: schlichter oranger Text an 196/208) */
+.game2-back {
     position: absolute;
-    top: 5.926cqh; /* 64/10,8 */
+    top: 19.259cqh; /* 208/10,8 */
+    left: 18.148cqh; /* 196/10,8 */
+    padding: 0;
+    border: none;
+    background: none;
+    font-family: var(--pp-heading-font);
+    font-weight: 700;
+    font-size: 2.222cqh; /* 24/10,8 */
+    line-height: 1;
+    letter-spacing: -0.01em;
+    color: var(--pp-accent);
+    cursor: pointer;
+}
+
+/* Headline (Mock „Satz": 30 px Bold, Zeile 135 %, ls −1,1 px,
+   zentriert im Rahmen ab y 74 — Kanon-Position wie Game 3) */
+.game2-headline {
+    position: absolute;
+    top: 7.037cqh; /* 76/10,8 */
     left: 0;
     right: 0;
     margin: 0;
-    font-size: 4.63cqh; /* 50/10,8 */
+    text-align: center;
+    font-family: var(--pp-heading-font);
     font-weight: 700;
-    line-height: 1.2;
-    letter-spacing: -0.093cqh;
-}
-
-/* Anleitung: zweizeilig (task.text). Lora ist ~25 % breiter als die
-   Mock-Serif — 2.2cqh (statt Mock-2.5) garantieren 2 Zeilen bei
-   jedem Fensterverhältnis, auch Vollbild (Bühne 1363×1052). */
-.game2-l2-instruction {
-    position: absolute;
-    top: 12.593cqh; /* 136/10,8 */
-    left: 0;
-    right: 0;
-    margin: 0 auto;
-    max-width: min(142cqh, 97cqi);
-    font-size: 2.2cqh;
-    font-weight: 600;
-    line-height: 3.6cqh;
-    color: var(--pp-ink);
-    white-space: pre-line;
-}
-
-/* Frage-Pill zentriert (Mock: x 681..1238, y 325..410); „andere
-   Frage“ hängt rechts heraus — auf Senden-Höhe gebracht (Nutzer) */
-.game2-l2-question {
-    position: absolute;
-    top: 30.093cqh; /* 325/10,8 */
-    left: 0;
-    right: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 2.222cqh; /* 24/10,8 Mock-Lücke */
-}
-
-/* Frage-Pill + Buttons als gemeinsame Gruppe zentriert — hängen die
-   Buttons nur rechts heraus (früherer Ansatz), läuft „andere Frage“
-   über die Bühnenkante, sobald der KI-Tipp dazukommt (Abgeschnittener
-   Button in der echten Section, overflow: hidden). */
-
-.game2-question-pill {
-    display: flex;
-    align-items: center;
-    height: 7.963cqh; /* 86/10,8 */
-    padding: 0 4.167cqh; /* 45/10,8 */
-    border-radius: 2.222cqh; /* 24/10,8 */
-    background: var(--pp-pill);
     font-size: 2.778cqh; /* 30/10,8 */
-    font-weight: 700;
-    color: var(--pp-ink);
+    line-height: 1.35; /* Mock-Zeile 135 % */
+    letter-spacing: -0.102cqh; /* Mock −1,1 px */
+    color: var(--pp-accent);
 }
 
-/* Beide Pill-Buttons nebeneinander (KI-Tipp neben „andere Frage“,
-   Nutzer), gleiche Pill-Höhe wie der Senden-CTA. */
-.game2-pill-actions {
+/* Frage (Mock „Auswahlfeld" 560×88 an x 680/y 257, horizontal
+   zentriert; die #ffd8c8-Füllung ist im Mock ausgeschaltet — der
+   Text steht frei). „andere Frage" (Mock-Instance 250×79) hängt
+   20 px rechts heraus, beide auf Feld-Mitte zentriert. */
+.game2-question-row {
+    position: absolute;
+    top: 23.796cqh; /* 257/10,8 */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 51.852cqh; /* 560/10,8 */
+    height: 8.148cqh; /* 88/10,8 */
     display: flex;
     align-items: center;
-    gap: 1.296cqh; /* 14/10,8 */
+    justify-content: center;
+}
+
+.game2-question {
+    margin: 0;
+    max-width: 100%;
+    font-weight: 600; /* Lora Semi Bold */
+    font-size: 2.963cqh; /* 32/10,8 */
+    line-height: 3.889cqh; /* 42/10,8 */
+    color: #332c29;
 }
 
 .game2-question-cycle {
-    height: 7.315cqh; /* wie Senden: 79/10,8 */
-    padding: 0 3.148cqh; /* 34/10,8 */
-    border: 2px solid var(--pp-accent);
+    position: absolute;
+    left: calc(100% + 1.852cqh); /* Mock: 20 px Lücke */
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 7.315cqh; /* 79/10,8 */
+    padding: 0 3.981cqh; /* (250−164)/2 = 43/10,8 */
+    border: 0.278cqh solid var(--pp-accent); /* 3 px, Mock sw 3 */
     border-radius: 999px;
     background: #ffffff;
-    color: var(--pp-accent);
-    font-family: inherit;
-    font-size: 2.407cqh; /* 26/10,8 */
-    font-weight: 600;
-    cursor: pointer;
+    font-family: var(--pp-heading-font);
+    font-weight: 700;
+    font-size: 2.593cqh; /* 28/10,8 */
     white-space: nowrap;
+    color: var(--pp-accent);
+    cursor: pointer;
 }
 
 .game2-question-cycle:hover {
-    background: var(--pp-cream);
+    background: #fff3ec;
 }
 
-/* Der KI-Tipp im selben Pill-Look wie „andere Frage“ — bewusst nicht
-   hervorgehoben: Der Tipp soll wie ein selbstverständlicher Service
-   wirken (Vertrauen in KI). */
-.game2-tip-toggle {
-    height: 7.315cqh; /* wie Senden: 79/10,8 */
-    padding: 0 3.148cqh; /* 34/10,8 */
-    border: 2px solid var(--pp-accent);
-    border-radius: 999px;
-    background: #ffffff;
-    color: var(--pp-accent);
-    font-family: inherit;
-    font-size: 2.407cqh; /* 26/10,8 */
-    font-weight: 600;
-    cursor: pointer;
-    white-space: nowrap;
-}
-
-.game2-tip-toggle:hover,
-.game2-tip-toggle.open {
-    background: var(--pp-cream);
-}
-
-/* Tipp-Bubble: schwebt unter der Pill-Reihe über dem Raster — wie die
-   offenen Dropdown-Listen (z-index 40). */
+/* KI-Hilfe-Bubble (ui/TipToggle + ui/TipBox): klappt wie in Game 3
+   nach oben auf — die offene Position hängt am .game2-tip-row unten
+   rechts (Kanon-Platz y 942). */
 .game2-tip-pop {
     position: absolute;
-    top: calc(100% + 1.296cqh); /* 14/10,8 */
-    left: 50%;
-    transform: translateX(-50%);
+    bottom: calc(100% + 0.9cqh);
+    right: 0;
     z-index: 40;
-    width: max-content;
-    max-width: min(110cqh, 82cqi);
+    width: 51.85cqh; /* 560/10,8 */
 }
 
-/* 2×2-Raster (Mock: Reihen ab y 472; Label „Modell n" je ~26 px über
-   dem Control). Spalten 57 cqh, damit Name + Cutoff ohne Auslassung
-   reinpassen (Nutzer); auf sehr schmalen Panels cappt cqi. */
+/* 2×2-Raster (Mock: Labels „Modell n" an x 338/1031 bzw. y 470/683,
+   Felder 560×88 darunter). Rechte Spalte symmetrisch auf 1022 px
+   (1920 − 338 − 560) — der Mock-Wert 1031 ist ein Augmaß-Ausreißer. */
 .game2-model-grid {
     position: absolute;
-    top: 43.704cqh; /* 472/10,8 */
-    left: 50%;
-    transform: translateX(-50%);
+    top: 43.519cqh; /* 470/10,8 */
+    left: 31.296cqh; /* 338/10,8 */
     display: grid;
-    grid-template-columns: repeat(2, min(57cqh, 44cqi));
-    column-gap: min(8cqh, 4cqi);
-    row-gap: 7.5cqh; /* 81/10,8 */
+    grid-template-columns: repeat(2, 51.852cqh); /* 560/10,8 */
+    column-gap: 11.481cqh; /* (1022−898)/10,8 */
+    row-gap: 6.759cqh; /* (213−140)/10,8 */
     text-align: left;
 }
 
+/* Label (Mock „LERNBEREICH": Lora Semi Bold 24 px, dunkel — nicht
+   mehr orange Cabinet wie im alten Stand) */
 .game2-model-label {
     display: block;
-    margin-bottom: 2.407cqh; /* 26/10,8 */
-    font-family: var(--pp-heading-font);
+    margin-bottom: 2.593cqh; /* 28/10,8 (Label-Unterkante → Feld) */
     font-size: 2.222cqh; /* 24/10,8 */
-    font-weight: 700;
+    font-weight: 600; /* Lora Semi Bold */
     line-height: 1;
-    color: var(--pp-accent);
+    color: #332c29;
 }
 
-/* ── Modell-Dropdown (Komponenten-Mock images/game2/Dropdown.png):
-   Control var(--pp-cream) mit 2 px var(--pp-accent)-Rand; offene Liste mit gewähltem
-   Item (var(--pp-pill-selected) + oranes ✓) und schlichten übrigen Items. ── */
+/* ── Modell-Dropdown: Control rand-los weiß (Mock: weißes
+   „Auswahlfeld" ohne Rand auf weißer Bühne — Name, Cutoff und
+   oranger Chevron tragen die Fläche); die offene Liste folgt weiter
+   dem Komponenten-Mock images/game2/Dropdown.png (gewähltes Item
+   var(--pp-pill-selected) + oranes ✓, schlichte übrige Items). ── */
 .game2-select {
     position: relative;
 }
@@ -764,50 +739,51 @@ defineExpose({ start })
 .game2-select-control {
     display: flex;
     align-items: center;
-    gap: 0.926cqh; /* 10/10,8 */
     width: 100%;
     height: 8.148cqh; /* 88/10,8 */
-    padding: 0 2.593cqh; /* 28/10,8 */
-    border: 2px solid var(--pp-accent);
-    border-radius: 1.852cqh; /* 20/10,8 */
-    background: var(--pp-cream);
+    padding: 0 3.333cqh 0 2.593cqh; /* links 28, rechts 36 (Chevron) */
+    border: none;
+    border-radius: 1.852cqh; /* nur als Hover-Fläche */
+    background: transparent;
     font-family: inherit;
     text-align: left;
     cursor: pointer;
 }
 
 .game2-select-control:hover {
-    background: #ffe9dc;
+    background: var(--pp-cream);
 }
 
 .game2-select-name {
     flex: 0 0 auto;
-    font-family: var(--pp-heading-font);
-    font-size: 3.241cqh; /* 35/10,8 */
-    font-weight: 700;
-    color: var(--pp-ink);
+    font-size: 2.222cqh; /* 24/10,8 */
+    font-weight: 600; /* Lora Semi Bold */
+    color: #332c29;
     white-space: nowrap;
 }
 
 .game2-select-cutoff {
-    flex: 1 1 auto;
+    flex: 0 1 auto;
     min-width: 0;
-    font-size: 2.5cqh; /* 27/10,8 */
-    font-weight: 500;
-    color: #4a4441;
+    margin-left: 2.778cqh; /* Mock-Lücke ~30 px nach dem Namen */
+    font-size: 2.222cqh; /* 24/10,8 */
+    font-weight: 500; /* Lora Medium */
+    color: #332c29;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
 }
 
+/* Chevron (Mock-Vektor „Auswahl öffnen": 22×11, orangefarbene
+   Kontur 3 px) */
 .game2-select-chevron {
     flex: 0 0 auto;
-    width: 2.407cqh; /* 26/10,8 */
-    height: 2.407cqh;
+    width: 2.037cqh; /* 22/10,8 */
+    height: 1.019cqh; /* 11/10,8 */
     margin-left: auto;
     fill: none;
     stroke: var(--pp-accent);
-    stroke-width: 2.6;
+    stroke-width: 3;
     stroke-linecap: round;
     stroke-linejoin: round;
     transition: transform 0.15s ease;
@@ -819,7 +795,7 @@ defineExpose({ start })
 
 /* Offene Liste: schwebt über dem Raster (weißes Panel + weicher
    Schatten). Reihe 2 (Modell 3/4) öffnet nach oben, damit die Liste
-   weder die Bühne unten verlässt noch mit dem Senden-Button
+   weder die Bühne unten verlässt noch mit dem Überprüfen-Button
    kollidiert; max-height fängt Font-Varianten ab. */
 .game2-select-list {
     position: absolute;
@@ -848,7 +824,7 @@ defineExpose({ start })
     gap: 1.296cqh; /* 14/10,8 */
     width: 100%;
     padding: 0.741cqh 1.667cqh; /* 8/18 — kompakt, damit 7 Optionen
-        zwischen Reihe 1 und dem Senden-Button Platz haben */
+        zwischen Reihe 1 und dem Überprüfen-Button Platz haben */
     border: none;
     border-radius: 1.296cqh; /* 14/10,8 */
     background: transparent;
@@ -906,22 +882,32 @@ defineExpose({ start })
     color: var(--pp-accent);
 }
 
-/* Senden: unten auf der Bühne verankert (Nutzer: „weiter unten wie
-   vorher"), gleiche Pill-Höhe wie der Startscreen-CTA und wie
-   „andere Frage". Die untere Dropdown-Reihe öffnet nach oben, daher
-   kollidiert keine Liste mit dem Button. */
+/* Überprüfen: Mock-Instance „Weiter-Schaltfläche" 224×79, gefüllt,
+   unten mittig an y 942 (Kanon-Platz wie Game 3/8/9). Die untere
+   Dropdown-Reihe öffnet nach oben, daher kollidiert keine Liste mit
+   dem Button. */
 .game2-send-cta {
     position: absolute;
-    bottom: 1.852cqh; /* 20/10,8 */
+    top: 87.222cqh; /* 942/10,8 */
     left: 0;
     right: 0;
     margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     width: fit-content;
     height: 7.315cqh; /* 79/10,8 */
-    padding: 0 3.704cqh; /* 40/10,8 */
+    padding: 0 3.704cqh; /* 40/10,8 → „Überprüfen" = Mock-224 px */
     border-radius: 999px;
     font-size: 2.593cqh; /* 28/10,8 */
-    font-weight: 700;
+}
+
+/* KI-Hilfe (ui/TipToggle, Mock: Outline-Button 173×79 unten rechts an
+   y 942) + Bubble, die nach oben aufklappt — Kanon-Platz wie Game 3. */
+.game2-tip-row {
+    position: absolute;
+    top: 87.222cqh; /* 942/10,8 */
+    right: 5cqh; /* (1920−1866)/10,8 */
 }
 
 /* Level 2 – Treffer-Prüfung */
