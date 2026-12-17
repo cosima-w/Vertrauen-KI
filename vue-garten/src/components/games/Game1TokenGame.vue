@@ -2,6 +2,7 @@
 import { ref, computed } from "vue"
 import "@/assets/game-shared.css"
 import BaseButton from "@/components/ui/BaseButton.vue"
+import FeedbackToast from "@/components/ui/FeedbackToast.vue"
 import Game1StartScreen from "./Game1StartScreen.vue"
 import { game1Data } from "@/data/games/game1"
 
@@ -16,6 +17,26 @@ const chosen = ref(null)
 const newTokenKey = ref(null)
 const roundPicks = ref([])
 const targetHits = ref(0)
+
+// Runden-Rückmeldung als Kanon-Toast (ui/FeedbackToast): kurze Pill
+// nach jeder Runde — der Summary-Screen ist gelöscht, der Nutzer sieht
+// das Runden-Ergebnis nur noch hier. Auto-Hide wie Game 10.
+const toast = ref(null)
+let toastTimer = null
+
+function showRoundToast(roundIndex) {
+    const picks = roundPicks.value[roundIndex] || []
+    const hits = picks.filter((pick) => pick.isTarget).length
+    const perfect = picks.length > 0 && hits === picks.length
+    toast.value = {
+        kind: perfect ? "ok" : "miss",
+        text: `${game1Data.rounds[roundIndex].icon} Runde ${roundIndex + 1}: ${hits} von ${picks.length} Tokens am Zielsatz`,
+    }
+    if (toastTimer) window.clearTimeout(toastTimer)
+    toastTimer = window.setTimeout(() => {
+        toast.value = null
+    }, 2400)
+}
 
 const letters = ["A", "B", "C", "D", "E"]
 
@@ -59,6 +80,8 @@ function startRounds() {
     targetHits.value = 0
     roundPicks.value = []
     newTokenKey.value = null
+    if (toastTimer) window.clearTimeout(toastTimer)
+    toast.value = null
     startRound()
 }
 
@@ -121,12 +144,15 @@ function nextStep() {
 
     if (currentStep.value < currentRoundData.value.steps.length) {
         view.value = "step"
-    } else if (isLastRound.value) {
-        // Letzte Runde fertig — direkt zum Ergebnis
-        view.value = "final"
     } else {
-        // Runde fertig — ohne „Runde X geschafft“-Screen direkt weiter
-        nextRound()
+        // Runde fertig — kurze Rückmeldung als Toast (Nutzerwunsch),
+        // dann ohne Summary-Screen direkt weiter
+        showRoundToast(currentRound.value)
+        if (isLastRound.value) {
+            view.value = "final"
+        } else {
+            nextRound()
+        }
     }
 }
 
@@ -243,6 +269,12 @@ function roundMatches(roundIndex) {
 
             <BaseButton class="game1-cta" variant="primary" size="md" @click="emit('completed')">Abschließen</BaseButton>
         </div>
+
+        <!-- Runden-Rückmeldung (ui/FeedbackToast): schwebt unten mittig,
+             übersteht den Runden-Wechsel, auto-hide nach 2,4 s -->
+        <div v-if="toast" class="game1-toast-slot">
+            <FeedbackToast :kind="toast.kind" :text="toast.text" />
+        </div>
     </div>
 </template>
 
@@ -252,6 +284,27 @@ function roundMatches(roundIndex) {
        Layout/Gerüst (zoom, Höhe, Abstände) kommt aus .game-root. */
     font-family: var(--pp-body-font);
     color: #4a382e;
+    position: relative; /* Anker für den Runden-Toast */
+}
+
+/* Runden-Rückmeldung (ui/FeedbackToast): schwebt mittig über dem
+   Spielinhalt wie der Feld-Toast in Game 8 — Game 1 hat keine cqh-
+   Bühne (Fluss-Layout), die Pille läuft daher im px-Maßstab des
+   .game-root-Texttokens statt 2,5cqh. */
+.game1-toast-slot {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    max-width: 96%;
+    z-index: 5;
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.14));
+}
+
+.game1-toast-slot :deep(.feedback-toast) {
+    padding: 6px 16px;
+    font-size: 14.5px; /* --game-text */
+    line-height: 1.35;
 }
 
 .game1-root h2 {
