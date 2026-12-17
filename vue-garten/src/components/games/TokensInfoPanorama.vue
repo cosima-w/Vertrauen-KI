@@ -54,14 +54,14 @@ const openTerm = ref(null)
 
 const terms = {
     sprachmodell: {
-        box: { left: 1336, top: 283, width: 426.89 },
+        box: { left: 1336, top: 282, width: 426.89 },
         pad: { top: 35, right: 38, bottom: 26, left: 25 },
         fontSize: 25,
         fontWeight: 500,
         text: "Bei Sprachmodellen oder auch LLMs (Large Language Models) genannt, handelt es sich um KI-Modelle, die mit großen Textmengen trainiert wurden. Es können menschliche Sprache verarbeiten und Texte generieren. Ein bekanntes Beispiel ist ChatGPT.",
     },
     modell: {
-        box: { left: 2398.89, top: 281, width: 519 },
+        box: { left: 2398.89, top: 284, width: 519 },
         pad: { top: 35, right: 40, bottom: 26, left: 30 },
         fontSize: 25,
         fontWeight: 500,
@@ -75,7 +75,7 @@ const terms = {
         text: "Ein Token ist die kleinste Einheit, in die ein Text von einer KI zerlegt wird, um ihn zu verarbeiten.",
     },
     tokenizer: {
-        box: { left: 5898, top: 609, width: 441 },
+        box: { left: 5898, top: 605, width: 441 },
         pad: { top: 35, right: 34, bottom: 26, left: 26 },
         fontSize: 25,
         fontWeight: 500,

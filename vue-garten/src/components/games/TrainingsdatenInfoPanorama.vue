@@ -44,7 +44,7 @@ const openTerm = ref(null)
 const terms = {
     kiModell: {
         marker: "yellow",
-        box: { left: 420, top: 540, width: 480 },
+        box: { left: 420, top: 518, width: 480 },
         pad: { top: 35, right: 38, bottom: 26, left: 25 },
         fontSize: 25,
         fontWeight: 500,
@@ -52,7 +52,7 @@ const terms = {
     },
     kiModell2: {
         marker: "yellow",
-        box: { left: 4650, top: 640, width: 640 },
+        box: { left: 4650, top: 612, width: 640 },
         pad: { top: 36, right: 40, bottom: 36, left: 36 },
         fontSize: 35,
         fontWeight: 600,

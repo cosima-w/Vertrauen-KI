@@ -54,7 +54,7 @@ const openTerm = ref(null)
 const terms = {
     llm: {
         marker: "orange",
-        box: { left: 3189, top: 237, width: 460 },
+        box: { left: 3189, top: 239, width: 460 },
         pad: { top: 35, right: 38, bottom: 26, left: 25 },
         fontSize: 25,
         fontWeight: 500,
@@ -62,7 +62,7 @@ const terms = {
     },
     sprachmodell: {
         marker: "yellow",
-        box: { left: 3245, top: 331, width: 480 },
+        box: { left: 3245, top: 329, width: 480 },
         pad: { top: 35, right: 38, bottom: 26, left: 25 },
         fontSize: 25,
         fontWeight: 500,
@@ -70,7 +70,7 @@ const terms = {
     },
     llms: {
         marker: "yellow",
-        box: { left: 3878, top: 195, width: 730 },
+        box: { left: 3878, top: 190, width: 730 },
         pad: { top: 36, right: 40, bottom: 36, left: 36 },
         fontSize: 35,
         fontWeight: 600,
@@ -78,7 +78,7 @@ const terms = {
     },
     token: {
         marker: "orange",
-        box: { left: 4052, top: 297, width: 730 },
+        box: { left: 4052, top: 302, width: 730 },
         pad: { top: 36, right: 40, bottom: 36, left: 36 },
         fontSize: 35,
         fontWeight: 600,
@@ -86,7 +86,7 @@ const terms = {
     },
     modell: {
         marker: "yellow",
-        box: { left: 5269, top: 132, width: 730 },
+        box: { left: 5269, top: 134, width: 730 },
         pad: { top: 36, right: 40, bottom: 36, left: 36 },
         fontSize: 35,
         fontWeight: 600,
@@ -94,7 +94,7 @@ const terms = {
     },
     llm2: {
         marker: "orange",
-        box: { left: 5285, top: 408, width: 640 },
+        box: { left: 5285, top: 415, width: 640 },
         pad: { top: 36, right: 40, bottom: 36, left: 36 },
         fontSize: 35,
         fontWeight: 600,
