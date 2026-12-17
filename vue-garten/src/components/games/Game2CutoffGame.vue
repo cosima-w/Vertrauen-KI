@@ -703,12 +703,14 @@ defineExpose({ start })
 }
 
 /* 2×2-Raster (Mock: Labels „Modell n" an x 338/1031 bzw. y 470/683,
-   Felder 560×88 darunter). Rechte Spalte symmetrisch auf 1022 px
-   (1920 − 338 − 560) — der Mock-Wert 1031 ist ein Augmaß-Ausreißer. */
+   Felder 560×88 darunter). Block horizontal zentriert (Nutzer) —
+   ergibt mit 2×51.852 + 11.481 Lücke exakt die Mock-Position
+   (linke Kante 338 px, rechte 1582 → beidseitig 338 px Rand). */
 .game2-model-grid {
     position: absolute;
     top: 43.519cqh; /* 470/10,8 */
-    left: 31.296cqh; /* 338/10,8 */
+    left: 50%;
+    transform: translateX(-50%);
     display: grid;
     grid-template-columns: repeat(2, 51.852cqh); /* 560/10,8 */
     column-gap: 11.481cqh; /* (1022−898)/10,8 */
@@ -727,11 +729,13 @@ defineExpose({ start })
     color: #332c29;
 }
 
-/* ── Modell-Dropdown: Control rand-los weiß (Mock: weißes
-   „Auswahlfeld" ohne Rand auf weißer Bühne — Name, Cutoff und
-   oranger Chevron tragen die Fläche); die offene Liste folgt weiter
+/* ── Modell-Dropdown: weißes „Auswahlfeld" mit hellem Orangerand
+   (Mock: strokes #F69775, Radius 28 — die Umrandung ist im Mock
+   sichtbar, das Gewicht-Feld fehlt im Export; 2 px Mock-äquivalent
+   halten sie auf jeder Bühnengröße sichtbar). Die offene Liste folgt
    dem Komponenten-Mock images/game2/Dropdown.png (gewähltes Item
-   var(--pp-pill-selected) + oranes ✓, schlichte übrige Items). ── */
+   var(--pp-pill-selected) + oranes ✓, schlichte übrige Items in der
+   selben Lora-Typo wie das Control). ── */
 .game2-select {
     position: relative;
 }
@@ -742,16 +746,12 @@ defineExpose({ start })
     width: 100%;
     height: 8.148cqh; /* 88/10,8 */
     padding: 0 3.333cqh 0 2.593cqh; /* links 28, rechts 36 (Chevron) */
-    border: none;
-    border-radius: 1.852cqh; /* nur als Hover-Fläche */
-    background: transparent;
+    border: 0.185cqh solid #f69775; /* Mock-Rand, 2 px auf 1080 */
+    border-radius: 2.593cqh; /* 28/10,8 (Mock corners radii) */
+    background: #ffffff;
     font-family: inherit;
     text-align: left;
     cursor: pointer;
-}
-
-.game2-select-control:hover {
-    background: var(--pp-cream);
 }
 
 .game2-select-name {
@@ -837,7 +837,6 @@ defineExpose({ start })
 .game2-option:hover:not(.selected):not(.taken) {
     background: var(--pp-cream);
 }
-
 .game2-option.selected {
     background: var(--pp-pill-selected);
 }
@@ -848,19 +847,18 @@ defineExpose({ start })
 
 .game2-option-name {
     flex: 0 0 auto;
-    font-family: var(--pp-heading-font);
-    font-size: 2.407cqh; /* 26/10,8 */
-    font-weight: 700;
-    color: var(--pp-ink);
+    font-size: 2.222cqh; /* 24/10,8 — wie im Control (Lora) */
+    font-weight: 600; /* Lora Semi Bold */
+    color: #332c29;
     white-space: nowrap;
 }
 
 .game2-option-cutoff {
     flex: 1 1 auto;
     min-width: 0;
-    font-size: 2.037cqh; /* 22/10,8 */
-    font-weight: 500;
-    color: #4a4441;
+    font-size: 2.222cqh; /* 24/10,8 — wie im Control */
+    font-weight: 500; /* Lora Medium */
+    color: #332c29;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
