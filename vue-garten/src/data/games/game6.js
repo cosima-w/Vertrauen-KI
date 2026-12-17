@@ -17,7 +17,8 @@ const game6Rounds = [
         rule: "Die Bilder gehören nach ihrer FARBE zusammen.",
         groupA: "Rot",
         groupB: "Blau",
-        lesson: "Genau so lernt ein Modell: Niemand sagt ihm die Regel vor – es findet sie selbst in den Beispielen. Je deutlicher die Muster in den Trainingsdaten, desto sicherer die Zuordnung."
+        lesson: "Genau so lernt ein Modell: Niemand sagt ihm die Regel vor – es findet sie selbst in den Beispielen. Je deutlicher die Muster in den Trainingsdaten, desto sicherer die Zuordnung.",
+        kiTip: "Jede Gruppe hat ein Merkmal, das alle ihre Bilder teilen – und das in der anderen Gruppe fehlt. Achte diesmal auf die Farbe."
     },
     {
         id: 2,
@@ -37,7 +38,8 @@ const game6Rounds = [
         rule: "Die Bilder gehören nach ihrer FORM zusammen.",
         groupA: "Rund",
         groupB: "Eckig",
-        lesson: "Trainingsdaten enthalten oft mehrere Merkmale gleichzeitig. Das Modell muss selbst entdecken, welches Merkmal hier das trennende ist – und welche Merkmale nur Nebensache sind."
+        lesson: "Trainingsdaten enthalten oft mehrere Merkmale gleichzeitig. Das Modell muss selbst entdecken, welches Merkmal hier das trennende ist – und welche Merkmale nur Nebensache sind.",
+        kiTip: "Die Farbe hilft diesmal nicht weiter. Schau stattdessen auf die Form der Objekte: rund oder eckig?"
     },
     {
         id: 3,
@@ -57,7 +59,8 @@ const game6Rounds = [
         rule: "Die Tiere werden danach sortiert, ob sie fliegen können.",
         groupA: "Kann fliegen",
         groupB: "Kann nicht fliegen",
-        lesson: "Das Merkmal steckt nicht im Dateinamen, sondern nur in den Beispielen selbst. Modelle lernen ausschließlich aus dem, was in ihren Trainingsdaten steht – fehlt ein Muster dort, finden sie es nie."
+        lesson: "Das Merkmal steckt nicht im Dateinamen, sondern nur in den Beispielen selbst. Modelle lernen ausschließlich aus dem, was in ihren Trainingsdaten steht – fehlt ein Muster dort, finden sie es nie.",
+        kiTip: "Diesmal geht es um eine Eigenschaft der abgebildeten Tiere: Was können sie – und was nicht?"
     }
 ];
 

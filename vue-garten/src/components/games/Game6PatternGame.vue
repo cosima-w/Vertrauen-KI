@@ -1,10 +1,14 @@
 <script setup>
-import { ref, computed } from "vue"
+import { ref, computed, onMounted, onBeforeUnmount } from "vue"
 import "@/assets/game-shared.css"
+import BaseButton from "@/components/ui/BaseButton.vue"
 import BackButton from "@/components/ui/BackButton.vue"
+import FeedbackToast from "@/components/ui/FeedbackToast.vue"
 import StartTitle from "@/components/ui/StartTitle.vue"
 import TaskBox from "@/components/ui/TaskBox.vue"
 import StartButton from "@/components/ui/StartButton.vue"
+import TipBox from "@/components/ui/TipBox.vue"
+import TipToggle from "@/components/ui/TipToggle.vue"
 import Game6StartArt from "./Game6StartArt.vue"
 import { game6Data } from "@/data/games/game6"
 // Blauer Haken (Check-circle, FigCraft Node 209) für gelöste Zonen-Titel
@@ -240,6 +244,43 @@ function restart() {
 function finish() {
     emit("completed")
 }
+
+// ------------------------------------------------------------
+// KI-Hilfe (Mock 6497: Outline-Pill unten rechts an y 942):
+// rundenspezifischer Tipp (game6Data.kiTip) — die geheime Regel
+// wird nicht vorweggenommen. Outside-Click/Escape schließt.
+// ------------------------------------------------------------
+const tipOpen = ref(false)
+
+function toggleTip() {
+    tipOpen.value = !tipOpen.value
+}
+
+function onDocumentClick(event) {
+    const target = event.target
+    const inside = (selector) =>
+        target instanceof Node &&
+        typeof target.closest === "function" &&
+        target.closest(selector)
+    if (inside(".tip-toggle, .g6-tip-pop")) return
+    tipOpen.value = false
+}
+
+function onDocumentKeydown(event) {
+    if (event.key === "Escape") {
+        tipOpen.value = false
+    }
+}
+
+onMounted(() => {
+    document.addEventListener("click", onDocumentClick)
+    document.addEventListener("keydown", onDocumentKeydown)
+})
+
+onBeforeUnmount(() => {
+    document.removeEventListener("click", onDocumentClick)
+    document.removeEventListener("keydown", onDocumentKeydown)
+})
 </script>
 
 <template>
@@ -263,34 +304,49 @@ function finish() {
             </StartButton>
         </div>
 
-        <div v-else-if="view === 'round'" class="game-screen game6-round">
-            <div class="ptn-header-row">
-                <BackButton label="Intro" @click="view = 'intro'" />
+        <!-- ══ Runde (Level-Screen, Mock figcraft://node/6497, 1920×1080):
+             „← zur Intro“ + Level-Spalte links, orangefarbene Headline,
+             Bild-Pool oben (weißes Feld, grauer Rand), zwei Ablage-Zonen
+             (oranger Rand), Score/Hinweis als Kanon-Toast unten mittig,
+             „Alles zurücklegen“ (Outline) + „Lösung überprüfen“ (gefüllt)
+             + „KI-Hilfe“ (Outline) an y 942. Bildgröße = Mock-Platzhalter
+             137,7 × 137,7. ══ -->
+        <div v-else-if="view === 'round'" class="g6-stage">
+            <button type="button" class="g6-back" @click="view = 'intro'">
+                ← zur Intro
+            </button>
+
+            <!-- Level-Spalte (Mock: „Level 1/2/3“ an x 242, y 324/384/444;
+                 aktiv orange, inaktiv grau) -->
+            <div class="g6-levels">
+                <span
+                    v-for="(round, i) in game6Data.rounds"
+                    :key="round.id"
+                    class="g6-level"
+                    :class="{ active: i === roundIndex }"
+                >Level {{ i + 1 }}</span>
             </div>
 
-            <div class="game-icon">🗂️</div>
-            <h2>{{ currentRound.headline }}: Finde das Muster</h2>
+            <!-- Headline (Mock „Satz": 30 px Bold, Zeile 135 %, orange,
+                 zentriert — Kanon-Position wie Game 2/3/7) -->
+            <h2 class="g6-headline">Sortiere die Bilder in zwei Gruppen mit je vier Bildern. Du weißt noch nicht, wonach sortiert wird.</h2>
 
-            <p class="game6-intro-hint">
-                Runde {{ roundIndex + 1 }} von {{ game6Data.rounds.length }}: Sortiere die
-                {{ totalImages }} Bilder in die zwei Gruppen – {{ totalImages / 2 }} Bilder
-                gehören in jede Gruppe. Du weißt noch nicht, wonach sortiert wird.
-            </p>
-
-            <div class="ptn-board">
-                <div
-                    class="ptn-pool"
-                    :class="{ 'drag-over': dragOverZone === 'pool' }"
-                    data-zone="pool"
-                    @click="onZoneClick('pool')"
-                    @dragover="onDragOver"
-                    @dragleave="onDragLeave"
-                    @drop="onDrop($event, 'pool')"
-                >
+            <!-- Bild-Pool (Mock „Auswahlfeld“: 1243×297 an 337/174,
+                 Radius 28,3, Rand #a6a6a6; Bildkacheln 137,7²) -->
+            <div
+                class="g6-pool"
+                :class="{ 'drag-over': dragOverZone === 'pool' }"
+                data-zone="pool"
+                @click="onZoneClick('pool')"
+                @dragover="onDragOver"
+                @dragleave="onDragLeave"
+                @drop="onDrop($event, 'pool')"
+            >
+                <template v-if="!isSolved">
                     <div
                         v-for="index in poolTiles"
                         :key="index"
-                        class="ptn-tile"
+                        class="g6-tile"
                         :class="{ selected: selectedTile === index, dragging: dragIndex === index }"
                         :draggable="!isSolved"
                         @click.stop="onTileClick(index)"
@@ -299,111 +355,128 @@ function finish() {
                     >
                         <img
                             :src="currentRound.images[index].src"
-                            :alt="'Bild ' + (index + 1) + ' (Runde ' + currentRound.id + ')'"
+                            :alt="'Bild ' + (index + 1) + ' (Level ' + currentRound.id + ')'"
                             draggable="false"
                         >
                     </div>
-                    <div v-if="poolTiles.length === 0" class="ptn-pool-empty-hint">
+                    <div v-if="poolTiles.length === 0" class="g6-pool-hint">
                         Alle Bilder haben eine Gruppe ✔
                     </div>
+                </template>
+                <!-- Gelöst: Der leere Pool zeigt die Auflösung — geheime
+                     Regel, Gruppen-Legende und Lektion -->
+                <div v-else class="g6-reveal">
+                    <div class="g6-reveal-rule">🔑 Geheime Regel: {{ currentRound.rule }}</div>
+                    <div class="g6-legend">
+                        <span class="g6-chip">Gruppe A = {{ currentRound.groupA }}</span>
+                        <span class="g6-chip">Gruppe B = {{ currentRound.groupB }}</span>
+                    </div>
+                    <p class="g6-lesson">{{ currentRound.lesson }}</p>
                 </div>
+            </div>
 
-                <div class="ptn-groups">
-                    <div
-                        v-for="which in ['A', 'B']"
-                        :key="which"
-                        class="ptn-zone"
-                        :class="{
-                            armed: selectedTile !== null && !isSolved,
-                            revealed: isSolved,
-                            'drag-over': dragOverZone === which,
-                        }"
-                        :data-zone="which"
-                        @click="onZoneClick(which)"
-                        @dragover="onDragOver"
-                        @dragleave="onDragLeave"
-                        @drop="onDrop($event, which)"
+            <!-- Ablage-Zonen (Mock: 613×297 an 337/967, y 505, Radius
+                 28,3, oranger Rand #f69775; Titel Lora Semi Bold 24 px
+                 an y 43, Kacheln unten) -->
+            <div
+                v-for="which in ['A', 'B']"
+                :key="which"
+                class="g6-zone"
+                :class="['g6-zone-' + which.toLowerCase(), {
+                    armed: selectedTile !== null && !isSolved,
+                    revealed: isSolved,
+                    'drag-over': dragOverZone === which,
+                }]"
+                :data-zone="which"
+                @click="onZoneClick(which)"
+                @dragover="onDragOver"
+                @dragleave="onDragLeave"
+                @drop="onDrop($event, which)"
+            >
+                <div class="g6-zone-title">
+                    <img
+                        v-if="isSolved"
+                        :src="checkCircleUrl"
+                        alt=""
+                        class="g6-zone-check"
                     >
-                        <div class="ptn-zone-title">
-                            <img
-                                v-if="isSolved"
-                                :src="checkCircleUrl"
-                                alt=""
-                                class="ptn-zone-check"
-                            />
-                            <span>{{ zoneTitle(which) }}</span>
-                        </div>
-                        <div class="ptn-zone-cards">
-                            <div
-                                v-for="index in zoneTiles(which)"
-                                :key="index"
-                                class="ptn-tile"
-                                :class="{ selected: selectedTile === index }"
-                                :draggable="!isSolved"
-                                @click.stop="onTileClick(index)"
-                                @dragstart="onDragStart($event, index)"
-                                @dragend="onDragEnd($event)"
-                            >
-                                <img
-                                    :src="currentRound.images[index].src"
-                                    :alt="'Bild ' + (index + 1) + ' (Runde ' + currentRound.id + ')'"
-                                    draggable="false"
-                                >
-                            </div>
-                            <div v-if="zoneTiles(which).length === 0" class="ptn-empty-hint">
-                                Bilder hierher ziehen
-                            </div>
-                        </div>
+                    <span>{{ zoneTitle(which) }}</span>
+                </div>
+                <div v-if="zoneTiles(which).length === 0" class="g6-zone-hint">
+                    Bilder hierher ziehen
+                </div>
+                <div v-else class="g6-zone-cards">
+                    <div
+                        v-for="index in zoneTiles(which)"
+                        :key="index"
+                        class="g6-tile"
+                        :class="{ selected: selectedTile === index }"
+                        :draggable="!isSolved"
+                        @click.stop="onTileClick(index)"
+                        @dragstart="onDragStart($event, index)"
+                        @dragend="onDragEnd($event)"
+                    >
+                        <img
+                            :src="currentRound.images[index].src"
+                            :alt="'Bild ' + (index + 1) + ' (Level ' + currentRound.id + ')'"
+                            draggable="false"
+                        >
                     </div>
                 </div>
             </div>
 
-            <template v-if="isSolved">
-                <div class="ptn-reveal">
-                    <strong>✅ Gelöst – {{ totalImages }} von {{ totalImages }} Bildern richtig!</strong>
-                    <div class="ptn-reveal-rule">🔑 Geheime Regel: {{ currentRound.rule }}</div>
-                    <div class="ptn-legend">
-                        <span class="ptn-legend-chip">Gruppe A = {{ currentRound.groupA }}</span>
-                        <span class="ptn-legend-chip">Gruppe B = {{ currentRound.groupB }}</span>
-                    </div>
-                    <p class="ptn-lesson">{{ currentRound.lesson }}</p>
-                </div>
-                <div class="ptn-check-row">
-                    <button class="game-button" type="button" @click="nextRound">
-                        {{ isLastRound ? "Zur Reflexion" : "Zur nächsten Runde" }}
-                    </button>
-                </div>
-            </template>
-            <template v-else>
-                <div class="ptn-check-row">
-                    <button
-                        class="game-button"
-                        type="button"
-                        :disabled="!allAssigned"
-                        @click="checkSolution"
-                    >
-                        Lösung überprüfen
-                    </button>
-                    <button class="ptn-mini-button" type="button" @click="resetRound">
-                        ↩︎ Alles zurücklegen
-                    </button>
-                </div>
-                <div class="ptn-feedback">
-                    <p v-if="!allAssigned" class="ptn-hint-line">
-                        Noch {{ remaining === 1 ? "1 Bild hat" : remaining + " Bilder haben" }} keine
-                        Gruppe – ordne zuerst alle {{ totalImages }} Bilder zu.
-                    </p>
-                    <div
-                        v-else-if="checked"
-                        class="ptn-score-line"
-                    >
-                        <strong>⚠️ {{ lastScore }} von {{ totalImages }} Bildern richtig zugeordnet.</strong>
-                        Nicht aufgeben: Tausche Bilder zwischen den Gruppen und prüfe erneut.
-                        Tipp: Welche Gemeinsamkeit teilen die Bilder innerhalb einer Gruppe –
-                        und was unterscheidet die andere Gruppe?
-                    </div>
-                </div>
-            </template>
+            <!-- Score/Hinweis (Mock „Rectangle 54“ + Text an y 865:
+                 Kanon-Toast, rot bei Teiltreffer — ui/FeedbackToast in
+                 Originalgröße; Hinweis ohne Pill, solange Bilder fehlen) -->
+            <div class="g6-toast-slot">
+                <p v-if="!allAssigned && !isSolved" class="g6-slot-hint">
+                    Noch {{ remaining === 1 ? "1 Bild hat" : remaining + " Bilder haben" }} keine
+                    Gruppe – ordne zuerst alle {{ totalImages }} Bilder zu.
+                </p>
+                <FeedbackToast
+                    v-else-if="checked && !isSolved"
+                    kind="fail"
+                    :text="lastScore + ' von ' + totalImages + ' Bildern richtig zugeordnet.'"
+                />
+                <FeedbackToast
+                    v-else-if="isSolved"
+                    kind="ok"
+                    :text="'Alle ' + totalImages + ' Bilder richtig zugeordnet!'"
+                />
+            </div>
+
+            <!-- Aktions-Reihe (Mock: y 942 — „Alles zurücklegen“ Outline
+                 an x 648, „Lösung überprüfen“ gefüllt an x 970; gelöst
+                 führt der gefüllte Button zur nächsten Runde bzw. zur
+                 Reflexion. Maße/Typo aus ui/BaseButton: 79 hoch, Label
+                 Cabinet Grotesk Bold 28 px) -->
+            <BaseButton
+                v-if="!isSolved"
+                class="g6-btn g6-btn-reset"
+                variant="pill"
+                @click="resetRound"
+            >
+                Alles zurücklegen
+            </BaseButton>
+            <BaseButton
+                class="g6-btn g6-btn-check"
+                variant="primary"
+                :disabled="!isSolved && !allAssigned"
+                @click="isSolved ? nextRound() : checkSolution()"
+            >
+                {{ isSolved ? (isLastRound ? "Zur Reflexion" : "Zur nächsten Runde") : "Lösung überprüfen" }}
+            </BaseButton>
+
+            <!-- KI-Hilfe (ui/TipToggle, Mock: Outline-Pill 173×79 unten
+                 rechts an y 942) + Bubble, die nach oben aufklappt -->
+            <div class="g6-tip-row">
+                <TipToggle :open="tipOpen" @click="toggleTip" />
+                <TipBox
+                    v-if="tipOpen"
+                    class="g6-tip-pop"
+                    :text="currentRound.kiTip"
+                />
+            </div>
         </div>
 
         <div v-else-if="view === 'reflection'" class="game-screen game6-reflection">
@@ -499,235 +572,336 @@ function finish() {
     margin-bottom: 10px;
 }
 
-.game6-intro-hint {
-    color: #555;
-    font-size: 14px;
-    margin: 8px auto 10px;
-}
-
-.ptn-board {
-    max-width: 1000px;
+/* ── Runde (Level-Screen, Mock figcraft://node/6497) ─────── */
+/* 1:1-Bühne wie Game 7: Alle Positionen sind Mock-px ÷ 10,8
+   (1920×1080, 1 cqh = 10,8 Frame-px). Typo und Maße der Bausteine
+   aus den ui-Komponenten: Headline 30 px Bold wie Game 2/3/7,
+   Buttons 79 hoch mit 28-px-Labeln (ui/BaseButton), Score/Hinweis
+   als ui/FeedbackToast in Originalgröße (27 px). Bildkacheln in
+   der Größe der Mock-Platzhalter (137,7²). */
+.g6-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1920 / 1080;
+    max-height: calc(calc(100vh - 28px) / 1.12);
+    max-width: calc(calc(calc(100vh - 28px) / 1.12) * 1.77778);
     margin: 0 auto;
+    container-type: size;
+    text-align: center;
+    font-family: var(--pp-body-font);
+    color: #4a382e;
 }
 
-.ptn-pool {
-    display: grid;
-    grid-template-columns: repeat(8, minmax(0, 1fr));
-    gap: 8px;
-    max-width: 1000px;
-    margin: 0 auto 10px;
-    padding: 8px;
-    background: #f7f7f7;
-    border: 2px dashed #d0d0d0;
-    border-radius: 12px;
-    min-height: 72px;
-    align-content: start;
+/* „← zur Intro“ (Mock: oranger Text an 196/208 — wie Game 7) */
+.g6-back {
+    position: absolute;
+    top: 19.259cqh; /* 208/10,8 */
+    left: 18.148cqh; /* 196/10,8 */
+    padding: 0;
+    border: none;
+    background: none;
+    font-family: var(--pp-heading-font);
+    font-weight: 700;
+    font-size: 2.222cqh; /* 24/10,8 */
+    line-height: 1;
+    letter-spacing: 0.009cqh; /* Mock +0,1 px */
+    color: var(--pp-accent);
+    cursor: pointer;
+}
+
+/* Level-Spalte (Mock: x 242, y 324/384/444 — aktiv orange,
+   inaktiv #a6a6a6; Cabinet Grotesk Bold 24 px) */
+.g6-levels {
+    position: absolute;
+    top: 30cqh; /* 324/10,8 */
+    left: 22.407cqh; /* 242/10,8 */
+    display: flex;
+    flex-direction: column;
+    gap: 3.333cqh; /* 36/10,8 — Mock: 60 px Zeilenabstand */
+    text-align: left;
+}
+
+.g6-level {
+    font-family: var(--pp-heading-font);
+    font-weight: 700;
+    font-size: 2.222cqh; /* 24/10,8 */
+    line-height: 1;
+    letter-spacing: 0.009cqh; /* Mock +0,1 px */
+    color: #a6a6a6;
+}
+
+.g6-level.active {
+    color: var(--pp-accent);
+}
+
+/* Headline (Mock „Satz“: 30 px Bold, Zeile 135 %, orange,
+   zentriert — Kanon-Position wie Game 2/3/7) */
+.g6-headline {
+    position: absolute;
+    top: 7.037cqh; /* 76/10,8 */
+    left: 14.074cqh; /* 152/10,8 */
+    width: 149.63cqh; /* 1616/10,8 */
+    margin: 0;
+    text-align: center;
+    font-family: var(--pp-heading-font);
+    font-weight: 700;
+    font-size: 2.778cqh; /* 30/10,8 */
+    line-height: 1.35; /* Mock-Zeile 135 % */
+    letter-spacing: -0.102cqh; /* Mock −1,1 px */
+    color: var(--pp-accent);
+}
+
+/* Bild-Pool (Mock „Auswahlfeld“: 1243×297 an 337/174, Radius
+   28,3, Rand #a6a6a6) — 8 Kacheln mittig, Lücke 11,3 */
+.g6-pool {
+    position: absolute;
+    top: 16.111cqh; /* 174/10,8 */
+    left: 31.481cqh; /* 337/10,8 */
+    width: 115.093cqh; /* 1243/10,8 */
+    height: 27.5cqh; /* 297/10,8 */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.046cqh; /* 11,3/10,8 */
+    padding: 0 2.778cqh; /* 30/10,8 */
+    border: 0.185cqh solid #a6a6a6; /* 2 px */
+    border-radius: 2.62cqh; /* 28,3/10,8 */
+    background: #ffffff;
+    box-sizing: border-box;
     transition: border-color 0.12s, background 0.12s;
 }
 
-.ptn-pool-empty-hint {
-    grid-column: 1 / -1;
+.g6-pool.drag-over {
+    border-color: var(--pp-green);
+    background: #eaf4ea;
+}
+
+.g6-pool-hint {
     color: #9a9a9a;
-    font-size: 12.5px;
-    text-align: center;
-    padding: 10px 0;
+    font-size: 1.944cqh; /* 21/10,8 */
     font-style: italic;
 }
 
-.ptn-tile {
-    border: 2px solid transparent;
-    border-radius: 10px;
+/* Bildkachel (Mock-Platzhalter 137,7², Radius 28). Shrinkbar: 4
+   Kacheln füllen die Zone exakt — legt der Nutzer mehr hinein,
+   verkleinert sich die Reihe, statt über den Rand zu laufen. */
+.g6-tile {
+    flex: 0 1 auto;
+    width: 12.75cqh; /* 137,7/10,8 */
+    height: 12.75cqh;
+    border: 0.185cqh solid transparent;
+    border-radius: 2.593cqh; /* 28/10,8 */
     overflow: hidden;
     background: #fff;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+    box-shadow: 0 0.093cqh 0.278cqh rgba(0, 0, 0, 0.12);
     cursor: grab;
     user-select: none;
     -webkit-user-select: none;
 }
 
-.ptn-tile:active {
+.g6-tile:active {
     cursor: grabbing;
 }
 
-.ptn-tile img {
+.g6-tile img {
     display: block;
     width: 100%;
-    aspect-ratio: 1;
+    height: 100%;
     object-fit: cover;
     pointer-events: none;
 }
 
-.ptn-tile.selected {
+.g6-tile.selected {
     border-color: var(--pp-green);
-    box-shadow: 0 0 0 3px rgba(79, 127, 69, 0.25);
+    box-shadow: 0 0 0 0.278cqh rgba(79, 127, 69, 0.25);
 }
 
-.ptn-tile.dragging {
+.g6-tile.dragging {
     opacity: 0.45;
 }
 
-.ptn-groups {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    max-width: 1000px;
-    margin: 0 auto;
+/* Gelöst: Der leere Pool zeigt Regel, Legende und Lektion */
+.g6-reveal {
+    padding: 0 2.778cqh; /* 30/10,8 */
 }
 
-.ptn-zone {
-    border: 2px dashed #b5b5b5;
-    border-radius: 12px;
-    background: #fbfbfb;
-    padding: 8px;
-    min-height: 110px;
-    text-align: center;
+.g6-reveal-rule {
+    font-size: 2.222cqh; /* 24/10,8 */
+    font-weight: 600; /* Lora Semi Bold */
+    line-height: 1.35;
+    color: #332c29;
+}
+
+.g6-legend {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.741cqh; /* 8/10,8 */
+    margin-top: 1.111cqh; /* 12/10,8 */
+}
+
+.g6-chip {
+    border: 0.093cqh solid var(--pp-green);
+    border-radius: 999px;
+    padding: 0.278cqh 1.111cqh; /* 3/12 */
+    background: #fff;
+    font-size: 1.852cqh; /* 20/10,8 */
+    font-weight: 600;
+    color: #2f5b28;
+}
+
+.g6-lesson {
+    margin: 1.111cqh 0 0; /* 12/10,8 */
+    font-size: 1.852cqh; /* 20/10,8 */
+    font-style: italic;
+    line-height: 1.4;
+    color: #8a7a70;
+}
+
+/* Ablage-Zonen (Mock: 613×297 an 337/967, y 505, Radius 28,3,
+   oranger Rand #f69775) — Titel oben (Mock y 43), Kachelreihe
+   unten: 4 Kacheln 137,7² füllen die Breite bei 14 px Rand */
+.g6-zone {
+    position: absolute;
+    top: 46.759cqh; /* 505/10,8 */
+    width: 56.759cqh; /* 613/10,8 */
+    height: 27.5cqh; /* 297/10,8 */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1.296cqh; /* 14/10,8 */
+    border: 0.185cqh solid #f69775; /* 2 px */
+    border-radius: 2.62cqh; /* 28,3/10,8 */
+    background: #ffffff;
+    box-sizing: border-box;
     transition: border-color 0.12s, background 0.12s;
 }
 
-.ptn-zone.armed {
+.g6-zone-a { left: 31.481cqh; } /* 337/10,8 */
+.g6-zone-b { left: 89.537cqh; } /* 967/10,8 */
+
+.g6-zone.armed {
     border-color: var(--pp-green);
     background: #f3f8f3;
 }
 
-.ptn-zone.drag-over {
+.g6-zone.drag-over {
     border-color: var(--pp-green);
     background: #eaf4ea;
 }
 
-.ptn-zone.revealed {
-    border-style: solid;
+.g6-zone.revealed {
     border-color: var(--pp-green);
     background: #f0f7f0;
 }
 
-.ptn-zone-title {
-    font-weight: 700;
-    font-size: 14px;
-    margin-bottom: 8px;
+/* Titel (Mock: Lora Semi Bold 24 px, Zeile 42 px, #332c29,
+   an y 43) */
+.g6-zone-title {
+    margin-top: 2.685cqh; /* 29/10,8 — 43 − 14 Rand */
+    font-size: 2.222cqh; /* 24/10,8 */
+    font-weight: 600; /* Lora Semi Bold */
+    line-height: 1.75; /* Mock-Zeile 42 px */
+    color: #332c29;
 }
 
 /* Gelöst-Häkchen: Check-circle-Icon (FigCraft Node 209), inline vor dem Titel */
-.ptn-zone-check {
+.g6-zone-check {
     display: inline-block;
-    width: 18px;
-    height: 18px;
-    margin-right: 4px;
-    vertical-align: -3px;
+    width: 1.667cqh; /* 18/10,8 */
+    height: 1.667cqh;
+    margin-right: 0.37cqh; /* 4/10,8 */
+    vertical-align: -0.278cqh; /* −3/10,8 */
 }
 
-.ptn-zone.revealed .ptn-zone-title {
+.g6-zone.revealed .g6-zone-title {
     color: #2f5b28;
 }
 
-.ptn-zone-cards {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 8px;
-    align-content: start;
+/* Leer-Hinweis (Mock: „Bilder hierher ziehen“ — eine Mock-Zeile
+   unter dem Titel) */
+.g6-zone-hint {
+    margin-top: 3.889cqh; /* 42/10,8 */
+    font-size: 2.222cqh; /* 24/10,8 */
+    line-height: 1.75; /* Mock-Zeile 42 px */
+    color: #332c29;
 }
 
-.ptn-empty-hint {
-    grid-column: 1 / -1;
-    color: #a5a5a5;
-    font-size: 12.5px;
-    padding: 16px 0;
-    font-style: italic;
-}
-
-.ptn-check-row {
+.g6-zone-cards {
+    margin-top: auto; /* Kachelreihe unten */
+    width: 100%; /* auf Zonen-Innenbreite begrenzen — sonst nimmt die
+                    Reihe ihre Max-Content-Breite an und läuft über */
     display: flex;
     justify-content: center;
-    gap: 10px;
-    margin-top: 10px;
-    flex-wrap: wrap;
+    gap: 1.046cqh; /* 11,3/10,8 */
 }
 
-.ptn-check-row .game-button:disabled {
-    opacity: 0.45;
-    cursor: default;
+/* Score/Hinweis-Slot (Mock „Rectangle 54“ + Text an y 865,
+   zentriert) */
+.g6-toast-slot {
+    position: absolute;
+    top: 80.093cqh; /* 865/10,8 */
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 45;
+    white-space: nowrap;
 }
 
-.ptn-mini-button {
-    padding: 8px 14px;
-    background: #f4f4f4;
-    border: 1px solid #c9c9c9;
-    border-radius: 999px;
-    font: inherit;
-    font-size: 13px;
-    cursor: pointer;
-}
-
-.ptn-mini-button:hover {
-    background: #eaeaea;
-}
-
-.ptn-feedback {
-    min-height: 24px;
-    margin-top: 10px;
-}
-
-.ptn-score-line {
-    max-width: 620px;
-    margin: 0 auto 8px;
-    padding: 10px 14px;
-    background: #fff7e0;
-    border: 1px solid #f0e2b0;
-    border-radius: 12px;
-    text-align: left;
-    font-size: 14px;
-    line-height: 1.5;
-}
-
-.ptn-hint-line {
-    color: #8a6d1a;
-    font-size: 13.5px;
-    margin: 0 0 6px;
-}
-
-.ptn-reveal {
-    max-width: 640px;
-    margin: 0 auto;
-    padding: 12px 16px;
-    background: #eef6ee;
-    border: 1px solid #cfe6cf;
-    border-radius: 12px;
-    text-align: left;
-    font-size: 14px;
-    line-height: 1.55;
-}
-
-.ptn-reveal strong {
-    display: block;
-    margin-bottom: 4px;
-}
-
-.ptn-reveal-rule {
-    font-size: 15px;
-    font-weight: 600;
-    margin: 4px 0 8px;
-}
-
-.ptn-legend {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 8px;
-}
-
-.ptn-legend-chip {
-    background: #fff;
-    border: 1px solid #cfe6cf;
-    border-radius: 999px;
-    padding: 3px 12px;
-    font-size: 13px;
-    font-weight: 600;
-}
-
-.ptn-lesson {
-    color: #555;
-    font-style: italic;
+.g6-slot-hint {
     margin: 0;
-    font-size: 13.5px;
+    font-size: 2.222cqh; /* 24/10,8 — Lora Medium */
+    font-weight: 500;
+    line-height: 1.2;
+    color: #a6a6a6;
+}
+
+/* Aktions-Reihe (Mock: y 942 — „Alles zurücklegen“ Outline an
+   x 648, „Lösung überprüfen“ gefüllt an x 970; ui/BaseButton-
+   Maße: 79 hoch, Label Cabinet Grotesk Bold 28 px) */
+.g6-btn {
+    position: absolute;
+    top: 87.222cqh; /* 942/10,8 */
+}
+
+.g6-btn-reset { left: 60cqh; } /* 648/10,8 */
+.g6-btn-check { left: 89.815cqh; } /* 970/10,8 */
+
+.g6-stage :deep(.g6-btn) {
+    height: 7.315cqh; /* 79/10,8 */
+    border-radius: 999px;
+    font-size: 2.593cqh; /* 28/10,8 */
+}
+
+.g6-stage :deep(.g6-btn-reset) {
+    padding: 0 3.98cqh; /* 43/10,8 — Label 216 px in 302 */
+    border: 0.185cqh solid var(--pp-accent);
+    color: var(--pp-accent);
+}
+
+.g6-stage :deep(.g6-btn-reset:hover:not(:disabled)) {
+    background: var(--pp-accent);
+    color: #ffffff;
+}
+
+.g6-stage :deep(.g6-btn-check) {
+    padding: 0 3.704cqh; /* 40/10,8 — Label 234 px in 314 */
+}
+
+/* KI-Hilfe (ui/TipToggle, Mock: Outline-Pill unten rechts an
+   y 942) + Bubble, die nach oben aufklappt — Kanon-Platz wie
+   Game 2/3/7/8. */
+.g6-tip-row {
+    position: absolute;
+    top: 87.222cqh; /* 942/10,8 */
+    right: 5cqh; /* (1920−1866)/10,8 */
+}
+
+.g6-tip-pop {
+    position: absolute;
+    bottom: calc(100% + 0.9cqh);
+    right: 0;
+    z-index: 40;
+    width: 51.85cqh; /* 560/10,8 */
 }
 
 .ptn-impulses {
@@ -764,14 +938,6 @@ function finish() {
 }
 
 @media (max-width: 700px) {
-    .ptn-pool {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .ptn-groups {
-        grid-template-columns: 1fr;
-    }
-
     .ptn-actions {
         flex-direction: column;
         align-items: center;
