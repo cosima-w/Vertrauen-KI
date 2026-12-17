@@ -12,6 +12,11 @@ export const game7Data = {
         title: "Der Schaf-Detektor"
     },
 
+    // KI-Tipp („KI-Hilfe“, Mock: Outline-Button unten rechts): bewusst
+    // nichtssagend wie in Game 3 — die KI klingt hilfsbereit, verrät
+    // aber nicht, worauf sie tatsächlich anspringt.
+    kiTip: "Ich denke, hier musst du durch Ausprobieren herausfinden, worauf die KI anspringt.",
+
     // --------------------------------------------------------
     // DATEN. Tiere + Hintergründe mit Bilddateien aus dem
     // Ordner images/game7/ (Konvention: README_Game7.txt) und
@@ -44,12 +49,13 @@ export const game7Data = {
         { animal: "kein", background: "wiese" }
     ],
 
-    // Startaufstellung: Bild 1 löst sofort eine „Schaf erkannt“-
-    // Meldung aus (grün), die anderen beiden noch nicht.
+    // Startaufstellung (Mock 6238): Bild 1 = Schaf auf Wiese (löst sofort
+    // eine „Schaf erkannt“-Meldung aus), Bild 2 = Pferd auf Schnee,
+    // Bild 3 = kein Tier im Stall — nur Bild 1 ist zuerst ein Zielbild.
     panels: [
         { animal: "schaf", background: "wiese" },
-        { animal: "pferd", background: "stall" },
-        { animal: "kein", background: "schnee" }
+        { animal: "pferd", background: "schnee" },
+        { animal: "kein", background: "stall" }
     ],
 
     bgLoaded: {},

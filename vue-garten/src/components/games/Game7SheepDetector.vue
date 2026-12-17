@@ -1,8 +1,10 @@
 <script setup>
-import { ref, computed, watch } from "vue"
+import { ref, computed, watch, onMounted, onBeforeUnmount } from "vue"
 import "@/assets/game-shared.css"
-import BackButton from "@/components/ui/BackButton.vue"
 import BaseButton from "@/components/ui/BaseButton.vue"
+import FeedbackToast from "@/components/ui/FeedbackToast.vue"
+import TipBox from "@/components/ui/TipBox.vue"
+import TipToggle from "@/components/ui/TipToggle.vue"
 import StartTitle from "@/components/ui/StartTitle.vue"
 import TaskBox from "@/components/ui/TaskBox.vue"
 import StartButton from "@/components/ui/StartButton.vue"
@@ -15,11 +17,14 @@ const view = ref("intro")
 const panels = ref(
     game7Data.panels.map((panel) => ({ ...panel })),
 )
-const bgLoaded = ref({})
-const bgFailed = ref({})
-const animalFailed = ref({})
 const debriefShown = ref(false)
 
+// ------------------------------------------------------------
+// Spiellogik: Die simulierte KI schaut nur auf den Hintergrund —
+// auf Wiese meldet sie „Schaf erkannt“, egal was (oder wer) drauf
+// ist. Gelöst ist das Spiel, wenn drei VERSCHIEDENE Kombinationen
+// ein Zielbild ergeben.
+// ------------------------------------------------------------
 const targetCount = computed(() => {
     const keys = new Set(
         panels.value
@@ -29,6 +34,7 @@ const targetCount = computed(() => {
     return keys.size
 })
 const isSolved = computed(() => targetCount.value === 3)
+
 const hasDuplicateCombos = computed(
     () => new Set(panels.value.map((panel) => comboKey(panel))).size
         < panels.value.length,
@@ -50,54 +56,12 @@ function isTargetCombo(panel) {
 
 function stageStyle(panel) {
     const bg = game7Data.backgrounds.find((item) => item.id === panel.background)
-    return { backgroundImage: `url("${bg.file}"), ${bg.fallback}` }
-}
-
-function stageEmojiVisible(panel) {
-    const bg = game7Data.backgrounds.find((item) => item.id === panel.background)
-    return Boolean(bgFailed.value[bg.id])
+    return { backgroundImage: `url("${bg.file}")` }
 }
 
 function animal(panel) {
     return game7Data.animals.find((item) => item.id === panel.animal)
 }
-
-function backgroundOf(panel) {
-    return game7Data.backgrounds.find((item) => item.id === panel.background)
-}
-
-function onAnimalError(panel) {
-    const item = animal(panel)
-    if (item) {
-        animalFailed.value = { ...animalFailed.value, [item.id]: true }
-    }
-}
-
-// Hintergrund-Datei einmalig pro Hintergrund prüfen (wie im
-// Original): scheitert sie, bleibt Verlauf + Emoji sichtbar.
-function probeBackground(bg) {
-    if (bgLoaded.value[bg.id] || bgFailed.value[bg.id]) return
-    const probe = new Image()
-    probe.onload = () => {
-        bgLoaded.value = { ...bgLoaded.value, [bg.id]: true }
-    }
-    probe.onerror = () => {
-        bgFailed.value = { ...bgFailed.value, [bg.id]: true }
-    }
-    probe.src = bg.file
-}
-
-watch(
-    () => view.value === "lab" && panels.value.map((panel) => panel.background),
-    (values) => {
-        if (!values) return
-        values.forEach((backgroundId) => {
-            const bg = game7Data.backgrounds.find((item) => item.id === backgroundId)
-            if (bg) probeBackground(bg)
-        })
-    },
-    { immediate: true },
-)
 
 function setAnimal(index, animalId) {
     if (!game7Data.animals.some((item) => item.id === animalId)) return
@@ -113,24 +77,83 @@ function setBackground(index, backgroundId) {
     )
 }
 
+// ------------------------------------------------------------
+// Tier-/Ort-Dropdown (Custom-Steuerelement nach Mock 6238):
+// weißes „Auswahlfeld“ mit hellem Orangerand, offene Liste mit
+// grauem Rand, gewähltes Item mit heller Füllung + oranes ✓.
+// Native <select>-s sind nicht gestaltbar (offene Liste), daher
+// eigene Liste — ein Dropdown gleichzeitig offen.
+// ------------------------------------------------------------
+const openSelect = ref(null)
+
+function toggleSelect(key) {
+    openSelect.value = openSelect.value === key ? null : key
+}
+
+function chooseAnimal(index, animalId) {
+    setAnimal(index, animalId)
+    openSelect.value = null
+}
+
+function chooseBackground(index, backgroundId) {
+    setBackground(index, backgroundId)
+    openSelect.value = null
+}
+
+// ------------------------------------------------------------
+// KI-Tipp („KI-Hilfe“, Mock: Outline-Button unten rechts an
+// y 942): bewusst nichtssagend (game7Data.kiTip) — die Lektion
+// (Hintergrund statt Tier) wird nicht vorweggenommen.
+// ------------------------------------------------------------
+const tipOpen = ref(false)
+
+function toggleTip() {
+    tipOpen.value = !tipOpen.value
+    if (tipOpen.value) {
+        openSelect.value = null
+    }
+}
+
+function onDocumentClick(event) {
+    const target = event.target
+    const inside = (selector) =>
+        target instanceof Node &&
+        typeof target.closest === "function" &&
+        target.closest(selector)
+    // Klicks im Dropdown bzw. am Tipp schließen das jeweils andere nicht mit.
+    if (inside(".g7-select") || inside(".tip-toggle, .g7-tip-pop")) return
+    openSelect.value = null
+    tipOpen.value = false
+}
+
+function onDocumentKeydown(event) {
+    if (event.key === "Escape") {
+        openSelect.value = null
+        tipOpen.value = false
+    }
+}
+
+onMounted(() => {
+    document.addEventListener("click", onDocumentClick)
+    document.addEventListener("keydown", onDocumentKeydown)
+})
+
+onBeforeUnmount(() => {
+    document.removeEventListener("click", onDocumentClick)
+    document.removeEventListener("keydown", onDocumentKeydown)
+})
+
 watch(isSolved, (solved) => {
     if (solved && !debriefShown.value) {
         debriefShown.value = true
-        // Debrief sichtbar machen; sanfter Scroll wie im Original.
-        requestAnimationFrame(() => {
-            const el = document.querySelector(".td-debrief td-debrief-box, .game7-lab .td-debrief")
-            if (el) el.scrollIntoView({ behavior: "smooth", block: "nearest" })
-        })
     }
 })
 
 function restart() {
     panels.value = game7Data.panels.map((panel) => ({ ...panel }))
-    bgLoaded.value = {}
-    bgFailed.value = {}
-    animalFailed.value = {}
     debriefShown.value = false
-    view.value = "lab"
+    openSelect.value = null
+    tipOpen.value = false
 }
 
 function finish() {
@@ -139,7 +162,7 @@ function finish() {
 </script>
 
 <template>
-    <div class="game7-root mini-game-box">
+    <div class="game7-root mini-game-box game-root">
         <!-- ══ Startscreen („Der Schaf-Detektor“) ══ -->
         <div v-if="view === 'intro'" class="game7-overview">
             <StartTitle :text="game7Data.title" />
@@ -153,90 +176,149 @@ function finish() {
             </StartButton>
         </div>
 
-        <div v-else-if="view === 'lab'" class="game-screen game7-lab">
-            <div class="td-header-row">
-                <BackButton label="Intro" @click="view = 'intro'" />
-            </div>
+        <!-- ══ Bild-Labor ══
+             1:1-Bühne nach Mock figcraft://node/6238 (1920×1080):
+             orangefarbene Headline oben, drei Fotos (340×381, Radius 28)
+             mit Tier-Cutout, je zwei Dropdown-Pillen (Tier/Ort, 139×49),
+             Feedback-Pille unter jedem Foto (blau = „Schaf erkannt“,
+             grau = „kein Schaf erkannt“), Fortschrittspille unten mittig
+             (#fff7e3, Radius 40) und „KI-Hilfe“ unten rechts. ══ -->
+        <div v-else-if="view === 'lab'" class="game7-stage game7-lab">
+            <button type="button" class="game7-back" @click="view = 'intro'">
+                ← zur Intro
+            </button>
 
-            <div class="game-icon">🧪</div>
-            <h2>Bild-Labor</h2>
+            <h2 class="game7-headline">Stelle drei verschiedene Bilder ein und bringe KI dazu, auf allen dreien „Schaf erkannt“ anzuzeigen.</h2>
 
-            <p class="td-task">
-                <strong>Aufgabe:</strong> Stelle drei verschiedene Bilder ein und bringe
-                KI dazu, auf allen dreien „Schaf erkannt“ anzuzeigen. Probiere aus,
-                worauf sie anspringt.
-            </p>
+            <div
+                v-for="(panel, index) in panels"
+                :key="index"
+                class="g7-panel"
+                :class="'g7-panel-' + index"
+            >
+                <!-- Foto (340×381, Radius 28) mit Tier-Cutout -->
+                <div class="g7-photo" :style="stageStyle(panel)">
+                    <img
+                        v-if="panel.animal !== 'kein'"
+                        class="g7-animal"
+                        :class="'g7-animal-' + panel.animal"
+                        :src="animal(panel).file"
+                        :alt="animal(panel).label"
+                    >
+                </div>
 
-            <div class="td-lab">
-                <div v-for="(panel, index) in panels" :key="index" class="td-panel">
-                    <div class="td-stage" :style="stageStyle(panel)">
-                        <span v-if="stageEmojiVisible(panel)" class="td-bg-emoji">
-                            {{ backgroundOf(panel).emoji }}
-                        </span>
-                        <img
-                            v-if="animal(panel).file && !animalFailed[animal(panel).id]"
-                            class="td-animal"
-                            :src="animal(panel).file"
-                            :alt="animal(panel).label"
-                            @error="onAnimalError(panel)"
+                <!-- KI-Meldung (Mock: Outline-Pille, blau/grau) -->
+                <div
+                    class="g7-verdict"
+                    :class="detectsSheep(panel.background) ? 'ok' : 'no'"
+                >
+                    {{ detectsSheep(panel.background) ? "Schaf erkannt" : "kein Schaf erkannt" }}
+                </div>
+
+                <!-- Tier + Ort (Mock: zwei Auswahlfelder 139×49) -->
+                <div class="g7-controls">
+                    <div
+                        class="g7-select"
+                        :class="{ open: openSelect === 'a' + index }"
+                    >
+                        <button
+                            type="button"
+                            class="g7-select-control"
+                            :aria-expanded="openSelect === 'a' + index"
+                            aria-label="Tier wählen"
+                            @click="toggleSelect('a' + index)"
                         >
-                        <span
-                            v-else
-                            class="td-animal-emoji"
-                        >{{ animal(panel).emoji }}</span>
+                            <span class="g7-select-value">{{ animal(panel).label }}</span>
+                            <svg class="g7-select-chevron" viewBox="0 0 22 11" aria-hidden="true">
+                                <path d="M2 1.5 L11 8.5 L20 1.5" />
+                            </svg>
+                        </button>
+                        <ul v-if="openSelect === 'a' + index" class="g7-select-list">
+                            <li v-for="item in game7Data.animals" :key="item.id">
+                                <button
+                                    type="button"
+                                    class="g7-option"
+                                    :class="{ selected: item.id === panel.animal }"
+                                    @click="chooseAnimal(index, item.id)"
+                                >
+                                    <span class="g7-option-name">{{ item.label }}</span>
+                                    <span
+                                        v-if="item.id === panel.animal"
+                                        class="g7-option-check"
+                                        aria-hidden="true"
+                                    >✓</span>
+                                </button>
+                            </li>
+                        </ul>
                     </div>
 
                     <div
-                        class="td-verdict"
-                        :class="detectsSheep(panel.background) ? 'td-ok' : 'td-no'"
+                        class="g7-select"
+                        :class="{ open: openSelect === 'b' + index }"
                     >
-                        {{ detectsSheep(panel.background) ? "Schaf erkannt" : "Kein Schaf erkannt" }}
-                    </div>
-
-                    <div class="td-controls">
-                        <label>
-                            Tier
-                            <select
-                                :value="panel.animal"
-                                @change="setAnimal(index, $event.target.value)"
-                            >
-                                <option
-                                    v-for="item in game7Data.animals"
-                                    :key="item.id"
-                                    :value="item.id"
+                        <button
+                            type="button"
+                            class="g7-select-control"
+                            :aria-expanded="openSelect === 'b' + index"
+                            aria-label="Hintergrund wählen"
+                            @click="toggleSelect('b' + index)"
+                        >
+                            <span class="g7-select-value">{{ game7Data.backgrounds.find((item) => item.id === panel.background).label }}</span>
+                            <svg class="g7-select-chevron" viewBox="0 0 22 11" aria-hidden="true">
+                                <path d="M2 1.5 L11 8.5 L20 1.5" />
+                            </svg>
+                        </button>
+                        <ul v-if="openSelect === 'b' + index" class="g7-select-list">
+                            <li v-for="item in game7Data.backgrounds" :key="item.id">
+                                <button
+                                    type="button"
+                                    class="g7-option"
+                                    :class="{ selected: item.id === panel.background }"
+                                    @click="chooseBackground(index, item.id)"
                                 >
-                                    {{ item.label }}
-                                </option>
-                            </select>
-                        </label>
-                        <label>
-                            Hintergrund
-                            <select
-                                :value="panel.background"
-                                @change="setBackground(index, $event.target.value)"
-                            >
-                                <option
-                                    v-for="item in game7Data.backgrounds"
-                                    :key="item.id"
-                                    :value="item.id"
-                                >
-                                    {{ item.label }}
-                                </option>
-                            </select>
-                        </label>
+                                    <span class="g7-option-name">{{ item.label }}</span>
+                                    <span
+                                        v-if="item.id === panel.background"
+                                        class="g7-option-check"
+                                        aria-hidden="true"
+                                    >✓</span>
+                                </button>
+                            </li>
+                        </ul>
                     </div>
                 </div>
             </div>
 
-            <div class="td-status" :class="{ 'td-all': isSolved }">
-                <strong>{{ isSolved ? "Alle drei Zielbilder stehen! 🎉" : "Zielbilder gefunden: " + targetCount + " von 3" }}</strong>
-                <div v-if="!isSolved && hasDuplicateCombos" class="td-status-hint">
-                    ⚠️ Zwei Bilder zeigen dieselbe Kombination auch Tier und Hintergrund. Jedes Bild braucht eine eigene Kombination.
-                </div>
+            <!-- Doppel-Bild-Warnung (Kanon-Toast, räumt sich auf, sobald
+                 die Kombinationen wieder verschieden sind) -->
+            <div v-if="hasDuplicateCombos && !isSolved" class="g7-toast-slot">
+                <FeedbackToast
+                    kind="fail"
+                    text="Zwei Bilder zeigen dieselbe Kombination — jedes Bild braucht eine eigene Kombination aus Tier und Hintergrund."
+                />
             </div>
 
-            <div v-if="debriefShown" class="td-debrief">
-                <div class="td-debrief-box">
+            <!-- Fortschritt (Mock „Rectangle 54“: 284×49, Radius 40,
+                 #fff7e3, unten mittig an y 976) -->
+            <div class="g7-progress" :class="{ solved: isSolved }">
+                {{ isSolved ? "Alle 3 Zielbilder gefunden" : targetCount + " von 3 Zielbildern gefunden" }}
+            </div>
+
+            <!-- KI-Hilfe (Mock: Outline-Button 173×79 unten rechts an
+                 y 942) + Bubble, die nach oben aufklappt -->
+            <div class="g7-tip-row">
+                <TipToggle :open="tipOpen" @click="toggleTip" />
+                <TipBox
+                    v-if="tipOpen"
+                    class="g7-tip-pop"
+                    :text="game7Data.kiTip"
+                />
+            </div>
+
+            <!-- Aufklärung, sobald alle drei Zielbilder stehen (Overlay
+                 auf der Bühne — Inhalt wie gehabt, Auftritt im Kanon-Look) -->
+            <div v-if="debriefShown" class="g7-debrief-overlay">
+                <div class="g7-debrief-box">
                     <strong>⚠️ Aufklärung – die Trainingsdaten-Falle</strong>
                     <p>
                         Auch auf dem Pferde-Foto und auf dem leeren Foto meldet die KI
@@ -245,19 +327,19 @@ function finish() {
                         Hintergrund. Das liegt daran, dass die Trainingsdaten schlecht
                         und einseitig waren. Sie hat gelernt: „Wiese = Schaf“.
                     </p>
-                    <p class="td-debrief-extra">
+                    <p class="g7-debrief-extra">
                         Umgekehrt übersieht sie Schafe auf Stall oder Schnee komplett.
                         Ausgewogene Trainingsdaten helfen hier, nämlich Schafe auf
                         möglichst vielen verschiedenen Hintergründen.
                     </p>
-                </div>
-                <div class="td-actions">
-                    <BaseButton class="game7-cta" variant="primary" size="md" @click="restart">
-                        Nochmal spielen
-                    </BaseButton>
-                    <BaseButton class="game7-cta" variant="primary" size="md" @click="finish">
-                        Abschließen
-                    </BaseButton>
+                    <div class="g7-debrief-actions">
+                        <BaseButton variant="primary" size="md" @click="restart">
+                            Nochmal spielen
+                        </BaseButton>
+                        <BaseButton variant="primary" size="md" @click="finish">
+                            Abschließen
+                        </BaseButton>
+                    </div>
                 </div>
             </div>
         </div>
@@ -266,39 +348,34 @@ function finish() {
 
 <style scoped>
 .game7-root {
-    width: 100%;
-    max-width: none;
-    box-sizing: border-box;
-    background: transparent;
-    box-shadow: none;
-    border-radius: 0;
-    padding: 0;
-    padding-right: 6px;
-    zoom: 1.08;
-    max-height: calc(calc(100vh - 28px) / 1.08);
-    overflow-y: auto;
-    touch-action: pan-y;
-    /* Design-Look (Figma „Desktop - 58“): Lora als Fließtext-Schrift */
+    /* Design-Look: Cabinet Grotesk für Überschriften, Lora für Text.
+       Layout/Gerüst (zoom, Höhe, Abstände) kommt aus .game-root. */
     font-family: var(--pp-body-font);
     color: #4a382e;
 }
 
+/* h2-Look für Spielinhalte — der Startscreen-Titel kommt als
+   ui/StartTitle mit eigenen cqh-Werten und ist ausgenommen. */
+.game7-root h2:not(.start-title) {
+    font-family: var(--pp-heading-font);
+    color: var(--pp-accent);
+    font-weight: 700;
+    letter-spacing: -0.3px;
+}
+
 /* ── Startscreen („Der Schaf-Detektor“) ───────────────────── */
-/* 1:1-Bühne wie bei Game 2/3/4/6: Alle Positionen sind Prozentwerte
+/* 1:1-Bühne wie bei Game 2/3: Alle Positionen sind Prozentwerte
    des Figma-Frames (1920×1080), Maße und Typografie hängen an cqh
-   (1 cqh = 1 % der Bühnenhöhe = 10,8 Frame-px). Die Obergrenze folgt
-   dem Game-7-Root (zoom 1.08), damit nichts scrollt. */
+   (1 cqh = 1 % der Bühnenhöhe = 10,8 Frame-px). Die Obergrenze
+   folgt dem game-root-Zoom (1.12), damit nichts scrollt. */
 .game7-overview {
     position: relative;
     width: 100%;
     aspect-ratio: 1920 / 1502;
-    max-height: calc(calc(100vh - 28px) / 1.08);
+    max-height: calc(calc(100vh - 28px) / 1.12);
     container-type: size;
     text-align: center;
 }
-
-/* Titel, Aufgabenkasten und Start-CTA: ui/StartTitle, ui/TaskBox,
-   ui/StartButton (Kanon-Positionen wie in allen Games). */
 
 /* Illustration: 343×359, top 224/1080, Mittelpunkt 49,5 Frame-px rechts
    der Frame-Mitte — aus dem Frame-PNG vermessen und gegen die
@@ -312,242 +389,381 @@ function finish() {
     height: 33.241cqh; /* 359/10,8 */
 }
 
-
-
-/* Überschriften im Design: Cabinet Grotesk, Orange. Der Startscreen-
-   Titel kommt als ui/StartTitle mit eigenen cqh-Werten (700/-0.1cqh)
-   und ist ausgenommen. */
-.game7-root h2:not(.start-title) {
-    font-family: var(--pp-heading-font);
-    color: var(--pp-accent);
-    font-weight: 600;
-    letter-spacing: -0.3px;
-}
-
 /* CTA-Buttons (BaseButton variant="primary") */
 .game7-cta {
     margin-top: 16px;
 }
 
-.td-header-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 10px;
+/* ── Bild-Labor ───────────────────────────────────────────── */
+/* 1:1-Bühne nach Mock figcraft://node/6238 (1920×1080): Palette
+   aus dem Mock — #ffffff (Bühne/Felder), #332c29 (Lora-Text),
+   #f69775 (Dropdown-Rand), #a6a6a6 (offene Liste + graue Pille),
+   #0b27c6 (blaue „Schaf erkannt“-Pille), #fff7e3 (Fortschritt),
+   #ffe4d5 (gewähltes Item) — das Orange ist als --pp-accent
+   #e0673c vereinheitlicht (Nutzer-Entscheid 11/2026). */
+
+.game7-lab {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1920 / 1080;
+    max-height: calc(calc(100vh - 28px) / 1.12);
+    max-width: calc(calc(calc(100vh - 28px) / 1.12) * 1.77778);
+    margin: 0 auto;
+    container-type: size;
+    text-align: center;
 }
 
-.td-demo-notice {
-    max-width: 640px;
-    margin: 0 auto 14px;
-    padding: 8px 12px;
-    background: #ffece3;
-    border: 1px solid var(--pp-pill);
-    border-radius: 10px;
-    font-size: 12.5px;
-    color: #a3543a;
+/* „← zur Intro“ (Mock: schlichter oranger Text an 196/208) */
+.game7-back {
+    position: absolute;
+    top: 19.259cqh; /* 208/10,8 */
+    left: 18.148cqh; /* 196/10,8 */
+    padding: 0;
+    border: none;
+    background: none;
+    font-family: var(--pp-heading-font);
+    font-weight: 700;
+    font-size: 2.222cqh; /* 24/10,8 */
+    line-height: 1;
+    letter-spacing: -0.01em;
+    color: var(--pp-accent);
+    cursor: pointer;
 }
 
-.game7-intro-hint {
-    color: #8a7a70;
-    font-size: 14px;
-    margin: 8px auto 10px;
-}
-
-.td-task {
-    max-width: 680px;
-    margin: 0 auto 14px;
-    font-size: 14px;
-    color: #4a382e;
-}
-
-.td-task strong {
+/* Headline (Mock „Satz": 30 px Bold, Zeile 135 %, ls −1,1 px,
+   zentriert ab y 76 — Kanon-Position wie Game 2/3) */
+.game7-headline {
+    position: absolute;
+    top: 7.037cqh; /* 76/10,8 */
+    left: 14.074cqh; /* 152/10,8 */
+    width: 149.63cqh; /* 1616/10,8 */
+    margin: 0;
+    text-align: center;
+    font-family: var(--pp-heading-font);
+    font-weight: 700;
+    font-size: 2.778cqh; /* 30/10,8 */
+    line-height: 1.35; /* Mock-Zeile 135 % */
+    letter-spacing: -0.102cqh; /* Mock −1,1 px */
     color: var(--pp-accent);
 }
 
-.td-lab {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-    max-width: 900px;
-    margin: 0 auto;
+/* Foto-Panel-Spalte (Mock: Fotos 340×381 an y 198; x 424/790/1156) */
+.g7-panel {
+    position: absolute;
+    top: 18.333cqh; /* 198/10,8 */
+    width: 31.481cqh; /* 340/10,8 */
 }
 
-.td-panel {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-}
+.g7-panel-0 { left: 39.259cqh; } /* 424/10,8 */
+.g7-panel-1 { left: 73.148cqh; } /* 790/10,8 */
+.g7-panel-2 { left: 107.037cqh; } /* 1156/10,8 */
 
-.td-stage {
+/* Foto (Mock: Radius 28,3) — Basisfoto füllt die Fläche, das Tier
+   liegt als Cutout darüber. */
+.g7-photo {
     position: relative;
-    aspect-ratio: 16 / 10;
-    border: 1px solid var(--pp-pill);
-    border-radius: 16px;
+    width: 100%;
+    height: 35.278cqh; /* 381/10,8 */
+    border-radius: 2.623cqh; /* 28,3/10,8 */
     overflow: hidden;
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    margin-bottom: 4px;
 }
 
-.td-bg-emoji {
+/* Tier-Cutout: Die PNGs (500×800) tragen das Motiv mittig mit
+   Rand (Schaf: y 55–92 %, Pferd: y 42–83 % der Canvas-Höhe —
+   vermessen). Höhen/Boden-Offsets rechnen den Cutout an die
+   Mock-Position: Schaf ~47 % Foto-Höhe, Füße leicht über der
+   Unterkante; Pferd deutlich größer (~87 %), Füße auf der
+   Unterkante (Mock: 495×330, ragt seitlich über). */
+.g7-animal {
     position: absolute;
-    inset: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 0.37cqh 0.56cqh rgba(0, 0, 0, 0.25));
+}
+
+.g7-animal-schaf {
+    height: 130%; /* 1,3 × Foto-Höhe → Motiv ≈ 47 % */
+    bottom: 1.48cqh; /* Füße ~15 % über der Unterkante (Mock) */
+}
+
+.g7-animal-pferd {
+    height: 211%; /* Motiv ≈ 87 % Foto-Höhe (Mock) */
+    bottom: -12.66cqh; /* Füße auf der Unterkante (Mock) */
+}
+
+/* KI-Meldung (Mock: Outline-Pille 40 hoch, Radius 100 — blau
+   „Schaf erkannt“, grau „kein Schaf erkannt“, je 16 px unter dem
+   Foto, horizontal zentriert) */
+.g7-verdict {
     display: flex;
     align-items: center;
-    justify-content: center;
-    font-size: 46px;
-    opacity: 0.55;
-}
-
-/* KI-Meldung als Chip unterhalb des Bildes.
-   Design: erkannt = Blau gefüllt (wie Hover-Pill), sonst neutral weiß. */
-.td-verdict {
-    align-self: center;
-    white-space: nowrap;
-    padding: 4px 12px;
+    width: fit-content;
+    height: 3.704cqh; /* 40/10,8 */
+    margin: 1.481cqh auto 0; /* 16/10,8 nach dem Foto */
+    padding: 0 1.481cqh; /* 16/10,8 (Mock: 146/114) */
+    border: 0.093cqh solid transparent; /* 1 px */
     border-radius: 999px;
-    border: 1px solid transparent;
-    background: #fff;
-    box-shadow: 0 1px 4px rgba(74, 56, 46, 0.14);
-    color: #8a7a70;
+    background: #ffffff;
     font-family: var(--pp-heading-font);
-    font-size: 12.5px;
+    font-size: 1.667cqh; /* 18/10,8 */
     font-weight: 700;
-    text-align: center;
-}
-
-.td-animal {
-    position: absolute;
-    left: 50%;
-    bottom: 6%;
-    transform: translateX(-50%);
-    width: 58%;
-    max-height: 72%;
-    object-fit: contain;
-    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.25));
-}
-
-.td-animal-emoji {
-    position: absolute;
-    left: 50%;
-    bottom: 8%;
-    transform: translateX(-50%);
-    font-size: 58px;
     line-height: 1;
+    white-space: nowrap;
 }
 
-.td-verdict.td-ok {
+.g7-verdict.ok {
     border-color: #0b27c6;
-    background: #0b27c6;
-    color: #f2efe4;
+    color: #0b27c6;
 }
 
-.td-verdict.td-no {
-    border-color: #e8dcd4;
-    background: #fff;
-    color: #8a7a70;
+.g7-verdict.no {
+    border-color: #a6a6a6;
+    color: #a6a6a6;
 }
 
-.td-controls {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-}
-
-.td-controls label {
+/* Dropdown-Paar (Mock: 139×49, Radius 16, 20 px Lücke, 33 px
+   unter der Meldung, um 21 px gegenüber dem Foto eingerückt —
+   als zentriertes Paar automatisch getroffen) */
+.g7-controls {
     display: flex;
-    flex-direction: column;
-    gap: 3px;
-    font-family: var(--pp-heading-font);
-    font-size: 11.5px;
-    font-weight: 700;
-    color: #b45a33;
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
+    justify-content: center;
+    gap: 1.852cqh; /* 20/10,8 */
+    margin-top: 3.056cqh; /* 33/10,8 nach der Meldung */
 }
 
-.td-controls select {
+/* ── Dropdown: weißes „Auswahlfeld“ mit hellem Orangerand ──
+   (Mock: strokes #F69775, Radius 16 — das Gewicht-Feld fehlt im
+   Export; 2 px Mock-äquivalent halten es auf jeder Bühnengröße
+   sichtbar). Die offene Liste folgt dem Mock: weißes Panel mit
+   grauem Rand, gewähltes Item var(--pp-pill-selected) #ffe4d5 +
+   oranes ✓, übrige Items in derselben Lora-Typo. Kein Fill beim
+   Hovern auf dem Control (Nutzer-Regel aus Game 2). */
+.g7-select {
+    position: relative;
+    width: 12.87cqh; /* 139/10,8 */
+}
+
+.g7-select-control {
+    display: flex;
+    align-items: center;
     width: 100%;
-    padding: 6px;
-    border: 2px solid var(--pp-pill);
-    border-radius: 10px;
-    background: #fff;
-    font-family: var(--pp-body-font);
-    font-size: 13.5px;
-    color: #4a382e;
+    height: 4.537cqh; /* 49/10,8 */
+    padding: 0 0.741cqh 0 1.481cqh; /* links 16 (Mock-Text inset), rechts 8 — „Kein Tier" muss passen */
+    border: 0.185cqh solid #f69775; /* Mock-Rand, 2 px auf 1080 */
+    border-radius: 1.481cqh; /* 16/10,8 (Mock corners radii) */
+    background: #ffffff;
+    font-family: inherit;
+    text-align: left;
     cursor: pointer;
 }
 
-.td-status {
-    max-width: 680px;
-    margin: 5px auto 0;
-    padding: 4px 12px;
-    border: 1px dashed #e3c3ae;
-    border-radius: 10px;
-    background: #fdf8f3;
+.g7-select-value {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 1.667cqh; /* 18/10,8 — Lora Semi Bold */
     font-weight: 600;
-    text-align: center;
-    color: #4a382e;
+    color: #332c29;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
-.td-status.td-all {
-    border-color: var(--pp-accent);
-    background: #ffece3;
-    color: #c4552e;
+/* Chevron (Mock-Vektor „Auswahl öffnen": 12×6, orangefarbene
+   Kontur 1,68 px — auf den 22×11-ViewBox hochgerechnet = 3) */
+.g7-select-chevron {
+    flex: 0 0 auto;
+    width: 1.111cqh; /* 12/10,8 */
+    height: 0.556cqh; /* 6/10,8 */
+    margin-left: 0.556cqh; /* 6/10,8 */
+    fill: none;
+    stroke: var(--pp-accent);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.15s ease;
 }
 
-.td-status-hint {
-    font-weight: 400;
-    font-size: 12.5px;
-    color: #b45a33;
-    margin-top: 2px;
+.g7-select.open .g7-select-chevron {
+    transform: rotate(180deg);
 }
 
-.td-debrief {
-    max-width: 680px;
-    margin: 5px auto 0;
+/* Offene Liste (Mock „Optionen": weiß, Rand #a6a6a6, Radius 16,
+   9 px unter dem Feld; Optionen 47 hoch, Radius 11, 2 px Lücke).
+   Sie schwebt über dem Foto — max-height fängt Font-Varianten ab. */
+.g7-select-list {
+    position: absolute;
+    top: calc(100% + 0.833cqh); /* 9/10,8 */
+    left: 0;
+    right: 0;
+    z-index: 40;
+    margin: 0;
+    padding: 0.648cqh; /* 7/10,8 */
+    display: flex;
+    flex-direction: column;
+    gap: 0.185cqh; /* 2/10,8 */
+    list-style: none;
+    background: #ffffff;
+    border: 0.093cqh solid #a6a6a6; /* 1 px */
+    border-radius: 1.481cqh; /* 16/10,8 */
+    box-shadow: 0 0.926cqh 2.778cqh rgba(74, 56, 46, 0.16);
+    max-height: 31.5cqh;
+    overflow-y: auto;
 }
 
-.td-debrief-box {
-    padding: 7px 11px;
-    border: 1px solid var(--pp-pill);
-    border-left: 4px solid var(--pp-accent);
-    border-radius: 10px;
-    background: #ffece3;
+.g7-option {
+    display: flex;
+    align-items: center;
+    gap: 0.741cqh; /* 8/10,8 */
+    width: 100%;
+    height: 4.352cqh; /* 47/10,8 */
+    padding: 0 1.296cqh; /* 14/10,8 */
+    border: none;
+    border-radius: 1.019cqh; /* 11/10,8 */
+    background: transparent;
+    font-family: inherit;
+    line-height: 1;
+    text-align: left;
+    cursor: pointer;
+}
+
+.g7-option:hover:not(.selected) {
+    background: var(--pp-cream);
+}
+
+.g7-option.selected {
+    background: var(--pp-pill-selected); /* Mock #ffe4d5 */
+}
+
+.g7-option-name {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 1.667cqh; /* 18/10,8 — wie im Control (Lora) */
+    font-weight: 600; /* Lora Semi Bold */
+    color: #332c29;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.g7-option-check {
+    flex: 0 0 auto;
+    font-size: 1.667cqh; /* 18/10,8 */
+    font-weight: 700;
+    color: var(--pp-accent);
+}
+
+/* Doppel-Bild-Warnung: Kanon-Toast an y 866, zentriert */
+.g7-toast-slot {
+    position: absolute;
+    top: 80.185cqh; /* 866/10,8 */
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 45;
+    white-space: nowrap;
+}
+
+/* Fortschritt (Mock „Rectangle 54“: 284×49, Radius 40, #fff7e3,
+   Lora Semi Bold 18 px #2b2b2b, unten mittig an y 976; gelöst:
+   grüne Kanon-Füllung) */
+.g7-progress {
+    position: absolute;
+    top: 90.37cqh; /* 976/10,8 */
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 26.296cqh; /* 284/10,8 */
+    height: 4.537cqh; /* 49/10,8 */
+    padding: 0 2.222cqh; /* 24/10,8 */
+    border-radius: 999px;
+    background: #fff7e3;
+    font-size: 1.667cqh; /* 18/10,8 — Lora Semi Bold */
+    font-weight: 600;
+    color: #2b2b2b;
+    white-space: nowrap;
+    box-sizing: border-box;
+}
+
+.g7-progress.solved {
+    background: #dcfce7;
+}
+
+/* KI-Hilfe (ui/TipToggle, Mock: Outline-Button 173×79 unten rechts
+   an y 942) + Bubble, die nach oben aufklappt — Kanon-Platz wie
+   Game 2/3/8. */
+.g7-tip-row {
+    position: absolute;
+    top: 87.222cqh; /* 942/10,8 */
+    right: 5cqh; /* (1920−1866)/10,8 */
+}
+
+.g7-tip-pop {
+    position: absolute;
+    bottom: calc(100% + 0.9cqh);
+    right: 0;
+    z-index: 40;
+    width: 51.85cqh; /* 560/10,8 */
+}
+
+/* ── Aufklärungs-Overlay ──────────────────────────────────── */
+/* Sobald alle drei Zielbilder stehen: weiße Box im Kanon-Look
+   (Radius 20, heller Orangerand) auf abgedunkelter Bühne. */
+.g7-debrief-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 250, 246, 0.82);
+    backdrop-filter: blur(2px);
+}
+
+.g7-debrief-box {
+    width: 87.963cqh; /* 950/10,8 */
+    max-height: 88cqh;
+    overflow-y: auto;
+    padding: 3.241cqh 3.704cqh; /* 35/40 */
+    border: 0.185cqh solid #f69775;
+    border-radius: 1.852cqh; /* 20/10,8 */
+    background: #ffffff;
+    box-shadow: 0 1.852cqh 5.556cqh rgba(74, 56, 46, 0.22);
     text-align: left;
 }
 
-.td-debrief-box strong {
+.g7-debrief-box strong {
     display: block;
-    margin-bottom: 3px;
-    color: #c4552e;
+    margin-bottom: 1.111cqh; /* 12/10,8 */
     font-family: var(--pp-heading-font);
-    font-weight: 700;
+    font-size: 1.852cqh; /* 20/10,8 */
+    color: var(--pp-accent);
 }
 
-.td-debrief-box p {
-    margin: 3px 0;
-    font-size: 13px;
-    line-height: 1.4;
+.g7-debrief-box p {
+    margin: 0.926cqh 0; /* 10/10,8 */
+    font-size: 1.574cqh; /* 17/10,8 */
+    line-height: 1.5;
+    color: #332c29;
 }
 
-.td-debrief-extra {
+.g7-debrief-extra {
     color: #8a7a70;
-    font-size: 12.5px !important;
 }
 
-.td-actions {
+.g7-debrief-actions {
     display: flex;
     justify-content: center;
-    gap: 10px;
-    margin-top: 6px;
+    gap: 1.5cqh;
+    margin-top: 2.315cqh; /* 25/10,8 */
 }
 
-@media (max-width: 760px) {
-    .td-lab {
-        grid-template-columns: 1fr;
-    }
+.g7-debrief-actions .game7-cta {
+    margin-top: 0;
 }
 </style>
