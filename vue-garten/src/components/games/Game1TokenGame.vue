@@ -2,7 +2,6 @@
 import { ref, computed } from "vue"
 import "@/assets/game-shared.css"
 import BaseButton from "@/components/ui/BaseButton.vue"
-import BackButton from "@/components/ui/BackButton.vue"
 import FeedbackToast from "@/components/ui/FeedbackToast.vue"
 import Game1StartScreen from "./Game1StartScreen.vue"
 import { game1Data } from "@/data/games/game1"
@@ -199,15 +198,19 @@ function roundMatches(roundIndex) {
         </div>
 
         <div v-else-if="view === 'step'" class="game-screen game1-step">
-            <!-- Kopfzeile (Kanon Game 5/11): klickbare Level-Chips links,
-                 „← Zur Intro“ rechts — Freischalten per Rundenabschluss -->
-            <div class="game1-header-row">
-                <div class="game1-level-chips">
+            <!-- Navigation links (Kanon Game 6): „← zur Intro“ über der
+                 vertikalen Level-Spalte — aktuell orange, freigeschaltet
+                 terracotta, gesperrt grau; Freischalten per Rundenabschluss -->
+            <div class="game1-nav">
+                <button type="button" class="game1-back" @click="backToIntro">
+                    ← zur Intro
+                </button>
+                <div class="game1-levels">
                     <button
                         v-for="(round, index) in game1Data.rounds"
                         :key="round.target"
                         type="button"
-                        class="game1-chip"
+                        class="game1-level"
                         :class="{ current: index === currentRound, locked: index + 1 > unlocked }"
                         :disabled="index + 1 > unlocked"
                         @click="enterLevel(index)"
@@ -215,9 +218,9 @@ function roundMatches(roundIndex) {
                         Level {{ index + 1 }}
                     </button>
                 </div>
-                <BackButton label="Zur Intro" @click="backToIntro" />
             </div>
 
+            <div class="game1-main">
             <div class="token-prompt-card">
                 <div class="token-prompt-label">Zielsatz – bastle ihn nach</div>
                 <p class="token-prompt-text">{{ currentRoundData.target }}</p>
@@ -289,6 +292,7 @@ function roundMatches(roundIndex) {
                 </template>
                 <BaseButton v-else class="game1-cta" variant="primary" size="md" @click="nextStep">Weiter</BaseButton>
             </template>
+            </div>
         </div>
 
         <div v-else class="game-screen game1-final">
@@ -337,46 +341,73 @@ function roundMatches(roundIndex) {
     color: #4a382e;
 }
 
-/* ── Kopfzeile (Kanon Game 5/11): Level-Chips + Zurück-Pille ── */
-.game1-header-row {
+/* ── Navigation links (Kanon Game 6): „← zur Intro“ über der
+   vertikalen Level-Spalte, Elemente untereinander. Im Fluss-Layout
+   als linke Spalte neben dem Spielinhalt (game1-main bleibt zentriert);
+   Game 6 nutzt cqh-Größen — hier das px-Äquivalent im .game-root-Maß. */
+.game1-step {
     display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 10px;
+    align-items: flex-start;
+    gap: 20px;
 }
 
-.game1-level-chips {
+.game1-nav {
+    flex: 0 0 auto;
     display: flex;
-    gap: 6px;
-    flex: 1;
-    flex-wrap: wrap;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 28px;
+    text-align: left;
 }
 
-.game1-chip {
-    padding: 5px 12px;
-    border: 1.5px solid var(--pp-pill);
-    border-radius: 999px;
-    background: #fff;
-    color: #b45a33;
+.game1-back {
+    padding: 0;
+    border: none;
+    background: none;
     font-family: var(--pp-heading-font);
     font-weight: 700;
-    font-size: 12.5px;
+    font-size: 14px;
+    line-height: 1;
+    color: var(--pp-accent);
     cursor: pointer;
 }
 
-.game1-chip:hover:not(:disabled) {
-    background: #ffece3;
+.game1-levels {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    text-align: left;
 }
 
-.game1-chip.current {
-    border-color: var(--pp-accent);
-    background: var(--pp-accent);
-    color: #fff;
+.game1-level {
+    padding: 0;
+    border: none;
+    background: none;
+    font-family: var(--pp-heading-font);
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 1;
+    color: #b45a33; /* freigeschaltet — wie Game 6/8 */
+    cursor: pointer;
 }
 
-.game1-chip.locked {
-    opacity: 0.55;
+.game1-level:hover:not(:disabled) {
+    color: var(--pp-accent);
+}
+
+.game1-level.current {
+    color: var(--pp-accent);
+}
+
+.game1-level.locked {
+    color: #a6a6a6;
     cursor: not-allowed;
+}
+
+.game1-main {
+    flex: 1;
+    min-width: 0;
 }
 
 /* ── Runden-Rückmeldung + „Nächstes Level“ (Kanon Game 9): Der Toast
