@@ -174,22 +174,14 @@ function shoot() {
                 angle: tangentAngle(points, 1),
             },
         ]
-        const direction = end.x >= game8Data.targetX ? "rechts" : "links"
+        // Nutzer: Daneben = keine Rückmeldung (kein Toast) — der
+        // steckende Pfeil zeigt nur, wo er gelandet ist. Eine Meldung
+        // gibt es allein bei richtiger Treffung (Mitte).
         if (kind === "bull") {
             completeLevel()
             setToast({
                 kind: "ok",
                 text: `Level ${currentLevel.value.id} geschafft — nach ${attemptsThisLevel.value} ${attemptsThisLevel.value === 1 ? "Versuch" : "Versuchen"}!`,
-            })
-        } else if (kind === "ring") {
-            setToast({
-                kind: "fail",
-                text: `Ring! Der Pfeil saß ${direction} neben der Mitte.`,
-            })
-        } else {
-            setToast({
-                kind: "fail",
-                text: `Daneben! ${direction} an der Scheibe vorbei.`,
             })
         }
     }
