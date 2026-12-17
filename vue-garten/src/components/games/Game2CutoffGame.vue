@@ -374,7 +374,6 @@ defineExpose({ start })
                             </span>
                         </div>
                         <p class="kc-result-answer">„{{ l2PickQuestion.answers[slot.modelId].text }}“</p>
-                        <p class="kc-result-note">{{ l2PickQuestion.answers[slot.modelId].note }}</p>
                     </div>
                 </div>
             </div>
@@ -422,7 +421,7 @@ defineExpose({ start })
                         class="kc-timeline-legend-item event"
                     >
                         <span class="kc-timeline-legend-dot event"></span>
-                        📅 Ereignis · {{ l2PickQuestion.eventDate }}
+                        Ereignis · {{ l2PickQuestion.eventDate }}
                     </span>
                     <span
                         v-for="row in timelineModelRows"
@@ -984,13 +983,6 @@ defineExpose({ start })
     font-size: 13.5px;
     line-height: 1.5;
     color: #3d332c;
-}
-
-.kc-result-note {
-    margin: 4px 0 0;
-    font-size: 12.5px;
-    line-height: 1.45;
-    color: #7a6a5e;
 }
 
 /* Zeitleiste — ein gemeinsamer Zeitstrahl (Nutzerwunsch): Ereignis
