@@ -18,11 +18,11 @@ const newTokenKey = ref(null)
 const roundPicks = ref([])
 const targetHits = ref(0)
 
-// Runden-Rückmeldung als Kanon-Toast (ui/FeedbackToast): kurze Pill
-// nach jeder Runde — der Summary-Screen ist gelöscht, der Nutzer sieht
-// das Runden-Ergebnis nur noch hier. Auto-Hide wie Game 10.
+// Runden-Ende: Kanon Game 9 — die Bühne hält an, der Weiter-Button
+// wird durch „Nächstes Level“ ersetzt und der Rückmelde-Toast
+// (ui/FeedbackToast) steht darüber, bis der Button weiterklickt.
+const roundDone = ref(false)
 const toast = ref(null)
-let toastTimer = null
 
 function showRoundToast(roundIndex) {
     const picks = roundPicks.value[roundIndex] || []
@@ -32,10 +32,11 @@ function showRoundToast(roundIndex) {
         kind: perfect ? "ok" : "miss",
         text: `${game1Data.rounds[roundIndex].icon} Runde ${roundIndex + 1}: ${hits} von ${picks.length} Tokens am Zielsatz`,
     }
-    if (toastTimer) window.clearTimeout(toastTimer)
-    toastTimer = window.setTimeout(() => {
-        toast.value = null
-    }, 2400)
+}
+
+function clearRoundFeedback() {
+    toast.value = null
+    roundDone.value = false
 }
 
 const letters = ["A", "B", "C", "D", "E"]
@@ -80,8 +81,7 @@ function startRounds() {
     targetHits.value = 0
     roundPicks.value = []
     newTokenKey.value = null
-    if (toastTimer) window.clearTimeout(toastTimer)
-    toast.value = null
+    clearRoundFeedback()
     startRound()
 }
 
@@ -90,6 +90,7 @@ function startRound() {
     revealed.value = false
     chosen.value = null
     newTokenKey.value = null
+    roundDone.value = false
     roundPicks.value[currentRound.value] = []
     view.value = "step"
 }
@@ -137,23 +138,29 @@ function choose(optionIndex) {
 }
 
 function nextStep() {
+    // Letzte Wahl der Runde: hier anhalten (Auflösung bleibt sichtbar),
+    // Rückmelde-Toast + „Nächstes Level“ an derselben Stelle (Game 9)
+    if (currentStep.value + 1 >= currentRoundData.value.steps.length) {
+        roundDone.value = true
+        showRoundToast(currentRound.value)
+        return
+    }
+
     revealed.value = false
     chosen.value = null
     newTokenKey.value = null
-    currentStep.value++
+    currentStep.value += 1
+    view.value = "step"
+}
 
-    if (currentStep.value < currentRoundData.value.steps.length) {
-        view.value = "step"
-    } else {
-        // Runde fertig — kurze Rückmeldung als Toast (Nutzerwunsch),
-        // dann ohne Summary-Screen direkt weiter
-        showRoundToast(currentRound.value)
-        if (isLastRound.value) {
-            view.value = "final"
-        } else {
-            nextRound()
-        }
+function continueRound() {
+    clearRoundFeedback()
+    if (isLastRound.value) {
+        // Letzte Runde fertig — direkt zum Ergebnis
+        view.value = "final"
+        return
     }
+    nextRound()
 }
 
 function roundMatches(roundIndex) {
@@ -229,7 +236,18 @@ function roundMatches(roundIndex) {
                     unerwartete Richtungen.
                 </div>
 
-                <BaseButton class="game1-cta" variant="primary" size="md" @click="nextStep">Weiter</BaseButton>
+                <!-- Runde fertig: Rückmelde-Toast über dem Button, der
+                     Weiter-Button wird zu „Nächstes Level“ (Kanon Game 9);
+                     in der letzten Runde führt er zum Ergebnis -->
+                <template v-if="roundDone">
+                    <div v-if="toast" class="game1-round-toast">
+                        <FeedbackToast :kind="toast.kind" :text="toast.text" />
+                    </div>
+                    <BaseButton class="game1-cta" variant="primary" size="md" @click="continueRound">
+                        {{ isLastRound ? "Zum Ergebnis" : "Nächstes Level" }}
+                    </BaseButton>
+                </template>
+                <BaseButton v-else class="game1-cta" variant="primary" size="md" @click="nextStep">Weiter</BaseButton>
             </template>
         </div>
 
@@ -269,12 +287,6 @@ function roundMatches(roundIndex) {
 
             <BaseButton class="game1-cta" variant="primary" size="md" @click="emit('completed')">Abschließen</BaseButton>
         </div>
-
-        <!-- Runden-Rückmeldung (ui/FeedbackToast): schwebt unten mittig,
-             übersteht den Runden-Wechsel, auto-hide nach 2,4 s -->
-        <div v-if="toast" class="game1-toast-slot">
-            <FeedbackToast :kind="toast.kind" :text="toast.text" />
-        </div>
     </div>
 </template>
 
@@ -284,24 +296,18 @@ function roundMatches(roundIndex) {
        Layout/Gerüst (zoom, Höhe, Abstände) kommt aus .game-root. */
     font-family: var(--pp-body-font);
     color: #4a382e;
-    position: relative; /* Anker für den Runden-Toast */
 }
 
-/* Runden-Rückmeldung (ui/FeedbackToast): schwebt mittig über dem
-   Spielinhalt wie der Feld-Toast in Game 8 — Game 1 hat keine cqh-
-   Bühne (Fluss-Layout), die Pille läuft daher im px-Maßstab des
-   .game-root-Texttokens statt 2,5cqh. */
-.game1-toast-slot {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    max-width: 96%;
-    z-index: 5;
-    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.14));
+/* Runden-Rückmeldung + „Nächstes Level“ (Kanon Game 9): Der Toast
+   steht unten am Content-Ende direkt über dem Button. Game 1 hat
+   keine cqh-Bühne (Fluss-Layout) — die Pille läuft daher im
+   px-Maßstab des .game-root-Texttokens statt 2,5cqh. */
+.game1-round-toast {
+    margin: 12px auto 0;
+    text-align: center;
 }
 
-.game1-toast-slot :deep(.feedback-toast) {
+.game1-round-toast :deep(.feedback-toast) {
     padding: 6px 16px;
     font-size: 14.5px; /* --game-text */
     line-height: 1.35;
