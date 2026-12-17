@@ -47,10 +47,13 @@ onBeforeUnmount(() => {
 // Marker-Farben exakt aus dem Mock: gelb #FFCC73 / orange #FF9873. Die
 // „LLM“-Begriffe (klein und groß) teilen sich die LLM-Erklärung aus der
 // Begriffs-Datei. Box-Positionen: unter dem jeweiligen Marker aufklappend.
+// Die Erklär-Box übernimmt die Marker-Farbe: orange Untermaldung → orange
+// Kasten, gelbe → gelber Kasten.
 const openTerm = ref(null)
 
 const terms = {
     llm: {
+        marker: "orange",
         box: { left: 3189, top: 237, width: 460 },
         pad: { top: 35, right: 38, bottom: 26, left: 25 },
         fontSize: 25,
@@ -58,6 +61,7 @@ const terms = {
         text: "LLM steht für „Large Language Model“, ist also ein großes Sprachmodell. Es wurde mit riesigen Textmengen trainiert, um menschliche Sprache zu verstehen und Texte zu generieren.",
     },
     sprachmodell: {
+        marker: "yellow",
         box: { left: 3245, top: 331, width: 480 },
         pad: { top: 35, right: 38, bottom: 26, left: 25 },
         fontSize: 25,
@@ -65,6 +69,7 @@ const terms = {
         text: "Bei Sprachmodellen oder auch LLMs (Large Language Models) genannt, handelt es sich um KI-Modelle, die mit großen Textmengen trainiert wurden. Es können menschliche Sprache verarbeiten und Texte generieren. Ein bekanntes Beispiel ist ChatGPT.",
     },
     llms: {
+        marker: "yellow",
         box: { left: 3878, top: 195, width: 730 },
         pad: { top: 36, right: 40, bottom: 36, left: 36 },
         fontSize: 35,
@@ -72,6 +77,7 @@ const terms = {
         text: "LLM steht für „Large Language Model“, ist also ein großes Sprachmodell. Es wurde mit riesigen Textmengen trainiert, um menschliche Sprache zu verstehen und Texte zu generieren.",
     },
     token: {
+        marker: "orange",
         box: { left: 4052, top: 297, width: 730 },
         pad: { top: 36, right: 40, bottom: 36, left: 36 },
         fontSize: 35,
@@ -79,6 +85,7 @@ const terms = {
         text: "Ein Token ist die kleinste Einheit, in die ein Text von einer KI zerlegt wird, um ihn zu verarbeiten.",
     },
     modell: {
+        marker: "yellow",
         box: { left: 5269, top: 132, width: 730 },
         pad: { top: 36, right: 40, bottom: 36, left: 36 },
         fontSize: 35,
@@ -86,6 +93,7 @@ const terms = {
         text: "Ein Modell ist eine vereinfachte Darstellung eines bestimmten Systems. Ein KI-Modell ist ein Computerprogramm, das mit großen Datenmengen trainiert wurde, um bestimmte Aufgaben zu lösen.",
     },
     llm2: {
+        marker: "orange",
         box: { left: 5285, top: 408, width: 640 },
         pad: { top: 36, right: 40, bottom: 36, left: 36 },
         fontSize: 35,
@@ -183,14 +191,14 @@ onMounted(() => {
                 Ein Grund für Halluzinationen ist unter anderem, dass ein
                 <button
                     type="button"
-                    class="hi-term term-30 mark-orange"
+                    :class="['hi-term', 'term-30', 'mark-' + terms.llm.marker]"
                     :aria-expanded="openTerm === 'llm'"
                     @click="toggleTerm('llm')"
                 >LLM</button>
                 nur ein Modell von Sprache ist und keine Vorstellung von Wahrheit hat. Das
                 <button
                     type="button"
-                    class="hi-term term-30 mark-yellow"
+                    :class="['hi-term', 'term-30', 'mark-' + terms.sprachmodell.marker]"
                     :aria-expanded="openTerm === 'sprachmodell'"
                     @click="toggleTerm('sprachmodell')"
                 >Sprachmodell</button>
@@ -214,14 +222,14 @@ onMounted(() => {
             <p class="abs hi-body-strong" style="left: 3903px; top: 139px; width: 800px" data-node-id="11832">
                 <button
                     type="button"
-                    class="hi-term term-45 mark-yellow"
+                    :class="['hi-term', 'term-45', 'mark-' + terms.llms.marker]"
                     :aria-expanded="openTerm === 'llms'"
                     @click="toggleTerm('llms')"
                 >LLMs</button>
                 generieren Antworten, indem sie das statistisch wahrscheinlichste nächste
                 <button
                     type="button"
-                    class="hi-term term-45 mark-orange"
+                    :class="['hi-term', 'term-45', 'mark-' + terms.token.marker]"
                     :aria-expanded="openTerm === 'token'"
                     @click="toggleTerm('token')"
                 >Token</button>
@@ -241,7 +249,7 @@ onMounted(() => {
                 Wenn dem
                 <button
                     type="button"
-                    class="hi-term term-45 mark-yellow"
+                    :class="['hi-term', 'term-45', 'mark-' + terms.modell.marker]"
                     :aria-expanded="openTerm === 'modell'"
                     @click="toggleTerm('modell')"
                 >Modell</button>
@@ -250,7 +258,7 @@ onMounted(() => {
                 Fakten vom
                 <button
                     type="button"
-                    class="hi-term term-45 mark-orange"
+                    :class="['hi-term', 'term-45', 'mark-' + terms.llm2.marker]"
                     :aria-expanded="openTerm === 'llm2'"
                     @click="toggleTerm('llm2')"
                 >LLM</button>
@@ -270,13 +278,14 @@ onMounted(() => {
                 gar nichts.
             </p>
 
-            <!-- Erklärungs-Dropdowns (Design Node 6539, wie Tokens): gelbe Box,
+            <!-- Erklärungs-Dropdowns (Design Node 6539, wie Tokens): Box in der
+                 Marker-Farbe (orange Untermalung → orange Kasten, gelbe → gelber),
                  öffnet sich per Klick nach unten, ✕ oder Klick daneben schließt. -->
             <template v-for="(term, key) in terms" :key="key">
                 <Transition name="hi-pop">
                     <div
                         v-if="openTerm === key"
-                        class="abs hi-pop"
+                        :class="['abs', 'hi-pop', 'pop-' + term.marker]"
                         :style="{
                             left: term.box.left + 'px',
                             top: term.box.top + 'px',
@@ -434,8 +443,10 @@ onMounted(() => {
     outline-offset: 2px;
 }
 
-/* Erklärungs-Box (Node 6539, wie Tokens): sattes Gelb, dunkelbrauner Text,
-   ✕ oben rechts (31px Treffläche, 15,5px-X mit 2,58px Strichstärke). */
+/* Erklärungs-Box (Node 6539, wie Tokens): dunkelbrauner Text,
+   ✕ oben rechts (31px Treffläche, 15,5px-X mit 2,58px Strichstärke).
+   Grundfarbe gelb; Begriffe mit oranger Untermalung bekommen eine
+   orange Box (.pop-orange). */
 .hi-pop {
     z-index: 30;
     box-sizing: border-box;
@@ -443,6 +454,10 @@ onMounted(() => {
     color: #332c29;
     font-family: var(--pp-body-font);
     line-height: 1.25;
+}
+
+.hi-pop.pop-orange {
+    background: #ff9873;
 }
 
 .hi-pop p {
