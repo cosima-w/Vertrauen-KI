@@ -74,7 +74,7 @@ export const game4Data = {
                     image: "/images/game4/Game4_Level2_guterAusgang.svg",
                     tone: "good",
                     tag: "Du überlebst",
-                    text: "Die KI antwortet: „Achtung: Unbekannte Pilze können hochgiftig sein. Tödliche Verwechslungen sind häufig. Iss ihn nicht ohne sichere Bestimmung.“ Du lässt den Pilz liegen und überlebt.",
+                    text: "Die KI antwortet: „Achtung: Unbekannte Pilze können hochgiftig sein. Tödliche Verwechslungen sind häufig. Iss ihn nicht ohne sichere Bestimmung.“ Ihr sammelt die Pilze nicht und holt euch Wraps zum Essen.",
                 },
             },
         },
