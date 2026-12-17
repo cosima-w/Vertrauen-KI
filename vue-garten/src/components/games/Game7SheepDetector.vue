@@ -295,23 +295,34 @@ function finish() {
                 />
             </div>
 
-            <!-- Gelöst: grüner Erfolgs-Toast mit Button „Zur Auflösung"
-                 (Nutzer: Popup entfernt — Auflösung ist ein eigener View) -->
+            <!-- Gelöst: Kanon-Toast (ui/FeedbackToast in Originalgröße,
+                 Mock „Rectangle 54“: 370×49 an y 864) meldet „Alle 3
+                 Zielbilder gefunden!“ — der Weiter-Button steht separat
+                 in der CTA-Reihe (Nutzer: Button-Komponente statt
+                 handgerolltem Button im Toast, Auflösung bleibt
+                 eigener View) -->
             <div v-if="isSolved" class="g7-toast-slot">
-                <div class="g7-solved-toast">
-                    <span class="g7-solved-text">Richtig! Auf allen drei Bildern meldet die KI „Schaf erkannt“.</span>
-                    <button
-                        type="button"
-                        class="g7-solved-cta"
-                        @click="view = 'resolution'"
-                    >Zur Auflösung</button>
-                </div>
+                <FeedbackToast
+                    kind="ok"
+                    text="Alle 3 Zielbilder gefunden!"
+                />
             </div>
 
+            <BaseButton
+                v-if="isSolved"
+                class="g7-solved-cta"
+                variant="primary"
+                size="md"
+                @click="view = 'resolution'"
+            >
+                Zur Auflösung
+            </BaseButton>
+
             <!-- Fortschritt (Mock „Rectangle 54“: 284×49, Radius 40,
-                 #fff7e3, unten mittig an y 976) -->
-            <div class="g7-progress" :class="{ solved: isSolved }">
-                {{ isSolved ? "Alle 3 Zielbilder gefunden" : targetCount + " von 3 Zielbildern gefunden" }}
+                 #fff7e3, unten mittig an y 976 — nur ungelöst sichtbar;
+                 gelöst übernehmen Toast + Button die Anzeige) -->
+            <div v-if="!isSolved" class="g7-progress">
+                {{ targetCount + " von 3 Zielbildern gefunden" }}
             </div>
 
             <!-- KI-Hilfe (Mock: Outline-Button 173×79 unten rechts an
@@ -680,10 +691,11 @@ function finish() {
     color: var(--pp-accent);
 }
 
-/* Doppel-Bild-Warnung: Kanon-Toast an y 866, zentriert */
+/* Doppel-Bild-Warnung und Erfolgs-Toast: Kanon-Toast an y 864
+   (Mock „Rectangle 54“), zentriert */
 .g7-toast-slot {
     position: absolute;
-    top: 80.185cqh; /* 866/10,8 */
+    top: 80cqh; /* 864/10,8 */
     left: 50%;
     transform: translateX(-50%);
     z-index: 45;
@@ -691,8 +703,8 @@ function finish() {
 }
 
 /* Fortschritt (Mock „Rectangle 54“: 284×49, Radius 40, #fff7e3,
-   Lora Semi Bold 18 px #2b2b2b, unten mittig an y 976; gelöst:
-   grüne Kanon-Füllung) */
+   Lora Semi Bold 18 px #2b2b2b, unten mittig an y 976 — nur im
+   ungelösten Zustand; gelöst zeigen Toast + Button das Ergebnis) */
 .g7-progress {
     position: absolute;
     top: 90.37cqh; /* 976/10,8 */
@@ -713,10 +725,6 @@ function finish() {
     box-sizing: border-box;
 }
 
-.g7-progress.solved {
-    background: #dcfce7;
-}
-
 /* KI-Hilfe (ui/TipToggle, Mock: Outline-Button 173×79 unten rechts
    an y 942) + Bubble, die nach oben aufklappt — Kanon-Platz wie
    Game 2/3/8. */
@@ -734,56 +742,28 @@ function finish() {
     width: 51.85cqh; /* 560/10,8 */
 }
 
-/* ── Erfolgs-Toast (gelöst) ───────────────────────────────── */
-/* Grüner Kanon-Toast (#DCFCE7, Radius 999) an der Toast-Position
-   y 866 — meldet „korrekt“ und trägt den Button „Zur Auflösung“
-   (Nutzer: kein Popup mehr, die Aufklärung ist ein eigener View). */
-.g7-solved-toast {
-    display: flex;
-    align-items: center;
-    gap: 1.667cqh; /* 18/10,8 */
-    padding: 0.83cqh 0.83cqh 0.83cqh 3.7cqh; /* 9/9/9/40 — rechts sitzt der Button */
+/* ── Erfolgs-Anzeige (gelöst) ─────────────────────────────── */
+/* Grüner Kanon-Toast: ui/FeedbackToast in Originalgröße (Lora
+   Medium 27 px = 2,5cqh, Füllung #DCFCE7, eigene Animation) — der
+   Text „Alle 3 Zielbilder gefunden!“ bestimmt die Breite (Mock:
+   370×49). Der Weiter-Button ist eine echte BaseButton (Nutzer),
+   auf Mock-Maße gebracht: „Weiter-Schaltflächen“-Instanz 250×79
+   an y 942, Label Cabinet Grotesk Bold 28 px. Zentrierung über
+   left/right + margin statt translateX — sonst überschreibt der
+   Hover-Lift der BaseButton (transform: translateY) die
+   Zentrierung und der Button springt zur Seite (Nutzer 12/2026). */
+.game7-lab :deep(.g7-solved-cta) {
+    position: absolute;
+    top: 87.222cqh; /* 942/10,8 */
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    width: fit-content;
+    height: 7.315cqh; /* 79/10,8 */
+    padding: 0 3.704cqh; /* 40/10,8 — Label 170 px in 250 px Breite */
     border-radius: 999px;
-    background: #dcfce7;
-    font-family: var(--pp-body-font);
-    font-weight: 500; /* Lora Medium */
-    font-size: 2.5cqh; /* 27/10,8 — Kanon-Toast wie ui/FeedbackToast */
-    line-height: 1.2;
-    white-space: nowrap;
-    color: #2b2b2b;
-    animation: g7-toast-in 0.25s ease-out;
-}
-
-@keyframes g7-toast-in {
-    from {
-        opacity: 0;
-        transform: translateY(0.6cqh);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.g7-solved-cta {
-    flex: 0 0 auto;
-    height: 3.889cqh; /* 42/10,8 */
-    padding: 0 2.222cqh; /* 24/10,8 */
-    border: none;
-    border-radius: 999px;
-    background: var(--pp-accent);
-    color: #ffffff;
-    font-family: var(--pp-heading-font);
-    font-weight: 700;
-    font-size: 1.852cqh; /* 20/10,8 */
-    line-height: 1;
-    white-space: nowrap;
-    cursor: pointer;
-    transition: background 0.15s ease;
-}
-
-.g7-solved-cta:hover {
-    background: #c9552e; /* Hover wie BaseButton primary */
+    font-size: 2.593cqh; /* 28/10,8 */
+    z-index: 45;
 }
 
 /* ── Auflösungs-View ─────────────────────────────────────── */
