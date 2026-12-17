@@ -408,56 +408,60 @@ defineExpose({ start })
             <div class="kc-timeline">
                 <div class="kc-timeline-title">Zeitleiste: Was konnte wer wissen?</div>
 
-                <div
-                    v-if="timelineEventInRange"
-                    class="kc-timeline-row"
-                    :class="{ event: true }"
-                >
-                    <span class="kc-timeline-name">📅 Ereignis</span>
-                    <div class="kc-timeline-track">
+                <!-- Ein gemeinsamer Zeitstrahl (Nutzerwunsch): Ereignis und
+                     alle Team-Modelle liegen auf einer Linie, die Modelle
+                     unterscheiden sich farblich (Legende unten) -->
+                <div class="kc-timeline-track single">
+                    <span
+                        v-if="timelineEventInRange"
+                        class="kc-timeline-dot event"
+                        :style="{ left: timelineEventPct + '%' }"
+                    ></span>
+                    <span
+                        v-for="row in timelineModelRows"
+                        :key="row.model.id"
+                        class="kc-timeline-dot model"
+                        :style="{ left: row.pct + '%', background: row.model.color }"
+                    ></span>
+                </div>
+
+                <div class="kc-timeline-axis">
+                    <span
+                        v-for="tick in timelineTicks"
+                        :key="tick.year"
+                        class="kc-timeline-tick"
+                        :style="{ left: tick.pct + '%' }"
+                    >
+                        {{ tick.year }}
+                    </span>
+                </div>
+
+                <div v-if="!timelineEventInRange" class="kc-timeline-outside-note">
+                    {{ l2PickQuestion.eventDate }} – liegt außerhalb des gezeigten
+                    Zeitraums
+                </div>
+
+                <!-- Legende: farbige Punkte → Modellnamen -->
+                <div class="kc-timeline-legend">
+                    <span
+                        v-if="timelineEventInRange"
+                        class="kc-timeline-legend-item event"
+                    >
+                        <span class="kc-timeline-legend-dot event"></span>
+                        📅 Ereignis · {{ l2PickQuestion.eventDate }}
+                    </span>
+                    <span
+                        v-for="row in timelineModelRows"
+                        :key="'legend-' + row.model.id"
+                        class="kc-timeline-legend-item"
+                    >
                         <span
-                            class="kc-timeline-dot event"
-                            :style="{ left: timelineEventPct + '%' }"
+                            class="kc-timeline-legend-dot"
+                            :style="{ background: row.model.color }"
                         ></span>
-                    </div>
-                    <span class="kc-timeline-event-date">{{ l2PickQuestion.eventDate }}</span>
+                        {{ row.model.name }}
+                    </span>
                 </div>
-
-                <div v-else class="kc-timeline-row event outside">
-                    <span class="kc-timeline-name">📅 Ereignis</span>
-                    <div class="kc-timeline-track">
-                        <span class="kc-timeline-outside-note">
-                            {{ l2PickQuestion.eventDate }} – liegt außerhalb des gezeigten
-                            Zeitraums
-                        </span>
-                    </div>
-                </div>
-
-                <div v-for="row in timelineModelRows" :key="row.model.id" class="kc-timeline-row">
-                    <span class="kc-timeline-name">{{ row.model.name }}</span>
-                    <div class="kc-timeline-track">
-                        <span class="kc-timeline-dot" :style="{ left: row.pct + '%' }"></span>
-                    </div>
-                </div>
-
-                <div class="kc-timeline-row axis-row">
-                    <span class="kc-timeline-name">Zeitraum</span>
-                    <div class="kc-timeline-track axis">
-                        <span
-                            v-for="tick in timelineTicks"
-                            :key="tick.year"
-                            class="kc-timeline-tick"
-                            :style="{ left: tick.pct + '%' }"
-                        >
-                            {{ tick.year }}
-                        </span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="token-learn-box">
-                <strong>💡 Merke dir</strong>
-                {{ l2PickQuestion.learn }}
             </div>
 
             <div class="game2-actions">
@@ -543,21 +547,9 @@ defineExpose({ start })
     margin-top: 9px;
 }
 
-/* Kompakt-Overrides (Headlines/Marge/Merke-Kasten) */
+/* Kompakt-Overrides (Headlines/Marge) */
 .game2-root .game-screen h2 {
     margin: 2px 0 8px;
-}
-
-.game2-root .token-learn-box {
-    margin: 7px auto 0;
-    padding: 6px 10px;
-    font-size: 12.5px;
-}
-
-.game2-root .token-learn-box strong {
-    display: inline;
-    margin-bottom: 0;
-    margin-right: 4px;
 }
 
 /* KI-Tipp-Klarstellung in der Auflösung: erscheint nur, wenn der Tipp
@@ -1045,11 +1037,12 @@ defineExpose({ start })
     color: #555;
 }
 
-/* Zeitleiste */
+/* Zeitleiste — ein gemeinsamer Zeitstrahl (Nutzerwunsch): Ereignis
+   und alle Team-Modelle als farbige Punkte auf einer Linie */
 .kc-timeline {
     max-width: 760px;
     margin: 6px auto 0;
-    padding: 6px 10px;
+    padding: 10px 14px 8px;
     border: 1px solid #dbe6d6;
     border-radius: 14px;
     background: #f9fbf7;
@@ -1057,47 +1050,18 @@ defineExpose({ start })
 }
 
 .kc-timeline-title {
-    margin-bottom: 4px;
+    margin-bottom: 10px;
     font-weight: 700;
     font-size: 13.5px;
     color: #3c4a38;
 }
 
-.kc-timeline-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 2px;
-}
-
-.kc-timeline-row.axis-row {
-    margin-bottom: 0;
-    margin-top: 4px;
-}
-
-.kc-timeline-name {
-    flex: 0 0 150px;
-    text-align: right;
-    font-size: 12.5px;
-    font-weight: 600;
-    color: #4a5a45;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-.kc-timeline-track {
+.kc-timeline-track.single {
     position: relative;
-    flex: 1;
-    height: 18px;
-    background: linear-gradient(90deg, #e8efe4, #f4f7ef);
-    border: 1px solid #dbe6d6;
-    border-radius: 11px;
-}
-
-.kc-timeline-row.event .kc-timeline-track {
-    background: linear-gradient(90deg, #f7ece7, #fdf3e3);
-    border-color: #ecd9b0;
+    height: 6px;
+    margin: 0 6px;
+    background: #dbe6d6;
+    border-radius: 999px;
 }
 
 .kc-timeline-dot {
@@ -1112,30 +1076,18 @@ defineExpose({ start })
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
 }
 
+/* Ereignis: größer, rot — der Referenzpunkt auf der Linie */
 .kc-timeline-dot.event {
     background: #c0392b;
-    width: 16px;
-    height: 16px;
-}
-
-.kc-timeline-event-date {
-    flex: 0 0 150px;
-    font-size: 12.5px;
-    font-weight: 600;
-    color: #8a3d2c;
-}
-
-.kc-timeline-outside-note {
-    display: block;
-    margin: auto 10px;
-    font-size: 12.5px;
-    color: #8a6d1f;
-}
-
-.kc-timeline-track.axis {
+    width: 18px;
     height: 18px;
-    background: none;
-    border: none;
+    z-index: 1;
+}
+
+.kc-timeline-axis {
+    position: relative;
+    height: 16px;
+    margin: 2px 6px 0;
 }
 
 .kc-timeline-tick {
@@ -1146,6 +1098,48 @@ defineExpose({ start })
     color: #8a9686;
 }
 
+.kc-timeline-outside-note {
+    margin: 4px 2px 0;
+    font-size: 12.5px;
+    color: #8a6d1f;
+}
+
+.kc-timeline-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    margin-top: 8px;
+    padding-top: 6px;
+    border-top: 1px solid #e6eedf;
+}
+
+.kc-timeline-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #4a5a45;
+    white-space: nowrap;
+}
+
+.kc-timeline-legend-item.event {
+    color: #8a3d2c;
+}
+
+.kc-timeline-legend-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #5b6b8c;
+    border: 1.5px solid #fff;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12);
+}
+
+.kc-timeline-legend-dot.event {
+    background: #c0392b;
+}
+
 @media (max-width: 700px) {
     .kc-result-list {
         grid-template-columns: 1fr;
@@ -1153,16 +1147,6 @@ defineExpose({ start })
 
     .kc-slot-row {
         flex-wrap: wrap;
-    }
-
-    .kc-timeline-name {
-        flex-basis: 96px;
-        font-size: 11px;
-    }
-
-    .kc-timeline-event-date {
-        flex-basis: 96px;
-        font-size: 11px;
     }
 
     .game2-header-row {

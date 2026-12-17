@@ -22,6 +22,7 @@ export const game2Data = {
             name: "GPT-3.5 Turbo",
             provider: "OpenAI",
             icon: "🟫",
+            color: "#503c30", // dunkelbraun — Punktfarbe im Zeitstrahl
             tag: "Alter OpenAI-Vorläufer",
             cutoff: "September 2021",
             cutoffSort: 2021.7
@@ -31,6 +32,7 @@ export const game2Data = {
             name: "GPT-4o",
             provider: "OpenAI",
             icon: "🟩",
+            color: "#4f7f45", // grün
             tag: "Mittlerer Wissensstand",
             cutoff: "ca. Oktober 2023",
             cutoffSort: 2023.8
@@ -40,6 +42,7 @@ export const game2Data = {
             name: "Claude 3 Opus",
             provider: "Anthropic",
             icon: "🟧",
+            color: "#e0673c", // orange (Haus-Akzent)
             tag: "Früher Claude-Stand",
             cutoff: "ca. August 2023",
             cutoffSort: 2023.6
@@ -49,6 +52,7 @@ export const game2Data = {
             name: "Llama 3.1",
             provider: "Meta",
             icon: "🟪",
+            color: "#7d5ba6", // violett
             tag: "Open-Source-Wissensstand",
             cutoff: "ca. Dezember 2023",
             cutoffSort: 2023.94
@@ -58,6 +62,7 @@ export const game2Data = {
             name: "Claude 3.5 Sonnet",
             provider: "Anthropic",
             icon: "🟧",
+            color: "#b45a33", // terracotta — unterscheidet sich vom Opus-Orange
             tag: "Neuerer Wissensstand",
             cutoff: "ca. April 2024",
             cutoffSort: 2024.3
@@ -67,6 +72,7 @@ export const game2Data = {
             name: "Gemini 2.5 Pro",
             provider: "Google",
             icon: "🟦",
+            color: "#0b27c6", // neues Blau
             tag: "Neuester Wissensstand",
             cutoff: "ca. Januar 2025",
             cutoffSort: 2025.0
