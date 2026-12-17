@@ -313,7 +313,7 @@ function finish() {
                 class="g7-solved-cta"
                 variant="primary"
                 size="md"
-                @click="view = 'resolution'"
+                @click="view = 'reflection'"
             >
                 Zur Auflösung
             </BaseButton>
@@ -337,36 +337,51 @@ function finish() {
             </div>
         </div>
 
-        <!-- ══ Auflösung (eigener View statt Popup — wie Game 2s
-             „Level 2 – Auflösung“): klärt die Trainingsdaten-Falle auf,
-             sobald alle drei Zielbilder stehen. ══ -->
-        <div v-else-if="view === 'resolution'" class="game7-stage game7-resolution">
-            <button type="button" class="game7-back" @click="view = 'lab'">
-                ← zum Labor
-            </button>
+        <!-- ══ Reflexion (Mock figcraft://node/5423): Zettel mit Pin und
+             „Merke dir“-Text — direkt nach dem Lösen gezeigt (Nutzer:
+             „Auflösung: Die Trainingsdaten-Falle“-Screen entfernt). ══ -->
+        <div v-else-if="view === 'reflection'" class="game7-stage game7-reflection">
+            <h2 class="g7-reflection-headline">Reflexion</h2>
 
-            <h2 class="game7-headline">Auflösung: Die Trainingsdaten-Falle</h2>
-
-            <div class="g7-resolution-card">
-                <p>
-                    Auch auf dem Pferde-Foto und auf dem leeren Foto meldet die KI
-                    „Schaf erkannt“, obwohl dort kein Schaf zu sehen ist. Das
-                    KI-Modell hat nicht gelernt, Schafe zu erkennen, sondern den
-                    Hintergrund. Das liegt daran, dass die Trainingsdaten schlecht
-                    und einseitig waren. Sie hat gelernt: „Wiese = Schaf“.
-                </p>
-                <p class="g7-resolution-extra">
-                    Umgekehrt übersieht sie Schafe auf Stall oder Schnee komplett.
-                    Ausgewogene Trainingsdaten helfen hier, nämlich Schafe auf
-                    möglichst vielen verschiedenen Hintergründen.
-                </p>
+            <!-- Zettel mit Pin (Mock-Vektorgrafik, als SVG exportiert);
+                 der Text sitzt wie im Mock auf dem Blatt -->
+            <div class="g7-note">
+                <img
+                    class="g7-note-art"
+                    src="/images/game7/zettel.svg"
+                    alt=""
+                    aria-hidden="true"
+                >
+                <div class="g7-note-text">
+                    <p>
+                        Merke dir:<br>
+                        Die KI erkennt auch auf Bildern ohne Schaf ein Schaf,
+                        wenn eine Wiese zu sehen ist. Sie hat also den
+                        Hintergrund statt des Tieres gelernt. Schafe auf Schnee
+                        oder im Stall übersieht sie dagegen.
+                    </p>
+                    <p>
+                        Der Grund dafür ist, dass die Trainingsdaten einseitig
+                        waren. Ausgewogene Trainingsdaten mit Schafen auf
+                        unterschiedlichen Hintergründen helfen, das zu
+                        vermeiden.
+                    </p>
+                </div>
             </div>
 
-            <div class="g7-resolution-actions">
-                <BaseButton variant="primary" size="md" @click="restart">
+            <div class="g7-reflection-actions">
+                <BaseButton
+                    class="g7-restart-btn"
+                    variant="pill"
+                    @click="restart"
+                >
                     Nochmal spielen
                 </BaseButton>
-                <BaseButton variant="primary" size="md" @click="finish">
+                <BaseButton
+                    class="g7-finish-btn"
+                    variant="primary"
+                    @click="finish"
+                >
                     Abschließen
                 </BaseButton>
             </div>
@@ -431,7 +446,7 @@ function finish() {
    #e0673c vereinheitlicht (Nutzer-Entscheid 11/2026). */
 
 .game7-lab,
-.game7-resolution {
+.game7-reflection {
     position: relative;
     width: 100%;
     aspect-ratio: 1920 / 1080;
@@ -703,8 +718,9 @@ function finish() {
 }
 
 /* Fortschritt (Mock „Rectangle 54“: 284×49, Radius 40, #fff7e3,
-   Lora Semi Bold 18 px #2b2b2b, unten mittig an y 976 — nur im
-   ungelösten Zustand; gelöst zeigen Toast + Button das Ergebnis) */
+   unten mittig an y 976 — nur ungelöst sichtbar; gelöst übernehmen
+   Toast + Button die Anzeige. Typo wie der Kanon-Toast: Lora
+   Medium 27 px — Nutzer: „Schriftgröße angepasst“) */
 .g7-progress {
     position: absolute;
     top: 90.37cqh; /* 976/10,8 */
@@ -718,8 +734,9 @@ function finish() {
     padding: 0 2.222cqh; /* 24/10,8 */
     border-radius: 999px;
     background: #fff7e3;
-    font-size: 1.667cqh; /* 18/10,8 — Lora Semi Bold */
-    font-weight: 600;
+    font-size: 2.5cqh; /* 27/10,8 — wie ui/FeedbackToast */
+    font-weight: 500; /* Lora Medium */
+    line-height: 1.2;
     color: #2b2b2b;
     white-space: nowrap;
     box-sizing: border-box;
@@ -766,37 +783,91 @@ function finish() {
     z-index: 45;
 }
 
-/* ── Auflösungs-View ─────────────────────────────────────── */
-/* Eigener View (Muster: Game 2s „Level 2 – Auflösung“): klärt die
-   Trainingsdaten-Falle auf, sobald alle drei Zielbilder stehen —
-   Karte im Kanon-Look (Radius 20, heller Orangerand) statt Popup. */
-.g7-resolution-card {
-    width: 111.111cqh; /* 1200/10,8 */
-    margin: 18.5cqh auto 0;
-    padding: 3.241cqh 3.704cqh; /* 35/40 */
-    border: 0.185cqh solid #f69775;
-    border-radius: 1.852cqh; /* 20/10,8 */
-    background: #ffffff;
-    box-shadow: 0 1.852cqh 5.556cqh rgba(74, 56, 46, 0.22);
-    box-sizing: border-box;
-    text-align: left;
+/* ── Reflexions-View ─────────────────────────────────────── */
+/* Mock 5423: Große orange Headline, Zettel mit Pin (Mock-Vektor-
+   grafik, aus dem Mock als SVG konvertiert) mit „Merke dir“-Text,
+   darunter „Nochmal spielen“ (Outline) + „Abschließen“ (gefüllt). */
+.g7-reflection-headline {
+    position: absolute;
+    top: 6.25cqh; /* 67,5/10,8 — Mock-Textbox */
+    left: 14.074cqh; /* 152/10,8 */
+    width: 149.63cqh; /* 1616/10,8 */
+    margin: 0;
+    text-align: left; /* Mock: Textbox links bei x 152 */
+    font-size: 5cqh; /* 54/10,8 */
+    line-height: 1.2; /* Mock 120 % */
+    letter-spacing: -0.02em; /* Mock −2 % */
 }
 
-.g7-resolution-card p {
-    margin: 0.926cqh 0; /* 10/10,8 */
-    font-size: 1.944cqh; /* 21/10,8 */
-    line-height: 1.55;
+/* Zettel (Mock „zettel-pin 1“: 1030×800 an 445/140) mit Textblock
+   (Mock: 821 breit an 566/368 — auf dem Blatt linksbündig) */
+.g7-note {
+    position: absolute;
+    top: 12.963cqh; /* 140/10,8 */
+    left: 41.204cqh; /* 445/10,8 */
+    width: 95.37cqh; /* 1030/10,8 */
+    height: 74.074cqh; /* 800/10,8 */
+}
+
+.g7-note-art {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.g7-note-text {
+    position: absolute;
+    top: 21.111cqh; /* 228/10,8 — 368−140 */
+    left: 11.204cqh; /* 121/10,8 — 566−445 */
+    width: 76.02cqh; /* 821/10,8 */
+    text-align: left;
+    font-size: 2.778cqh; /* 30/10,8 */
+    line-height: 1.5; /* Mock 150 % */
+    letter-spacing: -0.011em; /* Mock −1,1 % */
     color: #332c29;
 }
 
-.g7-resolution-extra {
-    color: #8a7a70;
+.g7-note-text p {
+    margin: 0;
 }
 
-.g7-resolution-actions {
+.g7-note-text p + p {
+    margin-top: 4.167cqh; /* 45/10,8 — Mock-Leerzeile */
+}
+
+/* Aktions-Reihe (Mock: y 945, Paar zentriert, 23 px Lücke):
+   „Nochmal spielen“ mit oranger Outline (Mock: Füllung aus,
+   Kontur #e56837), „Abschließen“ gefüllt — beide Weiter-
+   Schaltflächen-Maße: 79 hoch, Label Cabinet Grotesk Bold 28 px. */
+.g7-reflection-actions {
+    position: absolute;
+    top: 87.5cqh; /* 945/10,8 */
+    left: 0;
+    right: 0;
     display: flex;
     justify-content: center;
-    gap: 1.5cqh;
-    margin-top: 3.241cqh; /* 35/10,8 */
+    gap: 2.13cqh; /* 23/10,8 */
+}
+
+.game7-reflection :deep(.g7-restart-btn),
+.game7-reflection :deep(.g7-finish-btn) {
+    height: 7.315cqh; /* 79/10,8 */
+    border-radius: 999px;
+    font-size: 2.593cqh; /* 28/10,8 */
+}
+
+.game7-reflection :deep(.g7-restart-btn) {
+    padding: 0 3.98cqh; /* 43/10,8 — Label 201 px in 287 */
+    border: 0.185cqh solid var(--pp-accent);
+    color: var(--pp-accent);
+}
+
+.game7-reflection :deep(.g7-restart-btn:hover:not(:disabled)) {
+    background: var(--pp-accent);
+    color: #ffffff;
+}
+
+.game7-reflection :deep(.g7-finish-btn) {
+    padding: 0 3.704cqh; /* 40/10,8 — Label 150 px in 230 */
 }
 </style>
