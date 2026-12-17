@@ -487,13 +487,13 @@ function finish() {
 }
 
 .g7-animal-schaf {
-    height: 130%; /* 1,3 × Foto-Höhe → Motiv ≈ 47 % */
-    bottom: 1.48cqh; /* Füße ~15 % über der Unterkante (Mock) */
+    height: 110%; /* Motiv ≈ 40 % Foto-Höhe (Nutzer: etwas kleiner) */
+    bottom: 2.06cqh; /* Füße unverändert über der Unterkante */
 }
 
 .g7-animal-pferd {
-    height: 211%; /* Motiv ≈ 87 % Foto-Höhe (Mock) */
-    bottom: -12.66cqh; /* Füße auf der Unterkante (Mock) */
+    height: 180%; /* Motiv ≈ 74 % Foto-Höhe (Nutzer: etwas kleiner) */
+    bottom: -10.79cqh; /* Füße auf der Unterkante */
 }
 
 /* KI-Meldung (Mock: Outline-Pille 40 hoch, Radius 100 — blau
