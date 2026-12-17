@@ -53,25 +53,6 @@ const l2ActiveIndex = ref(0)
 const l2ActiveQuestion = computed(
     () => game2Data.level2.questions[l2ActiveIndex.value] ?? null,
 )
-const l2WrongCount = computed(() => {
-    const question = l2PickQuestion.value
-    if (!question) return 0
-    return l2TeamModels.value.filter(
-        (model) => question.answers[model.id].status !== "correct",
-    ).length
-})
-const l2AllCorrect = computed(() =>
-    l2TeamModels.value.length > 0 && l2WrongCount.value === 0,
-)
-const l2VerdictText = computed(() => {
-    if (!l2PickQuestion.value) return ""
-    if (l2AllCorrect.value) {
-        return game2Data.level2.success.replace("{n}", l2TeamModels.value.length)
-    }
-    return game2Data.level2.fail
-        .replace("{k}", l2WrongCount.value)
-        .replace("{n}", l2TeamModels.value.length)
-})
 
 // ------------------------------------------------------------
 // Zeitleiste in der Auflösung: Team-Modelle + Ereignis.
@@ -351,17 +332,10 @@ defineExpose({ start })
             </div>
         </div>
 
-        <!-- ══ Level 2 – Auflösung ══ -->
+        <!-- ══ Level 2 – Auflösung (Website-Design: pp-Tokens) ══ -->
         <div v-else-if="view === 'l2-reveal' && l2PickQuestion" class="game-screen game2-l2reveal">
             <div class="game2-header-row">
-                <div class="game-progress">
-                    Auflösung: {{ l2PickQuestion.icon }} {{ l2PickQuestion.question }}
-                </div>
                 <BackButton label="Zur Frage" @click="showL2" />
-            </div>
-
-            <div class="kc-verdict" :class="l2AllCorrect ? 'ok' : 'fail'">
-                <strong>{{ l2VerdictText }}</strong>
             </div>
 
             <div class="kc-truth-box">
@@ -527,17 +501,11 @@ defineExpose({ start })
 }
 
 
-/* ── Kopfzeilen / Navigation ──────────────────────────────── */
+/* ── Kopfzeile / Navigation ───────────────────────────────── */
 .game2-header-row {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
+    justify-content: flex-start;
     margin-bottom: 10px;
-}
-
-.game2-header-row .game-progress {
-    margin-bottom: 0;
 }
 
 .game2-actions {
@@ -900,67 +868,48 @@ defineExpose({ start })
     right: 5cqh; /* (1920−1866)/10,8 */
 }
 
-/* Level 2 – Treffer-Prüfung */
-.kc-verdict {
-    max-width: 900px;
-    margin: 6px auto 0;
-    padding: 9px 14px;
-    border-radius: 14px;
-    font-size: 14.5px;
-    text-align: left;
-}
-
-.kc-verdict.ok {
-    border: 2px solid var(--pp-green);
-    background: #f4f7ef;
-    color: #2f3a2c;
-}
-
-.kc-verdict.fail {
-    border: 2px solid #c0392b;
-    background: #fdf0ee;
-    color: #7c2d20;
-}
-
+/* Level 2 – Auflösung (Website-Design): creme Boxen mit warmem
+   Pill-Rand, orange Labels in Cabinet Grotesk, Lora-Text, braune
+   Töne — wie game2-tip-reveal und ui/TaskBox. */
 .kc-truth-box {
     max-width: 900px;
     margin: 6px auto 0;
-    padding: 7px 12px;
-    border: 2px solid var(--pp-green);
+    padding: 12px 18px 11px;
+    border: 1.5px solid var(--pp-pill);
     border-radius: 14px;
-    background: #f4f7ef;
+    background: var(--pp-cream);
     text-align: left;
 }
 
 .kc-truth-label {
-    font-size: 12px;
+    font-family: var(--pp-heading-font);
+    font-size: 15px;
     font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--pp-green);
-    margin-bottom: 4px;
+    color: var(--pp-accent);
+    margin-bottom: 5px;
 }
 
 .kc-truth-answer {
     margin: 0 0 6px;
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 600;
-    color: #2f3a2c;
+    line-height: 1.45;
+    color: #332c29;
 }
 
 .kc-truth-explanation {
-    margin: 0 0 4px;
-    font-size: 13px;
-    line-height: 1.4;
-    color: #444;
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: #6f5b4e;
 }
 
 .kc-result-list {
     max-width: 900px;
-    margin: 7px auto 0;
+    margin: 8px auto 0;
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 7px;
+    gap: 8px;
     text-align: left;
 }
 
@@ -968,9 +917,9 @@ defineExpose({ start })
     display: flex;
     align-items: flex-start;
     gap: 12px;
-    padding: 6px 10px;
-    border: 1px solid #e2e2e2;
-    border-radius: 12px;
+    padding: 10px 14px;
+    border: 1.5px solid var(--pp-pill);
+    border-radius: 14px;
     background: #ffffff;
 }
 
@@ -982,11 +931,11 @@ defineExpose({ start })
 }
 
 .kc-result-mark.correct {
-    color: #2e7d32;
+    color: var(--pp-green);
 }
 
 .kc-result-mark.cautious {
-    color: #7b4fa6;
+    color: #8a6d1f;
 }
 
 .kc-result-mark.wrong {
@@ -1004,19 +953,26 @@ defineExpose({ start })
     flex-wrap: wrap;
 }
 
+.kc-result-head strong {
+    font-family: var(--pp-heading-font);
+    font-size: 15px;
+    color: #332c29;
+}
+
 .kc-result-status {
-    font-size: 12.5px;
+    font-family: var(--pp-heading-font);
+    font-size: 12px;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.04em;
 }
 
 .kc-result-status.correct {
-    color: #2e7d32;
+    color: var(--pp-green);
 }
 
 .kc-result-status.cautious {
-    color: #7b4fa6;
+    color: #8a6d1f;
 }
 
 .kc-result-status.wrong {
@@ -1025,42 +981,43 @@ defineExpose({ start })
 
 .kc-result-answer {
     margin: 6px 0 0;
-    font-size: 13px;
-    line-height: 1.45;
-    color: #333;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: #3d332c;
 }
 
 .kc-result-note {
     margin: 4px 0 0;
     font-size: 12.5px;
-    line-height: 1.4;
-    color: #555;
+    line-height: 1.45;
+    color: #7a6a5e;
 }
 
 /* Zeitleiste — ein gemeinsamer Zeitstrahl (Nutzerwunsch): Ereignis
    und alle Team-Modelle als farbige Punkte auf einer Linie */
 .kc-timeline {
     max-width: 760px;
-    margin: 6px auto 0;
-    padding: 10px 14px 8px;
-    border: 1px solid #dbe6d6;
+    margin: 8px auto 0;
+    padding: 12px 16px 10px;
+    border: 1.5px solid var(--pp-pill);
     border-radius: 14px;
-    background: #f9fbf7;
+    background: var(--pp-cream);
     text-align: left;
 }
 
 .kc-timeline-title {
     margin-bottom: 10px;
+    font-family: var(--pp-heading-font);
     font-weight: 700;
-    font-size: 13.5px;
-    color: #3c4a38;
+    font-size: 15px;
+    color: #332c29;
 }
 
 .kc-timeline-track.single {
     position: relative;
     height: 6px;
     margin: 0 6px;
-    background: #dbe6d6;
+    background: #e8d3c2;
     border-radius: 999px;
 }
 
@@ -1095,7 +1052,7 @@ defineExpose({ start })
     top: 50%;
     transform: translate(-50%, -50%);
     font-size: 11px;
-    color: #8a9686;
+    color: #b09a8a;
 }
 
 .kc-timeline-outside-note {
@@ -1109,8 +1066,8 @@ defineExpose({ start })
     flex-wrap: wrap;
     gap: 4px 14px;
     margin-top: 8px;
-    padding-top: 6px;
-    border-top: 1px solid #e6eedf;
+    padding-top: 7px;
+    border-top: 1px solid #f2ddcf;
 }
 
 .kc-timeline-legend-item {
@@ -1119,7 +1076,7 @@ defineExpose({ start })
     gap: 5px;
     font-size: 12px;
     font-weight: 600;
-    color: #4a5a45;
+    color: #6f5b4e;
     white-space: nowrap;
 }
 
