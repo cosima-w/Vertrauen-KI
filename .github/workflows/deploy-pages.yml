@@ -1,0 +1,52 @@
+# GitHub Pages: Baut die Vue-App (vue-garten) und deployt sie als
+# Projekt-Site unter https://cosima-w.github.io/Vertrauen-KI/.
+# Läuft bei jedem Push auf main (und manuell per „Run workflow").
+# Einmalig in den Repo-Settings unter „Pages" als Source
+# „GitHub Actions" wählen. Der --base-Flag passt Assets/URLs an den
+# Sub-Pfad an; die StartArt-/game4-/Game8-Asset-URLs hängen an
+# import.meta.env.BASE_URL und folgen automatisch.
+name: Deploy Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: vue-garten/package-lock.json
+      - name: Abhängigkeiten installieren
+        working-directory: vue-garten
+        run: npm ci
+      - name: Bauen (Sub-Pfad /Vertrauen-KI/)
+        working-directory: vue-garten
+        run: npx vite build --base=/Vertrauen-KI/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: vue-garten/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

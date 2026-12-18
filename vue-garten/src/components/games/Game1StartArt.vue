@@ -21,7 +21,7 @@
 // statische Figma-Ruheposition stehen.
 import { onBeforeUnmount, onMounted, ref } from "vue"
 
-const SVG_URL = "/images/game1/game1-startscreen.svg"
+const SVG_URL = import.meta.env.BASE_URL + "images/game1/game1-startscreen.svg"
 
 const artHost = ref(null)
 

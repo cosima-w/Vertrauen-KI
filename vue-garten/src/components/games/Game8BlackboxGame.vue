@@ -11,6 +11,11 @@ import FeedbackToast from "@/components/ui/FeedbackToast.vue"
 import Game8StartArt from "./Game8StartArt.vue"
 import { game8Data } from "@/data/games/game8"
 
+// SVG-Assets (public/images/game8/) folgen der Vite-Basis: "/" im Dev,
+// "/Vertrauen-KI/" im GitHub-Pages-Build — hartcodierte Root-Pfade
+// würden auf Pages brechen. BASE_URL endet immer auf „/".
+const ART_BASE = import.meta.env.BASE_URL
+
 // Mini-Game 8 „Blackbox" (Technik 3): Erste-Person-Schießbahn. Der Spieler
 // sieht nur Eingabe (Pfeiltyp + Abschusswinkel) und Ausgabe (Trefferposition) —
 // die verborgene Ablenkungsregel wird pro Level geändert und muss durch
@@ -316,7 +321,7 @@ onBeforeUnmount(() => {
                     :y="game8Data.targetY - game8Data.targetH / 2"
                     :width="game8Data.targetW"
                     :height="game8Data.targetH"
-                    href="/images/game8/zielscheibe.svg"
+                    :href="ART_BASE + 'images/game8/zielscheibe.svg'"
                 />
 
                 <!-- Steckende Pfeile (berechnete Trefferpositionen) -->
@@ -331,7 +336,7 @@ onBeforeUnmount(() => {
                         y="0"
                         :width="game8Data.arrowW"
                         :height="game8Data.arrowH"
-                        href="/images/game8/pfeil-klein.svg"
+                        :href="ART_BASE + 'images/game8/pfeil-klein.svg'"
                     />
                 </g>
 
@@ -345,7 +350,7 @@ onBeforeUnmount(() => {
                             y="0"
                             :width="game8Data.arrowW"
                             :height="game8Data.arrowH"
-                            href="/images/game8/pfeil-klein.svg"
+                            :href="ART_BASE + 'images/game8/pfeil-klein.svg'"
                         />
                     </g>
                 </g>
@@ -357,7 +362,7 @@ onBeforeUnmount(() => {
                         y="0"
                         :width="game8Data.arrowW"
                         :height="game8Data.arrowH"
-                        href="/images/game8/pfeil-klein.svg"
+                        :href="ART_BASE + 'images/game8/pfeil-klein.svg'"
                     />
                 </g>
             </svg>

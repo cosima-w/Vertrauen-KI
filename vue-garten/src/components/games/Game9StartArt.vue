@@ -31,7 +31,7 @@ import { onBeforeUnmount, onMounted, ref } from "vue"
 // Blauer Haken (Check-circle, FigCraft Node 209) für das Rahmen-Badge
 import checkCircleUrl from "@/assets/icons/check-circle.svg"
 
-const SVG_URL = "/images/game9/game9-startscreen.svg"
+const SVG_URL = import.meta.env.BASE_URL + "images/game9/game9-startscreen.svg"
 const SVG_NS = "http://www.w3.org/2000/svg"
 
 const artHost = ref(null)

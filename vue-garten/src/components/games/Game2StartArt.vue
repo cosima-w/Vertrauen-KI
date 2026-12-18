@@ -21,7 +21,7 @@
 // bleibt der statische Startzustand stehen.
 import { onBeforeUnmount, onMounted, ref } from "vue"
 
-const SVG_URL = "/images/game2/game2-startscreen.svg"
+const SVG_URL = import.meta.env.BASE_URL + "images/game2/game2-startscreen.svg"
 const PERSON_IDS = ["Tina_Turner", "Queen", "Heidi_Klum", "Dolly_Parton", "Angela_Merkel"]
 
 const artHost = ref(null)

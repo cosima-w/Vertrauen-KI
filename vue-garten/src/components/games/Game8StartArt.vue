@@ -26,7 +26,7 @@
 // prefers-reduced-motion bleibt der statische Figma-Ruhezustand stehen.
 import { onBeforeUnmount, onMounted, ref } from "vue"
 
-const SVG_URL = "/images/game8/game8-startscreen.svg"
+const SVG_URL = import.meta.env.BASE_URL + "images/game8/game8-startscreen.svg"
 
 const artHost = ref(null)
 
