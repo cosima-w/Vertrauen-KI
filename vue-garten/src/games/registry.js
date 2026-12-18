@@ -19,6 +19,9 @@ import HalluzinationInfoPanorama from "@/components/games/HalluzinationInfoPanor
 // Trainingsdaten-Bereich 01+02 als Design-Panorama (FigCraft Node 12855)
 // mit denselben Begriffs-Dropdowns — für Thema 7.
 import TrainingsdatenInfoPanorama from "@/components/games/TrainingsdatenInfoPanorama.vue"
+// Training-Bereich 01+02 als Design-Panorama (FigCraft Node 13733) mit
+// denselben Begriffs-Dropdowns — für Thema 6.
+import TrainingInfoPanorama from "@/components/games/TrainingInfoPanorama.vue"
 // Burger-Illustration aus dem Figma-Panorama (Node 1:63 „image 68") — Icon für Kernbereich 1
 import burgerImg from "@/assets/game1-panorama/image-68.png"
 // Kopf-Doodle aus dem Figma-Panorama „Desktop - 58" (Node 13:55 „image 111") — Icon für Technik 2
@@ -39,9 +42,9 @@ export const gameRegistry = {
     4: { component: Game4SycophancyGame },
     // infoPanorama: optionale Komponente, die im erweiterten Modal die
     // Sektionen 01/02 ersetzt (Thema 1 „Halluzinationen“, Thema 5 „Tokens“,
-    // Thema 7 „Trainingsdaten“)
+    // Thema 6 „Training“, Thema 7 „Trainingsdaten“)
     5: { component: Game5BentoGame, infoPanorama: TokensInfoPanorama, infoPanoramaWidth: 8545 },
-    6: { component: Game6PatternGame },
+    6: { component: Game6PatternGame, infoPanorama: TrainingInfoPanorama, infoPanoramaWidth: 8578 },
     7: {
         component: Game7SheepDetector,
         icon: kopfImg,
