@@ -38,6 +38,7 @@ let rafId = 0
 const timers = new Set()
 let motionQuery = null
 let onMotionChange = null
+let resizeObserver = null
 
 // Animationsziele in SVG-Benutzerkoordinaten (aus dem Vektor-Export
 // gemessen): Cursor-Spitze in der Ruheposition (Ecke oben links des
@@ -64,6 +65,10 @@ function sleep(ms) {
 // SVG so, dass der Cluster exakt in den (per CSS vorgegebenen) Container
 // passt. Freie Ränder der 1246×400-Leinwand bleiben transparent.
 function fitToHost() {
+    // Host noch ohne Größe (z. B. display:none im kleinen Overlay oder
+    // mitten im Modal-Übergang): überspringen — der ResizeObserver feuert,
+    // sobald das Layout steht.
+    if (!artHost.value || artHost.value.clientWidth === 0 || artHost.value.clientHeight === 0) return
     cursor.style.transform = ""
     knob.removeAttribute("transform")
     fill.removeAttribute("transform")
@@ -192,7 +197,12 @@ onMounted(async () => {
         if (!svg || !fill || !outline || !knob || !cursor) return
 
         fitToHost()
-        window.addEventListener("resize", fitToHost)
+        // ResizeObserver statt window-resize: Der Host ist in cqh-Einheiten
+        // skaliert und ändert seine Größe noch während der Modal-Übergangs-
+        // animation („zu klein/verschoben“ beim frischen Reload) — der
+        // Observer justiert nach, bis das Layout steht.
+        resizeObserver = new ResizeObserver(() => fitToHost())
+        resizeObserver.observe(artHost.value)
 
         motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)")
         if (motionQuery.matches) return // statische Figma-Position bleibt stehen
@@ -217,7 +227,7 @@ onBeforeUnmount(() => {
     for (const id of timers) clearTimeout(id)
     timers.clear()
     cancelAnimationFrame(rafId)
-    window.removeEventListener("resize", fitToHost)
+    if (resizeObserver) resizeObserver.disconnect()
     if (motionQuery && onMotionChange) {
         motionQuery.removeEventListener("change", onMotionChange)
     }

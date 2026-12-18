@@ -39,6 +39,7 @@ let cancelled = false
 const timers = new Set()
 let motionQuery = null
 let onMotionChange = null
+let resizeObserver = null
 
 function sleep(ms) {
     return new Promise((resolve) => {
@@ -64,6 +65,10 @@ function setOpacity(layer, value) {
 // so, dass der sichtbare Cluster genau in den (per CSS vorgegebenen)
 // Container passt. Weiße Ränder des viewBox bleiben transparent.
 function fitToHost() {
+    // Host noch ohne Größe (z. B. display:none im kleinen Overlay oder
+    // mitten im Modal-Übergang): überspringen — der ResizeObserver feuert,
+    // sobald das Layout steht.
+    if (!artHost.value || artHost.value.clientWidth === 0 || artHost.value.clientHeight === 0) return
     const layers = [cursor, cursorClick, button, ...persons]
     const previous = layers.map((layer) => layer.style.display)
     for (const layer of layers) layer.style.display = "inline"
@@ -203,7 +208,12 @@ onMounted(async () => {
         svg.appendChild(cursorClick)
 
         fitToHost()
-        window.addEventListener("resize", fitToHost)
+        // ResizeObserver statt window-resize: Der Host ist in cqh-Einheiten
+        // skaliert und ändert seine Größe noch während der Modal-Übergangs-
+        // animation („zu klein/verschoben“ beim frischen Reload) — der
+        // Observer justiert nach, bis das Layout steht.
+        resizeObserver = new ResizeObserver(() => fitToHost())
+        resizeObserver.observe(artHost.value)
 
         motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)")
         if (motionQuery.matches) return // statischer Startzustand bleibt stehen
@@ -235,7 +245,7 @@ onBeforeUnmount(() => {
     cancelled = true
     for (const id of timers) clearTimeout(id)
     timers.clear()
-    window.removeEventListener("resize", fitToHost)
+    if (resizeObserver) resizeObserver.disconnect()
     if (motionQuery && onMotionChange) {
         motionQuery.removeEventListener("change", onMotionChange)
     }

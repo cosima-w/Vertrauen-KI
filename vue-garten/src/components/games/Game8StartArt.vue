@@ -38,6 +38,7 @@ let flight = { x: 0, y: 0 }
 const timers = new Set()
 let motionQuery = null
 let onMotionChange = null
+let resizeObserver = null
 
 // Flugdauer und -tempo wie im Spiel (game8Data.flightMs): linear, 850 ms.
 const FLIGHT_MS = 850
@@ -84,6 +85,10 @@ function computeFlight() {
 // (per CSS vorgegebenen) Container passt. Setzt vorher alle Animations-
 // Transformen zurück, damit vom Ruhezustand aus gemessen wird.
 function fitToHost() {
+    // Host noch ohne Größe (z. B. display:none im kleinen Overlay oder
+    // mitten im Modal-Übergang): überspringen — der ResizeObserver feuert,
+    // sobald das Layout steht.
+    if (!artHost.value || artHost.value.clientWidth === 0 || artHost.value.clientHeight === 0) return
     scheibe.style.transform = "none"
     pfeil.style.transition = "none"
     pfeil.style.transform = "none"
@@ -204,7 +209,12 @@ onMounted(async () => {
 
         computeFlight()
         fitToHost()
-        window.addEventListener("resize", fitToHost)
+        // ResizeObserver statt window-resize: Der Host ist in cqh-Einheiten
+        // skaliert und ändert seine Größe noch während der Modal-Übergangs-
+        // animation („zu klein/verschoben“ beim frischen Reload) — der
+        // Observer justiert nach, bis das Layout steht.
+        resizeObserver = new ResizeObserver(() => fitToHost())
+        resizeObserver.observe(artHost.value)
 
         motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)")
         if (motionQuery.matches) return // statische Figma-Position bleibt stehen
@@ -227,7 +237,7 @@ onBeforeUnmount(() => {
     cancelled = true
     for (const id of timers) clearTimeout(id)
     timers.clear()
-    window.removeEventListener("resize", fitToHost)
+    if (resizeObserver) resizeObserver.disconnect()
     if (motionQuery && onMotionChange) {
         motionQuery.removeEventListener("change", onMotionChange)
     }
