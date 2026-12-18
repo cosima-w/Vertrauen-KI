@@ -22,6 +22,9 @@ import TrainingsdatenInfoPanorama from "@/components/games/TrainingsdatenInfoPan
 // Training-Bereich 01+02 als Design-Panorama (FigCraft Node 13733) mit
 // denselben Begriffs-Dropdowns — für Thema 6.
 import TrainingInfoPanorama from "@/components/games/TrainingInfoPanorama.vue"
+// Bilderkennung-Bereich 01+02 als Design-Panorama (FigCraft Node 14304)
+// mit denselben Begriffs-Dropdowns — für Thema 10.
+import BilderkennungInfoPanorama from "@/components/games/BilderkennungInfoPanorama.vue"
 // Burger-Illustration aus dem Figma-Panorama (Node 1:63 „image 68") — Icon für Kernbereich 1
 import burgerImg from "@/assets/game1-panorama/image-68.png"
 // Kopf-Doodle aus dem Figma-Panorama „Desktop - 58" (Node 13:55 „image 111") — Icon für Technik 2
@@ -42,7 +45,8 @@ export const gameRegistry = {
     4: { component: Game4SycophancyGame },
     // infoPanorama: optionale Komponente, die im erweiterten Modal die
     // Sektionen 01/02 ersetzt (Thema 1 „Halluzinationen“, Thema 5 „Tokens“,
-    // Thema 6 „Training“, Thema 7 „Trainingsdaten“)
+    // Thema 6 „Training“, Thema 7 „Trainingsdaten“, Thema 10
+    // „Bilderkennung“)
     5: { component: Game5BentoGame, infoPanorama: TokensInfoPanorama, infoPanoramaWidth: 8545 },
     6: { component: Game6PatternGame, infoPanorama: TrainingInfoPanorama, infoPanoramaWidth: 8578 },
     7: {
@@ -56,7 +60,11 @@ export const gameRegistry = {
     // Technik 4: Menschliche Arbeit (CAPTCHA / Zuordnen / Objekte markieren)
     9: { component: Game9HumanWorkGame },
     // Bilderkennung: Taschenlampen-Suche nach KI-Merkmalen am Hund
-    10: { component: Game10FlashlightGame },
+    10: {
+        component: Game10FlashlightGame,
+        infoPanorama: BilderkennungInfoPanorama,
+        infoPanoramaWidth: 8623,
+    },
     // Theorie 1: Donut-Box — Bestell-Boxen = Token; was oft zusammen bestellt
     // wird, kommt in eine Box (Mechanik wie Game 5, neues Gewand)
     11: { component: Game11DonutGame },
