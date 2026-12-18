@@ -34,6 +34,10 @@ import BiasInfoPanorama from "@/components/games/BiasInfoPanorama.vue"
 // Knowledge-Cutoff-Bereich 01+02 als Design-Panorama (FigCraft Node
 // 19196) mit denselben Begriffs-Dropdowns — für Thema 2.
 import KnowledgeCutoffInfoPanorama from "@/components/games/KnowledgeCutoffInfoPanorama.vue"
+// Sycophancy-Bereich 01+02 als Design-Panorama (FigCraft Node 19960) mit
+// denselben Begriffs-Dropdowns („Modell“/„Sprachmodelle“ gelb, „RLHF“
+// orange) — für Thema 4.
+import SycophancyInfoPanorama from "@/components/games/SycophancyInfoPanorama.vue"
 // Burger-Illustration aus dem Figma-Panorama (Node 1:63 „image 68") — Icon für Kernbereich 1
 import burgerImg from "@/assets/game1-panorama/image-68.png"
 // Kopf-Doodle aus dem Figma-Panorama „Desktop - 58" (Node 13:55 „image 111") — Icon für Technik 2
@@ -62,12 +66,18 @@ export const gameRegistry = {
         infoPanorama: BiasInfoPanorama,
         infoPanoramaWidth: 9489,
     },
-    4: { component: Game4SycophancyGame },
+    // Sycophancy-Panorama nach Mock Node 19960 (zwei gelbe + ein oranger
+    // Begriff mit Dropdown-Box)
+    4: {
+        component: Game4SycophancyGame,
+        infoPanorama: SycophancyInfoPanorama,
+        infoPanoramaWidth: 9113,
+    },
     // infoPanorama: optionale Komponente, die im erweiterten Modal die
     // Sektionen 01/02 ersetzt (Thema 1 „Halluzinationen“, Thema 2
-    // „Knowledge Cutoff“, Thema 3 „Bias“, Thema 5 „Tokens“, Thema 6
-    // „Training“, Thema 7 „Trainingsdaten“, Thema 9 „Menschliche
-    // Arbeit“, Thema 10 „Bilderkennung“)
+    // „Knowledge Cutoff“, Thema 3 „Bias“, Thema 4 „Sycophancy“, Thema 5
+    // „Tokens“, Thema 6 „Training“, Thema 7 „Trainingsdaten“, Thema 9
+    // „Menschliche Arbeit“, Thema 10 „Bilderkennung“)
     5: { component: Game5BentoGame, infoPanorama: TokensInfoPanorama, infoPanoramaWidth: 8545 },
     6: { component: Game6PatternGame, infoPanorama: TrainingInfoPanorama, infoPanoramaWidth: 8578 },
     7: {
