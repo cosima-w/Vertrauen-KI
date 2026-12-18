@@ -28,6 +28,9 @@ import BilderkennungInfoPanorama from "@/components/games/BilderkennungInfoPanor
 // Menschliche-Arbeit-Bereich 01+02 als Design-Panorama (FigCraft Node 17271)
 // mit denselben Begriffs-Dropdowns — für Thema 9.
 import MenschlicheArbeitInfoPanorama from "@/components/games/MenschlicheArbeitInfoPanorama.vue"
+// Bias-Bereich 01+02 als Design-Panorama (FigCraft Node 20731) — für
+// Thema 3; der Mock hat keine Marker → keine Begriffs-Dropdowns.
+import BiasInfoPanorama from "@/components/games/BiasInfoPanorama.vue"
 // Burger-Illustration aus dem Figma-Panorama (Node 1:63 „image 68") — Icon für Kernbereich 1
 import burgerImg from "@/assets/game1-panorama/image-68.png"
 // Kopf-Doodle aus dem Figma-Panorama „Desktop - 58" (Node 13:55 „image 111") — Icon für Technik 2
@@ -44,12 +47,17 @@ export const gameRegistry = {
         infoPanoramaWidth: 6218,
     },
     2: { component: Game2CutoffGame },
-    3: { component: Game3BiasGame },
+    // Profilkarten-Rangliste nach Mock Node 6348 (Regler-Raten, Platz 1 orange)
+    3: {
+        component: Game3BiasGame,
+        infoPanorama: BiasInfoPanorama,
+        infoPanoramaWidth: 9489,
+    },
     4: { component: Game4SycophancyGame },
     // infoPanorama: optionale Komponente, die im erweiterten Modal die
-    // Sektionen 01/02 ersetzt (Thema 1 „Halluzinationen“, Thema 5 „Tokens“,
-    // Thema 6 „Training“, Thema 7 „Trainingsdaten“, Thema 9 „Menschliche
-    // Arbeit“, Thema 10 „Bilderkennung“)
+    // Sektionen 01/02 ersetzt (Thema 1 „Halluzinationen“, Thema 3 „Bias“,
+    // Thema 5 „Tokens“, Thema 6 „Training“, Thema 7 „Trainingsdaten“,
+    // Thema 9 „Menschliche Arbeit“, Thema 10 „Bilderkennung“)
     5: { component: Game5BentoGame, infoPanorama: TokensInfoPanorama, infoPanoramaWidth: 8545 },
     6: { component: Game6PatternGame, infoPanorama: TrainingInfoPanorama, infoPanoramaWidth: 8578 },
     7: {
