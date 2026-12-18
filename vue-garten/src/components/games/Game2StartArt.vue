@@ -186,6 +186,28 @@ function staticState() {
     show(cursorClick, false)
 }
 
+// Das Spiel mounted bereits im kleinen Modal — dort ist .horizontal-view
+// noch display:none, und getBoundingClientRect() liefert Nullen. Der
+// einmalige Cursor-Anfahrtsweg wäre dauerhaft {0,0} (der ResizeObserver
+// rettet nur den Fit). Diese Helfer wartet, bis der Host erstmals Größe
+// hat — beim Expandieren der Großen Ansicht.
+function untilHostVisible() {
+    return new Promise((resolve) => {
+        const el = artHost.value
+        if (el && el.clientWidth > 0 && el.clientHeight > 0) {
+            resolve()
+            return
+        }
+        const observer = new ResizeObserver(() => {
+            if (el.clientWidth > 0 && el.clientHeight > 0) {
+                observer.disconnect()
+                resolve()
+            }
+        })
+        observer.observe(el)
+    })
+}
+
 onMounted(async () => {
     try {
         const response = await fetch(SVG_URL)
@@ -206,6 +228,9 @@ onMounted(async () => {
         // Dokumentreihenfolge, nicht per z-Index).
         svg.appendChild(cursor)
         svg.appendChild(cursorClick)
+
+        await untilHostVisible()
+        if (cancelled || !artHost.value) return
 
         fitToHost()
         // ResizeObserver statt window-resize: Der Host ist in cqh-Einheiten

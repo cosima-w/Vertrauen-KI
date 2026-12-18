@@ -256,6 +256,28 @@ function staticState() {
     applyRestShift("none")
 }
 
+// Das Spiel mounted bereits im kleinen Modal — dort ist .horizontal-view
+// noch display:none, und getBBox() liefert Nullen. Der Ruhe-Versatz wäre
+// dauerhaft {0,0} (der ResizeObserver rettet nur den Fit). Diese Helfer
+// wartet, bis der Host erstmals Größe hat — beim Expandieren der Großen
+// Ansicht.
+function untilHostVisible() {
+    return new Promise((resolve) => {
+        const el = artHost.value
+        if (el && el.clientWidth > 0 && el.clientHeight > 0) {
+            resolve()
+            return
+        }
+        const observer = new ResizeObserver(() => {
+            if (el.clientWidth > 0 && el.clientHeight > 0) {
+                observer.disconnect()
+                resolve()
+            }
+        })
+        observer.observe(el)
+    })
+}
+
 onMounted(async () => {
     try {
         const response = await fetch(SVG_URL)
@@ -281,6 +303,9 @@ onMounted(async () => {
         // liegen bereits hinter allen anderen Ebenen.
         svg.appendChild(cursor)
         svg.appendChild(clickLayer)
+
+        await untilHostVisible()
+        if (cancelled || !artHost.value) return
 
         computeRestShift()
         applyRestShift("none")

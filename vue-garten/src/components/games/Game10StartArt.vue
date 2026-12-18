@@ -364,6 +364,28 @@ function staticState() {
     resetLight()
 }
 
+// Das Spiel mounted bereits im kleinen Modal — dort ist .horizontal-view
+// noch display:none, und getBBox() liefert Nullen. Die einmal gemessene
+// Ruheposition der Lampe wäre dauerhaft falsch (der ResizeObserver rettet
+// nur den Fit). Diese Helfer wartet, bis der Host erstmals Größe hat —
+// beim Expandieren der Großen Ansicht.
+function untilHostVisible() {
+    return new Promise((resolve) => {
+        const el = artHost.value
+        if (el && el.clientWidth > 0 && el.clientHeight > 0) {
+            resolve()
+            return
+        }
+        const observer = new ResizeObserver(() => {
+            if (el.clientWidth > 0 && el.clientHeight > 0) {
+                observer.disconnect()
+                resolve()
+            }
+        })
+        observer.observe(el)
+    })
+}
+
 onMounted(async () => {
     try {
         const response = await fetch(SVG_URL)
@@ -378,6 +400,9 @@ onMounted(async () => {
         if (!svg || !lamp || !blackRect) return
 
         setupScene()
+
+        await untilHostVisible()
+        if (cancelled || !artHost.value) return
 
         // Ruheposition der Lampenspitze messen — DOMRect → Plain-Object
         // (Prototype-Getter gehen bei einem Spread verloren, siehe

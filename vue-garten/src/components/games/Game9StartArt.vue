@@ -314,6 +314,28 @@ function staticState() {
     }
 }
 
+// Das Spiel mounted bereits im kleinen Modal — dort ist .horizontal-view
+// noch display:none, und getBBox()/getBoundingClientRect() liefern
+// Nullen. Einmal gemessene Ruhepositionen wären dauerhaft falsch (der
+// ResizeObserver rettet nur den Fit). Diese Helfer wartet, bis der Host
+// erstmals Größe hat — beim Expandieren der Großen Ansicht.
+function untilHostVisible() {
+    return new Promise((resolve) => {
+        const el = artHost.value
+        if (el && el.clientWidth > 0 && el.clientHeight > 0) {
+            resolve()
+            return
+        }
+        const observer = new ResizeObserver(() => {
+            if (el.clientWidth > 0 && el.clientHeight > 0) {
+                observer.disconnect()
+                resolve()
+            }
+        })
+        observer.observe(el)
+    })
+}
+
 onMounted(async () => {
     try {
         const response = await fetch(SVG_URL)
@@ -330,6 +352,9 @@ onMounted(async () => {
         // Cursor, damit die Maus immer oben liegt.
         overlay = document.createElementNS(SVG_NS, "g")
         svg.insertBefore(overlay, maus)
+
+        await untilHostVisible()
+        if (cancelled || !artHost.value) return
 
         // Ruheposition der Cursor-Spitze = obere linke Ecke der Maus-Ebene
         const mausBox = maus.getBBox()
