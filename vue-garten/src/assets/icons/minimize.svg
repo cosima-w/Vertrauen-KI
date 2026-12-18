@@ -1,6 +1,8 @@
 <!-- Icon „minimize" (Overlay verkleinern) — FigCraft Node 194 (Masterarbeit - Desktop - 73):
-     weißes Rundrechteck mit orangem Rahmen, Pfeile zur Ecke. 40×40. -->
+     weißes Rundrechteck mit orangem Rahmen, Pfeile zur Ecke. 40×40.
+     Glyph-Note: Im Mock lagen die Pfeile 0,5 px zu hoch/links — hier
+     exakt auf die Rahmenmitte (20/20) nachzentriert. -->
 <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
   <rect x="1" y="1" width="38" height="38" rx="9" fill="#FFFFFF" stroke="#E56837" stroke-width="2" />
-  <path d="M9.167 22.083L16.917 22.083M16.917 22.083L16.917 29.833M16.917 22.083L7.875 31.125M29.833 16.917L22.083 16.917M22.083 16.917L22.083 9.167M22.083 16.917L31.125 7.875" stroke="#E56837" stroke-width="2.583" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M9.667 22.583L17.417 22.583M17.417 22.583L17.417 30.333M17.417 22.583L8.375 31.625M30.333 17.417L22.583 17.417M22.583 17.417L22.583 9.667M22.583 17.417L31.625 8.375" stroke="#E56837" stroke-width="2.583" stroke-linecap="round" stroke-linejoin="round" />
 </svg>
