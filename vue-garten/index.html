@@ -3,8 +3,18 @@
   <head>
     <meta charset="UTF-8">
     <link rel="icon" href="%BASE_URL%favicon.ico">
+    <!-- Home-Screen-App (Nutzerwunsch 12/2026): Über „Zum Home-Bildschirm“
+         läuft die Site vollbildig ohne Browser-Leisten. Der App-Name auf
+         dem Home-Screen kommt aus apple-mobile-web-app-title, das Icon aus
+         apple-touch-icon (Maskottchen, public/apple-touch-icon.png). -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Vertrauen in KI">
+    <meta name="theme-color" content="#F2EFE4">
+    <link rel="apple-touch-icon" href="%BASE_URL%apple-touch-icon.png">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vite App</title>
+    <title>Vertrauen in KI</title>
   </head>
   <body>
     <div id="app"></div>

@@ -462,6 +462,7 @@ onBeforeUnmount(() => {
        Auf großen Screens wächst das Panel mit der Schrift mit. */
     width: min(55.56cqh, 33.34vw);
     height: 100vh;
+    height: 100dvh;
     background: #f2efe4;
     overflow: visible;
     box-shadow: -8px 0 30px rgba(0, 0, 0, 0.15);
@@ -636,6 +637,7 @@ onBeforeUnmount(() => {
     flex: 0 0 85vw;
     width: 85vw;
     height: 100vh;
+    height: 100dvh;
     padding: 14px 7vw;
     display: flex;
     flex-direction: column;
@@ -782,7 +784,9 @@ onBeforeUnmount(() => {
    Mobile-Regeln oben übersteht. */
 .horizontal-section.info-panorama {
     flex: 0 0 calc(100vh * var(--pano-ratio, 8545 / 1080));
+    flex: 0 0 calc(100dvh * var(--pano-ratio, 8545 / 1080));
     width: calc(100vh * var(--pano-ratio, 8545 / 1080));
+    width: calc(100dvh * var(--pano-ratio, 8545 / 1080));
     padding: 0;
     background: #f2efe4;
 }

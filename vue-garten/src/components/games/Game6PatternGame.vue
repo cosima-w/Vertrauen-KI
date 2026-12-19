@@ -20,7 +20,22 @@ const roundIndex = ref(0)
 const placements = ref([])
 const poolOrder = ref([])
 const selectedTile = ref(null)
-const dragIndex = ref(null)
+// Ziehen per Pointer-Events (Muster wie Game 9): Die HTML5-Drag-API
+// (@dragstart/@drop) feuert auf Touch-Geräten nicht — am iPad hing der
+// Bild-Tausch deshalb und lies sich nur über Tap-Auswahl bedienen.
+// Maus UND Touch laufen jetzt über pointerdown/move/up:
+//  • Tap ohne Bewegung → Auswahl setzen/heben (im Pointer-Flow, NICHT
+//    per Click-Listener: die Kachel ist ab pointerdown pointer-events:none)
+//  • Ziehen mit Bewegung → Kachel folgt dem Zeiger (transform), Ablage
+//    in der Zone unterm Finger (elementFromPoint → data-zone)
+// Der Stage-`zoom` (1,12 am Root) wird an dragStageZoom herausgerechnet,
+// sonst versetzt die Kachel gegenüber dem Zeiger.
+const drag = ref(null)
+let dragStageZoom = 1
+// Klick-Sperre direkt nach einem echten Zug: Der Browser liefert nach
+// pointerup einen Click auf das Feld unterm Zeiger — der würde sonst
+// eine versehentliche Zone-Auswahl (onZoneClick) auslösen.
+let suppressZoneClickUntil = 0
 const dragOverZone = ref(null)
 const checked = ref(false)
 const lastScore = ref(0)
@@ -92,7 +107,7 @@ function enterRound(index) {
     placements.value = currentRound.value.images.map(() => "pool")
     poolOrder.value = shuffledIndices(currentRound.value.images.length)
     selectedTile.value = null
-    dragIndex.value = null
+    drag.value = null
     checked.value = false
     lastScore.value = 0
     startedRounds.value[index] = true
@@ -104,56 +119,106 @@ function onTileClick(index) {
     selectedTile.value = selectedTile.value === index ? null : index
 }
 
-function onZoneClick(target) {
+function onZoneClick(event, target) {
     if (isSolved.value) return
     if (selectedTile.value === null) return
+    // Klicks, die von einer KACHEL selbst hochbubblen, ignorieren: Der
+    // Kachel-Tap ist reine Auswahl (wird im Pointer-Flow behandelt) —
+    // sonst würde der Tap auf eine zweite Kachel die zuvor gewählte
+    // Kachel sofort in diese Zone verschieben (alte @click.stop-Semantik).
+    if (
+        event.target instanceof Node &&
+        typeof event.target.closest === "function" &&
+        event.target.closest(".g6-tile")
+    ) {
+        return
+    }
+    // Direkt nach einem abgeschlossenen Zug liefert der Browser einen
+    // Click auf die Ziel-Zone — der darf nichts mehr verrücken.
+    if (Date.now() < suppressZoneClickUntil) return
     moveTile(selectedTile.value, target)
 }
 
-function onDragStart(event, index) {
-    if (isSolved.value) {
-        event.preventDefault()
+function onTilePointerDown(event, index) {
+    if (isSolved.value || drag.value) return
+    if (event.pointerType === "mouse" && event.button !== 0) return
+    // Zoom-Faktor des Stages messen (game6-root zoomt mit 1,12):
+    // Transform-px im gezoomten Subtree erscheinen optisch vergrößert.
+    const stage = event.currentTarget.closest(".g6-stage")
+    dragStageZoom =
+        stage && stage.offsetWidth > 0
+            ? stage.getBoundingClientRect().width / stage.offsetWidth
+            : 1
+    drag.value = {
+        index,
+        dx: 0,
+        dy: 0,
+        startX: event.clientX,
+        startY: event.clientY,
+        moved: false,
+    }
+    dragOverZone.value = null
+    window.addEventListener("pointermove", onDragMove)
+    window.addEventListener("pointerup", onDragDrop)
+    window.addEventListener("pointercancel", onDragCancel)
+}
+
+function onDragMove(event) {
+    const d = drag.value
+    if (!d) return
+    d.dx = (event.clientX - d.startX) / dragStageZoom
+    d.dy = (event.clientY - d.startY) / dragStageZoom
+    if (
+        !d.moved &&
+        Math.hypot(event.clientX - d.startX, event.clientY - d.startY) > 6
+    ) {
+        d.moved = true
+    }
+    // Ablage-Ziel unter dem Zeiger markieren — die gezogene Kachel ist
+    // ab moved über .dragging pointer-events: none und stört den
+    // Hit-Test nicht.
+    if (d.moved) {
+        const under = document.elementFromPoint(event.clientX, event.clientY)
+        const zone = under ? under.closest("[data-zone]") : null
+        dragOverZone.value = zone ? zone.dataset.zone : null
+    }
+}
+
+function removeDragListeners() {
+    window.removeEventListener("pointermove", onDragMove)
+    window.removeEventListener("pointerup", onDragDrop)
+    window.removeEventListener("pointercancel", onDragCancel)
+}
+
+function onDragCancel() {
+    removeDragListeners()
+    drag.value = null
+    dragOverZone.value = null
+}
+
+function onDragDrop(event) {
+    removeDragListeners()
+    const d = drag.value
+    drag.value = null
+    dragOverZone.value = null
+    if (!d) return
+    if (!d.moved) {
+        // Tap ohne Bewegung: Auswahl setzen/heben (wie bisher per Klick)
+        onTileClick(d.index)
         return
     }
-    dragIndex.value = index
-    if (event.dataTransfer) {
-        event.dataTransfer.setData("text/plain", String(index))
-        event.dataTransfer.effectAllowed = "move"
-    }
+    suppressZoneClickUntil = Date.now() + 400
+    const under = document.elementFromPoint(event.clientX, event.clientY)
+    const zone = under ? under.closest("[data-zone]") : null
+    if (zone) moveTile(d.index, zone.dataset.zone)
 }
 
-function onDragOver(event) {
-    event.preventDefault()
-    if (event.dataTransfer) {
-        event.dataTransfer.dropEffect = "move"
-    }
-    dragOverZone.value = event.currentTarget.dataset.zone
-}
-
-function onDragLeave() {
-    dragOverZone.value = null
-}
-
-function onDragEnd() {
-    dragIndex.value = null
-    dragOverZone.value = null
-}
-
-function onDrop(event, target) {
-    event.preventDefault()
-    dragOverZone.value = null
-    if (isSolved.value) return
-    let index = dragIndex.value
-    if (event.dataTransfer) {
-        const raw = event.dataTransfer.getData("text/plain")
-        if (raw !== "") {
-            const parsed = parseInt(raw, 10)
-            if (!Number.isNaN(parsed)) index = parsed
-        }
-    }
-    dragIndex.value = null
-    if (index === null || index === undefined) return
-    moveTile(index, target)
+// Sichtbares Folgen der Kachel (nur ab Bewegungsschwelle, damit ein
+// kurzer Tap nichts verrückt)
+function tileStyle(index) {
+    const d = drag.value
+    if (!d || d.index !== index || !d.moved) return undefined
+    return { transform: `translate(${d.dx}px, ${d.dy}px)` }
 }
 
 function moveTile(index, target) {
@@ -348,21 +413,16 @@ onBeforeUnmount(() => {
                 class="g6-pool"
                 :class="{ 'drag-over': dragOverZone === 'pool' }"
                 data-zone="pool"
-                @click="onZoneClick('pool')"
-                @dragover="onDragOver"
-                @dragleave="onDragLeave"
-                @drop="onDrop($event, 'pool')"
+                @click="onZoneClick($event, 'pool')"
             >
                 <template v-if="!isSolved">
                     <div
                         v-for="index in poolTiles"
                         :key="index"
                         class="g6-tile"
-                        :class="{ selected: selectedTile === index, dragging: dragIndex === index }"
-                        :draggable="!isSolved"
-                        @click.stop="onTileClick(index)"
-                        @dragstart="onDragStart($event, index)"
-                        @dragend="onDragEnd($event)"
+                        :class="{ selected: selectedTile === index, dragging: drag && drag.index === index }"
+                        :style="tileStyle(index)"
+                        @pointerdown="onTilePointerDown($event, index)"
                     >
                         <img
                             :src="currentRound.images[index].src"
@@ -395,10 +455,7 @@ onBeforeUnmount(() => {
                     'drag-over': dragOverZone === which,
                 }]"
                 :data-zone="which"
-                @click="onZoneClick(which)"
-                @dragover="onDragOver"
-                @dragleave="onDragLeave"
-                @drop="onDrop($event, which)"
+                @click="onZoneClick($event, which)"
             >
                 <div class="g6-zone-title">
                     <img
@@ -417,11 +474,9 @@ onBeforeUnmount(() => {
                         v-for="index in zoneTiles(which)"
                         :key="index"
                         class="g6-tile"
-                        :class="{ selected: selectedTile === index }"
-                        :draggable="!isSolved"
-                        @click.stop="onTileClick(index)"
-                        @dragstart="onDragStart($event, index)"
-                        @dragend="onDragEnd($event)"
+                        :class="{ selected: selectedTile === index, dragging: drag && drag.index === index }"
+                        :style="tileStyle(index)"
+                        @pointerdown="onTilePointerDown($event, index)"
                     >
                         <img
                             :src="currentRound.images[index].src"
@@ -501,6 +556,7 @@ onBeforeUnmount(() => {
     padding-right: 6px;
     zoom: 1.12;
     max-height: calc(calc(100vh - 28px) / 1.12);
+    max-height: calc(calc(100dvh - 28px) / 1.12);
     overflow-y: auto;
     touch-action: pan-y;
 }
@@ -515,6 +571,7 @@ onBeforeUnmount(() => {
     width: 100%;
     aspect-ratio: 1920 / 1502;
     max-height: calc(calc(100vh - 28px) / 1.12);
+    max-height: calc(calc(100dvh - 28px) / 1.12);
     container-type: size;
     text-align: center;
     font-family: var(--pp-body-font);
@@ -548,7 +605,9 @@ onBeforeUnmount(() => {
     width: 100%;
     aspect-ratio: 1920 / 1080;
     max-height: calc(calc(100vh - 28px) / 1.12);
+    max-height: calc(calc(100dvh - 28px) / 1.12);
     max-width: calc(calc(calc(100vh - 28px) / 1.12) * 1.77778);
+    max-width: calc(calc(calc(100dvh - 28px) / 1.12) * 1.77778);
     margin: 0 auto;
     container-type: size;
     text-align: center;
@@ -646,6 +705,10 @@ onBeforeUnmount(() => {
     background: #ffffff;
     box-sizing: border-box;
     transition: border-color 0.12s, background 0.12s;
+    /* Kein Text-Markieren beim Ziehen über die Flächen (Pointer-Drag
+       zog sonst blaue Selektionen auf Titel/Hinweise) */
+    user-select: none;
+    -webkit-user-select: none;
 }
 
 .g6-pool.drag-over {
@@ -674,6 +737,11 @@ onBeforeUnmount(() => {
     cursor: grab;
     user-select: none;
     -webkit-user-select: none;
+    /* Pointer-Drag: Der Zeiger startet den Zug auf der Kachel — der
+       Browser darf die Geste nicht als Scrollen/Rubber-Band übernehmen
+       (Touch) und kein Longpress-Menü zeigen (iOS Bild ablegen). */
+    touch-action: none;
+    -webkit-touch-callout: none;
 }
 
 .g6-tile:active {
@@ -693,8 +761,12 @@ onBeforeUnmount(() => {
     box-shadow: 0 0 0 0.278cqh rgba(79, 127, 69, 0.25);
 }
 
+/* Ziehende Kachel: halbtransparent UND pointer-events: none — so trifft
+   der elementFromPoint-Hit-Test im onDragMove die Zone unterm Zeiger
+   statt der Kachel selbst (gleiches Muster wie Game 9). */
 .g6-tile.dragging {
     opacity: 0.45;
+    pointer-events: none;
 }
 
 /* Gelöst: Der leere Pool zeigt Regel, Legende und Lektion */
@@ -727,6 +799,8 @@ onBeforeUnmount(() => {
     background: #ffffff;
     box-sizing: border-box;
     transition: border-color 0.12s, background 0.12s;
+    user-select: none; /* siehe .g6-pool */
+    -webkit-user-select: none;
 }
 
 .g6-zone-a { left: 31.481cqh; } /* 337/10,8 */

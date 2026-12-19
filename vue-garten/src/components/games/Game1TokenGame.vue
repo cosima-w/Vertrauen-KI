@@ -430,6 +430,7 @@ function roundMatches(roundIndex) {
     width: 100%;
     aspect-ratio: 1920 / 1502;
     max-height: calc(calc(100vh - 32px) / 1.12);
+    max-height: calc(calc(100dvh - 32px) / 1.12);
 }
 
 .token-prompt-card {

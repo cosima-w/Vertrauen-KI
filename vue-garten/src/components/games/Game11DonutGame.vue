@@ -825,6 +825,7 @@ onBeforeUnmount(() => {
     padding-right: 6px;
     zoom: 1.05;
     max-height: calc(calc(100vh - 28px) / 1.05);
+    max-height: calc(calc(100dvh - 28px) / 1.05);
     overflow-y: auto;
     touch-action: pan-y;
     font-family: var(--pp-body-font);
@@ -853,6 +854,7 @@ onBeforeUnmount(() => {
     width: 100%;
     aspect-ratio: 1920 / 1502;
     max-height: calc(calc(100vh - 28px) / 1.05);
+    max-height: calc(calc(100dvh - 28px) / 1.05);
     container-type: size;
     text-align: center;
 }

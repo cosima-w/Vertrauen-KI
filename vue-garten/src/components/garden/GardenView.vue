@@ -84,6 +84,7 @@ onBeforeUnmount(() => {
     inset: 0;
     width: 100vw;
     height: 100vh;
+    height: 100dvh;
     overflow: hidden;
     background: #e7e7e7;
     cursor: grab;

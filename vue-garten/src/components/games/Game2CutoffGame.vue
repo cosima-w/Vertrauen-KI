@@ -479,6 +479,7 @@ defineExpose({ start })
     width: 100%;
     aspect-ratio: 1920 / 1502;
     max-height: calc(calc(100vh - 32px) / 1.12);
+    max-height: calc(calc(100dvh - 32px) / 1.12);
     container-type: size;
     text-align: center;
 }
@@ -560,7 +561,9 @@ defineExpose({ start })
     width: 100%;
     aspect-ratio: 1920 / 1080;
     max-height: calc(calc(100vh - 28px) / 1.12);
+    max-height: calc(calc(100dvh - 28px) / 1.12);
     max-width: calc(calc(calc(100vh - 28px) / 1.12) * 1.77778);
+    max-width: calc(calc(calc(100dvh - 28px) / 1.12) * 1.77778);
     margin: 0 auto;
     container-type: size;
     text-align: center;

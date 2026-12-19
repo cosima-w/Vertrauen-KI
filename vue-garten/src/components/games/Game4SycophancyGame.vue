@@ -236,6 +236,7 @@ function finish() {
     width: 100%;
     aspect-ratio: 1920 / 1502;
     max-height: calc(calc(100vh - 32px) / 1.12);
+    max-height: calc(calc(100dvh - 32px) / 1.12);
     container-type: size;
     text-align: center;
 }
@@ -268,6 +269,7 @@ function finish() {
     width: 100%;
     aspect-ratio: 1920 / 1080;
     max-height: calc(calc(100vh - 32px) / 1.12);
+    max-height: calc(calc(100dvh - 32px) / 1.12);
     container-type: size;
     margin: 0 auto;
 }

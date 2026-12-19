@@ -245,6 +245,7 @@ function finish() {
     padding-right: 6px;
     zoom: 1.05;
     max-height: calc(calc(100vh - 28px) / 1.05);
+    max-height: calc(calc(100dvh - 28px) / 1.05);
     overflow-y: auto;
     touch-action: pan-y;
     /* Design-Look: Cabinet Grotesk für Überschriften, Lora für Text */
@@ -262,6 +263,7 @@ function finish() {
     width: 100%;
     aspect-ratio: 1920 / 1502;
     max-height: calc(calc(100vh - 28px) / 1.05);
+    max-height: calc(calc(100dvh - 28px) / 1.05);
     container-type: size;
     text-align: center;
 }
@@ -286,7 +288,9 @@ function finish() {
     width: 100%;
     aspect-ratio: 1920 / 1080;
     max-height: calc(calc(100vh - 28px) / 1.05);
+    max-height: calc(calc(100dvh - 28px) / 1.05);
     max-width: calc(calc(calc(100vh - 28px) / 1.05) * 1.77778);
+    max-width: calc(calc(calc(100dvh - 28px) / 1.05) * 1.77778);
     margin: 0 auto;
     container-type: size;
 }
