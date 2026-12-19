@@ -64,12 +64,32 @@ const infoPanoramaWidth = computed(() =>
 function scrollToStartInstant() {
     const element = scrollArea.value
     if (!element) return
+    // Nutzer-Befund 12/2026 (iPad): Tippt man eine Endscreen-Pill, während
+    // der automatische Scroll zu „Verwandte Themen" noch animiert, läuft
+    // die alte Smooth-Animation auf dem WIEDERVERWENDETEN Track-Element
+    // weiter und rollt den NEUEN Track bis ans Ende — man landet beim
+    // Endscreen des neuen Themas oder im Weiß daneben („Zum Spiel"
+    // reparierte es, weil es gezielt in eine Sektion scrollt). Ein neuer
+    // Scroll-Vorgang bricht die laufende Animation ab — der Reset wird
+    // deshalb über mehrere Frames bestätigt, bis die alte Animation
+    // sicher tot ist.
     element.style.scrollBehavior = "auto"
+    element.scrollTo({ left: 0, behavior: "auto" })
     element.scrollLeft = 0
-    requestAnimationFrame(() => {
+    let frames = 0
+    const reassert = () => {
+        // Abbruch, wenn inzwischen ein anderes Element (anderes Thema,
+        // Modal zu) den Track übernommen hat
+        if (scrollArea.value !== element) return
         element.scrollLeft = 0
-        element.style.scrollBehavior = ""
-    })
+        frames += 1
+        if (frames < 24) {
+            requestAnimationFrame(reassert)
+        } else {
+            element.style.scrollBehavior = ""
+        }
+    }
+    requestAnimationFrame(reassert)
 }
 
 function toggleExpand() {

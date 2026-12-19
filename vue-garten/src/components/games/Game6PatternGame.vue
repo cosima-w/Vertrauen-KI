@@ -32,6 +32,43 @@ const selectedTile = ref(null)
 // sonst versetzt die Kachel gegenüber dem Zeiger.
 const drag = ref(null)
 let dragStageZoom = 1
+// Transform imperativ statt reaktiv (Performance-Muster wie Game 9):
+// Ein reaktives dx/dy patcht bei jedem pointermove alle 16 Kacheln —
+// der Transform läuft direkt aufs DOM, an die Bildrate gekoppelt.
+let dragEl = null
+let dragDx = 0
+let dragDy = 0
+let dragRafId = 0
+
+function scheduleDragFrame() {
+    if (dragRafId) return
+    dragRafId = requestAnimationFrame(() => {
+        dragRafId = 0
+        if (!dragEl || !drag.value) return
+        dragEl.style.transform = `translate(${dragDx}px, ${dragDy}px)`
+        // Ablage-Ziel unter dem Zeiger markieren — einmal pro Frame statt
+        // pro pointermove (elementFromPoint erzwingt Layout, das ist im
+        // Frame-Batch billig). Die gezogene Kachel ist über .dragging
+        // pointer-events: none und stört den Hit-Test nicht.
+        const under = document.elementFromPoint(
+            drag.value.startX + dragDx * dragStageZoom,
+            drag.value.startY + dragDy * dragStageZoom,
+        )
+        const zone = under ? under.closest("[data-zone]") : null
+        dragOverZone.value = zone ? zone.dataset.zone : null
+    })
+}
+
+function clearDragVisual() {
+    if (dragRafId) {
+        cancelAnimationFrame(dragRafId)
+        dragRafId = 0
+    }
+    if (dragEl) {
+        dragEl.style.transform = ""
+        dragEl = null
+    }
+}
 // Klick-Sperre direkt nach einem echten Zug: Der Browser liefert nach
 // pointerup einen Click auf das Feld unterm Zeiger — der würde sonst
 // eine versehentliche Zone-Auswahl (onZoneClick) auslösen.
@@ -144,19 +181,20 @@ function onTilePointerDown(event, index) {
     if (event.pointerType === "mouse" && event.button !== 0) return
     // Zoom-Faktor des Stages messen (game6-root zoomt mit 1,12):
     // Transform-px im gezoomten Subtree erscheinen optisch vergrößert.
-    const stage = event.currentTarget.closest(".g6-stage")
+    dragEl = event.currentTarget
+    const stage = dragEl.closest(".g6-stage")
     dragStageZoom =
         stage && stage.offsetWidth > 0
             ? stage.getBoundingClientRect().width / stage.offsetWidth
             : 1
     drag.value = {
         index,
-        dx: 0,
-        dy: 0,
         startX: event.clientX,
         startY: event.clientY,
         moved: false,
     }
+    dragDx = 0
+    dragDy = 0
     dragOverZone.value = null
     window.addEventListener("pointermove", onDragMove)
     window.addEventListener("pointerup", onDragDrop)
@@ -166,22 +204,16 @@ function onTilePointerDown(event, index) {
 function onDragMove(event) {
     const d = drag.value
     if (!d) return
-    d.dx = (event.clientX - d.startX) / dragStageZoom
-    d.dy = (event.clientY - d.startY) / dragStageZoom
+    dragDx = (event.clientX - d.startX) / dragStageZoom
+    dragDy = (event.clientY - d.startY) / dragStageZoom
     if (
         !d.moved &&
         Math.hypot(event.clientX - d.startX, event.clientY - d.startY) > 6
     ) {
+        // Ein reaktiver Write pro Zug: schaltet auf .dragging
         d.moved = true
     }
-    // Ablage-Ziel unter dem Zeiger markieren — die gezogene Kachel ist
-    // ab moved über .dragging pointer-events: none und stört den
-    // Hit-Test nicht.
-    if (d.moved) {
-        const under = document.elementFromPoint(event.clientX, event.clientY)
-        const zone = under ? under.closest("[data-zone]") : null
-        dragOverZone.value = zone ? zone.dataset.zone : null
-    }
+    if (d.moved) scheduleDragFrame()
 }
 
 function removeDragListeners() {
@@ -192,12 +224,14 @@ function removeDragListeners() {
 
 function onDragCancel() {
     removeDragListeners()
+    clearDragVisual()
     drag.value = null
     dragOverZone.value = null
 }
 
 function onDragDrop(event) {
     removeDragListeners()
+    clearDragVisual()
     const d = drag.value
     drag.value = null
     dragOverZone.value = null
@@ -211,14 +245,6 @@ function onDragDrop(event) {
     const under = document.elementFromPoint(event.clientX, event.clientY)
     const zone = under ? under.closest("[data-zone]") : null
     if (zone) moveTile(d.index, zone.dataset.zone)
-}
-
-// Sichtbares Folgen der Kachel (nur ab Bewegungsschwelle, damit ein
-// kurzer Tap nichts verrückt)
-function tileStyle(index) {
-    const d = drag.value
-    if (!d || d.index !== index || !d.moved) return undefined
-    return { transform: `translate(${d.dx}px, ${d.dy}px)` }
 }
 
 function moveTile(index, target) {
@@ -421,7 +447,6 @@ onBeforeUnmount(() => {
                         :key="index"
                         class="g6-tile"
                         :class="{ selected: selectedTile === index, dragging: drag && drag.index === index }"
-                        :style="tileStyle(index)"
                         @pointerdown="onTilePointerDown($event, index)"
                     >
                         <img
@@ -475,7 +500,6 @@ onBeforeUnmount(() => {
                         :key="index"
                         class="g6-tile"
                         :class="{ selected: selectedTile === index, dragging: drag && drag.index === index }"
-                        :style="tileStyle(index)"
                         @pointerdown="onTilePointerDown($event, index)"
                     >
                         <img

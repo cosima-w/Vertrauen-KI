@@ -116,9 +116,42 @@ function submitCaptcha() {
 // Drag läuft über Pointer-Events (Maus + Touch), wie in Level 3.
 const imgOrder = ref([]) // pairId je Spalte — obere Reihe (Bilder)
 const txtOrder = ref([]) // pairId je Spalte — untere Reihe (Texte)
-const dragging = ref(null) // { type, col, dx, dy, startX, startY, moved }
+const dragging = ref(null) // { type, col, startX, startY, moved }
 const selectedCard = ref(null) // { type, col } — erste angeklickte Karte (Klick-Tausch)
 const pairFeedback = ref(null) // { kind: "fail", text }
+
+// ── Drag-Performance (iPad-Lag 12/2026) ─────────────────────────────────
+// Die Verschiebung wird NICHT über Vue-Reaktivität geführt: Ein reaktives
+// dx/dy patcht bei jedem pointermove das komplette Kartenraster (12 Karten
+// mit Illustrationen) — auf dem iPad ruckelte Level 2 dadurch spürbar.
+// Stattdessen läuft der Transform imperativ direkt aufs DOM und per
+// requestAnimationFrame an die Bildrate gekoppelt; reaktiv bleiben nur
+// Drag-Start und -Ende (je ein Rendern).
+let dragEl = null // die gezogene Karte (DOM-Element)
+let dragDx = 0
+let dragDy = 0
+let dragRafId = 0
+
+function scheduleDragFrame() {
+    if (dragRafId) return
+    dragRafId = requestAnimationFrame(() => {
+        dragRafId = 0
+        if (dragEl && dragging.value) {
+            dragEl.style.transform = `translate(${dragDx}px, ${dragDy}px)`
+        }
+    })
+}
+
+function clearDragVisual() {
+    if (dragRafId) {
+        cancelAnimationFrame(dragRafId)
+        dragRafId = 0
+    }
+    if (dragEl) {
+        dragEl.style.transform = ""
+        dragEl = null
+    }
+}
 
 function shuffled(array) {
     const copy = [...array]
@@ -184,23 +217,19 @@ function handleCardTap(type, col) {
 }
 
 // Verschiebung erst sichtbar, nachdem die Schwelle zum „Ziehen“
-// überschritten ist — ein kurzer Tap soll nichts verrücken
-function dragStyle(type, col) {
-    const d = dragging.value
-    if (!isDragging(type, col) || !d.moved) return undefined
-    return { transform: `translate(${d.dx}px, ${d.dy}px)` }
-}
-
+// überschritten ist — ein kurzer Tap soll nichts verrücken. Der Transform
+// selbst wird im Drag-Frame imperativ gesetzt (siehe scheduleDragFrame).
 function onDragStart(event, type, col) {
     if (levelDone.value || dragging.value) return
     if (event.pointerType === "mouse" && event.button !== 0) return
     // Jede neue Bewegung macht das letzte Prüfergebnis rückgängig
     pairFeedback.value = null
+    dragEl = event.currentTarget
+    dragDx = 0
+    dragDy = 0
     dragging.value = {
         type,
         col,
-        dx: 0,
-        dy: 0,
         startX: event.clientX,
         startY: event.clientY,
         moved: false,
@@ -213,9 +242,15 @@ function onDragStart(event, type, col) {
 function onDragMove(event) {
     const d = dragging.value
     if (!d) return
-    d.dx = event.clientX - d.startX
-    d.dy = event.clientY - d.startY
-    if (!d.moved && Math.hypot(d.dx, d.dy) > 6) d.moved = true
+    dragDx = event.clientX - d.startX
+    dragDy = event.clientY - d.startY
+    if (!d.moved && Math.hypot(dragDx, dragDy) > 6) {
+        // Ein einziger reaktiver Write pro Zug: schaltet die Karte auf
+        // .dragging (pointer-events: none → elementFromPoint trifft das
+        // Ziel unterm Zeiger, nicht die Karte selbst)
+        d.moved = true
+    }
+    if (d.moved) scheduleDragFrame()
 }
 
 function removeDragListeners() {
@@ -226,12 +261,14 @@ function removeDragListeners() {
 
 function onDragCancel() {
     removeDragListeners()
+    clearDragVisual()
     dragging.value = null
 }
 
 function onDragEnd(event) {
     removeDragListeners()
     const d = dragging.value
+    clearDragVisual()
     dragging.value = null
     if (!d) return
     if (!d.moved) {
@@ -582,7 +619,6 @@ onBeforeUnmount(() => {
                         <div
                             class="game9-card game9-drag-card is-img"
                             :class="{ dragging: isDragging('img', col), selected: isSelected('img', col) }"
-                            :style="dragStyle('img', col)"
                             data-drop="img"
                             :data-col="col"
                             @pointerdown="onDragStart($event, 'img', col)"
@@ -603,7 +639,6 @@ onBeforeUnmount(() => {
                         <div
                             class="game9-card game9-drag-card is-text"
                             :class="{ dragging: isDragging('txt', col), selected: isSelected('txt', col) }"
-                            :style="dragStyle('txt', col)"
                             data-drop="txt"
                             :data-col="col"
                             @pointerdown="onDragStart($event, 'txt', col)"
@@ -1136,6 +1171,10 @@ onBeforeUnmount(() => {
     pointer-events: none;
     cursor: grabbing;
     box-shadow: 0 8px 18px rgba(74, 56, 46, 0.25);
+    /* Der Transform folgt dem Zeiger frame-weise (imperativ, siehe
+       scheduleDragFrame) — eine Transition würde jeden Write neu starten
+       und die Karte würde dem Finger hinkend hinterherziehen. */
+    transition: none;
 }
 
 /* Ausgewählte Karte (Klick-Tausch, Nutzerwunsch 12/2026): blauer Rahmen
