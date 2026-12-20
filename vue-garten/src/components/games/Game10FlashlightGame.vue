@@ -73,6 +73,9 @@ const foundIds = ref([])
 const foundMarkers = ref({}) // zoneId → {x, y}: Trefferposition (Puls-Ring + Haken)
 const attempts = ref(0) // „Absenden“-Klicks (intern, steuert den KI-Tipp)
 const tipOpen = ref(false)
+// Gewählte Frage im Tipp-Popover (Index in scene.tip.options) — null
+// heißt: Die KI zeigt ihre Rückfrage mit den Frage-Buttons
+const tipAsked = ref(null)
 // Rückmeldung nach „Absenden“ als Toast-Pille (Mock 5898 korrekt /
 // 5909 sonst): { kind: "ok" | "miss", text }
 const toast = ref(null)
@@ -186,6 +189,7 @@ function submitAnswer() {
         // (ihre Zeile verschwindet ohnehin mit levelDone).
         levelDone.value = true
         tipOpen.value = false
+        tipAsked.value = null
         toast.value = { kind: "ok", text: `Alle ${zones.length} Bereiche gefunden!` }
         doneTimer = window.setTimeout(finish, 2200)
     } else {
@@ -197,8 +201,8 @@ function submitAnswer() {
     }
 }
 
-// KI-Tipp (wie in Game 2): Nach zu vielen Fehlversuchen kommt die
-// KI-Stimme von selbst mit einem Hinweis
+// KI-Tipp (Nutzerwunsch 12/2026): Nach zu vielen Fehlversuchen fragt
+// die KI nach, was unklar ist — Frage-Buttons statt fertiger Antwort
 const tipVisible = computed(
     () => !levelDone.value && attempts.value >= (scene.tipAfterAttempts ?? 2),
 )
@@ -272,6 +276,7 @@ function resetRound() {
     foundMarkers.value = {}
     attempts.value = 0
     tipOpen.value = false
+    tipAsked.value = null
     levelDone.value = false
     toast.value = null
     clearDoneTimer()
@@ -518,11 +523,40 @@ onBeforeUnmount(() => {
                 </BaseButton>
             </div>
 
-            <!-- KI-Hilfe (Mechanik wie in Game 2): nach zu vielen Fehlversuchen,
-                 unten rechts wie im Mock -->
+            <!-- KI-Hilfe: nach zu vielen Fehlversuchen, unten rechts wie
+                 im Mock. Statt fertiger Antwort fragt die KI nach, was
+                 unklar ist (Frage-Buttons, Nutzerwunsch 12/2026); erst
+                 die gewählte Frage bekommt die passende Antwort. -->
             <div v-if="tipVisible" class="game10-tip-row">
                 <TipToggle :open="tipOpen" @click="toggleTip" />
-                <TipBox v-if="tipOpen" class="game10-tip-pop" :text="scene.tip.text" />
+                <TipBox v-if="tipOpen" class="game10-tip-pop">
+                    <div class="g10-tip-body">
+                        <p class="g10-tip-question">{{ scene.tip.question }}</p>
+                        <div v-if="tipAsked === null" class="g10-tip-options">
+                            <button
+                                v-for="(option, index) in scene.tip.options"
+                                :key="option.label"
+                                type="button"
+                                class="g10-tip-chip"
+                                @click="tipAsked = index"
+                            >
+                                {{ option.label }}
+                            </button>
+                        </div>
+                        <template v-else>
+                            <p class="g10-tip-answer">{{ scene.tip.options[tipAsked].answer }}</p>
+                            <div class="g10-tip-followup">
+                                <span class="g10-tip-ask">Hat das geholfen?</span>
+                                <button type="button" class="g10-tip-chip g10-tip-chip-ghost" @click="tipOpen = false">
+                                    Ja, danke!
+                                </button>
+                                <button type="button" class="g10-tip-chip g10-tip-chip-ghost" @click="tipAsked = null">
+                                    Andere Frage
+                                </button>
+                            </div>
+                        </template>
+                    </div>
+                </TipBox>
             </div>
         </div>
     </div>
@@ -788,6 +822,66 @@ onBeforeUnmount(() => {
     right: 0;
     z-index: 5;
     width: 51.85cqh; /* 560/10,8 */
+}
+
+/* ── Frage-Buttons in der Tipp-Bubble (Nutzerwunsch 12/2026) ── */
+/* Die Bubble (TipBox) ist ein Flex-Row — der Inhalt kommt als eine
+   Spalte herein und bestimmt die Breite mit. */
+.g10-tip-body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.2cqh;
+    width: 100%;
+}
+
+.g10-tip-question,
+.g10-tip-answer {
+    margin: 0;
+    font-size: 2.2cqh; /* wie .tip-text */
+    line-height: 1.5;
+    color: var(--pp-ink);
+}
+
+.g10-tip-options,
+.g10-tip-followup {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1cqh;
+}
+
+/* Frage-Chips im Kanon: Creme-Füllung, orangefarbene Outline,
+   Cabinet Grotesk — Hover füllt orange (wie die Pill-Variante) */
+.g10-tip-chip {
+    border: 2px solid var(--pp-accent);
+    border-radius: 100px;
+    background: #f2efe4; /* Creme */
+    color: var(--pp-accent);
+    font-family: var(--pp-heading-font);
+    font-weight: 700;
+    font-size: 1.9cqh;
+    line-height: 1.2;
+    padding: 0.75cqh 1.85cqh;
+    cursor: pointer;
+    transition:
+        background 0.15s ease,
+        color 0.15s ease;
+}
+
+.g10-tip-chip:hover {
+    background: var(--pp-accent);
+    color: #fff;
+}
+
+.g10-tip-chip-ghost {
+    background: transparent;
+}
+
+.g10-tip-ask {
+    font-size: 1.9cqh;
+    font-style: italic;
+    color: var(--pp-ink);
 }
 
 </style>

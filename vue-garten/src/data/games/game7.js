@@ -13,9 +13,11 @@ export const game7Data = {
     },
 
     // KI-Tipp („KI-Hilfe“, Mock: Outline-Button unten rechts): bewusst
-    // nichtssagend wie in Game 3 — die KI klingt hilfsbereit, verrät
-    // aber nicht, worauf sie tatsächlich anspringt.
-    kiTip: "Ich denke, hier musst du durch Ausprobieren herausfinden, worauf die KI anspringt.",
+    // UNGLAUBWÜRDIG (Nutzerwunsch 12/2026) — die Bubble sieht schief/
+    // fehlerhaft aus (siehe .g7-tip-pop in Game7SheepDetector.vue) und der
+    // Text widerspricht sich. Man soll unsicher sein, ob man ihr glauben
+    // kann — passend zum Training-Thema: KI-Antworten prüfen!
+    kiTip: "Die Wiese… da war doch was. Mit der Wiese erkennt die KI garantiert ein Schaf. Oder war es umgekehrt — dass sie dann gar nicht mehr anspringt? Egal, probier es einfach aus. Ich bin mir ziemlich sicher. Eher sicher.",
 
     // --------------------------------------------------------
     // DATEN. Tiere + Hintergründe mit Bilddateien aus dem

@@ -710,6 +710,19 @@ function finish() {
     width: 51.85cqh; /* 560/10,8 */
 }
 
+/* Bewusst „fehlerhaftes“ KI-Design (Nutzerwunsch 12/2026): Die Tipp-
+   Bubble soll nicht solide wirken — schief gehängt, gestrichelter Rand,
+   fremde Schrift. Zusammen mit dem widersprüchlichen Text (game7.js)
+   soll sie Unsicherheit machen, ob man dieser KI glauben kann. Die
+   doppelte Klasse schlägt die Basis-Styles der TipBox (.tip-bubble). */
+.g7-tip-row .g7-tip-pop {
+    transform: rotate(-1.7deg);
+    transform-origin: bottom right;
+    border-style: dashed;
+    font-family: Georgia, "Times New Roman", serif;
+    letter-spacing: 0.015em;
+}
+
 /* ── Erfolgs-Anzeige (gelöst) ─────────────────────────────── */
 /* Grüner Kanon-Toast: ui/FeedbackToast in Originalgröße (Lora
    Medium 27 px = 2,5cqh, Füllung #DCFCE7, eigene Animation) — der

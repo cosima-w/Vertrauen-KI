@@ -6,13 +6,16 @@
 // einen Vorfahren mit container-type: size (Game-Bühne) — die Maße
 // hängen an cqh und skalieren mit der Bühne.
 defineProps({
-    text: { type: String, required: true },
+    // Optional: Ohne text wird der Inhalt per Slot befüllt (Game 10
+    // nutzt das für Frage-Buttons in der Bubble).
+    text: { type: String, default: "" },
 })
 </script>
 
 <template>
     <div class="tip-bubble" role="status">
-        <p class="tip-text">{{ text }}</p>
+        <p v-if="text" class="tip-text">{{ text }}</p>
+        <slot />
     </div>
 </template>
 

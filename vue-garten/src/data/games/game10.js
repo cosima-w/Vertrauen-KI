@@ -66,11 +66,28 @@ export const game10Data = {
                 ],
             },
         ],
-        // KI-Tipp (wie in Game 2): Nach so vielen Fehlversuchen kommt die
-        // KI-Stimme von selbst mit einem Hinweis
+        // KI-Tipp (Nutzerwunsch 12/2026): Nach so vielen Fehlversuchen
+        // fragt die KI nach, WAS unklar ist — Frage-Buttons statt fertiger
+        // Antwort. Erst die gewählte Frage bekommt die passende Antwort
+        // (Chat-Fassung wäre schöner, ist aber zu komplex; die Buttons
+        // sind der Kompromiss). Texte: Nutzer pflegt sie in Phase 2.
         tipAfterAttempts: 2,
         tip: {
-            text: "Ich erkenne Dinge immer an ganz bestimmten Stellen: am Kopf — Augen, Nase, Ohren —, am Fell des Körpers und an den Pfoten. Schau genau dort nach!",
+            question: "Ich merke, das ist schwieriger als gedacht. Was ist denn unklar?",
+            options: [
+                {
+                    label: "Wo muss eine Lampe hin?",
+                    answer: "Die KI erkennt Körperregionen: der Kopf mit Augen, Nase und Ohren, das Fell am Körper und die Pfoten. Eine Lampe gehört auf genau so eine Stelle.",
+                },
+                {
+                    label: "Was ist ein „Bereich“?",
+                    answer: "Ein Bereich ist ein Körperteil, das die KI wiedererkennt — nicht die ganze Tierart und nicht der Hintergrund.",
+                },
+                {
+                    label: "Ich finde das letzte nicht",
+                    answer: "Gehe das Tier systematisch durch: Kopf, Fell, Pfoten — an einer dieser drei Regionen fehlt noch eine Lampe.",
+                },
+            ],
         },
     },
 }

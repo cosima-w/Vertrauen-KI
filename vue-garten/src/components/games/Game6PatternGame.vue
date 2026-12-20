@@ -76,6 +76,9 @@ let suppressZoneClickUntil = 0
 const dragOverZone = ref(null)
 const checked = ref(false)
 const lastScore = ref(0)
+// KI-Tipp erst nach 2 vergeblichen „Lösung überprüfen“-Klicks
+// (Nutzerwunsch 12/2026) — vorher bleibt die Tipp-Pille ausgeblendet
+const failedChecks = ref(0)
 const solved = ref(game6Data.rounds.map(() => false))
 const startedRounds = ref(game6Data.rounds.map(() => false))
 // Höchstes freigeschaltete Level (1-basiert) — wie Game 8
@@ -146,6 +149,7 @@ function enterRound(index) {
     selectedTile.value = null
     drag.value = null
     checked.value = false
+    failedChecks.value = 0
     lastScore.value = 0
     startedRounds.value[index] = true
     view.value = "round"
@@ -305,6 +309,7 @@ function checkSolution() {
                 : image.group === zoneBGroup,
         ).length
         checked.value = true
+        failedChecks.value += 1
     }
 }
 
@@ -344,9 +349,13 @@ function finish() {
 // ------------------------------------------------------------
 // KI-Hilfe (Mock 6497: Outline-Pill unten rechts an y 942):
 // rundenspezifischer Tipp (game6Data.kiTip) — die geheime Regel
-// wird nicht vorweggenommen. Outside-Click/Escape schließt.
+// wird nicht vorweggenommen. Erst nach 2 vergeblichen Prüf-
+// Versuchen sichtbar (tipVisible). Outside-Click/Escape schließt.
 // ------------------------------------------------------------
 const tipOpen = ref(false)
+const tipVisible = computed(
+    () => !isSolved.value && failedChecks.value >= 2,
+)
 
 function toggleTip() {
     tipOpen.value = !tipOpen.value
@@ -555,8 +564,9 @@ onBeforeUnmount(() => {
             </BaseButton>
 
             <!-- KI-Hilfe (ui/TipToggle, Mock: Outline-Pill 173×79 unten
-                 rechts an y 942) + Bubble, die nach oben aufklappt -->
-            <div class="g6-tip-row">
+                 rechts an y 942) + Bubble, die nach oben aufklappt —
+                 erst nach 2 vergeblichen Prüf-Versuchen (tipVisible) -->
+            <div v-if="tipVisible" class="g6-tip-row">
                 <TipToggle :open="tipOpen" @click="toggleTip" />
                 <TipBox
                     v-if="tipOpen"
