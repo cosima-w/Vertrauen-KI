@@ -8,9 +8,9 @@ import TaskBox from "@/components/ui/TaskBox.vue"
 import StartButton from "@/components/ui/StartButton.vue"
 import { game5Data } from "@/data/games/game5"
 
-// Mini-Game 5 „Sushi-Bento" (Thema Token): Sushi-Stücke und Zutaten werden
-// per Drag-and-Drop in Bento-Verpackungen gepackt. Jede Verpackung steht für
-// ein Token, jedes Stück für einen Bestandteil eines Texts. Level 5 zeigt
+// Mini-Game 5 „Lunchbox packen" (Thema Token): Snacks und Zutaten werden
+// per Drag-and-Drop in Lunchboxen gepackt. Jede Box steht für ein Token,
+// jeder Snack für einen Bestandteil eines Texts. Level 5 zeigt
 // vereinfachtes Byte Pair Encoding als Fusion-Rezept.
 //
 // Bild-Slots sind eigene Dateien (images/game5/…); fehlt eine Datei, greift
@@ -534,7 +534,7 @@ onBeforeUnmount(() => {
                         </div>
                     </div>
 
-                    <!-- Bento-Boxen -->
+                    <!-- Lunchboxen -->
                     <div class="game5-boxes">
                         <div
                             v-for="box in level.boxes"
@@ -641,12 +641,13 @@ onBeforeUnmount(() => {
                 <div class="game5-board game5-board--bpe">
                     <!-- Zutaten der Runde -->
                     <div class="game5-tray">
-                        <div class="game5-tray-title">Runden-Zutaten</div>
+                        <div class="game5-tray-title">Runden-Snacks</div>
                         <div class="game5-tray-pieces">
                             <div
                                 v-for="piece in bpeTrayPieces"
                                 :key="piece.id"
                                 class="game5-piece"
+                                :data-piece-id="piece.id"
                                 @pointerdown="onBpePointerDown($event, piece.id)"
                                 @click="onBpePieceClick(piece.id)"
                             >
@@ -693,6 +694,7 @@ onBeforeUnmount(() => {
                                 :key="pieceId"
                                 class="game5-piece game5-piece--boxed"
                                 :class="{ merging: merging }"
+                                :data-piece-id="pieceId"
                                 @pointerdown="onBpePointerDown($event, pieceId)"
                                 @click.stop="onBpePieceClick(pieceId)"
                             >
@@ -777,7 +779,7 @@ onBeforeUnmount(() => {
                 />
             </div>
 
-            <div class="game-icon">🍱</div>
+            <div class="game-icon">🥪</div>
             <h2>{{ game5Data.debrief.title }}</h2>
 
             <div class="game5-learn-box">

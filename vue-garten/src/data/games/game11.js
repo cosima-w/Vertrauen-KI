@@ -3,7 +3,7 @@
 // kommt in dieselbe Box. Jede Box steht für ein Token, jeder Artikel für
 // einen Bestandteil eines Texts. Rein spielerisch: kein Satz-Lesen, die
 // Analogie entsteht über die Box-Regeln.
-// 1:1-Port von Game 5 (Sushi-Bento) — Mechanik identisch, neues Gewand.
+// 1:1-Port von Game 5 („Lunchbox packen") — Mechanik identisch, neues Gewand.
 //
 // Bild-Slots sind eigene Dateien unter images/game11/…; fehlt eine Datei,
 // zeigt das Spiel automatisch den Emoji-Fallback (Probe wie in Game 9).
