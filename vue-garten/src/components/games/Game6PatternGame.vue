@@ -792,10 +792,13 @@ onBeforeUnmount(() => {
 
 /* Ziehende Kachel: halbtransparent UND pointer-events: none — so trifft
    der elementFromPoint-Hit-Test im onDragMove die Zone unterm Zeiger
-   statt der Kachel selbst (gleiches Muster wie Game 9). */
+   statt der Kachel selbst (gleiches Muster wie Game 9). z-index hebt sie
+   über die Zonen-Boxen: Beim Hineinziehen hing die Kachel sonst HINTER
+   der Box (Nutzer-Feedback 21.12.2026). */
 .g6-tile.dragging {
     opacity: 0.45;
     pointer-events: none;
+    z-index: 60; /* über Zonen (z-index auto), Toast (45) und Tipp-Bubble (40) */
 }
 
 /* Gelöst: Der leere Pool zeigt Regel, Legende und Lektion */

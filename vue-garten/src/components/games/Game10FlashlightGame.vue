@@ -55,7 +55,8 @@ const lamps = ref(
         y: lamp.y * scene.viewH,
     })),
 )
-const dragging = ref(null) // Index des gezogenen Kreises
+const dragging = ref(null) // Index der gezogenen Lampe
+const dragOffset = { x: 0, y: 0 } // Grab-Offset: Finger bleibt auf der gegriffenen Stelle
 const lockedLamps = ref([]) // Kreise, die eine Zone gefunden haben (Fund-Lock)
 const stageRef = ref(null)
 
@@ -211,8 +212,39 @@ function toggleTip() {
     tipOpen.value = !tipOpen.value
 }
 
-// Pointer-Logik: Anfassen innerhalb eines (noch freien) Kreises greift genau
-// diesen und zieht ihn. Klick auf eine leere Fläche macht nichts.
+// Pointer-Logik: Anfassen greift den nächsten freien Lichtkreis ODER den
+// Lampenkörper selbst — Kapsel entlang der 45°-Diagonalen, auf der die
+// Lampen-Grafik liegt (Nutzer-Feedback 21.12.2026: Die Taschenlampe soll
+// anfassbar sein, nicht nur der Lichtkegel). Beim Anfassen merken wir den
+// Grab-Offset: Der Finger bleibt auf der gegriffenen Stelle, statt dass
+// der Kreismittelpunkt zur Fingerposition springt.
+const LAMP_BODY_HIT = 45 // Greifradius um den Lampenkörper (Szene-Einheiten)
+
+function lampBodyCapsule(lamp) {
+    // Die Grafik liegt im rotate(45)-Teilbaum: Der Körper zeigt von oben
+    // links auf den Kreismittelpunkt — Segment von kurz innerhalb des
+    // Kreisrands bis hinter das Körperende der Illustration (r + 130).
+    const s = Math.SQRT1_2
+    const reach = scene.lampRadius + 130
+    return {
+        ax: lamp.x - s * scene.lampRadius * 0.9,
+        ay: lamp.y - s * scene.lampRadius * 0.9,
+        bx: lamp.x - s * reach,
+        by: lamp.y - s * reach,
+    }
+}
+
+function capsuleDistance(point, capsule) {
+    const vx = capsule.bx - capsule.ax
+    const vy = capsule.by - capsule.ay
+    const lengthSq = vx * vx + vy * vy
+    const t = Math.max(
+        0,
+        Math.min(1, ((point.x - capsule.ax) * vx + (point.y - capsule.ay) * vy) / lengthSq),
+    )
+    return Math.hypot(point.x - (capsule.ax + t * vx), point.y - (capsule.ay + t * vy))
+}
+
 function onStagePointerDown(event) {
     if (levelDone.value || dragging.value !== null) return
     event.preventDefault()
@@ -221,15 +253,22 @@ function onStagePointerDown(event) {
     let best = Infinity
     lamps.value.forEach((lamp, index) => {
         if (isLocked(index)) return
-        const distance = Math.hypot(lamp.x - point.x, lamp.y - point.y)
-        if (distance <= scene.lampRadius * 0.9 && distance < best) {
+        const circleDist = Math.hypot(lamp.x - point.x, lamp.y - point.y)
+        const bodyDist = capsuleDistance(point, lampBodyCapsule(lamp))
+        const inCircle = circleDist <= scene.lampRadius * 0.9
+        const inBody = bodyDist <= LAMP_BODY_HIT
+        if (!inCircle && !inBody) return
+        // Nächste Greiffläche gewinnt (die drei Lampen liegen weit auseinander)
+        const distance = Math.min(circleDist, bodyDist)
+        if (distance < best) {
             best = distance
             target = index
         }
     })
     if (target === -1) return
     dragging.value = target
-    moveLamp(target, point)
+    dragOffset.x = lamps.value[target].x - point.x
+    dragOffset.y = lamps.value[target].y - point.y
     window.addEventListener("pointermove", onPointerMove)
     window.addEventListener("pointerup", onPointerUp)
     window.addEventListener("pointercancel", onPointerUp)
@@ -237,7 +276,8 @@ function onStagePointerDown(event) {
 
 function onPointerMove(event) {
     if (dragging.value === null) return
-    moveLamp(dragging.value, sceneCoords(event))
+    const point = sceneCoords(event)
+    moveLamp(dragging.value, { x: point.x + dragOffset.x, y: point.y + dragOffset.y })
 }
 
 function onPointerUp() {
@@ -409,58 +449,59 @@ onBeforeUnmount(() => {
                         />
                         <g :transform="`translate(${lamp.x} ${lamp.y}) rotate(45)`">
                             <!-- Eigene Illustration: horizontal, Kopf nach rechts,
-                                 wird um 45° in den Kegel gekippt. Bewusst ~35 % größer
-                                 (Nutzer-Feedback 21.12.2026): Der Kopf bleibt am
-                                 Kreisrand verankert, der Körper wächst nach hinten —
-                                 lampRadius (Lichtkreis/Schwierigkeit) bleibt unverändert. -->
+                                 wird um 45° in den Kegel gekippt. Bewusst deutlich
+                                 größer skaliert (Nutzer-Feedback 21.12.2026, zweite
+                                 Stufe): Der Kopf bleibt am Kreisrand verankert, der
+                                 Körper wächst nach hinten — lampRadius (Lichtkreis/
+                                 Schwierigkeit) bleibt unverändert. -->
                             <image
                                 v-if="flashOk"
                                 :href="scene.flashFile"
                                 :xlink:href="scene.flashFile"
-                                :x="-(scene.lampRadius + 92)"
-                                y="-20"
-                                width="86"
-                                height="40"
+                                :x="-(scene.lampRadius + 126)"
+                                y="-28"
+                                width="120"
+                                height="56"
                                 preserveAspectRatio="xMidYMid meet"
                             />
                             <!-- Fallback: gezeichnete Taschenlampe -->
                             <template v-else>
                                 <!-- Lampenkopf (orange Ring + Leuchtlinse) -->
                                 <rect
-                                    :x="-(scene.lampRadius + 16)"
-                                    y="-19"
-                                    width="12"
-                                    height="38"
-                                    rx="4"
+                                    :x="-(scene.lampRadius + 24)"
+                                    y="-26"
+                                    width="17"
+                                    height="53"
+                                    rx="6"
                                     fill="#e0673c"
                                 />
                                 <circle
-                                    :cx="-(scene.lampRadius + 4)"
+                                    :cx="-(scene.lampRadius + 7)"
                                     cy="0"
-                                    r="8"
+                                    r="11"
                                     fill="#fff3d6"
                                 />
                                 <!-- Gehäuse mit Grip-Rillen -->
                                 <rect
-                                    :x="-(scene.lampRadius + 75)"
-                                    y="-13"
-                                    width="59"
-                                    height="27"
-                                    rx="9"
+                                    :x="-(scene.lampRadius + 107)"
+                                    y="-19"
+                                    width="83"
+                                    height="38"
+                                    rx="12"
                                     fill="#4a382e"
                                 />
                                 <rect
-                                    :x="-(scene.lampRadius + 67)"
-                                    y="-13"
-                                    width="4"
-                                    height="27"
+                                    :x="-(scene.lampRadius + 92)"
+                                    y="-19"
+                                    width="6"
+                                    height="38"
                                     fill="rgba(255, 255, 255, 0.18)"
                                 />
                                 <rect
-                                    :x="-(scene.lampRadius + 56)"
-                                    y="-13"
-                                    width="4"
-                                    height="27"
+                                    :x="-(scene.lampRadius + 70)"
+                                    y="-19"
+                                    width="6"
+                                    height="38"
                                     fill="rgba(255, 255, 255, 0.18)"
                                 />
                             </template>
