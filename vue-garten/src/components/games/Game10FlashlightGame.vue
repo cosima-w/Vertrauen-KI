@@ -409,55 +409,58 @@ onBeforeUnmount(() => {
                         />
                         <g :transform="`translate(${lamp.x} ${lamp.y}) rotate(45)`">
                             <!-- Eigene Illustration: horizontal, Kopf nach rechts,
-                                 wird um 45° in den Kegel gekippt -->
+                                 wird um 45° in den Kegel gekippt. Bewusst ~35 % größer
+                                 (Nutzer-Feedback 21.12.2026): Der Kopf bleibt am
+                                 Kreisrand verankert, der Körper wächst nach hinten —
+                                 lampRadius (Lichtkreis/Schwierigkeit) bleibt unverändert. -->
                             <image
                                 v-if="flashOk"
                                 :href="scene.flashFile"
                                 :xlink:href="scene.flashFile"
-                                :x="-(scene.lampRadius + 70)"
-                                y="-15"
-                                width="64"
-                                height="30"
+                                :x="-(scene.lampRadius + 92)"
+                                y="-20"
+                                width="86"
+                                height="40"
                                 preserveAspectRatio="xMidYMid meet"
                             />
                             <!-- Fallback: gezeichnete Taschenlampe -->
                             <template v-else>
                                 <!-- Lampenkopf (orange Ring + Leuchtlinse) -->
                                 <rect
-                                    :x="-(scene.lampRadius + 11)"
-                                    y="-14"
-                                    width="9"
-                                    height="28"
-                                    rx="3"
+                                    :x="-(scene.lampRadius + 16)"
+                                    y="-19"
+                                    width="12"
+                                    height="38"
+                                    rx="4"
                                     fill="#e0673c"
                                 />
                                 <circle
-                                    :cx="-(scene.lampRadius + 2)"
+                                    :cx="-(scene.lampRadius + 4)"
                                     cy="0"
-                                    r="6"
+                                    r="8"
                                     fill="#fff3d6"
                                 />
                                 <!-- Gehäuse mit Grip-Rillen -->
                                 <rect
-                                    :x="-(scene.lampRadius + 55)"
-                                    y="-10"
-                                    width="44"
-                                    height="20"
-                                    rx="7"
+                                    :x="-(scene.lampRadius + 75)"
+                                    y="-13"
+                                    width="59"
+                                    height="27"
+                                    rx="9"
                                     fill="#4a382e"
                                 />
                                 <rect
-                                    :x="-(scene.lampRadius + 49)"
-                                    y="-10"
-                                    width="3"
-                                    height="20"
+                                    :x="-(scene.lampRadius + 67)"
+                                    y="-13"
+                                    width="4"
+                                    height="27"
                                     fill="rgba(255, 255, 255, 0.18)"
                                 />
                                 <rect
-                                    :x="-(scene.lampRadius + 41)"
-                                    y="-10"
-                                    width="3"
-                                    height="20"
+                                    :x="-(scene.lampRadius + 56)"
+                                    y="-13"
+                                    width="4"
+                                    height="27"
                                     fill="rgba(255, 255, 255, 0.18)"
                                 />
                             </template>

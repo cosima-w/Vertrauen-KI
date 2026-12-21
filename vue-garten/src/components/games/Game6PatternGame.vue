@@ -745,11 +745,6 @@ onBeforeUnmount(() => {
     -webkit-user-select: none;
 }
 
-.g6-pool.drag-over {
-    border-color: var(--pp-green);
-    background: #eaf4ea;
-}
-
 .g6-pool-hint {
     color: #9a9a9a;
     font-size: 1.944cqh; /* 21/10,8 */
@@ -845,11 +840,9 @@ onBeforeUnmount(() => {
     background: #f3f8f3;
 }
 
-.g6-zone.drag-over {
-    border-color: var(--pp-green);
-    background: #eaf4ea;
-}
-
+/* Kein drag-over-Feedback mehr (Nutzer-Feedback 21.12.2026): Beim Ziehen
+   über eine Zone blitzt nichts mehr auf — der grüne revealed-Zustand
+   (gelöst) und der armed-Rand (Kachel angefasst) bleiben erhalten. */
 .g6-zone.revealed {
     border-color: var(--pp-green);
     background: #f0f7f0;
