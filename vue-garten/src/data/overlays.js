@@ -3,8 +3,9 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // Diese Datei sammelt alle Texte der kleinen Overlay-Fenster der App:
 //
-//   completion — Belohnungs-Fenster nach abgeschlossenem Spiel/Quiz
-//                („Geschafft!“ mit dem neuen Abzeichen)
+//   reward     — Belohnungs-Screen nach abgeschlossenem Spiel
+//                (Walkcycle-Maskottchen auf der Ziellinie, dann das
+//                neue Abzeichen mit Konfetti)
 //   badges     — Abzeichen-Übersicht (Trophäe oben rechts im Kopfbalken)
 //   details    — das kleine Themen-Fenster (Bild, Beschreibung, verwandte
 //                Themen), das sich beim Klick auf ein Beet öffnet
@@ -22,18 +23,21 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const overlayTexts = {
-    // Belohnungs-Fenster nach einem abgeschlossenen Spiel oder Quiz
-    completion: {
-        // Deko über dem Titel (Sterne) und das Bild darunter (Emoji)
-        stars: "✦ ✨ ✦",
-        icon: "🏆",
-        // Titel des Fensters
-        title: "Geschafft!",
-        // {name} = Name des abgeschlossenen Themas
-        text: "Du hast {name} abgeschlossen.",
-        // Kleine Überschrift über dem Abzeichen
-        badgeLabel: "NEUES ABZEICHEN",
-        // Text auf dem Schließen-Knopf
+    // Belohnungs-Screen nach einem abgeschlossenen Spiel — zwei Schritte:
+    // das Maskottchen läuft auf der Ziellinie (Mock „Belohnung Screen“,
+    // FigCraft Node 21677), dann erscheint das Abzeichen mit Konfetti
+    // (Node 22268)
+    reward: {
+        // Titel über der Ziellinie — {done} = Anzahl geschaffter Spiele,
+        // {total} = 10
+        walkTitle: "{done} von {total} Themen geschafft",
+        // Zeile unter der Ziellinie — {name} = Name des abgeschlossenen Themas
+        walkText: "Super! Du hast das Thema {name} abgeschlossen.",
+        // Titel des Abzeichen-Screens
+        badgeTitle: "Neues Abzeichen",
+        // Zeile unter der Abzeichen-Karte — {badge} = Name des Abzeichens
+        badgeText: "Du erhältst das Abzeichen {badge}.",
+        // Text auf dem Weiter-Knopf (beide Screens)
         button: "Weiter",
     },
 
@@ -85,7 +89,7 @@ export const overlayTexts = {
 }
 
 // Ersetzt {platzhalter} in einem Text durch echte Werte, z. B.
-// fillOverlayText(overlayTexts.completion.text, { name: "Kernbereich 1" })
+// fillOverlayText(overlayTexts.reward.walkText, { name: "Kernbereich 1" })
 // → "Du hast Kernbereich 1 abgeschlossen."
 export function fillOverlayText(template, values = {}) {
     return String(template).replace(/\{(\w+)\}/g, (match, key) =>

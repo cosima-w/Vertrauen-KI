@@ -36,8 +36,8 @@ export const topics = [
             "correct": 0
         },
         "badge": {
-            "name": "Entdecker 1",
-            "image": "images/thema1.jpg"
+            "name": "Koffer",
+            "image": "images/badges/Badge-Game1.svg"
         }
     },
     {
@@ -78,8 +78,8 @@ export const topics = [
             "correct": 1
         },
         "badge": {
-            "name": "Entdecker 2",
-            "image": "images/thema2.jpg"
+            "name": "Queen",
+            "image": "images/badges/Badge-Game2.svg"
         }
     },
     {
@@ -119,8 +119,8 @@ export const topics = [
             "correct": 2
         },
         "badge": {
-            "name": "Entdecker 3",
-            "image": "images/thema3.jpg"
+            "name": "Tennis",
+            "image": "images/badges/Badge-Game3.svg"
         }
     },
     {
@@ -160,8 +160,8 @@ export const topics = [
             "correct": 0
         },
         "badge": {
-            "name": "Entdecker 4",
-            "image": "images/thema4.jpg"
+            "name": "Pilze",
+            "image": "images/badges/Badge-Game4.svg"
         }
     },
     {
@@ -201,8 +201,8 @@ export const topics = [
             "correct": 1
         },
         "badge": {
-            "name": "Entdecker 5",
-            "image": "images/thema5.jpg"
+            "name": "Doughnut",
+            "image": "images/badges/Badge-Game5.svg"
         }
     },
     {
@@ -242,8 +242,8 @@ export const topics = [
             "correct": 2
         },
         "badge": {
-            "name": "Entdecker 6",
-            "image": "images/thema6.jpg"
+            "name": "Tiger",
+            "image": "images/badges/Badge-Game6.svg"
         }
     },
     {
@@ -283,8 +283,8 @@ export const topics = [
             "correct": 0
         },
         "badge": {
-            "name": "Entdecker 7",
-            "image": "images/thema7.jpg"
+            "name": "Schaf",
+            "image": "images/badges/Badge-Game7.svg"
         }
     },
     {
@@ -324,8 +324,8 @@ export const topics = [
             "correct": 1
         },
         "badge": {
-            "name": "Entdecker 8",
-            "image": "images/thema8.jpg"
+            "name": "Zielscheibe",
+            "image": "images/badges/Badge-Game8.svg"
         }
     },
     {
@@ -365,8 +365,8 @@ export const topics = [
             "correct": 2
         },
         "badge": {
-            "name": "Entdecker 9",
-            "image": "images/thema9.jpg"
+            "name": "Blumentopf",
+            "image": "images/badges/Badge-Game9.svg"
         }
     },
     {
@@ -406,8 +406,8 @@ export const topics = [
             "correct": 0
         },
         "badge": {
-            "name": "Entdecker 10",
-            "image": "images/thema10.jpg"
+            "name": "Taschenlampe",
+            "image": "images/badges/Badge-Game10.svg"
         }
     },
     {

@@ -6,8 +6,11 @@ import { getRelatedTopics } from "@/utils/related"
 import { gameRegistry } from "@/games/registry"
 import TopicDetails from "./TopicDetails.vue"
 import QuizView from "./QuizView.vue"
-import CompletionOverlay from "./CompletionOverlay.vue"
 import RelatedEndscreen from "./RelatedEndscreen.vue"
+// Belohnungs-Screen (Mocks „Belohnung Screen“, FigCraft Nodes 21677/
+// 22268): Walkcycle-Maskottchen auf der Ziellinie, dann das neue
+// Abzeichen mit Konfetti — ersetzt das alte Belohnungs-Popup
+import WalkRewardOverlay from "./WalkRewardOverlay.vue"
 // Spiel-Endscreen („Reflexion“-Zettel aus FigCraft): erscheint nach dem
 // Spiel VOR dem Belohnungs-Popup — für alle Spiele mit Eintrag in
 // src/data/endscreens.js (ausgerollt: Thema 1 und 3, siehe dort)
@@ -35,6 +38,10 @@ const progress = useProgressStore()
 const expanded = ref(false)
 const scrollArea = ref(null)
 const completionTopic = ref(null)
+// Wurde das aktuell gelöste Thema NEU abgeschlossen (true) oder nur
+// noch einmal durchgespielt (false)? Steuert die Lauf-Animation des
+// Belohnungs-Screens
+const solveWasNew = ref(true)
 // Reflexions-Endscreen: eigene Sektion im horizontalen Track (nach dem
 // Spiel) für alle Themen mit Eintrag in endscreens.js. Bei Spielabschluss
 // scrollt der Track automatisch dorthin (derselbe Sektions-Scroll wie bei
@@ -244,6 +251,10 @@ function handleSolved() {
     if (!topic) return
     const alreadyCompleted = progress.isTopicCompleted(topic.id)
     if (!alreadyCompleted) progress.completeTopic(topic.id)
+    // Merken, ob DIESER Abschluss die Ziellinie wirklich weiterschiebt
+    // (WalkRewardOverlay: bei „Nochmal spielen" steht das Maskottchen
+    // dann still, statt erneut einen Punkt zu laufen)
+    solveWasNew.value = !alreadyCompleted
     // Reflexions-Endscreen: für alle Spiele mit Endscreen-Eintrag
     // (endscreens.js). Er erscheint bei JEDEM Spielabschluss, auch wenn
     // das Thema schon bearbeitet war (z. B. nach „Nochmal spielen“).
@@ -454,9 +465,10 @@ onBeforeUnmount(() => {
                 </div>
             </div>
 
-            <CompletionOverlay
+            <WalkRewardOverlay
                 v-if="completionTopic"
                 :topic="completionTopic"
+                :advanced="solveWasNew"
                 @close="handleCompletionClose"
             />
         </div>
