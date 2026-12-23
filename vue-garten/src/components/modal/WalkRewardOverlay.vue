@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onMounted, ref } from "vue"
+import { computed, onBeforeUnmount, onMounted, ref } from "vue"
 // Zentrale Overlay-Texte: Änderungen bitte in src/data/overlays.js vornehmen
 import { overlayTexts, fillOverlayText } from "@/data/overlays"
 import { topics } from "@/data/topics"
@@ -85,12 +85,25 @@ const mascotLeftEnd = computed(() => mascotLeft(done.value))
 // übernächsten Frame auf den neuen Stand springen → Balken wächst und
 // das Maskottchen läuft genau einen Punkt (CSS-Transition).
 const ready = ref(false)
+// Sobald das Maskottchen angekommen ist, hört es auf zu laufen und zeigt
+// sein Stehbild (Nutzer-Feedback 23.12.2026). Ohne echten Fortschritt
+// (Replay, Quiz) steht es von Anfang an — es läuft nie los.
+const arrived = ref(!props.advanced)
+let arriveTimer = null
 onMounted(() => {
     requestAnimationFrame(() =>
         requestAnimationFrame(() => {
             ready.value = true
         }),
     )
+    // Balken-Transition: 0,3 s Verzögerung + 1,15 s Lauf — nach 1,75 s
+    // ist das Maskottchen sicher angekommen
+    arriveTimer = window.setTimeout(() => {
+        arrived.value = true
+    }, 1750)
+})
+onBeforeUnmount(() => {
+    if (arriveTimer) window.clearTimeout(arriveTimer)
 })
 
 const walkTitle = computed(() =>
@@ -176,9 +189,11 @@ const konfettiPieces = KONFETTI.map((k) => ({
                     :style="{ left: DOT_FIRST_X + (i - 1) * DOT_STEP + 'cqh' }"
                 ></div>
 
-                <!-- Maskottchen: 8-Frame-Walkcycle, läuft einen Punkt weiter -->
+                <!-- Maskottchen: 8-Frame-Walkcycle, läuft einen Punkt weiter
+                     und bleibt dann stehen (Stehbild = Frame 34) -->
                 <div
                     class="rw-mascot"
+                    :class="{ arrived }"
                     :style="{
                         width: MASCOT_W + 'cqh',
                         height: MASCOT_H + 'cqh',
@@ -345,6 +360,17 @@ const konfettiPieces = KONFETTI.map((k) => ({
 .rw-mascot img:nth-child(6) { animation-delay: -0.45s; }
 .rw-mascot img:nth-child(7) { animation-delay: -0.54s; }
 .rw-mascot img:nth-child(8) { animation-delay: -0.63s; }
+
+/* Angekommen: Walkcycle stoppen, nur das Stehbild zeigen — Frame 34
+   (4. Bild) hat die Beine nahe am Körper und wirkt am ehesten stehend */
+.rw-mascot.arrived img {
+    animation: none;
+    opacity: 0;
+}
+
+.rw-mascot.arrived img:nth-child(4) {
+    opacity: 1;
+}
 
 @keyframes rw-frame {
     0%, 12.49% {

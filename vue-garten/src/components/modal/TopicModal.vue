@@ -120,21 +120,6 @@ function scrollToGame() {
     area.scrollTo({ left: area.scrollLeft + delta, behavior: "smooth" })
 }
 
-// Nach dem Wegklicken der Belohnungs-Animation (Nutzerwunsch 12/2026):
-// nach ~1,5 s automatisch zu „Verwandte Themen“ weiterscrollen. Die Logik
-// lebt bewusst hier im Modal — ersetzt der Nutzer den Abschluss-Screen,
-// bleibt sie erhalten (nur dessen close-Event wird angebunden). Der Timer
-// wird abgebrochen, wenn inzwischen das Modal schließt oder das Thema
-// wechselt.
-let relatedScrollTimer = null
-
-function cancelRelatedScroll() {
-    if (relatedScrollTimer) {
-        clearTimeout(relatedScrollTimer)
-        relatedScrollTimer = null
-    }
-}
-
 // Horizontal zur Sektion `selector` scrollen. behavior "auto" springt
 // ohne Animation, sonst weich (die bekannte Sektions-Bewegung). Gibt
 // false zurück, wenn es die Sektion (noch) nicht gibt.
@@ -181,24 +166,21 @@ function scrollToRelated(behavior) {
 
 function handleCompletionClose() {
     completionTopic.value = null
-    cancelRelatedScroll()
     // Spiel-Komponente remounten → der Abschluss-Screen des Spiels bleibt
     // nicht stehen, wenn der Nutzer später zurückscrollt (er sieht den
     // Startscreen). Das Remount passiert während das Spiel außerhalb des
     // Sichtfelds liegt.
     gameRunKey.value += 1
-    // Erst ~1,5 s auf dem Endscreen verweilen, dann automatisch zu
-    // „Verwandte Themen“ weiterscrollen (weicher Sektions-Scroll).
-    relatedScrollTimer = setTimeout(() => {
-        relatedScrollTimer = null
-        scrollToRelated()
-    }, 1500)
+    // Direkt zu „Verwandte Themen“: Nach dem Belohnungs-Screen soll die
+    // Reflexion nicht noch einmal eingeblendet werden (Nutzer-Feedback
+    // 23.12.2026 — davor verweilte der Blick 1,5 s auf der Reflexion,
+    // bevor automatisch weitergescrollt wurde).
+    scrollToRelated()
 }
 
 watch(
     () => props.topic,
     () => {
-        cancelRelatedScroll()
         nextTick(() => scrollToStartInstant())
     },
 )
@@ -241,7 +223,6 @@ function onTrackMouseDown(event) {
 }
 
 function close() {
-    cancelRelatedScroll()
     completionTopic.value = null
     emit("close")
 }
