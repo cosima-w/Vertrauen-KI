@@ -86,8 +86,9 @@ const mascotLeftEnd = computed(() => mascotLeft(done.value))
 // das Maskottchen läuft genau einen Punkt (CSS-Transition).
 const ready = ref(false)
 // Sobald das Maskottchen angekommen ist, hört es auf zu laufen und zeigt
-// sein Stehbild (Nutzer-Feedback 23.12.2026). Ohne echten Fortschritt
-// (Replay, Quiz) steht es von Anfang an — es läuft nie los.
+// seine Pose 1 (Bild 31) — und der neue Punkt färbt sich orange. Ohne
+// echten Fortschritt (Replay, Quiz) steht es von Anfang an — es läuft
+// nie los.
 const arrived = ref(!props.advanced)
 let arriveTimer = null
 onMounted(() => {
@@ -115,6 +116,11 @@ const walkText = computed(() =>
 const badgeText = computed(() =>
     fillOverlayText(overlayTexts.reward.badgeText, { badge: props.topic.badge.name }),
 )
+
+// Gefärbte Punkte: Jedes geschaffte Thema färbt seinen Punkt orange.
+// Während das Maskottchen noch läuft, sind nur die VORHERIGEN Punkte
+// orange — der neue kommt mit der Ankunft dazu (Nutzer-Feedback 23.12.2026).
+const litDots = computed(() => (arrived.value ? done.value : done.value - 1))
 
 // Walkcycle: 8 Frames des Nutzers (public/images/walkcycle), als Schleife
 const walkFrames = Array.from(
@@ -186,6 +192,7 @@ const konfettiPieces = KONFETTI.map((k) => ({
                     v-for="i in 10"
                     :key="i"
                     class="rw-dot"
+                    :class="{ done: i <= litDots }"
                     :style="{ left: DOT_FIRST_X + (i - 1) * DOT_STEP + 'cqh' }"
                 ></div>
 
@@ -330,6 +337,13 @@ const konfettiPieces = KONFETTI.map((k) => ({
     height: 4.63cqh;
     border-radius: 50%;
     background: #d9d9d9;
+    /* Der neue Punkt färbt sich orange, kurz nachdem das Maskottchen
+       angekommen ist (arrived schaltet bei 1,75 s um) */
+    transition: background-color 0.35s ease 0.15s;
+}
+
+.rw-dot.done {
+    background: #e0673c; /* Balken-Farbe aus dem Mock */
 }
 
 /* Maskottchen: 8 Frames übereinander, genau eines sichtbar — der
@@ -361,14 +375,14 @@ const konfettiPieces = KONFETTI.map((k) => ({
 .rw-mascot img:nth-child(7) { animation-delay: -0.54s; }
 .rw-mascot img:nth-child(8) { animation-delay: -0.63s; }
 
-/* Angekommen: Walkcycle stoppen, nur das Stehbild zeigen — Frame 34
-   (4. Bild) hat die Beine nahe am Körper und wirkt am ehesten stehend */
+/* Angekommen: Walkcycle stoppen, nur die Pose 1 zeigen — Bild 31
+   (1. Bild der Sequenz, Nutzerwunsch 23.12.2026) */
 .rw-mascot.arrived img {
     animation: none;
     opacity: 0;
 }
 
-.rw-mascot.arrived img:nth-child(4) {
+.rw-mascot.arrived img:nth-child(1) {
     opacity: 1;
 }
 
