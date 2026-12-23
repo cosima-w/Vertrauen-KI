@@ -56,12 +56,13 @@ const DOT_STEP = 138 / 10.8 // 12,78 — Abstand der Punkte
 const MASCOT_H = 324 / 10.8 // 30 — Mock-Höhe des Maskottchens
 const MASCOT_W = ((324 * 959) / 1043) / 10.8 // ~27,6 (Bildseitenverhältnis 959×1043)
 
-// Balken: läuft bis zu dem Punkt, auf dem das Maskottchen steht —
-// „done" volle Punkt-Abstände plus ein Durchmesser (Mock: done 4 →
-// 601 px), am rechten Ende an der Linie gekappt.
+// Balken: deckt die geschafften Punkte ab — er läuft bis zur rechten
+// Kante von Punkt „count" (Choreo 23.12.2026: Der Balken erweitert sich
+// zum Punkt, auf dem das Maskottchen landet), am rechten Ende an der
+// Linie gekappt.
 function barWidthPx(count) {
     if (count <= 0) return 0
-    return Math.min(138 * count + 50, 1298)
+    return Math.min(138 * (count - 1) + 50, 1298)
 }
 const barWidth = computed(() => barWidthPx(done.value) / 10.8)
 // Ohne echten Fortschritt (Replay/Quiz) startet die Animation beim
@@ -70,16 +71,23 @@ const barWidthStart = computed(() =>
     barWidthPx(props.advanced ? Math.max(done.value - 1, 0) : done.value) / 10.8,
 )
 
-// Maskottchen läuft nach jedem Spiel EINEN Punkt weiter: Es steht auf
-// Punkt done + 1 (nach dem 10. Spiel auf dem ZIEL-Fähnchen — dessen
-// Mitte liegt im Mock bei x 1686). Startpunkt der Animation = der Stand
-// vor diesem Abschluss.
-function mascotLeft(count) {
+// Choreografie (Nutzer-Feedback 23.12.2026): Das Maskottchen startet an
+// der START-Fahne — genau einen Punkt-Abstand vor Punkt 1 (x 224) — und
+// läuft nach jedem Spiel EINEN Punkt weiter: Nach „done" Spielen steht
+// es auf Punkt done. Punkt i steht für Thema i; nach dem 10. Spiel sind
+// alle 10 Punkte orange und das Maskottchen steht auf Punkt 10.
+function mascotCenter(count) {
     const clamped = Math.max(Math.min(count, TOTAL), 0)
-    return (Math.min(362 + clamped * 138, 1686)) / 10.8 - MASCOT_W / 2
+    return 224 + clamped * 138 // count 0 = Startlinie vor Punkt 1
 }
-const mascotLeftStart = computed(() => mascotLeft(props.advanced ? done.value - 1 : done.value))
-const mascotLeftEnd = computed(() => mascotLeft(done.value))
+
+function mascotLeftAt(count) {
+    return mascotCenter(count) / 10.8 - MASCOT_W / 2
+}
+const mascotLeftStart = computed(() =>
+    mascotLeftAt(props.advanced ? Math.max(done.value - 1, 0) : done.value),
+)
+const mascotLeftEnd = computed(() => mascotLeftAt(done.value))
 
 // Animationsstart: Erst den Zustand VOR dem Abschluss rendern, dann im
 // übernächsten Frame auf den neuen Stand springen → Balken wächst und
@@ -97,11 +105,11 @@ onMounted(() => {
             ready.value = true
         }),
     )
-    // Balken-Transition: 0,3 s Verzögerung + 1,15 s Lauf — nach 1,75 s
-    // ist das Maskottchen sicher angekommen
+    // Balken-/Lauf-Transition: 0,45 s Verzögerung + 1,15 s Lauf — nach
+    // 1,9 s ist das Maskottchen sicher angekommen
     arriveTimer = window.setTimeout(() => {
         arrived.value = true
-    }, 1750)
+    }, 1900)
 })
 onBeforeUnmount(() => {
     if (arriveTimer) window.clearTimeout(arriveTimer)
@@ -118,9 +126,17 @@ const badgeText = computed(() =>
 )
 
 // Gefärbte Punkte: Jedes geschaffte Thema färbt seinen Punkt orange.
-// Während das Maskottchen noch läuft, sind nur die VORHERIGEN Punkte
-// orange — der neue kommt mit der Ankunft dazu (Nutzer-Feedback 23.12.2026).
-const litDots = computed(() => (arrived.value ? done.value : done.value - 1))
+// Der NEUE Punkt färbt sich zuerst orange — noch bevor das Maskottchen
+// losläuft (Choreo 23.12.2026). Vor dem Animationsstart (ready) sind
+// nur die vorherigen Punkte orange. Ohne echten Fortschritt (Replay,
+// Quiz) leuchten alle geschafften Punkte von Anfang an.
+const litDots = computed(() =>
+    props.advanced
+        ? ready.value
+            ? done.value
+            : Math.max(done.value - 1, 0)
+        : done.value,
+)
 
 // Walkcycle: 8 Frames des Nutzers (public/images/walkcycle), als Schleife
 const walkFrames = Array.from(
@@ -318,8 +334,9 @@ const konfettiPieces = KONFETTI.map((k) => ({
 }
 
 /* Ziellinie (Mock: Balken 601×50 an 334/727, #E0673C; Punkte 50²,
-   Abstand 138, #D9D9D9). Der Balken wächst per Transition auf den
-   neuen Stand — Startbreite wird vor dem ersten Frame gesetzt. */
+   Abstand 138, #D9D9D9). Der Balken wächst per Transition bis zum neuen
+   Punkt — parallel zum Lauf des Maskottchens (Startbreite wird vor dem
+   ersten Frame gesetzt). */
 .rw-bar {
     position: absolute;
     left: 30.93cqh; /* 334 */
@@ -327,7 +344,7 @@ const konfettiPieces = KONFETTI.map((k) => ({
     height: 4.63cqh; /* 50 */
     border-radius: 2.31cqh;
     background: #e0673c;
-    transition: width 1.15s ease-in-out 0.3s;
+    transition: width 1.15s ease-in-out 0.45s;
 }
 
 .rw-dot {
@@ -337,9 +354,9 @@ const konfettiPieces = KONFETTI.map((k) => ({
     height: 4.63cqh;
     border-radius: 50%;
     background: #d9d9d9;
-    /* Der neue Punkt färbt sich orange, kurz nachdem das Maskottchen
-       angekommen ist (arrived schaltet bei 1,75 s um) */
-    transition: background-color 0.35s ease 0.15s;
+    /* Der neue Punkt färbt sich orange, sobald der Screen startet —
+       BEVOR das Maskottchen losläuft (Choreo 23.12.2026) */
+    transition: background-color 0.3s ease 0.1s;
 }
 
 .rw-dot.done {
@@ -353,7 +370,7 @@ const konfettiPieces = KONFETTI.map((k) => ({
 .rw-mascot {
     position: absolute;
     bottom: 31.85cqh; /* Füße auf dem Balken (Mock: Unterkante y 736) */
-    transition: left 1.15s ease-in-out 0.3s;
+    transition: left 1.15s ease-in-out 0.45s;
 }
 
 .rw-mascot img {
