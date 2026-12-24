@@ -103,13 +103,19 @@ onMounted(() => {
     requestAnimationFrame(() =>
         requestAnimationFrame(() => {
             ready.value = true
+            // Balken-/Lauf-Transition: 0,45 s Verzögerung + 1,15 s Lauf —
+            // nach 1,9 s ab Animationsstart ist das Maskottchen sicher
+            // angekommen. Der Timer läuft ab ready (nicht ab mount),
+            // damit der Stopp nie VOR dem Loslauf kommt, wenn der
+            // Browser Frames verschleppt. Nur bei echtem Fortschritt —
+            // bei Replays steht es ohnehin von Anfang an (arrived).
+            if (props.advanced) {
+                arriveTimer = window.setTimeout(() => {
+                    arrived.value = true
+                }, 1900)
+            }
         }),
     )
-    // Balken-/Lauf-Transition: 0,45 s Verzögerung + 1,15 s Lauf — nach
-    // 1,9 s ist das Maskottchen sicher angekommen
-    arriveTimer = window.setTimeout(() => {
-        arrived.value = true
-    }, 1900)
 })
 onBeforeUnmount(() => {
     if (arriveTimer) window.clearTimeout(arriveTimer)
@@ -334,7 +340,7 @@ const konfettiPieces = KONFETTI.map((k) => ({
 }
 
 /* Ziellinie (Mock: Balken 601×50 an 334/727, #E0673C; Punkte 50²,
-   Abstand 138, #D9D9D9). Der Balken wächst per Transition bis zum neuen
+   Abstand 138). Der Balken wächst per Transition bis zum neuen
    Punkt — parallel zum Lauf des Maskottchens (Startbreite wird vor dem
    ersten Frame gesetzt). */
 .rw-bar {
@@ -352,9 +358,13 @@ const konfettiPieces = KONFETTI.map((k) => ({
     top: 67.31cqh; /* 727 */
     width: 4.63cqh; /* 50 */
     height: 4.63cqh;
+    box-sizing: border-box; /* Ring innerhalb des 50-px-Fußabdrucks */
     border-radius: 50%;
-    background: #d9d9d9;
-    /* Der neue Punkt färbt sich orange, sobald der Screen startet —
+    /* Offene Punkte: keine Füllung, nur orangefarbener Ring (Nutzer-
+       Feedback 24.12.2026). Geschafft = gefüllt, siehe .done unten. */
+    background: transparent;
+    border: 0.46cqh solid #e0673c; /* 5 Mock-px */
+    /* Der neue Punkt füllt sich orange, sobald der Screen startet —
        BEVOR das Maskottchen losläuft (Choreo 23.12.2026) */
     transition: background-color 0.3s ease 0.1s;
 }
