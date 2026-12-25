@@ -56,12 +56,13 @@ const DOT_STEP = 138 / 10.8 // 12,78 — Abstand der Punkte
 const MASCOT_H = 324 / 10.8 // 30 — Mock-Höhe des Maskottchens
 const MASCOT_W = ((324 * 959) / 1043) / 10.8 // ~27,6 (Bildseitenverhältnis 959×1043)
 
-// Balken: deckt die geschafften Punkte ab — er läuft bis zur rechten
-// Kante von Punkt „count" (Choreo 23.12.2026: Der Balken erweitert sich
-// zum Punkt, auf dem das Maskottchen landet), am rechten Ende an der
-// Linie gekappt.
+// Balken (die Linie): verbindet die geschafften Punkte — er läuft bis
+// zur rechten Kante von Punkt „count". Erst ab Spiel 2 wird er
+// sichtbar: Nach Spiel 1 füllt sich nur der Punkt selbst (Nutzer-
+// Hinweis 25.12.2026), die Linie wächst ab Spiel 2 von der START-Fahne
+// über Punkt 1 hinaus. Am rechten Ende an der Linie gekappt.
 function barWidthPx(count) {
-    if (count <= 0) return 0
+    if (count <= 1) return 0
     return Math.min(138 * (count - 1) + 50, 1298)
 }
 const barWidth = computed(() => barWidthPx(done.value) / 10.8)
