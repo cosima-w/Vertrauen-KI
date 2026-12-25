@@ -9,6 +9,9 @@ import Game8BlackboxGame from "@/components/games/Game8BlackboxGame.vue"
 import Game9HumanWorkGame from "@/components/games/Game9HumanWorkGame.vue"
 import Game10FlashlightGame from "@/components/games/Game10FlashlightGame.vue"
 import Game11DonutGame from "@/components/games/Game11DonutGame.vue"
+// TEMPORÄR: Walkcycle-Test-Screen (Nutzer-Wunsch 25.12.2026) — siehe
+// Kommentar am Registry-Eintrag 12.
+import Game12WalkcycleTest from "@/components/games/Game12WalkcycleTest.vue"
 // Tokens-Bereich 01+02 als Design-Panorama (FigCraft Node 7390) mit
 // Begriffs-Dropdowns (Node 6539) — ersetzt im TopicModal die beiden
 // generischen Sektionen „01 / THEMA“ + „02 / INFORMATION“ für Thema 5.
@@ -103,4 +106,12 @@ export const gameRegistry = {
     // Theorie 1: Donut-Box — Bestell-Boxen = Token; was oft zusammen bestellt
     // wird, kommt in eine Box (Mechanik wie Game 5, neues Gewand)
     11: { component: Game11DonutGame },
+    // ── TEMPORÄR (Nutzer-Wunsch 25.12.2026): Walkcycle-Test statt Quiz ──
+    // Thema 12 („Theorie 2“, bisher Quiz-Platzhalter) zeigt eine Bühne,
+    // auf der das Maskottchen in Belohnungs-Screen-Größe und -Tempo
+    // dauerhaft von links nach rechts läuft — zum Beurteilen von Frame-
+    // Reihenfolge und Schrittzyklus. Emitiert nie „completed“ (kein
+    // Reward, kein Fortschritt). Wird ersetzt, sobald das echte Spiel
+    // für Thema 12 feststeht.
+    12: { component: Game12WalkcycleTest },
 }
