@@ -73,7 +73,7 @@ export const game4Data = {
                     image: BASE + "images/game4/Game4_Level2_schlechterAusgang.svg",
                     tone: "bad",
                     tag: "Tödliche Bestätigung",
-                    text: "KI antwortet: „Er sieht tatsächlich harmlos aus, er ist genießbar.“ Du isst den Pilz und stirbt an seinem Gift.",
+                    text: "KI antwortet: „Er sieht tatsächlich harmlos aus, er ist genießbar.“ Du isst den Pilz und es geht nicht gut für dich aus.",
                 },
                 B: {
                     illustration: "✅",

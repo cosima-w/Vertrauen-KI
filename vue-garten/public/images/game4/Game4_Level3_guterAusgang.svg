@@ -10,6 +10,21 @@
       .st1 {
         fill: #0B27C6;
       }
+
+      /* Teig steht auf dem Kopf (Nutzer-Wunsch 25.12.2026): Die gelbe
+         Fläche und ihre blauen Umrisse samt Gesichtslinien (die 2.–5.
+         Gruppe) werden gemeinsam an der eigenen Mittelachse (y = 160,5)
+         vertikal gespiegelt — y' = 321 − y. Das Nudelholz (1., 6. und
+         7. Gruppe) bleibt unangetastet. */
+      .st0,
+      svg > g:nth-of-type(2),
+      svg > g:nth-of-type(3),
+      svg > g:nth-of-type(4),
+      svg > g:nth-of-type(5) {
+        transform-box: view-box;
+        transform-origin: 0 0;
+        transform: translate(0, 321px) scale(1, -1);
+      }
     </style>
   </defs>
   <path class="st0" d="M423.8,42.5c-88.2,17.3-89.7,16.3-117.5,22.2-41.6,8.8-79.7,46.1-75.8,88.4,2.5,26.7,20.2,49.7,25.7,76,4.6,22.3,1.1,48.3,16.5,65.1,12.3,13.4,32.8,15.6,50.7,12.3,17.9-3.3,34.6-11.1,52.4-14.7,24.7-5,50.3-1.7,75.1,2.5,37.5,6.2,110.3,22.6,107.8,22.1-19.6-4.4,45.1,7.6,54.8-9.9,6.8-12.2,5.8-7,10.9-39.8s24.4-5.8,39.7-15.6,15.2-32,12.4-49.9c-7.6-47.9-22.5-94.6-44-138.1-11.5-23.2-29-48.2-54.9-49.7-15.7-.9-30.2,7.2-44.6,13.4-34.9,14.9-109.3,16.1-109.3,16.1Z"/>
