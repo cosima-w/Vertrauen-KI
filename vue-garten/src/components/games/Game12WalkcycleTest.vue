@@ -39,8 +39,14 @@ const REWARD_CYCLE = "1,7" // nur für den Hinweistext
 // Schrittzyklus per Regler (s pro 8-Frame-Durchlauf); Default = Reward
 const cycle = ref(1.7)
 const cycleLabel = computed(() => cycle.value.toFixed(2).replace(".", ","))
+// Bild i (Frame 31+i) ist im i-ten Achtel des Zyklus sichtbar. Das negative
+// Delay verschiebt den Animationsstart in die Vergangenheit, damit jedes
+// Achtel von Anfang an belegt ist — ABER der naheliegende Versatz −i/8
+// spielt die Folge RÜCKWÄRTS ab (31 → 38 → … → 32; Nutzer-Befund 25.12.2026
+// über die Frame-Leiste). Der Versatz muss von hinten zählen: −(8−i)/8.
+// Frame 31 erhält damit −1·Zyklus ≡ 0 — gleiche Phase, bleibt Start-Pose.
 function frameDelay(i) {
-    return -((cycle.value / 8) * i) + "s"
+    return -((8 - i) / 8) * cycle.value + "s"
 }
 
 // Fahrtzeit für eine Überquerung: Bühnenbreite messen (getBoundingClientRect

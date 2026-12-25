@@ -158,9 +158,20 @@ const walkFrames = Array.from(
 // Füße rückwärts, während der Körper weitergleitet (Nutzer-Feedback
 // 25.12.2026: „Beinbewegung wirkt rückwärts" — vorher 0,72 s pro
 // Zyklus, viel zu schnelle Beine für den 2-s-Lauf). Ein Frame ist
-// damit ~213 ms sichtbar; Reihenfolge 31 → 38 → 31. Muss zur Dauer in
-// .rw-mascot.walking img passen.
+// damit ~213 ms sichtbar. Muss zur Dauer in .rw-mascot.walking img
+// passen.
 const WALK_CYCLE_S = 1.7
+
+// Frame-Verzögerung: Bild i (Frame 31+i) ist im i-ten Achtel des Zyklus
+// sichtbar. Das negative Delay verschiebt den Animationsstart in die
+// Vergangenheit, damit jedes Achtel von Anfang an belegt ist — ABER der
+// naheliegende Versatz −i/8 spielt die Folge RÜCKWÄRTS ab (31 → 38 →
+// … → 32; Nutzer-Befund 25.12.2026 über die Frame-Leiste im Test-Screen).
+// Der Versatz muss von hinten zählen: −(8−i)/8. Frame 31 erhält damit
+// −1·Zyklus ≡ 0 — gleiche Phase, bleibt die Stand-Pose.
+function frameDelay(i) {
+    return -((8 - i) / 8) * WALK_CYCLE_S + "s"
+}
 
 // ── Konfetti (Mock 22268, „Konfetti 1“ 885×962 — Positionen 1:1) ─────
 // Dateien konfetti-01..19 in Dokument-Reihenfolge; die Kritzel erscheinen
@@ -246,7 +257,7 @@ const konfettiPieces = KONFETTI.map((k) => ({
                         :key="i"
                         :src="frame"
                         alt=""
-                        :style="{ animationDelay: -((WALK_CYCLE_S / 8) * i) + 's' }"
+                        :style="{ animationDelay: frameDelay(i) }"
                     />
                 </div>
 
@@ -418,8 +429,9 @@ const konfettiPieces = KONFETTI.map((k) => ({
 /* Der Walkcycle läuft nur mit „walking", also exakt während der
    Bewegung: Die Keyframes steuern dann die Sichtbarkeit aller 8
    Bilder (die Basis-opacities gelten nur ohne Animation). Die
-   Staffel-Delays der Einzelbilder kommen inline aus dem Template
-   (WALK_CYCLE_S / 8 pro Frame) — Dauer hier im Gleichtakt halten. */
+   Staffel-Delays der Einzelbilder kommen aus frameDelay() im
+   Script (von hinten gezählt, sonst läuft die Folge rückwärts) —
+   Dauer hier im Gleichtakt halten. */
 .rw-mascot.walking img {
     animation: rw-frame 1.7s infinite;
 }
