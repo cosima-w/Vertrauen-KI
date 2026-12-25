@@ -153,6 +153,15 @@ const walkFrames = Array.from(
     (_, i) => `images/walkcycle/Masterarbeit_Maskottchen-${31 + i}.png`,
 )
 
+// Schrittdauer: EIN Zyklus soll etwa der Schrittlänge der Zeichnung
+// entsprechen (~124 Mock-px bei 69 px/ s Fahrt) — sonst rutschen die
+// Füße rückwärts, während der Körper weitergleitet (Nutzer-Feedback
+// 25.12.2026: „Beinbewegung wirkt rückwärts" — vorher 0,72 s pro
+// Zyklus, viel zu schnelle Beine für den 2-s-Lauf). Ein Frame ist
+// damit ~213 ms sichtbar; Reihenfolge 31 → 38 → 31. Muss zur Dauer in
+// .rw-mascot.walking img passen.
+const WALK_CYCLE_S = 1.7
+
 // ── Konfetti (Mock 22268, „Konfetti 1“ 885×962 — Positionen 1:1) ─────
 // Dateien konfetti-01..19 in Dokument-Reihenfolge; die Kritzel erscheinen
 // mit gestaffeltem Burst und blinken/explodieren danach im Loop.
@@ -237,7 +246,7 @@ const konfettiPieces = KONFETTI.map((k) => ({
                         :key="i"
                         :src="frame"
                         alt=""
-                        :style="{ animationDelay: -0.09 * i + 's' }"
+                        :style="{ animationDelay: -((WALK_CYCLE_S / 8) * i) + 's' }"
                     />
                 </div>
 
@@ -400,15 +409,6 @@ const konfettiPieces = KONFETTI.map((k) => ({
     opacity: 0;
 }
 
-.rw-mascot img:nth-child(1) { animation-delay: -0s; }
-.rw-mascot img:nth-child(2) { animation-delay: -0.09s; }
-.rw-mascot img:nth-child(3) { animation-delay: -0.18s; }
-.rw-mascot img:nth-child(4) { animation-delay: -0.27s; }
-.rw-mascot img:nth-child(5) { animation-delay: -0.36s; }
-.rw-mascot img:nth-child(6) { animation-delay: -0.45s; }
-.rw-mascot img:nth-child(7) { animation-delay: -0.54s; }
-.rw-mascot img:nth-child(8) { animation-delay: -0.63s; }
-
 /* Standard: Pose 1 (Bild 31) allein sichtbar — stehend vor dem
    Loslauf, nach der Ankunft und bei Replays. */
 .rw-mascot img:nth-child(1) {
@@ -417,9 +417,11 @@ const konfettiPieces = KONFETTI.map((k) => ({
 
 /* Der Walkcycle läuft nur mit „walking", also exakt während der
    Bewegung: Die Keyframes steuern dann die Sichtbarkeit aller 8
-   Bilder (die Basis-opacities gelten nur ohne Animation). */
+   Bilder (die Basis-opacities gelten nur ohne Animation). Die
+   Staffel-Delays der Einzelbilder kommen inline aus dem Template
+   (WALK_CYCLE_S / 8 pro Frame) — Dauer hier im Gleichtakt halten. */
 .rw-mascot.walking img {
-    animation: rw-frame 0.72s infinite;
+    animation: rw-frame 1.7s infinite;
 }
 
 @keyframes rw-frame {
