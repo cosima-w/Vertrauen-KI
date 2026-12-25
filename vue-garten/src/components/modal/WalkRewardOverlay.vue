@@ -93,32 +93,34 @@ const mascotLeftEnd = computed(() => mascotLeftAt(done.value))
 // übernächsten Frame auf den neuen Stand springen → Balken wächst und
 // das Maskottchen läuft genau einen Punkt (CSS-Transition).
 const ready = ref(false)
-// Sobald das Maskottchen angekommen ist, hört es auf zu laufen und zeigt
-// seine Pose 1 (Bild 31) — und der neue Punkt färbt sich orange. Ohne
-// echten Fortschritt (Replay, Quiz) steht es von Anfang an — es läuft
-// nie los.
-const arrived = ref(!props.advanced)
-let arriveTimer = null
+// Der Walkcycle läuft NUR, während sich das Maskottchen wirklich
+// bewegt — kein Auf-der-Stelle-Treten mehr (Nutzer-Feedback 25.12.2026).
+// Standard ist Pose 1 (Bild 31), stehend: vor dem Loslauf, nach der
+// Ankunft und bei Replays/Quiz („walking" wird dort nie gesetzt).
+// Bewegung: 0,45 s Verzögerung + 2 s Lauf (gemächlicher Gang) — alle
+// Timer laufen ab ready, nicht ab mount, damit Loslauf und Stopp nie
+// von der Transition abkoppeln, wenn der Browser Frames verschleppt.
+const walking = ref(false)
+let walkTimers = []
 onMounted(() => {
     requestAnimationFrame(() =>
         requestAnimationFrame(() => {
             ready.value = true
-            // Balken-/Lauf-Transition: 0,45 s Verzögerung + 1,15 s Lauf —
-            // nach 1,9 s ab Animationsstart ist das Maskottchen sicher
-            // angekommen. Der Timer läuft ab ready (nicht ab mount),
-            // damit der Stopp nie VOR dem Loslauf kommt, wenn der
-            // Browser Frames verschleppt. Nur bei echtem Fortschritt —
-            // bei Replays steht es ohnehin von Anfang an (arrived).
             if (props.advanced) {
-                arriveTimer = window.setTimeout(() => {
-                    arrived.value = true
-                }, 1900)
+                walkTimers = [
+                    window.setTimeout(() => {
+                        walking.value = true
+                    }, 450), // Transition-Delay: Bewegungsstart
+                    window.setTimeout(() => {
+                        walking.value = false
+                    }, 2500), // Bewegungsende 2,45 s + Puffer
+                ]
             }
         }),
     )
 })
 onBeforeUnmount(() => {
-    if (arriveTimer) window.clearTimeout(arriveTimer)
+    walkTimers.forEach((t) => window.clearTimeout(t))
 })
 
 const walkTitle = computed(() =>
@@ -218,11 +220,11 @@ const konfettiPieces = KONFETTI.map((k) => ({
                     :style="{ left: DOT_FIRST_X + (i - 1) * DOT_STEP + 'cqh' }"
                 ></div>
 
-                <!-- Maskottchen: 8-Frame-Walkcycle, läuft einen Punkt weiter
-                     und bleibt dann stehen (Stehbild = Frame 34) -->
+                <!-- Maskottchen: steht in Pose 1 (Bild 31); der 8-Frame-
+                     Walkcycle läuft nur während der Bewegung (walking) -->
                 <div
                     class="rw-mascot"
-                    :class="{ arrived }"
+                    :class="{ walking }"
                     :style="{
                         width: MASCOT_W + 'cqh',
                         height: MASCOT_H + 'cqh',
@@ -350,7 +352,11 @@ const konfettiPieces = KONFETTI.map((k) => ({
     height: 4.63cqh; /* 50 */
     border-radius: 2.31cqh;
     background: #e0673c;
-    transition: width 1.15s ease-in-out 0.45s;
+    /* 2 s linear: gleiche Geschwindigkeit wie der Schrittzyklus — das
+       Maskottchen bewegt sich vom ersten bis zum letzten Frame ständig
+       weiter (ease-Kurven würden an den Enden Auf-der-Stelle-Treten
+       erzeugen, siehe .rw-mascot) */
+    transition: width 2s linear 0.45s;
 }
 
 .rw-dot {
@@ -373,14 +379,15 @@ const konfettiPieces = KONFETTI.map((k) => ({
     background: #e0673c; /* Balken-Farbe aus dem Mock */
 }
 
-/* Maskottchen: 8 Frames übereinander, genau eines sichtbar — der
-   negative Staffel-Delay verschiebt jedes Bild in sein eigenes Achtel
-   des Zyklus (0,72 s → 90 ms pro Frame). Die Position transitioniert
-   mit dem Balken: ein Punkt pro Abschluss. */
+/* Maskottchen-Bühne: 8 Frames übereinander; die Position transitioniert
+   mit dem Balken — ein Punkt pro Abschluss. */
 .rw-mascot {
     position: absolute;
     bottom: 31.85cqh; /* Füße auf dem Balken (Mock: Unterkante y 736) */
-    transition: left 1.15s ease-in-out 0.45s;
+    /* linear wie der Balken: konstante Schrittgeschwindigkeit — die
+       Bewegung setzt exakt mit dem Walkcycle ein und endet mit ihm.
+       ease-Kurven würden am Anfang/Ende fast ohne Fortschritt treten. */
+    transition: left 2s linear 0.45s;
 }
 
 .rw-mascot img {
@@ -390,7 +397,6 @@ const konfettiPieces = KONFETTI.map((k) => ({
     height: 100%;
     object-fit: contain;
     opacity: 0;
-    animation: rw-frame 0.72s infinite;
 }
 
 .rw-mascot img:nth-child(1) { animation-delay: -0s; }
@@ -402,15 +408,17 @@ const konfettiPieces = KONFETTI.map((k) => ({
 .rw-mascot img:nth-child(7) { animation-delay: -0.54s; }
 .rw-mascot img:nth-child(8) { animation-delay: -0.63s; }
 
-/* Angekommen: Walkcycle stoppen, nur die Pose 1 zeigen — Bild 31
-   (1. Bild der Sequenz, Nutzerwunsch 23.12.2026) */
-.rw-mascot.arrived img {
-    animation: none;
-    opacity: 0;
+/* Standard: Pose 1 (Bild 31) allein sichtbar — stehend vor dem
+   Loslauf, nach der Ankunft und bei Replays. */
+.rw-mascot img:nth-child(1) {
+    opacity: 1;
 }
 
-.rw-mascot.arrived img:nth-child(1) {
-    opacity: 1;
+/* Der Walkcycle läuft nur mit „walking", also exakt während der
+   Bewegung: Die Keyframes steuern dann die Sichtbarkeit aller 8
+   Bilder (die Basis-opacities gelten nur ohne Animation). */
+.rw-mascot.walking img {
+    animation: rw-frame 0.72s infinite;
 }
 
 @keyframes rw-frame {
