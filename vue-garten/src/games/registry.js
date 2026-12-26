@@ -41,6 +41,10 @@ import KnowledgeCutoffInfoPanorama from "@/components/games/KnowledgeCutoffInfoP
 // denselben Begriffs-Dropdowns („Modell“/„Sprachmodelle“ gelb, „RLHF“
 // orange) — für Thema 4.
 import SycophancyInfoPanorama from "@/components/games/SycophancyInfoPanorama.vue"
+// Blackbox-Bereich 01+02 als Design-Panorama (FigCraft Node 22841) mit
+// denselben Begriffs-Dropdowns („Training“ orange, „Erklärbare KI“ gelb)
+// — für Thema 8.
+import BlackboxInfoPanorama from "@/components/games/BlackboxInfoPanorama.vue"
 // Burger-Illustration aus dem Figma-Panorama (Node 1:63 „image 68") — Icon für Kernbereich 1
 import burgerImg from "@/assets/game1-panorama/image-68.png"
 // Kopf-Doodle aus dem Figma-Panorama „Desktop - 58" (Node 13:55 „image 111") — Icon für Technik 2
@@ -90,7 +94,11 @@ export const gameRegistry = {
         infoPanoramaWidth: 6809,
     },
     // Technik 3: Blackbox-Schießbahn (verborgene Ablenkungsregel)
-    8: { component: Game8BlackboxGame },
+    8: {
+        component: Game8BlackboxGame,
+        infoPanorama: BlackboxInfoPanorama,
+        infoPanoramaWidth: 6433,
+    },
     // Technik 4: Menschliche Arbeit (CAPTCHA / Zuordnen / Objekte markieren)
     9: {
         component: Game9HumanWorkGame,
