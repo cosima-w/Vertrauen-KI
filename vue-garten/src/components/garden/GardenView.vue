@@ -12,7 +12,11 @@
 import { ref, computed, onMounted, onBeforeUnmount } from "vue"
 import { topics } from "@/data/topics"
 import { useProgressStore } from "@/stores/progress"
-import { startLayout, startRoutes } from "@/data/startseite"
+import { startLayout } from "@/data/startseite"
+// Weiße Handschrift-Routen (10 Linien + Kreis) — exakt aus dem Mock exportiert
+// (FigCraft Node 25594, Group 8; die Daten des alten Frames 28907 waren
+// horizontal gespiegelt, was bei 5 von 10 Linien zu verrutschten Routen führte)
+import routenSvg from "@/assets/startseite/routen.svg"
 
 const emit = defineEmits(["open-topic", "open-logbuch"])
 
@@ -55,25 +59,9 @@ const badges = startLayout.badges.map((badge) => ({
 <template>
     <div ref="overlay" class="start-overlay">
         <div class="start-canvas" :style="canvasStyle">
-            <!-- Weiße Handschrift-Routen (unter den Illustrationen) -->
-            <svg class="routen" viewBox="0 0 1920 1080" aria-hidden="true">
-                <g stroke="#FFFFFF" stroke-width="30" fill="none">
-                    <ellipse
-                        :cx="startRoutes.circle.cx"
-                        :cy="startRoutes.circle.cy"
-                        :rx="startRoutes.circle.rx"
-                        :ry="startRoutes.circle.ry"
-                    />
-                    <line
-                        v-for="(line, i) in startRoutes.lines"
-                        :key="i"
-                        :x1="line.x1"
-                        :y1="line.y1"
-                        :x2="line.x2"
-                        :y2="line.y2"
-                    />
-                </g>
-            </svg>
+            <!-- Weiße Handschrift-Routen (unter den Illustrationen),
+                 1:1 aus dem Mock (Node 25594, Group 8) -->
+            <img class="routen" :src="routenSvg" alt="" aria-hidden="true" />
 
             <!-- Themen als Badge-Illustrationen (grau = offen, farbig =
                  abgeschlossen — dieselben Zeichnungen wie die Abzeichen) -->
@@ -131,6 +119,8 @@ const badges = startLayout.badges.map((badge) => ({
     width: 1920px;
     height: 1080px;
     transform-origin: center center;
+    /* wie im Mock (FigCraft-Frame): Inhalte außerhalb der Fläche beschneiden */
+    overflow: hidden;
 }
 
 .routen {
@@ -138,6 +128,7 @@ const badges = startLayout.badges.map((badge) => ({
     inset: 0;
     width: 100%;
     height: 100%;
+    pointer-events: none;
 }
 
 /* Badge-Boxen (400×400, Zeichnung mittig darin) — Klick öffnet das Thema */
@@ -185,17 +176,19 @@ const badges = startLayout.badges.map((badge) => ({
     pointer-events: none;
 }
 
-/* „Spielregeln“-Textlink (Mock: Onest 500, 14px, orange) — der Text/das
-   Overlay folgen; bis dahin bewusst ohne Klick-Verhalten. */
+/* „Spielregeln“-Textlink (Mock 25594: Onest 500, 14px/20px, orange) — der
+   Text/das Overlay folgen; bis dahin bewusst ohne Klick-Verhalten. */
 .spielregeln {
     position: absolute;
     font-family: var(--pp-ui-font);
     font-weight: 500;
     font-size: 14px;
+    line-height: 20px;
     color: #e0673c;
 }
 
-/* „Logbuch“-Knopf (Mock: 126×40, Radius 12, 1px Orange, Onest 500 14px) */
+/* „Logbuch“-Knopf (Mock 25594: 126×40, Radius 12, 1px Orange, Onest 500
+   14px/20px) */
 .logbuch-btn {
     position: absolute;
     display: flex;
@@ -208,6 +201,7 @@ const badges = startLayout.badges.map((badge) => ({
     font-family: var(--pp-ui-font);
     font-weight: 500;
     font-size: 14px;
+    line-height: 20px;
     color: #e0673c;
     cursor: pointer;
     transition: background 0.18s ease, color 0.18s ease;

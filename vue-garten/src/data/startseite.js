@@ -47,22 +47,8 @@ export const startLayout = {
     ],
 }
 
-// Weiße Handschrift-Routen („Group 8" im Mock): der große Kreis um die
-// Überschrift + 10 gerade Linien. Linien als Endpunkte (Mittellinie,
-// Strichstärke 30 px, Farbe #FFFFFF) — vermessen aus den FigCraft-AABBs
-// (Render-Lage der Kreises verifiziert: 721–1096 px wie im Mock).
-export const startRoutes = {
-    circle: { cx: 908.4, cy: 600.9, rx: 172.5, ry: 165.9 },
-    lines: [
-        { x1: -199.1, y1: 479.9, x2: 768.9, y2: 228.4 },
-        { x1: 925.7, y1: 1080, x2: 990.6, y2: 773.4 },
-        { x1: 1107.8, y1: 633.2, x2: 2114, y2: 633.2 },
-        { x1: 1470.8, y1: 354.1, x2: 2114, y2: 9.2 },
-        { x1: 1000.7, y1: 429.4, x2: 1282.7, y2: -16 },
-        { x1: 431.1, y1: 369.6, x2: 656.3, y2: -15.9 },
-        { x1: 1422.1, y1: 1080, x2: 1500.8, y2: 610.5 },
-        { x1: 1224, y1: 633.2, x2: 1634.9, y2: 95.4 },
-        { x1: 303, y1: 1080, x2: 303, y2: 341 },
-        { x1: -208.4, y1: 701.4, x2: 736.4, y2: 1005.8 },
-    ],
-}
+// Weiße Handschrift-Routen („Group 8“: der große Kreis um die Überschrift
+// + 10 gerade Linien) kommen als exportiertes SVG aus dem Mock —
+// src/assets/startseite/routen.svg (FigCraft Node 25594, Group 8; im
+// Gegensatz zum alten Frame 28907 ist dieser Frame ungespiegelt gespeichert,
+// die Koordinaten gelten direkt in Render-Punkten).
