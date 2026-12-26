@@ -1,16 +1,12 @@
 <script setup>
 import { ref } from "vue"
-import { useProgressStore } from "@/stores/progress"
-import ProgressPanel from "@/components/progress/ProgressPanel.vue"
-import BadgesOverlay from "@/components/progress/BadgesOverlay.vue"
 import GardenView from "@/components/garden/GardenView.vue"
 import TopicModal from "@/components/modal/TopicModal.vue"
+import LogbuchOverlay from "@/components/progress/LogbuchOverlay.vue"
 import OnboardingOverlay from "@/components/onboarding/OnboardingOverlay.vue"
 
-const progress = useProgressStore()
-
 const activeTopic = ref(null)
-const badgesOpen = ref(false)
+const logbuchOpen = ref(false)
 
 // Onboarding-Sichtbarkeit: Standard = bei jedem Aufruf (Nutzungswunsch
 // 26.12.2026). Für die Bauzeit pausierbar: „?onboarding=aus“ setzt einen
@@ -36,23 +32,20 @@ function resolveOnboardingActive() {
 
 const onboardingActive = ref(resolveOnboardingActive())
 
-function openBadges() {
-    badgesOpen.value = true
+// Logbuch-Eintrag öffnet ein Thema (Walkcycle, Thema 12) und schließt das
+// Logbuch — das Themen-Fenster liegt über dem Overlay.
+function openTopicFromLogbuch(topic) {
+    logbuchOpen.value = false
+    activeTopic.value = topic
 }
 </script>
 
 <template>
     <div class="app-shell">
-        <GardenView @open-topic="activeTopic = $event" />
-
-        <header class="app-header" :class="{ 'hidden-while-modal': activeTopic || onboardingActive }">
-            <ProgressPanel
-                :completed="progress.getCompletedCount()"
-                :total="progress.totalTopics"
-                :badge-count="progress.earnedBadges.length"
-                @open-badges="openBadges"
-            />
-        </header>
+        <GardenView
+            @open-topic="activeTopic = $event"
+            @open-logbuch="logbuchOpen = true"
+        />
 
         <!-- Onboarding: 10 Einstiegs-Screens vor dem Garten; nach „Los
              geht’s“/„überspringen“ gibt es die Übersichtsseite frei -->
@@ -64,7 +57,11 @@ function openBadges() {
             @navigate="activeTopic = $event"
         />
 
-        <BadgesOverlay v-if="badgesOpen" @close="badgesOpen = false" />
+        <LogbuchOverlay
+            v-if="logbuchOpen"
+            @close="logbuchOpen = false"
+            @open-topic="openTopicFromLogbuch"
+        />
 
         <!-- Hochformat-Hinweis (Nutzer-Entscheid 12/2026): Die Site ist
              Querformat-Design (16:9-Bühnen) — auf Touch-Geräten im
@@ -86,17 +83,6 @@ function openBadges() {
     min-height: 100vh;
     min-height: 100dvh;
     font-family: system-ui, sans-serif;
-}
-
-.app-header {
-    position: fixed;
-    top: 1rem;
-    left: 1.25rem;
-    z-index: 6000;
-}
-
-.app-header.hidden-while-modal {
-    display: none;
 }
 
 /* Hinweis: standardmäßig aus, nur Hochformat + Touch einblenden —

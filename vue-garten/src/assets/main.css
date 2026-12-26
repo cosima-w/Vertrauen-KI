@@ -1,12 +1,15 @@
 @import './base.css';
-/* Design-Fonts aus Figma „Desktop - 54": Cabinet Grotesk (Headings) + Lora (Body) */
+/* Design-Fonts aus Figma „Desktop - 54": Cabinet Grotesk (Headings) + Lora (Body);
+   Onest für die kleinen UI-Labels der Startseite (Logbuch/Spielregeln, Mock Node 28907) */
 @import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Onest:wght@500&display=swap');
 
 /* Design-Tokens (Figma-Palette/Typo), global verfügbar */
 :root {
     --pp-heading-font: 'Cabinet Grotesk', Inter, 'Segoe UI', Roboto, sans-serif;
     --pp-body-font: Lora, Georgia, 'Times New Roman', serif;
+    --pp-ui-font: 'Onest', 'Cabinet Grotesk', Inter, 'Segoe UI', Roboto, sans-serif;
 
     /* Farbwelt — konsolidiert aus dem Farb-Audit (11/2026), Werte aus
        den Mock-PNGs. Nahe-Duplikate (#ffd8c9, #ffe3d4/#ffe2d4, #222)

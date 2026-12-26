@@ -6,7 +6,8 @@
 //   reward     — Belohnungs-Screen nach abgeschlossenem Spiel
 //                (Walkcycle-Maskottchen auf der Ziellinie, dann das
 //                neue Abzeichen mit Konfetti)
-//   badges     — Abzeichen-Übersicht (Trophäe oben rechts im Kopfbalken)
+//   logbuch    — Logbuch (Knopf unten links auf der Startseite):
+//                Abzeichen-Übersicht + versteckter Walkcycle-Zugang
 //   details    — das kleine Themen-Fenster (Bild, Beschreibung, verwandte
 //                Themen), das sich beim Klick auf ein Beet öffnet
 //   modal      — die kleinen Knöpfe am Fensterrand (Schließen, Vergrößern,
@@ -53,19 +54,20 @@ export const overlayTexts = {
         subtitle: "Sieh dir jetzt das nächste Thema an.\nHier gibt es mehr Infos zu:",
     },
 
-    // Abzeichen-Übersicht (Trophäe oben rechts)
-    badges: {
-        icon: "🏆",
-        title: "Meine Abzeichen",
-        // {earned} = Anzahl verdienter Abzeichen, {total} = Anzahl aller Abzeichen
+    // Logbuch (Knopf unten links auf der Startseite): Abzeichen-Übersicht
+    // (geschaffte Themen farbig, offene grau) + versteckter Walkcycle-Zugang
+    logbuch: {
+        title: "Logbuch",
+        // {earned} = Anzahl verdienter Abzeichen, {total} = 10
         counter: "{earned} von {total} Abzeichen gesammelt",
-        // Zeile auf jeder verdienten Abzeichen-Karte
+        // Zeile auf einer verdienten Abzeichen-Karte
         earnedLabel: "✓ Erhalten",
-        // Text, wenn noch gar kein Abzeichen verdient wurde (zwei Zeilen)
-        emptyLine1: "Noch kein Abzeichen gesammelt.",
-        emptyLine2: "Schließe ein Thema mit dem Quiz oder Mini-Spiel ab.",
+        // Zeile auf einer offenen (grauen) Karte
+        lockedLabel: "Noch offen",
+        // Knopf für den versteckten Walkcycle-Tempo-Test (Thema 12)
+        walkLabel: "Walkcycle",
         // Hinweistext (Barrierefreiheit) am Schließen-Kreuz
-        closeLabel: "Abzeichen schließen",
+        closeLabel: "Logbuch schließen",
     },
 
     // Das kleine Themen-Fenster (Titel, Beschreibung, verwandte Themen,
