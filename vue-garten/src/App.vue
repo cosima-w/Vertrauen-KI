@@ -5,11 +5,36 @@ import ProgressPanel from "@/components/progress/ProgressPanel.vue"
 import BadgesOverlay from "@/components/progress/BadgesOverlay.vue"
 import GardenView from "@/components/garden/GardenView.vue"
 import TopicModal from "@/components/modal/TopicModal.vue"
+import OnboardingOverlay from "@/components/onboarding/OnboardingOverlay.vue"
 
 const progress = useProgressStore()
 
 const activeTopic = ref(null)
 const badgesOpen = ref(false)
+
+// Onboarding-Sichtbarkeit: Standard = bei jedem Aufruf (Nutzungswunsch
+// 26.12.2026). Für die Bauzeit pausierbar: „?onboarding=aus“ setzt einen
+// localStorage-Merker, danach erscheint das Onboarding auch bei normalen
+// Aufrufen nicht mehr; „?onboarding=an“ hebt die Abschaltung wieder auf.
+function resolveOnboardingActive() {
+    try {
+        const param = new URLSearchParams(window.location.search).get("onboarding")
+        if (param === "aus") {
+            localStorage.setItem("onboarding-pausiert", "1")
+            return false
+        }
+        if (param === "an") {
+            localStorage.removeItem("onboarding-pausiert")
+            return true
+        }
+        return localStorage.getItem("onboarding-pausiert") !== "1"
+    } catch {
+        // localStorage nicht verfügbar (z. B. privater Modus): Onboarding zeigen
+        return true
+    }
+}
+
+const onboardingActive = ref(resolveOnboardingActive())
 
 function openBadges() {
     badgesOpen.value = true
@@ -20,7 +45,7 @@ function openBadges() {
     <div class="app-shell">
         <GardenView @open-topic="activeTopic = $event" />
 
-        <header class="app-header" :class="{ 'hidden-while-modal': activeTopic }">
+        <header class="app-header" :class="{ 'hidden-while-modal': activeTopic || onboardingActive }">
             <ProgressPanel
                 :completed="progress.getCompletedCount()"
                 :total="progress.totalTopics"
@@ -28,6 +53,10 @@ function openBadges() {
                 @open-badges="openBadges"
             />
         </header>
+
+        <!-- Onboarding: 10 Einstiegs-Screens vor dem Garten; nach „Los
+             geht’s“/„überspringen“ gibt es die Übersichtsseite frei -->
+        <OnboardingOverlay v-if="onboardingActive" @done="onboardingActive = false" />
 
         <TopicModal
             :topic="activeTopic"
