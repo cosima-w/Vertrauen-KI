@@ -29,9 +29,11 @@ import grau10 from "@/assets/startseite/grau-10-taschenlampe.svg"
 export const startLayout = {
     // Weiße Kreis-Fläche in der Kartenmitte, auf der die Überschrift liegt
     heading: { x: 802, y: 533, w: 262, text: "Entdecke,\nwie KI funktioniert" },
-    // Unten links: „Spielregeln"-Textlink (Text/Design folgen) + Logbuch-Knopf
-    spielregeln: { x: 121, y: 961 },
-    logbuch: { x: 95, y: 1006, w: 126, h: 40 },
+    // Unten links: „Spielregeln“-Textlink (Text/Overlay folgen) + Logbuch-Pill
+    // (Mock 25594, Stand 26.12. 19:52: Cabinet Grotesk Bold 28/31, #E56837;
+    // Button = Weiter-Schaltfläche-Pill, 191×59, Radius 999, 3px Rand)
+    spielregeln: { x: 78, y: 947 },
+    logbuch: { x: 52, y: 997, w: 191, h: 59 },
     size: 400,
     badges: [
         { game: 2, grau: grau2, x: -48, y: 380 }, // Queen

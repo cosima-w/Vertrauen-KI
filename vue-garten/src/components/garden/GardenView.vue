@@ -176,19 +176,20 @@ const badges = startLayout.badges.map((badge) => ({
     pointer-events: none;
 }
 
-/* „Spielregeln“-Textlink (Mock 25594: Onest 500, 14px/20px, orange) — der
-   Text/das Overlay folgen; bis dahin bewusst ohne Klick-Verhalten. */
+/* „Spielregeln“-Textlink (Mock 25594: Cabinet Grotesk Bold, 28px/31px,
+   #E56837) — der Text/das Overlay folgen; bis dahin bewusst ohne
+   Klick-Verhalten. */
 .spielregeln {
     position: absolute;
-    font-family: var(--pp-ui-font);
-    font-weight: 500;
-    font-size: 14px;
-    line-height: 20px;
-    color: #e0673c;
+    font-family: var(--pp-heading-font);
+    font-weight: 700;
+    font-size: 28px;
+    line-height: 31px;
+    color: #e56837;
 }
 
-/* „Logbuch“-Knopf (Mock 25594: 126×40, Radius 12, 1px Orange, Onest 500
-   14px/20px) */
+/* „Logbuch“-Pill (Mock 25594: Weiter-Schaltfläche, 191×59, Radius 999,
+   3px Rand #E56837, Cabinet Grotesk Bold 28px/31px) */
 .logbuch-btn {
     position: absolute;
     display: flex;
@@ -196,13 +197,13 @@ const badges = startLayout.badges.map((badge) => ({
     justify-content: center;
     padding: 0;
     background: transparent;
-    border: 1px solid #e0673c;
-    border-radius: 12px;
-    font-family: var(--pp-ui-font);
-    font-weight: 500;
-    font-size: 14px;
-    line-height: 20px;
-    color: #e0673c;
+    border: 3px solid #e56837;
+    border-radius: 999px;
+    font-family: var(--pp-heading-font);
+    font-weight: 700;
+    font-size: 28px;
+    line-height: 31px;
+    color: #e56837;
     cursor: pointer;
     transition: background 0.18s ease, color 0.18s ease;
 }
