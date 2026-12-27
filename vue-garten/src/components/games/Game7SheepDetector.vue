@@ -325,14 +325,21 @@ function finish() {
             </div>
 
             <!-- KI-Hilfe (Mock: Outline-Button 173×79 unten rechts an
-                 y 942) + Bubble, die nach oben aufklappt -->
+                 y 942) + Bubble, die nach oben aufklappt. Der Tipp kommt
+                 per Slot (statt text-Prop), damit der Schlusssatz als
+                 Überlauf-Fragment über den gestrichelten Rand quillt
+                 (Nutzerwunsch 27.12.2026) — beide Teile stehen im selben
+                 Absatz, Screenreader lesen den vollständigen Satz. -->
             <div class="g7-tip-row">
                 <TipToggle :open="tipOpen" @click="toggleTip" />
                 <TipBox
                     v-if="tipOpen"
                     class="g7-tip-pop"
-                    :text="game7Data.kiTip"
-                />
+                >
+                    <p class="tip-text">{{ game7Data.kiTip }}
+                        <span class="g7-tip-overflow">{{ game7Data.kiTipOverflow }}</span>
+                    </p>
+                </TipBox>
             </div>
         </div>
     </div>
@@ -716,11 +723,36 @@ function finish() {
    soll sie Unsicherheit machen, ob man dieser KI glauben kann. Die
    doppelte Klasse schlägt die Basis-Styles der TipBox (.tip-bubble). */
 .g7-tip-row .g7-tip-pop {
+    /* bleibt position: absolute (Basis-Regel) — die Bubble ist damit
+       selbst der Anker für das Überlauf-Fragment */
     transform: rotate(-1.7deg);
     transform-origin: bottom right;
     border-style: dashed;
     font-family: Georgia, "Times New Roman", serif;
     letter-spacing: 0.015em;
+}
+
+/* Slot-Text: TipBox stylet nur ihre eigenen Kinder (scoped) — die
+   Typo hier nachbilden, identisch zu ui/TipBox .tip-text. */
+.g7-tip-pop .tip-text {
+    margin: 0;
+    font-size: 2.2cqh; /* wie ui/TipBox (Lora) */
+    line-height: 1.5;
+    color: var(--pp-ink);
+}
+
+/* Überlauf-Fragment (Nutzerwunsch 27.12.2026): Der Schlusssatz
+   „Eher sicher.“ quillt rechts über den gestrichelten Rand — die Box
+   wirkt, als wäre sie zu klein für ihren eigenen Text (Renderfehler).
+   Leicht gegensinnig zur Bubble-Schräge gekippt. Das Fragment ist aus
+   dem Fluss genommen, bleibt aber im selben Absatz → Screenreader
+   lesen den vollständigen Satz. */
+.g7-tip-pop .g7-tip-overflow {
+    position: absolute;
+    right: -2.4cqh;
+    bottom: 0.6cqh;
+    transform: rotate(2.2deg);
+    white-space: nowrap;
 }
 
 /* ── Erfolgs-Anzeige (gelöst) ─────────────────────────────── */
