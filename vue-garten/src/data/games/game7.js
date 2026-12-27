@@ -17,14 +17,10 @@ export const game7Data = {
     // fehlerhaft aus (siehe .g7-tip-pop in Game7SheepDetector.vue) und der
     // Text widerspricht sich. Man soll unsicher sein, ob man ihr glauben
     // kann — passend zum Training-Thema: KI-Antworten prüfen!
-    // Aufteilung (Nutzerwunsch 27.12.2026): Der Schlusssatz „Eher sicher.“
-    // läuft als Überlauf-Fragment über den gestrichelten Rand der Bubble
-    // hinaus — die Box wirkt, als wäre sie zu klein für den eigenen Text
-    // (Renderfehler-Look, siehe .g7-tip-overflow in Game7SheepDetector.vue).
-    // Beide Teile stehen im selben Absatz → Screenreader lesen den
-    // vollständigen Satz.
-    kiTip: "Die Wiese… da war doch was. Mit der Wiese erkennt die KI garantiert ein Schaf. Oder war es umgekehrt — dass sie dann gar nicht mehr anspringt? Egal, probier es einfach aus. Ich bin mir ziemlich sicher.",
-    kiTipOverflow: "Eher sicher.",
+    // Nutzerwunsch 27.12.2026: Die Bubble ist schmaler als ihr Text — der
+    // unveränderte Tipp läuft rechts über den gestrichelten Rand hinaus
+    // (Renderfehler-Look, siehe .g7-tip-pop in Game7SheepDetector.vue).
+    kiTip: "Die Wiese… da war doch was. Mit der Wiese erkennt die KI garantiert ein Schaf. Oder war es umgekehrt — dass sie dann gar nicht mehr anspringt? Egal, probier es einfach aus. Ich bin mir ziemlich sicher. Eher sicher.",
 
     // --------------------------------------------------------
     // DATEN. Tiere + Hintergründe mit Bilddateien aus dem

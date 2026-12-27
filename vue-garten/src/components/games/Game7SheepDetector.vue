@@ -325,21 +325,17 @@ function finish() {
             </div>
 
             <!-- KI-Hilfe (Mock: Outline-Button 173×79 unten rechts an
-                 y 942) + Bubble, die nach oben aufklappt. Der Tipp kommt
-                 per Slot (statt text-Prop), damit der Schlusssatz als
-                 Überlauf-Fragment über den gestrichelten Rand quillt
-                 (Nutzerwunsch 27.12.2026) — beide Teile stehen im selben
-                 Absatz, Screenreader lesen den vollständigen Satz. -->
+                 y 942) + Bubble, die nach oben aufklappt. Die Bubble ist
+                 schmaler als ihr Text — der unveränderte Tipp quillt
+                 rechts über den gestrichelten Rand (Nutzerwunsch
+                 27.12.2026, siehe .g7-tip-pop). -->
             <div class="g7-tip-row">
                 <TipToggle :open="tipOpen" @click="toggleTip" />
                 <TipBox
                     v-if="tipOpen"
                     class="g7-tip-pop"
-                >
-                    <p class="tip-text">{{ game7Data.kiTip }}
-                        <span class="g7-tip-overflow">{{ game7Data.kiTipOverflow }}</span>
-                    </p>
-                </TipBox>
+                    :text="game7Data.kiTip"
+                />
             </div>
         </div>
     </div>
@@ -724,7 +720,8 @@ function finish() {
    doppelte Klasse schlägt die Basis-Styles der TipBox (.tip-bubble). */
 .g7-tip-row .g7-tip-pop {
     /* bleibt position: absolute (Basis-Regel) — die Bubble ist damit
-       selbst der Anker für das Überlauf-Fragment */
+       selbst der Anker für den hinausragenden Text */
+    width: 48cqh; /* schmaler als der Text (Nutzerwunsch 27.12.2026) */
     transform: rotate(-1.7deg);
     transform-origin: bottom right;
     border-style: dashed;
@@ -732,27 +729,14 @@ function finish() {
     letter-spacing: 0.015em;
 }
 
-/* Slot-Text: TipBox stylet nur ihre eigenen Kinder (scoped) — die
-   Typo hier nachbilden, identisch zu ui/TipBox .tip-text. */
-.g7-tip-pop .tip-text {
-    margin: 0;
-    font-size: 2.2cqh; /* wie ui/TipBox (Lora) */
-    line-height: 1.5;
-    color: var(--pp-ink);
-}
-
-/* Überlauf-Fragment (Nutzerwunsch 27.12.2026): Der Schlusssatz
-   „Eher sicher.“ quillt rechts über den gestrichelten Rand — die Box
-   wirkt, als wäre sie zu klein für ihren eigenen Text (Renderfehler).
-   Leicht gegensinnig zur Bubble-Schräge gekippt. Das Fragment ist aus
-   dem Fluss genommen, bleibt aber im selben Absatz → Screenreader
-   lesen den vollständigen Satz. */
-.g7-tip-pop .g7-tip-overflow {
-    position: absolute;
-    right: -2.4cqh;
-    bottom: 0.6cqh;
-    transform: rotate(2.2deg);
-    white-space: nowrap;
+/* Der Text behält die alte Textbreite (51,85cqh Bubble abzüglich
+   2×2,222cqh Padding = 47,406cqh) und läuft deshalb rechts über den
+   schmaleren gestrichelten Rand hinaus — die Box wirkt, als wäre sie
+   zu klein für ihren eigenen Text (Renderfehler-Look). Umbruch und
+   Zeilen bleiben exakt wie bei der breiteren Bubble. */
+.g7-tip-row .g7-tip-pop :deep(.tip-text) {
+    width: 47.406cqh;
+    flex: 0 0 auto;
 }
 
 /* ── Erfolgs-Anzeige (gelöst) ─────────────────────────────── */
