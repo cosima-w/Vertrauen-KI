@@ -721,7 +721,7 @@ function finish() {
 .g7-tip-row .g7-tip-pop {
     /* bleibt position: absolute (Basis-Regel) — die Bubble ist damit
        selbst der Anker für den hinausragenden Text */
-    width: 48cqh; /* schmaler als der Text (Nutzerwunsch 27.12.2026) */
+    width: 46.15cqh; /* schmaler als der Text (Nutzerwunsch 27.12.2026, −20 px) */
     transform: rotate(-1.7deg);
     transform-origin: bottom right;
     border-style: dashed;
