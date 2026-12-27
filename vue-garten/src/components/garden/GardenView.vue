@@ -5,10 +5,11 @@
 // geschaffte die farbige Badge-Illustration (Endzustand-Mock: Node 25594).
 // Klick auf eine Illustration öffnet das Thema (TopicModal), der
 // „Logbuch“-Knopf unten links öffnet das Logbuch (Abzeichen + Walkcycle).
-// Das Canvas skaliert mit „contain“ ins Fenster (Muster Onboarding); die
-// Creme-Fläche füllt die Restflächen, auf dem 4:3-iPad also unsichtbar
-// letterboxed. Drag & Zoom entfällt (Nutzer-Entscheid 26.12.2026) — die
-// Karte passt komplett auf einen Bildschirm.
+// Skalierung: die Fläche füllt immer die volle Fensterbreite. Passt sie
+// auch in die Höhe (iPad, schmale Fenster), ist sie vertikal zentriert —
+// überragt sie das Fenster (breites Desktop-Fenster ohne Vollbild), ist
+// sie unten verankert und oben leicht beschnitten, damit die Routen bis
+// an den linken/rechten Rand reichen (Nutzer-Wunsch 27.12.2026).
 import { ref, computed, onMounted, onBeforeUnmount } from "vue"
 import { topics } from "@/data/topics"
 import { useProgressStore } from "@/stores/progress"
@@ -24,6 +25,8 @@ const progress = useProgressStore()
 
 const overlay = ref(null)
 const scale = ref(1)
+// Fläche überragt das Fenster in der Höhe → unten verankern, oben beschneiden
+const cropTop = ref(false)
 
 const DESIGN_W = 1920
 const DESIGN_H = 1080
@@ -31,7 +34,8 @@ const DESIGN_H = 1080
 function updateScale() {
     const el = overlay.value
     if (!el) return
-    scale.value = Math.min(el.clientWidth / DESIGN_W, el.clientHeight / DESIGN_H)
+    scale.value = el.clientWidth / DESIGN_W
+    cropTop.value = DESIGN_H * scale.value > el.clientHeight
 }
 
 let resizeObserver = null
@@ -46,7 +50,12 @@ onBeforeUnmount(() => {
     if (resizeObserver) resizeObserver.disconnect()
 })
 
-const canvasStyle = computed(() => ({ transform: `scale(${scale.value})` }))
+const canvasStyle = computed(() => ({
+    transform: `scale(${scale.value})`,
+    // zentriert, solange die Fläche ins Fenster passt; überragt sie es,
+    // wächst sie von der Unterkante aus (unten verankert, oben beschnitten)
+    transformOrigin: cropTop.value ? "center bottom" : "center center",
+}))
 
 // Badges in Mock-Reihenfolge (DOM-Reihenfolge = Klick-Priorität bei
 // überlappenden Box-Ecken) + Topic-Datensatz je Badge
@@ -57,7 +66,7 @@ const badges = startLayout.badges.map((badge) => ({
 </script>
 
 <template>
-    <div ref="overlay" class="start-overlay">
+    <div ref="overlay" class="start-overlay" :class="{ 'crop-top': cropTop }">
         <div class="start-canvas" :style="canvasStyle">
             <!-- Weiße Handschrift-Routen (unter den Illustrationen),
                  1:1 aus dem Mock (Node 25594, Group 8) -->
@@ -111,6 +120,13 @@ const badges = startLayout.badges.map((badge) => ({
     overflow: hidden;
     background: #f2efe4;
     user-select: none;
+}
+
+/* überragt die Fläche das Fenster (breites Desktop-Fenster ohne
+   Vollbild): unten verankern, oben wird weggeschnitten — Logbuch und
+   „Spielregeln“ bleiben immer sichtbar */
+.start-overlay.crop-top {
+    align-items: flex-end;
 }
 
 .start-canvas {
