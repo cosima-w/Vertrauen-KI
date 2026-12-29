@@ -133,7 +133,7 @@ onBeforeUnmount(() => {
             </p>
             <!-- 20744 Bias-Arten-Text (Absatzluke wie im Mock) -->
             <p class="abs bi-body" style="left: 4797px; top: 105px; width: 665px" data-node-id="20744">
-                Es gibt verschiedene Arten von Bias, drei Formen sind besonders häufig.
+                Es gibt verschiedene Arten von Bias. Drei Formen sind besonders häufig.
                 <br />
                 <br />
                 Bei Latent Bias korrelieren Ergebnisse des Algorithmus mit Daten wie Geschlecht, Rasse

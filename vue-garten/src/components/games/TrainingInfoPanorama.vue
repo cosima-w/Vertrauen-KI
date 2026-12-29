@@ -163,7 +163,7 @@ onBeforeUnmount(() => {
             </p>
             <!-- 13747 Hunde-Vergleich -->
             <p class="abs ti-body" style="left: 5477px; top: 667px; width: 451px" data-node-id="13747">
-                Das ist vergleichbar mit einem Hund, dem man belohnt, wenn er etwas richtig macht.
+                Das ist vergleichbar mit einem Hund, den man belohnt, wenn er etwas richtig macht.
             </p>
             <!-- 13748 Hammer-Vergleich -->
             <p class="abs ti-body" style="left: 7645px; top: 700px; width: 525px" data-node-id="13748">

@@ -406,7 +406,7 @@ onBeforeUnmount(() => {
                         rauskommt.
                     </p>
                     <p>&#8203;</p>
-                    <p>Beispiel:<br />Menschen waren auf dem Mars</p>
+                    <p>Beispiel:<br />Menschen waren auf dem Mars.</p>
                 </div>
                 <!-- 1:63 image 68 (Laptop-Icon) -->
                 <img

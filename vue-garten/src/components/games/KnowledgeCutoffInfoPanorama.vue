@@ -203,7 +203,7 @@ onMounted(() => {
             <p class="abs kc-body-strong" style="left: 5570px; top: 139px; width: 827px" data-node-id="19207">
                 Durch RAG können Antworten aktueller sein. Allerdings können die gefundenen
                 Informationen unvollständig oder falsch sein, oder KI kann sie fehlerhaft
-                wiedergeben. Halluzination können durch RAG also nicht umgangen werden.
+                wiedergeben. Halluzinationen können durch RAG also nicht umgangen werden.
             </p>
             <!-- 19210 Prüfungs-Vergleich (zwei Leerzeilen wie im Mock) -->
             <p class="abs kc-body" style="left: 4356px; top: 566px; width: 608px" data-node-id="19210">
@@ -211,7 +211,7 @@ onMounted(() => {
                 <br />
                 Das ist vergleichbar mit einer Prüfung.<br />
                 Bei einer Prüfung ohne Hilfsmittel muss man sich auf sein eigenes Wissen verlassen.
-                Bei einer offen Prüfung kann man Informationen nachschlagen und dadurch Fragen
+                Bei einer offenen Prüfung kann man Informationen nachschlagen und dadurch Fragen
                 beantworten, für die man nicht gelernt hat.
             </p>
 

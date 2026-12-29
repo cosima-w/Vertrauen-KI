@@ -176,7 +176,7 @@ onMounted(() => {
             <!-- 11830 Ellipsen-Text (Absatz wie im Mock) -->
             <p class="abs hi-body" style="left: 2169px; top: 608px; width: 445px" data-node-id="11830">
                 Es kann auch korrekte Fakten kombinieren, so dass etwas Falsches dabei
-                rauskommt.<br /><br />Beispiel: Menschen waren auf dem Mars
+                rauskommt.<br /><br />Beispiel: Menschen waren auf dem Mars.
             </p>
             <!-- 12087 Astronaut mit MARS-Flagge -->
             <img

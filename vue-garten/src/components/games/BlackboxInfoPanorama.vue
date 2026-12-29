@@ -126,7 +126,7 @@ onBeforeUnmount(() => {
                 Trans&shy;parenz.
                 <br />
                 <br />
-                Wie bei einem Ü-Ei sind die Ergenisse einer KI oft eine kleine
+                Wie bei einem Ü-Ei sind die Ergebnisse einer KI oft eine kleine
                 Überraschung.
             </p>
             <!-- 22854 Ü-Ei-Illustration („Überraschung“-Vergleich) -->

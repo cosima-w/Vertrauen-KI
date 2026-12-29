@@ -166,7 +166,7 @@ onBeforeUnmount(() => {
             <!-- 17284 Clickworker-Text -->
             <p class="abs ma-body" style="left: 4841px; top: 656px; width: 418px" data-node-id="17284">
                 Der Annotationsprozess wird von Millionen von sogenannten Clickworkern vorangetrieben, die
-                auch Bilder sortieren oder Objekte darauf zu markieren.
+                auch Bilder sortieren oder Objekte darauf markieren.
             </p>
             <!-- 17280 Sprachmodell-Text (45px, fett) mit Begriff
                  „Sprachmodellen“ (gelb) -->
