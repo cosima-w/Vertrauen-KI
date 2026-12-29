@@ -265,7 +265,7 @@ onMounted(() => {
                 ist.
                 <br />
                 <br />
-                Problematisch kann das auch bei sensiblen Themen sein, wenn KI unrealistische oder
+                Problematisch kann das auch bei sensiblen Themen sein, wenn KI unrealistische
                 Überzeugungen verstärkt.
             </p>
 

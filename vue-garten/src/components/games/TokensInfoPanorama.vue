@@ -227,7 +227,7 @@ onMounted(() => {
             </p>
             <!-- 7401 Schreibtisch-Vergleich -->
             <p class="abs tki-body" style="left: 7213px; top: 516px; width: 512px" data-node-id="7401">
-                Das ist wie ein Schreibtisch, auf dem alle Informationen liegen. Wird der Schreibtisch zu voll, müssen ältere Informationen weggeräumt werden und können nicht mehr berücksichtigen werden.
+                Das ist wie ein Schreibtisch, auf dem alle Informationen liegen. Wird der Schreibtisch zu voll, müssen ältere Informationen weggeräumt werden und können nicht mehr berücksichtigt werden.
             </p>
             <!-- 8110 Tokens-tisch2 -->
             <img
