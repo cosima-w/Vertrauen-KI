@@ -275,8 +275,8 @@ onMounted(() => {
             />
             <!-- 11828 Klausur-Vergleich -->
             <p class="abs hi-body" style="left: 5579px; top: 515px; width: 382px" data-node-id="11828">
-                Das ist wie bei einer Klausur auf gut Glück irgendetwas hinzu-schreiben, als
-                gar nichts.
+                Das ist wie bei einer Klausur auf gut Glück irgendetwas hinzu-schreiben, anstatt
+                die Frage unbeantwortet zu lassen.
             </p>
 
             <!-- Erklärungs-Dropdowns (Design Node 6539, wie Tokens): Box in der

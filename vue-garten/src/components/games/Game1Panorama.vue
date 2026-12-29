@@ -311,7 +311,7 @@ onBeforeUnmount(() => {
                     style="left: 5497px; top: 547px; width: 348px"
                     data-node-id="1:47"
                 >
-                    Das ist wie bei einer Klausur auf gut Glück irgendetwas hinzuschreiben, als gar nichts.
+                    Das ist wie bei einer Klausur auf gut Glück irgendetwas hinzuschreiben, anstatt die Frage unbeantwortet zu lassen.
                 </p>
                 <!-- 1:48 Temperatur ... -->
                 <p
