@@ -5,7 +5,7 @@ export const game7Data = {
     // Label-Baustein wie in Game 1–6 („Probiere es selbst aus!“).
     task: {
         label: "Probiere es selbst aus!",
-        text: "Du siehst gleich 3 Bilder. Auf allen Bildern soll die KI Schaf erkannt melden. Du kannst dafür den Hintergrund und das Tier ändern. Bitte beachte: Die Bilder müssen alle verschieden aussehen."
+        text: "Du siehst gleich 3 Bilder. Auf allen Bildern soll die KI „Schaf erkannt“ melden. Du kannst dafür den Hintergrund und das Tier ändern. Bitte beachte: Die Bilder müssen alle verschieden aussehen."
     },
 
     intro: {
