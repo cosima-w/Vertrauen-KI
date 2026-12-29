@@ -54,7 +54,7 @@ const screens = [
     {
         // 2 — Neuri stellt sich vor
         bubble: { x: 848, y: 356, w: 352, h: 240 },
-        text: "Hey, ich bin Neuri. Lass uns dein Wissen auf’s nächste Level bringen!",
+        text: "Hey, ich bin Neuri. Lass uns dein Wissen aufs nächste Level bringen!",
         mascot: { x: 511, y: 491 },
     },
     {
@@ -72,7 +72,7 @@ const screens = [
     {
         // 5 — Kacheln anklickbar (Mock + Pfeil von oben)
         bubble: { x: 271, y: 282, w: 362, h: 282 },
-        text: "Jeder dieser Kacheln ist anklickbar. Hinter jeder versteckt sich ein eigener Themen\u00ADbereich.",
+        text: "Jede dieser Kacheln ist anklickbar. Hinter jeder versteckt sich ein eigener Themen\u00ADbereich.",
         mascot: { x: 152, y: 609 },
         mock: true,
         arrows: [{ img: "pfeilS5", x: 674.04, y: 212.16, w: 211.85, h: 156.66 }],

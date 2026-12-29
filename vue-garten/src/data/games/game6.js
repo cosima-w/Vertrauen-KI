@@ -44,15 +44,19 @@ const game6Rounds = [
     {
         id: 3,
         headline: "Runde 3",
+        // Gruppe-Fix (Nutzerbefund 29.12.2026): Die Buchstaben waren
+        // gespiegelt — Frosch/Fisch/Tiger/Lama (r3_01–04) können nicht
+        // fliegen, Libelle/Rotkehlchen/Marienkäfer/Fledermaus (r3_05–08)
+        // schon. Zuordnung im Spiel und in der Auflösung stimmt damit.
         images: [
-            { src: "images/game6/r3_01.png", group: "A" },
-            { src: "images/game6/r3_02.png", group: "A" },
-            { src: "images/game6/r3_03.png", group: "A" },
-            { src: "images/game6/r3_04.png", group: "A" },
-            { src: "images/game6/r3_05.png", group: "B" },
-            { src: "images/game6/r3_06.png", group: "B" },
-            { src: "images/game6/r3_07.png", group: "B" },
-            { src: "images/game6/r3_08.png", group: "B" }
+            { src: "images/game6/r3_01.png", group: "B" },
+            { src: "images/game6/r3_02.png", group: "B" },
+            { src: "images/game6/r3_03.png", group: "B" },
+            { src: "images/game6/r3_04.png", group: "B" },
+            { src: "images/game6/r3_05.png", group: "A" },
+            { src: "images/game6/r3_06.png", group: "A" },
+            { src: "images/game6/r3_07.png", group: "A" },
+            { src: "images/game6/r3_08.png", group: "A" }
         ],
         groupALabel: "Gruppe A",
         groupBLabel: "Gruppe B",
