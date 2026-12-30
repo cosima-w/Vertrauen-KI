@@ -80,7 +80,7 @@ const screens = [
     {
         // 6 — Spiel + Belohnung je Thema
         bubble: { x: 281, y: 294, w: 477, h: 282 },
-        text: "Im Anschluss auf jedes Thema wartet ein kleines Spiel auf dich. Pro abgeschlossenem Thema bekommst du eine\u2002Belohnung.",
+        text: "Im Anschluss an jedes Thema wartet ein kleines Spiel auf dich. Pro abgeschlossenem Thema bekommst du eine\u2002Belohnung.",
         mascot: { x: 152, y: 609 },
         mock: true,
     },
