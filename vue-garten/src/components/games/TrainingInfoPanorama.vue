@@ -50,7 +50,11 @@ const openTerm = ref(null)
 const terms = {
     kiModelle: {
         marker: "yellow",
-        box: { left: 88, top: 473, width: 639 },
+        // Box öffnet UNTER dem Begriff (Nutzerbefund 30.12.2026: „zu weit
+        // oben") — Marker-Unterkante y=515 (Zeile 2 des Intro-Texts),
+        // +3 px wie bei rlhf (Marker unten 605, Box 608). Stand vorher:
+        // top 473, die Box überdeckte den Begriff selbst.
+        box: { left: 88, top: 518, width: 639 },
         pad: { top: 35, right: 38, bottom: 26, left: 25 },
         fontSize: 25,
         fontWeight: 500,
