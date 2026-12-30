@@ -211,7 +211,7 @@ export const topics = [
         "x": 220,
         "y": 330,
         "img": "images/thema6.jpg",
-        "description": "Durch das Training lernen die KI-Modelle mit großen Datenmengen Sprachmuster und Zusammenhänge. Dadurch können sie beispielsweise Texte generieren und verschiedene Aufgaben bearbeiten.",
+        "description": "Durch das Training mit großen Datenmengen lernen die KI-Modelle Sprachmuster und Zusammenhänge.",
         "relatedIds": [7, 8, 9, 3],
         "details": [
             {

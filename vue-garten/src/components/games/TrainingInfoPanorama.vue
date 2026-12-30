@@ -112,16 +112,17 @@ onBeforeUnmount(() => {
             />
             <!-- 13736 Titel -->
             <h1 class="abs ti-heading" style="left: 108px; top: 269px" data-node-id="13736">Training</h1>
-            <!-- 13735 Intro-Text mit Begriff „KI-Modelle“ (gelb) -->
+            <!-- 13735 Intro-Text mit Begriff „KI-Modelle“ (gelb) — Nutzerfassung
+                 30.12.2026: Satz umgestellt, zweiter Satz gestrichen -->
             <p class="abs ti-body" style="left: 108px; top: 425px; width: 599px" data-node-id="13735">
-                Durch das Training lernen die
+                Durch das Training mit großen Datenmengen lernen die
                 <button
                     type="button"
                     :class="['ti-term', 'term-30', 'mark-' + terms.kiModelle.marker]"
                     :aria-expanded="openTerm === 'kiModelle'"
                     @click="toggleTerm('kiModelle')"
                 >KI-Modelle</button>
-                mit großen Datenmengen Sprachmuster und Zusammenhänge. Dadurch können sie beispielsweise Texte generieren und verschiedene Aufgaben bearbeiten.
+                Sprachmuster und Zusammenhänge.
             </p>
             <!-- 13741 Sprechblase über dem Maskottchen (Ecke unten links eckig;
                  liegt im Mock hinter dem Maskottchen) -->
