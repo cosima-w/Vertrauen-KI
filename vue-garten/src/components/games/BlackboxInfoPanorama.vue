@@ -191,8 +191,8 @@ onBeforeUnmount(() => {
                     @click="toggleTerm('training')"
                 >Training</button>.
                 <br />
-                KI lernt komplexe Muster und Zusammenhänge, die sich im Nachhinein nur
-                schwer Entscheidungen zuordnen lassen.
+                KI lernt komplexe Muster und Zusammenhänge. Wie sie auf dieser Grundlage zu
+                einer bestimmten Entscheidung kommt, ist oft schwer nachvollziehbar.
             </p>
 
             <!-- 22843 Lösungs-Text (45px) mit Begriff „Erklärbare KI“
@@ -205,7 +205,7 @@ onBeforeUnmount(() => {
                     :aria-expanded="openTerm === 'erklaerbareKi'"
                     @click="toggleTerm('erklaerbareKi')"
                 >Erklärbare KI</button>
-                entwickelt. Sie soll erklären, wie die Ergeb&shy;nisse zustande kommen.
+                entwickelt. Sie soll verständlich machen, wie eine KI zu ihren Ergebnissen und Entscheidungen gelangt.
             </p>
 
             <!-- Erklärungs-Dropdowns (Design Node 6539): Box-Farbe folgt der

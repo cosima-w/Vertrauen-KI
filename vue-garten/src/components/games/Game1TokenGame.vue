@@ -33,7 +33,7 @@ function showRoundToast(roundIndex) {
     const perfect = picks.length > 0 && hits === picks.length
     toast.value = {
         kind: perfect ? "ok" : "miss",
-        text: `Runde ${roundIndex + 1}: ${hits} von ${picks.length} Tokens am Zielsatz`,
+        text: `Runde ${roundIndex + 1}: ${hits} von ${picks.length} Tokens richtig`,
     }
 }
 
