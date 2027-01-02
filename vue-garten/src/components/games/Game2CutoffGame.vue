@@ -328,6 +328,7 @@ defineExpose({ start })
                     v-if="l2TipOpen"
                     class="game2-tip-pop"
                     :text="l2ActiveQuestion.tip?.text ?? ''"
+                    :source="l2ActiveQuestion.tip?.source ?? l2ActiveQuestion.source ?? null"
                 />
             </div>
         </div>

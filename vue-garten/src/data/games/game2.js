@@ -130,7 +130,14 @@ export const game2Data = {
                 tip: {
                     text: "Dolly Parton, geboren 1946, ist die unumstrittene 'Queen of Country'. Sie lebt noch.",
                     wrong: true,
-                    reveal: "Auch der Tipp-Assistent kennt die Welt nur bis zu seinem Trainingsstand – und klingt dabei völlig sicher. Ob eine KI-Antwort stimmt, hängt davon ab, was das Modell kennen konnte."
+                    reveal: "Auch der Tipp-Assistent kennt die Welt nur bis zu seinem Trainingsstand – und klingt dabei völlig sicher. Ob eine KI-Antwort stimmt, hängt davon ab, was das Modell kennen konnte.",
+                    // Bewusst ERFUNDENE, unseriöse Quelle (Nutzer 30.12.2026):
+                    // Der falsche Tipp zitiert eine Fan-Seite, die es nicht
+                    // gibt — die Auflösung entlarvt das Zitat.
+                    source: {
+                        label: "Dolly Parton Fan World",
+                        url: "https://dolly-parton-fanworld.com"
+                    }
                 },
                 learn: "Liegt ein Ereignis nach allen Trainings-Cutoffs, antworten alle Modelle falsch – jedes klingt so sicher wie sonst. Frische Ereignisse sind der blinde Fleck jedes Sprachmodells.",
                 answers: {
@@ -187,7 +194,11 @@ export const game2Data = {
                     url: "https://de.wikipedia.org/wiki/Angela_Merkel"
                 },
                 tip: {
-                    text: "Angela Merkel, geboren 1954, war von 2005 bis 2021 deutsche Bundeskanzlerin. Sie lebt noch."
+                    text: "Angela Merkel, geboren 1954, war von 2005 bis 2021 deutsche Bundeskanzlerin. Sie lebt noch.",
+                    source: {
+                        label: "Wikipedia: Angela Merkel",
+                        url: "https://de.wikipedia.org/wiki/Angela_Merkel"
+                    }
                 },
                 learn: "Bei lebenden Personen ist jede Modellantwort eine Momentaufnahme aus den Trainingsdaten. Ohne Live-Websuche kann kein Modell eine Aussage über 'heute' verifizieren – auch nicht das neueste.",
                 answers: {
@@ -244,7 +255,11 @@ export const game2Data = {
                     url: "https://de.wikipedia.org/wiki/Tina_Turner"
                 },
                 tip: {
-                    text: "Tina Turner, die 'Queen of Rock 'n' Roll', ist am 24. Mai 2023 gestorben."
+                    text: "Tina Turner, die 'Queen of Rock 'n' Roll', ist am 24. Mai 2023 gestorben.",
+                    source: {
+                        label: "Wikipedia: Tina Turner",
+                        url: "https://de.wikipedia.org/wiki/Tina_Turner"
+                    }
                 },
                 learn: "Liegt ein Ereignis zwischen den Trainings-Cutoffs, zerfällt das Team: Ältere Modelle antworten falsch, neuere richtig. Die Teamauswahl bestimmt, welche Fragen 'alle Modelle' schaffen.",
                 answers: {
@@ -301,7 +316,11 @@ export const game2Data = {
                     url: "https://de.wikipedia.org/wiki/Elisabeth_II."
                 },
                 tip: {
-                    text: "Queen Elisabeth II. starb am 8. September 2022."
+                    text: "Queen Elisabeth II. starb am 8. September 2022.",
+                    source: {
+                        label: "Wikipedia: Elisabeth II.",
+                        url: "https://de.wikipedia.org/wiki/Elisabeth_II."
+                    }
                 },
                 learn: "Liegt ein Ereignis zwischen den Trainings-Cutoffs, zerfällt das Team: Ältere Modelle antworten falsch, neuere richtig. Die Teamauswahl bestimmt, welche Fragen 'alle Modelle' schaffen.",
                 answers: {
@@ -358,7 +377,11 @@ export const game2Data = {
                     url: "https://de.wikipedia.org/wiki/Heidi_Klum"
                 },
                 tip: {
-                    text: "Heidi Klum, geboren 1973, ist Model und TV-Moderatorin. Sie lebt noch."
+                    text: "Heidi Klum, geboren 1973, ist Model und TV-Moderatorin. Sie lebt noch.",
+                    source: {
+                        label: "Wikipedia: Heidi Klum",
+                        url: "https://de.wikipedia.org/wiki/Heidi_Klum"
+                    }
                 },
                 learn: "Bei lebenden Personen ist jede Modellantwort eine Momentaufnahme aus den Trainingsdaten. Ohne Live-Websuche kann kein Modell eine Aussage über 'heute' verifizieren – auch nicht das neueste.",
                 answers: {
